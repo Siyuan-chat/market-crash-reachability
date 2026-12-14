@@ -12,6 +12,9 @@ In this coordinate, $\,\mathrm{d}w_{i} = \,\mathrm{d}u_{i} - Kr_{p}\left( w_{i} 
 Market crashes can involve information inferred from prices, forced sales and liquidity feedback \cite{GennotteLeland1990,Romer1993,HuangWang2009,CespaFoucault2014,ContWagalath2013,ContSchaanning2017}; predatory trading can respond to other investors' positions \cite{BrunnermeierPedersen2005}. Bouchaud \cite{Bouchaud2010Endogenous} discusses endogenous fluctuations and feedback. These models motivate our question but do not imply the paired-dollar restriction. Impact and resilience are central to execution models \cite{ObizhaevaWang2013,AlfonsiSchied2010}, including restrictions on manipulation and multivariate transient impact \cite{Gatheral2010,HubermanStanzl2004,AlfonsiKlockSchied2016,SchneiderLillo2019,CordoniLillo2024}. State-dependent liquidity-adjusted prices and large-trader models \cite{BankBaum2004,CetinJarrowProtter2004} likewise provide context, rather than a derivation of our law. Replenishment depends on orders, cancellations and time \cite{Large2007Resiliency}, and execution scheduling matters in state-dependent impact estimation \cite{BellaniEtAl2023}. We isolate one activity-dependent component of resilience and analyze its consequences mathematically. No calibration or empirical identification is assumed.
 
 \input{economic_scope.tex}
+
+\paragraph{Notation conventions.}
+$X_i,A_i$ denote signed and gross dollar ledgers; $\theta_i$ denotes holdings and $H_i^-$ denotes cumulative share sales. $D_F$ is the benchmark dollar-depth scale, $D_-$ the scalar downward displacement and $\mathfrak D$ the conditional distance. $R(S)$ denotes the recovery function; the radial derivations below retain their locally defined norm $R(t)$ (denoted $\varrho$ in the main text). Their $H_b$ is a radial source, distinct from the aggregate transformed potential $H$ and share budgets $H_0$. $L_i$ denotes terminal loss; unindexed $L$ in local estimates denotes a Lipschitz bound or, in the pair construction, a local integer count. These symbols are scoped to their displayed definitions.
 \FloatBarrier
 
 \section{Structural and resource estimates}\label{app:r5-resources}
@@ -342,33 +345,7 @@ This comparison isolates path order while holding the entire set of dollar trans
 
 \subsection{Local reachability on sparse trading graphs}\label{sec:v22r1-topology}
 
-\begin{theorem}[Local full-coverage reachability on bidirectional graphs]\label{thm:v22r1-topology}
-Let the permitted transfers be the two orientations of the edges of a finite undirected graph $G$. Assume the common benchmark $F>0$, positive locally $C^2$ response $g$ near $F$, and $\kappa>0$. If every connected component of $G$ has at least three vertices, then there exists a finite ordered sequence of equal-dollar transfers in $\mathsf C_1$ whose node ledgers close and whose node areas are all strictly positive. Scaling every transfer by the same sufficiently small positive amount produces full-coverage terminal loss. The result holds for any positive horizon, with arbitrarily small turnover, gross share sales and gross share rates, provided there are no binding intermediate equalities or price bands.
-
-An isolated vertex excludes full coverage at any turnover. If the common elasticity $e(S)=Sg'(S)/g(S)\geq1$ in a neighborhood of $F$, then a component of size two excludes full coverage for all sufficiently small total turnover. Thus under this local elasticity condition the existence of a family of full-coverage loss paths with turnover tending to zero is equivalent to every component having at least three vertices. If $e\geq1$ throughout the positive price domain, a component of size two excludes full coverage at any finite turnover.
-\end{theorem}
-\begin{proof}
-Take any two-edge path $a-b-c$ of distinct vertices. Execute ten transfers of the same amount $z>0$, in the order
-\begin{equation}\label{eq:v22r1-ten-legs}
- b\to c,\ c\to b,\ b\to c,\ c\to b,\ c\to b,\
- b\to a,\ a\to b,\ b\to a,\ a\to b,\ b\to c.
-\end{equation}
-This construction uses only the two available undirected edges and balances the dollars on each orientation pair. The incident sign lists in the node activity clocks are
-\[
-\begin{array}{c|l}
- a &(+,-,+,-)\\
- b &(-,+,-,+,+,-,+,-,+,-)\\
- c &(+,-,+,-,-,+).
-\end{array}
-\]
-For a sign list $(\sigma_1,\ldots,\sigma_d)$ of sum zero, the ledger is piecewise linear in the node's activity and its area equals
-\[
- z^2\sum_{j=1}^d(d+\tfrac12-j)\sigma_j.
-\]
-The three lists yield respectively $2z^2,z^2,z^2$. The area calculation uses no price equation. Every vertex in a connected component of size at least three lies on a two-edge path: a vertex of degree at least two is a center, and a leaf has a neighbor of degree at least two. Choose finitely many such paths covering all vertices and concatenate their ten-transfer patterns. At the end of each pattern every dollar ledger returns to zero, so the areas add even at shared vertices. For some integers $q_i\geq1$, the resulting areas are $q_i z^2$ and the paired turnover is $10Pz$, where $P$ is the number of chosen paths. Theorem~\ref{thm:v22-area}, or the explicit enclosure of Theorem~\ref{thm:v22r1-finite-area}, gives $L_i(T)=(\kappa/D_F)q_i z^2+O(z^3)>0$ for all nodes when $z$ is sufficiently small. The small-activity enclosure proves positivity throughout. Assign equal positive time to all legs over the prescribed horizon. Prices stay uniformly away from zero and each rate and gross sale amount is $O(z)$ for this fixed graph and horizon. All strictly positive fixed upper budgets therefore hold for sufficiently small $z$.
-
-An isolated vertex never trades, so its price remains $F$. A two-vertex component has no transfers to other components, and both its node clocks coincide. Proposition~\ref{prop:two-node-barriers} applies to that component with its own closed ledgers. It excludes both prices ending below $F$ when the elasticity condition holds on its price range. For sufficiently small global turnover this range lies in the chosen neighborhood of $F$ by the preceding finite-activity bound; for a global elasticity condition no small-turnover restriction is needed. This proves the claimed necessity and the stated local equivalence.
-\end{proof}
+The statement and proof of Theorem~\ref{thm:v22r1-topology} are given in the main text.
 
 The construction applies also to trees; a triangle is not necessary. The complete-graph triangle theorem remains a shorter witness on that graph. These are finite-graph results, with constants that can depend on graph size and the chosen cover; no uniform large-$N$ rate or turnover bound is inferred here.
 
@@ -835,7 +812,7 @@ The target's gross share sales are at most $A/(2 \cdot 9/16) < 2$, where $A = A_
 
 \subsection{Interval verification of Construction III}\label{app:interval}
 
-The first interval checker, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py}{\nolinkurl{verification/activity_driven/certify_five_targets.py}}, is archived on the research/v17-activity-driven-recovery branch at commit c6776fc0. It integrates the activity-driven flows in \eqref{eq:primitives} directly. The physical-time equation of V16 and its 80,000-step certificate play no role. The primitives are
+The first interval checker, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py}{\nolinkurl{certify_five_targets.py}}, is identified by its immutable source commit. It integrates the activity-driven flows in \eqref{eq:primitives} directly. The primitives are
 \begin{equation*}
 \begin{aligned}
 P_{+}(s) & = - \frac{1}{4}\log\left( \frac{3}{2} - 2\left( s - \frac{1}{2} \right)^{2} \right) + \frac{1}{2\sqrt{3}}\operatorname{artanh}\left( \frac{2\left( s - \frac{1}{2} \right)}{\sqrt{3}} \right), \\
@@ -844,7 +821,7 @@ P_{-}(s) & = \frac{1}{4}\log\left( 2\left( s - \frac{1}{2} \right)^{2} + \frac{1
 \end{equation*}
 The program evaluates the primitives with outward-rounded interval arithmetic. For the arctangent, it applies $\arctan(t) = \pi/4 + \arctan\left( (t - 1)/(t + 1) \right)$ and then uses a finite alternating Taylor series with a separate geometric bound on the remainder. To enclose each inverse, it brackets the solution by rational endpoints at which the primitive intervals lie strictly below and above the prescribed interval. The opposite signs in \eqref{eq:root} bracket a root. Propagating this bracket through the sequence of trades encloses all prices along the corresponding exact execution. Monotonicity between successive endpoints extends the price bounds to each full session.
 
-A second internal implementation, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/cc9a5507e742c9db440441288249b9ad57ea85ca/research/v19-activity-recovery/verify_c1_independent_rational.py}{\nolinkurl{research/v19-activity-recovery/verify_c1_independent_rational.py}}, uses a rational grid of spacing $10^{- 65}$, directed rounding, explicit Taylor remainder bounds and a separate algorithm for bracketing the inverse primitives. The certificate requires both implementations to pass. Their agreement provides an internal cross-check. We make no claim of third-party certification or formal verification.
+A second internal implementation, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/cc9a5507e742c9db440441288249b9ad57ea85ca/research/v19-activity-recovery/verify_c1_independent_rational.py}{\nolinkurl{verify_c1_independent_rational.py}}, uses a rational grid of spacing $10^{- 65}$, directed rounding, explicit Taylor remainder bounds and a separate algorithm for bracketing the inverse primitives. The certificate requires both implementations to pass. Their agreement provides an internal cross-check. We make no claim of third-party certification or formal verification.
 
 The checker also bounds $M$, dollar sales and share inventories for each asset, checks the trading schedule in calendar time and verifies $(9/16)\cdot 1.23 < {0.84}^{2}$ exactly. Its JSON record distinguishes the certified rate schedule from the historical floating-point trial rate of $0.28$. Only the schedule in Theorem~\ref{thm:two} enters the interval proof.
 \FloatBarrier
@@ -928,7 +905,7 @@ The estimate \eqref{eq:robust} compares prices at fixed edge flows and need not 
 
 The exact local coefficient is now characterized by the area capacity, though its positive value and optimal ordering on individual connected graphs generally remain to be computed. Three global quantities also remain to be optimized: the loss shared by every asset, the number of assets closing twice at the lower limit and the gross share rate needed for five such assets.
 
-\paragraph{Maximum loss at full coverage (A04).}
+\paragraph{Maximum loss at full coverage .}
 
 For $N = 10$, $p = 0$, $F = \eta = 1$ and fixed $K_{0} = 4 \cdot 10^{- 18}$, define
 \begin{equation*}
@@ -940,7 +917,7 @@ Construction I gives a lower bound, and the aggregate inequality \eqref{eq:aggre
 \end{equation}
 The exact supremum remains unknown. By Proposition~\ref{prop:time-change}, shortening the calendar horizon alone cannot improve the upper bound when rates are unrestricted.
 
-\paragraph{Coverage and speed under rolling limits (P10/R03).}
+\paragraph{Coverage and speed under rolling limits .}
 
 Take ten assets with $p = 0$, $K = 2$ and two sessions with rolling $\pm 25\%$ bands. Restrict attention to executions in $\mathsf{C}_{1}$ with finite turnover, gross share rates and inventories. Let $k_{*}^{\mathrm{band}}$ be the largest feasible number of assets closing at both lower limits. Construction III and Corollary~\ref{cor:at-most-n-minus-one} give
 \begin{equation}\label{eq:open-coverage-bracket}
@@ -952,7 +929,7 @@ For five prescribed targets, Proposition~\ref{prop:two-day-rate-lower} bounds th
 \end{equation}
 The upper rate bound assumes the turnover and inventories used in Theorem~\ref{thm:two}. Whether six, seven, eight or nine assets can close at both limits remains open, as does the exact infimum for five targets.
 
-\paragraph{Two-asset reachability and sensitivity to perturbations (T03/R01/R02).}
+\paragraph{Two-asset reachability and sensitivity to perturbations .}
 
 For each $K > 0$, the homogeneous two-asset model admits positive systemic loss at half coverage for all $1 < p \leq 3/2$ and for some interval $3/2 < p < 3/2 + \varepsilon(K)$. We have no complete classification for $3/2 + \varepsilon(K) \leq p < 2$, and the arguments do not establish monotonicity in $p$ or $K$. Varying the parameters by asset changes the model. Estimate \eqref{eq:crisis-robust} instead fixes the paired flows, bounds the unmatched forcing and assumes a common compact interval of positive prices. It gives no global guarantee for feedback controls or optimal policies.
 
@@ -962,7 +939,7 @@ The three ten-asset constructions require none of these open questions to be res
 \section{Illustrations and numerical evidence}\label{app:r5-evidence}
 \subsection{Illustrations and verification}\label{sec:figures}
 
-All figures use activity-driven recovery. Figures~\ref{fig:ten-trial} and \ref{fig:nine-trial} reconstruct floating-point trials and carry the label \nolinkurl{NUMERIC_ONLY}. Their parameter choices differ from the analytic constructions in Theorems~\ref{thm:tenhalf} and \ref{thm:nine}, which allow much larger resource budgets. Figures~\ref{fig:twosession} and \ref{fig:grossrate} show the separate execution checked by interval arithmetic in Appendix~\ref{app:interval}.
+All figures use activity-driven recovery. Figures~\ref{fig:ten-trial} and \ref{fig:nine-trial} reconstruct floating-point trials. Their parameter choices differ from the analytic constructions in Theorems~\ref{thm:tenhalf} and \ref{thm:nine}, which allow much larger resource budgets. Figures~\ref{fig:twosession} and \ref{fig:grossrate} show the separate execution checked by interval arithmetic in Appendix~\ref{app:interval}.
 \input{criteria_figures.tex}
 
 \begin{figure}[!htbp]
