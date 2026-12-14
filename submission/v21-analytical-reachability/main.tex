@@ -36,7 +36,7 @@ The price law specifies how a given trade changes the state. It leaves open the 
 
 The number of assets and the trading graph matter because they determine which assets must share a trading clock. Noncommuting sequential trade maps allow a second-order change to survive exact cancellation of the first-order signed flows. With three assets, a sequence of nine transfers lowers every price locally. With two, a common clock imposes restrictions that depend on the response law and the size of the trades. A weighted log balance shows why heterogeneity can overturn the quadratic restriction. We also derive price floors, an aggregate bound on losses shared by all assets, and necessary bounds on turnover and inventory.
 
-Three constructions illustrate the scope of these results in a ten-asset market. Construction I halves all ten prices. Construction II drives nine prices arbitrarily close to zero with a fixed horizon and fixed finite resource bounds. Both proofs are analytic. Construction III imposes the stricter trading rule and rolling $\pm 25\%$ price bands. We give an analytical construction of two consecutive lower closes for $\lfloor N/2\rfloor$ assets for every $N\geq2$, with per-asset resource bounds independent of market size. Two internal interval implementations also check a lower-resource ten-asset example. The sequential approximation and share-clock results in Section~\ref{sec:v21extensions} extend the severe-loss construction and identify a sharp inventory threshold. All three constructions use the activity law developed here. Numerical budgets and certificates from a model with recovery in calendar time do not carry over.
+Two ten-asset constructions and a scalable rolling-band construction illustrate the scope of these results. Construction I halves all ten prices. Construction II drives nine prices arbitrarily close to zero with a fixed horizon and fixed finite resource bounds. Both proofs are analytic. Construction III imposes the stricter trading rule and rolling $\pm 25\%$ price bands. We give an analytical construction of two consecutive lower closes for $\lfloor N/2\rfloor$ assets for every $N\geq2$, with per-asset resource bounds independent of market size. Two internal interval implementations also check a lower-resource ten-asset example. The sequential approximation and share-clock results in Section~\ref{sec:v21extensions} extend the severe-loss construction and identify a sharp inventory threshold. All three constructions use the activity law developed here. Numerical budgets and certificates from a model with recovery in calendar time do not carry over.
 
 \section{The activity-driven paired-dollar market}\label{sec:model}
 
@@ -132,7 +132,7 @@ This last observation constrains the order of trades. An asset that finishes bel
 
 \section{Local all-asset reachability}\label{sec:local}
 
-For $g_{p}$ set
+For $g_p$ (where $p=0$ means constant $g$, not constant price response per dollar) set
 \begin{equation}\label{eq:w}
 w_{p}(x) = \int_{1}^{x}s^{1 - p}\,\mathrm{d}s = \begin{cases}
 \left( x^{2 - p} - 1 \right)/(2 - p), & p \neq 2, \\
@@ -287,7 +287,9 @@ f_{\pm}(x;p) = \pm x^{p - 1} - K(x - 1)
 are continuously differentiable in $(x,p)$. Continuous dependence on parameters, applied successively to the two trades, gives uniform convergence of the paths and convergence of the terminal price product as $p \rightarrow 3/2$. The strict product inequality therefore persists on some interval $[ 3/2,3/2 + \varepsilon(K))$. Shrinking this interval if necessary, all prices exceed half the minimum along the reference path. This bounds gross share sales and rates uniformly in $p$. Since the two transfers are equal and opposite for every such $p$, the dollar ledgers close and the path belongs to $\mathsf{C}_{1}$. For two assets and $\alpha = 1/2$, a terminal price product below one gives positive $\mathcal{C}_{1/2}$.
 \end{proof}
 
-\paragraph{Open questions for two assets.}
+\paragraph{Local-to-global classification for two assets.}
+For a fixed $K>0$, the preceding results classify the half-coverage criterion as follows. For $0\leq p\leq1$, a sufficiently small reversal suffices. For $1<p<2$, all sufficiently small closed paths are excluded; finite reversals nevertheless succeed for $1<p\leq3/2$ and for $3/2<p<3/2+\varepsilon(K)$. For $p\geq2$, the barrier holds at every turnover. The remaining interval below two is not classified. These statements concern positive mean log loss, not full-coverage loss.
+
 
 For $1 < p \leq 3/2$, Theorems 4.2 and 4.3 and Proposition~\ref{prop:two-critical-p} separate two regimes. Every sufficiently small closed path fails to produce a positive mean log loss, yet a sufficiently large finite reversal succeeds. Corollary~\ref{cor:nearcritical-beyond} extends this conclusion to an interval above $p = 3/2$ for each fixed $K$. Reachability for $p \in [ 3/2 + \varepsilon(K),2)$ remains open, as do the minimum successful turnover and the joint dependence on $p,K,N$ and graph topology.
 
@@ -446,7 +448,7 @@ Let $v_{5}^{*}$ be the infimum of the common rate cap over ten-asset executions 
 \begin{equation}\label{eq:five-rate-bracket}
 \frac{\arctan(1/2) - \arctan(1/8)}{20} \leq v_{5}^{*} < 0.133.
 \end{equation}
-The upper bound assumes that the turnover and inventories of Construction III are available. The exact infimum remains open.
+The upper bound assumes that the turnover and inventories of the interval-verified example in Theorem~\ref{thm:two} are available. The exact infimum remains open.
 \end{proposition}
 
 \begin{proof}
@@ -466,7 +468,7 @@ The identities $\varphi(3/4) = \arctan(1/2)$ and $\varphi(9/16) = \arctan(1/8)$ 
 \begin{equation*}
 \arctan(1/2) - \arctan(1/8) = \int_{1/8}^{1/2}\frac{\,\mathrm{d}t}{1 + t^{2}} \geq \frac{24890949}{73400320} > \frac{169}{500}.
 \end{equation*}
-Each of five named targets satisfies the same inequality. Construction III supplies one admissible five-target $\mathsf{C}_{1}$ path with strict maximum gross share rate below $0.133$, hence the stated upper bound on the infimum.
+Each of five named targets satisfies the same inequality. Theorem~\ref{thm:two} supplies one admissible five-target $\mathsf{C}_{1}$ path with strict maximum gross share rate below $0.133$, hence the stated upper bound on the infimum.
 \end{proof}
 
 The construction leaves open whether the upper bound of $N - 1$ assets can be attained. For ten assets the feasible maximum lies between five and nine. A seven-asset bound derived under recovery in calendar time need not apply here. The infimum in Proposition~\ref{prop:two-day-rate-lower} may equal the analytic lower bound and is strictly below $0.133$. The tests in Propositions 7.2 and 6.2 give necessary conditions alone.
@@ -681,7 +683,7 @@ II   $q=10^{-8}$ & $10000$ & $16.51777$ & $1.25\cdot10^{-10}$ & Unreliable integ
 \begin{figure}[!t]
 \centering
 \includegraphics[width=.87\linewidth]{figures/Fig06_III_C1_max_gross_share_rate.pdf}
-\caption{Gross share rates for the schedule in Construction III. Each asset trades at less than $0.133$ shares per unit time throughout both sessions.}\label{fig:grossrate}
+\caption{Gross share rates for the interval-verified schedule in Theorem~\ref{thm:two}. Each asset trades at less than $0.133$ shares per unit time throughout both sessions.}\label{fig:grossrate}
 \end{figure}
 
 \FloatBarrier
@@ -795,7 +797,7 @@ For five prescribed targets, Proposition~\ref{prop:two-day-rate-lower} bounds th
 \begin{equation}\label{eq:open-speed-bracket}
 \frac{\arctan(1/2) - \arctan(1/8)}{20} \leq v_{5}^{*} < 0.133.
 \end{equation}
-The upper rate bound assumes the turnover and inventories used in Construction III. Whether six, seven, eight or nine assets can close at both limits remains open, as does the exact infimum for five targets.
+The upper rate bound assumes the turnover and inventories used in Theorem~\ref{thm:two}. Whether six, seven, eight or nine assets can close at both limits remains open, as does the exact infimum for five targets.
 
 \paragraph{Two-asset reachability and sensitivity to perturbations (T03/R01/R02).}
 
