@@ -1,10 +1,20 @@
-# V22 — When Can Markets Crash Without News?
+# V22-R1 — When Can Markets Crash Without News?
 
-Working source revision, 14 December 2026. Main title only, as requested by the author. Frozen mathematical baseline: [V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822](https://github.com/Siyuan-chat/market-crash-reachability/commit/389f282a46bef2b1e03bb787b65bc92e29b7a822). The V21 directory and earlier evidence remain unchanged.
+Review-response working revision, 14 December 2026. The original V22 source is preserved at [e25efc941a6767ddda16d672b48b50edf23ac027](https://github.com/Siyuan-chat/market-crash-reachability/commit/e25efc941a6767ddda16d672b48b50edf23ac027). Main title only, as requested by the author. Frozen mathematical baseline: [V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822](https://github.com/Siyuan-chat/market-crash-reachability/commit/389f282a46bef2b1e03bb787b65bc92e29b7a822). The V21 directory and earlier evidence remain unchanged.
 
-The three criteria now organize the paper: structural exclusion (general impact–recovery barriers and collective obstructions); resource feasibility (recovery-adjusted sale integrals, closed-ledger kernel bound and critical turnover infimum); path realization (exact nonlinear kernel, uniform signed-area expansion and chronological reversal). All original labeled results and all original proof blocks are retained; see SOURCE_AUDIT.json and check_v22.py. The new source is a mathematical working revision, not an externally peer-reviewed or formally verified result. The existing interval witness retains its original scope; no new interval certificate or equilibrium prediction is asserted.
+The three criteria now organize the paper: structural exclusion (general impact–recovery barriers and collective obstructions); resource feasibility (recovery-adjusted sale integrals, closed-ledger kernel bound and critical turnover infimum); path realization (exact nonlinear kernel, uniform signed-area expansion and chronological reversal). All original V22 labels and proof blocks are retained; the unified-criteria statement has one clarifying sentence. See [original source audit](SOURCE_AUDIT.json), [R1 source audit](SOURCE_AUDIT_R1.json) and [regressions](check_v22.py). The new source is a mathematical working revision, not an externally peer-reviewed or formally verified result. The existing interval witness retains its original scope; no new interval certificate or equilibrium prediction is asserted.
 
 Files: main.tex, structural_criterion.tex, resource_criterion.tex, path_criterion.tex, unified_criteria.tex, criteria_figures.tex, paired_limits.tex and resource_extensions.tex. The paired-limit construction is unchanged; resource_extensions.tex retains all theorem statements and proofs with a subsection heading. The figures and bibliography from the immutable V20 archive are shared; new analytical figures use PGFPlots.
+
+## Review-response mathematical additions
+
+- Explicit componentwise finite-activity remainder and two-sided terminal crisis enclosure; no full ODE integration is needed inside the stated activity neighborhood.
+- A ten-transfer construction on a two-edge path, extended to any bidirectional graph with components of size at least three; a sharp local component criterion under elasticity at least one.
+- Critical turnover of order the square root of small full-coverage loss targets, under the stated positive-resource and no-binding-session hypotheses.
+- Resource divergence at simple and degenerate scalar floors, and an initial-share-holdings formulation of the sharp ten-asset exponent threshold.
+- Additional literature in references_r1.bib and a clarified distinction between mathematical reachability and empirical prediction.
+
+The results do not give a global exact turnover optimum, a general prediction rule, or a classification for every fixed recovery coefficient. Existing numerical witnesses are retained, not recertified.
 
 ## Build and checks
 
