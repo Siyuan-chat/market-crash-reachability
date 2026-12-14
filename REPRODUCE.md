@@ -1,5 +1,15 @@
 # Reproduce the paper and its checks
 
+## V21 analytical reachability revision
+
+Use the [current source and build instructions](submission/v21-analytical-reachability/README.md). From the repository root run:
+
+```sh
+python scripts/check_v21_analytic.py
+```
+
+This is an exact-rational check of explicit comparison constants; the general-N construction, sequential approximation and inventory classification are mathematical proofs in the source. The V20 rendered files and verification procedures below refer to the historical edition, not V21.
+
 Choose the [edition](docs/VERSIONS.md) first. Run the commands from a Git checkout at the repository root. Use Python 3.11 with assertions enabled.
 
 ## V20 Gate 4 English manuscript
