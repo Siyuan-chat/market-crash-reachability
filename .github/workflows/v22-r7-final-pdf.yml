@@ -1,0 +1,125 @@
+# Build the frozen final manuscript. Only the generated PDF and provenance
+# are published; manuscript sources and reader-facing documentation stay fixed.
+name: V22-R7 Final PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v22-r7-final-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v22-r7-final-pdf
+  cancel-in-progress: false
+jobs:
+  compile-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_COMMIT: a9b27af71915f45b50e228c7e10b52062f1444c1
+      SCIENTIFIC_COMMIT: 9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1
+      MANUSCRIPT_DIR: submission/v22-triple-crash-criteria
+      PDF_NAME: V22_R7_Final.pdf
+      BUILD_RECORD: V22_R7_Final_PDF_BUILD.txt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a9b27af71915f45b50e228c7e10b52062f1444c1
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check frozen source and scientific regressions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          sha256sum --check release/SHA256SUMS_V22_R7_FINAL
+          python scripts/check_v21_analytic.py
+          python "$MANUSCRIPT_DIR/check_v22.py"
+      - name: Install authentic SIAM build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-science texlive-bibtex-extra texlive-pictures poppler-utils
+      - name: Compile frozen final LaTeX source
+        working-directory: submission/v22-triple-crash-criteria
+        run: |
+          set -euo pipefail
+          unzip -jo ../../third_party/siam/siamonline_250211_complete.zip siamonline250211.cls siamplain.bst -d .
+          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          bibtex main
+          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          if grep -Ei 'There were undefined references|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed|multiply defined' main.log; then
+            exit 1
+          fi
+          cp main.pdf "$PDF_NAME"
+          pdfinfo "$PDF_NAME" | tee pdfinfo.txt
+          pdftotext -layout "$PDF_NAME" /tmp/v22-final-text.txt
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          info = Path("pdfinfo.txt").read_text()
+          assert re.search(r"(?m)^Title:\s*When Can Markets Crash Without News\?\s*$", info)
+          assert int(re.search(r"(?m)^Pages:\s*(\d+)", info)[1]) > 1
+          text = " ".join(Path("/tmp/v22-final-text.txt").read_text().split()).lower()
+          for marker in ("Market dynamics and dissipation",
+                         "Path geometry and existence of loss paths",
+                         "Variational capacity and critical turnover",
+                         "Robustness of the mechanism",
+                         "Distance from the current state to crisis",
+                         "Current-state distance certificates",
+                         "Illustrations and numerical evidence"):
+              assert marker.lower() in text, marker
+          PY
+          {
+            printf 'Manuscript: V22-R7 Final\n'
+            printf 'Merged source commit: %s\n' "$SOURCE_COMMIT"
+            printf 'Frozen scientific commit: %s\n' "$SCIENTIFIC_COMMIT"
+            printf 'Workflow run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf 'Checks: final source checksums, scientific regression suite, pinned SIAM class, pdfLaTeX/BibTeX, cross-references, PDF metadata and selected section text passed.\n'
+            printf 'Visual page-by-page review: not asserted by automated build.\n\n'
+            sha256sum "$PDF_NAME"
+            printf '\n'
+            cat pdfinfo.txt
+          } > "$BUILD_RECORD"
+          mkdir -p /tmp/v22-final-render /tmp/v22-final-publish
+          pdftoppm -scale-to 1200 -png "$PDF_NAME" /tmp/v22-final-render/page
+          cp "$PDF_NAME" "$BUILD_RECORD" /tmp/v22-final-publish/
+      - name: Retain final PDF, compilation and rendering evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: V22-R7-Final-PDF
+          path: |
+            submission/v22-triple-crash-criteria/V22_R7_Final.pdf
+            submission/v22-triple-crash-criteria/V22_R7_Final_PDF_BUILD.txt
+            submission/v22-triple-crash-criteria/main.log
+            submission/v22-triple-crash-criteria/main.blg
+            submission/v22-triple-crash-criteria/main.bbl
+            submission/v22-triple-crash-criteria/pdfinfo.txt
+            submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json
+            /tmp/v22-final-render/*.png
+          if-no-files-found: error
+      - name: Publish PDF and provenance to main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git diff --exit-code "$SOURCE_COMMIT" origin/main -- \
+            "$MANUSCRIPT_DIR" \
+            ":!$MANUSCRIPT_DIR/$PDF_NAME" \
+            ":!$MANUSCRIPT_DIR/$BUILD_RECORD" \
+            submission/v20-gate4-siam-review \
+            submission/v21-analytical-reachability third_party/siam \
+            scripts/check_v21_analytic.py
+          rm -f "$MANUSCRIPT_DIR/$PDF_NAME" "$MANUSCRIPT_DIR/$BUILD_RECORD"
+          git switch --detach origin/main
+          cp "/tmp/v22-final-publish/$PDF_NAME" "/tmp/v22-final-publish/$BUILD_RECORD" "$MANUSCRIPT_DIR/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$MANUSCRIPT_DIR/$PDF_NAME" "$MANUSCRIPT_DIR/$BUILD_RECORD"
+          if git diff --cached --quiet; then
+            echo "Identical final PDF already present."
+          else
+            git commit -m "Build V22-R7 Final PDF from a9b27af"
+            git push origin HEAD:main
+          fi
