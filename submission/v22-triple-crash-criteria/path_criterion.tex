@@ -1,7 +1,7 @@
 
 \subsection{Proofs of the history and area results}\label{app:r5-path-proof}
 
-The scalar barriers and resource tests exclude some crashes without specifying the order of trades. They do not determine the outcome of an admissible execution. To answer that question, we use the response-adapted coordinate of Section~\ref{sec:2.1} and derive an exact path functional.
+We record the integrating-factor proof and explicit finite-activity estimates for the path criterion.
 
 \paragraph{Proposition~\ref{thm:v22-path}.}
 \begin{proof}
@@ -12,26 +12,12 @@ y_i(t)=\int_0^t e^{-(\Lambda_i(t)-\Lambda_i(s))}\,dX_i(s).
 Because $y_i(0)=X_i(0)=0$, integration by parts gives the first expression for $X_i(t)-y_i(t)$ in \eqref{eq:v22-J}. Direct integration of \eqref{eq:phi} gives the second. At closure $y_i(T)=-J_i(T)$, so the inverse coordinate is defined on its range for this admissible path. Since $\Phi$ is strictly increasing, $S_i(T)\leq s_\delta$ is equivalent to the first per-node inequality in \eqref{eq:v22-exact-criterion}; the second is exactly the mean-log-loss requirement of Definition~\ref{def:crisis}. The conjunction is necessary and sufficient.
 \end{proof}
 
-The kernel depends on the evolving price through $\Lambda_i$, not merely on the signed-flow history. Formula \eqref{eq:v22-J} is exact for a given execution, including a nonclosed prefix if the remaining ledger $X_i(t)$ is retained. It is not a claim that an observed prefix determines an unknown future path. In particular, a large positive $J_i(t)$ during an open ledger is not by itself a terminal loss.
-
-The definition is given in Definition~\ref{def:v22-area} in the main text.
-
-\paragraph{Theorem~\ref{thm:v22-area}.}
-\begin{proof}
-By the kernel representation for $y_i(t)$, $|y_i(t)|\leq\int_0^t|dX_i|\leq A_i(t)\leq M$; each edge is incident to a given node at most once. Choose $M_*$ so the coordinate interval $[-M_*,M_*]$ lies in the image of a positive neighborhood of $F$. Taylor's formula there gives $\widetilde R(y)=y+O(y^2)$ and $|\widetilde R(y)|\leq c|y|$, with constants independent of the path. Integrating the transformed equation gives $|y_i(t)-X_i(t)|\leq\kappa c M^2$. Thus
-\[
-|\widetilde R(y_i(t))-X_i(t)|
-\leq c_1 M^2+\kappa cM^2 .
-\]
-At closure $y_i(T)=-\kappa\int\widetilde R(y_i)dA_i$; integrate the last inequality and use $A_i(T)\leq M$ to obtain \eqref{eq:v22-area-expansion}. The area is $O(M^2)$, so $y_i(T)=O(M^2)$. The map $y\mapsto\log(F/\Phi^{-1}(y))$ has derivative $-1/D_F$ at zero and a quadratic Taylor remainder. Substituting proves \eqref{eq:v22-log-area}. When a fixed pattern is scaled by $\epsilon$, its area scales by $\epsilon^2$, while the error is $O(\epsilon^3)$; strict signs of the stated leading coefficients then persist.
-\end{proof}
-
 For two homogeneous assets, the incident clocks coincide and the ledgers are opposite at every point. Thus $\mathcal P_1+\mathcal P_2=0$ and the leading mean log loss cancels. The higher-order results in Section~\ref{sec:twoasset} are therefore necessary for its classification. For heterogeneous parameters with the same benchmark the proof applies nodewise with the corresponding $\kappa_i,D_i=F^2/g_i(F)$, yielding mean leading coefficient $N^{-1}\sum_i(\kappa_i/D_i)\mathcal P_i$. This explains the heterogeneous quadratic example in Section~\ref{sec:robustness} without extending homogeneous common-clock barriers to unequal parameters.
 
 
 \subsubsection{Certified finite-activity area test}\label{sec:v22r1-finite-area}
 
-The exact kernel in Proposition~\ref{thm:v22-path} is not a closed-form functional of the order flow alone, because its clock is state dependent. The next result gives a computable finite-activity enclosure from the specified edge-dollar history and the response law, without integrating the nonlinear price equation.
+The following finite-activity enclosure depends only on the specified edge-dollar history and response law.
 
 \begin{theorem}[Explicit area error and a two-sided terminal certificate]\label{thm:v22r1-finite-area}
 Choose $a_*>0$ such that $[-a_*,a_*]$ lies inside the image under $\Phi$ of a positive neighborhood of $F$ on which $g$ is positive and $C^2$. Define

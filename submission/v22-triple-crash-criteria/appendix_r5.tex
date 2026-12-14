@@ -343,12 +343,6 @@ For any closed node ledger in a finite sequence, reversing the chronological ord
 
 This comparison isolates path order while holding the entire set of dollar transfers fixed. In particular, total volume, closing dollar balance and price-response parameters cannot distinguish these two outcomes. The result is local in turnover; it does not prove a sign rule for large trades.
 
-\subsection{Local reachability on sparse trading graphs}\label{sec:v22r1-topology}
-
-The statement and proof of Theorem~\ref{thm:v22r1-topology} are given in the main text.
-
-The construction applies also to trees; a triangle is not necessary. The complete-graph triangle theorem remains a shorter witness on that graph. These are finite-graph results, with constants that can depend on graph size and the chosen cover; no uniform large-$N$ rate or turnover bound is inferred here.
-
 \subsection{The two-asset boundary and partial coverage}\label{sec:twoasset}
 
 With only two assets, every transfer advances both activity clocks by the same amount. A third asset allows one clock to stand still while the other two advance. This freedom underlies Theorem~\ref{thm:triangle}. We now ask how the common clock constrains a two-asset market when the loss criterion requires a positive mean log loss and a decline in at least one asset.
@@ -821,7 +815,7 @@ P_{-}(s) & = \frac{1}{4}\log\left( 2\left( s - \frac{1}{2} \right)^{2} + \frac{1
 \end{equation*}
 The program evaluates the primitives with outward-rounded interval arithmetic. For the arctangent, it applies $\arctan(t) = \pi/4 + \arctan\left( (t - 1)/(t + 1) \right)$ and then uses a finite alternating Taylor series with a separate geometric bound on the remainder. To enclose each inverse, it brackets the solution by rational endpoints at which the primitive intervals lie strictly below and above the prescribed interval. The opposite signs in \eqref{eq:root} bracket a root. Propagating this bracket through the sequence of trades encloses all prices along the corresponding exact execution. Monotonicity between successive endpoints extends the price bounds to each full session.
 
-A second internal implementation, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/cc9a5507e742c9db440441288249b9ad57ea85ca/research/v19-activity-recovery/verify_c1_independent_rational.py}{\nolinkurl{verify_c1_independent_rational.py}}, uses a rational grid of spacing $10^{- 65}$, directed rounding, explicit Taylor remainder bounds and a separate algorithm for bracketing the inverse primitives. The certificate requires both implementations to pass. Their agreement provides an internal cross-check. We make no claim of third-party certification or formal verification.
+A second internal implementation, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/cc9a5507e742c9db440441288249b9ad57ea85ca/research/v19-activity-recovery/verify_c1_independent_rational.py}{\nolinkurl{verify_c1_independent_rational.py}}, uses a rational grid of spacing $10^{- 65}$, directed rounding, explicit Taylor remainder bounds and a separate algorithm for bracketing the inverse primitives. The certificate requires both implementations to pass. Their agreement provides an internal cross-check.
 
 The checker also bounds $M$, dollar sales and share inventories for each asset, checks the trading schedule in calendar time and verifies $(9/16)\cdot 1.23 < {0.84}^{2}$ exactly. Its JSON record distinguishes the certified rate schedule from the historical floating-point trial rate of $0.28$. Only the schedule in Theorem~\ref{thm:two} enters the interval proof.
 \FloatBarrier
@@ -898,14 +892,14 @@ For the specified transfers the initial signs are $\sigma_{1} = + 1$ and $\sigma
 The estimate \eqref{eq:robust} compares prices at fixed edge flows and need not preserve an exact target price. The weighted balance describes a market with heterogeneous parameters and cannot classify unweighted losses in a homogeneous one. For the latter, Theorem~\ref{thm:two-large-turnover}, Proposition~\ref{prop:two-critical-p} and Corollary~\ref{cor:nearcritical-beyond} establish reachability up to and slightly beyond $p = 3/2$ in the range above one. The higher-exponent gap, the sharp bound for full coverage, the greatest possible number of repeated lower closes and the minimum feasible execution rates remain open.
 
 \input{hybrid_recovery.tex}
-\input{heterogeneous_calendar.tex}
+
 
 \subsection{Bounds and open questions}\label{sec:open-sharpness}
 \label{app:r3-open}
 
 The exact local coefficient is now characterized by the area capacity, though its positive value and optimal ordering on individual connected graphs generally remain to be computed. Three global quantities also remain to be optimized: the loss shared by every asset, the number of assets closing twice at the lower limit and the gross share rate needed for five such assets.
 
-\paragraph{Maximum loss at full coverage .}
+\paragraph{Maximum loss at full coverage.}
 
 For $N = 10$, $p = 0$, $F = \eta = 1$ and fixed $K_{0} = 4 \cdot 10^{- 18}$, define
 \begin{equation*}
@@ -917,7 +911,7 @@ Construction I gives a lower bound, and the aggregate inequality \eqref{eq:aggre
 \end{equation}
 The exact supremum remains unknown. By Proposition~\ref{prop:time-change}, shortening the calendar horizon alone cannot improve the upper bound when rates are unrestricted.
 
-\paragraph{Coverage and speed under rolling limits .}
+\paragraph{Coverage and speed under rolling limits.}
 
 Take ten assets with $p = 0$, $K = 2$ and two sessions with rolling $\pm 25\%$ bands. Restrict attention to executions in $\mathsf{C}_{1}$ with finite turnover, gross share rates and inventories. Let $k_{*}^{\mathrm{band}}$ be the largest feasible number of assets closing at both lower limits. Construction III and Corollary~\ref{cor:at-most-n-minus-one} give
 \begin{equation}\label{eq:open-coverage-bracket}
@@ -929,7 +923,7 @@ For five prescribed targets, Proposition~\ref{prop:two-day-rate-lower} bounds th
 \end{equation}
 The upper rate bound assumes the turnover and inventories used in Theorem~\ref{thm:two}. Whether six, seven, eight or nine assets can close at both limits remains open, as does the exact infimum for five targets.
 
-\paragraph{Two-asset reachability and sensitivity to perturbations .}
+\paragraph{Two-asset reachability and sensitivity to perturbations.}
 
 For each $K > 0$, the homogeneous two-asset model admits positive systemic loss at half coverage for all $1 < p \leq 3/2$ and for some interval $3/2 < p < 3/2 + \varepsilon(K)$. We have no complete classification for $3/2 + \varepsilon(K) \leq p < 2$, and the arguments do not establish monotonicity in $p$ or $K$. Varying the parameters by asset changes the model. Estimate \eqref{eq:crisis-robust} instead fixes the paired flows, bounds the unmatched forcing and assumes a common compact interval of positive prices. It gives no global guarantee for feedback controls or optimal policies.
 
@@ -940,7 +934,7 @@ The three ten-asset constructions require none of these open questions to be res
 \subsection{Illustrations and verification}\label{sec:figures}
 
 All figures use activity-driven recovery. Figures~\ref{fig:ten-trial} and \ref{fig:nine-trial} reconstruct floating-point trials. Their parameter choices differ from the analytic constructions in Theorems~\ref{thm:tenhalf} and \ref{thm:nine}, which allow much larger resource budgets. Figures~\ref{fig:twosession} and \ref{fig:grossrate} show the separate execution checked by interval arithmetic in Appendix~\ref{app:interval}.
-\input{criteria_figures.tex}
+
 
 \begin{figure}[!htbp]
 \centering

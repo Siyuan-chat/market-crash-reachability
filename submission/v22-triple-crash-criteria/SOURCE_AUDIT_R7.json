@@ -1,0 +1,34 @@
+{
+  "baseline": "a58ec2eaff02ba3761521ca45f36dd786be307d6",
+  "statementsBefore": 71,
+  "statementsAfter": 71,
+  "proofsBefore": 61,
+  "proofsAfter": 61,
+  "modifiedStatementLabels": [
+    "thm:v21-critical",
+    "def:v22-critical",
+    "thm:v22r2-compact",
+    "thm:r4-budget",
+    "prop:v22r2-component"
+  ],
+  "modifiedProofPrefixes": [
+    "\\begin{proof}\nFor each fixed $p<1$, Theorem~\\ref{thm:nine-general} supplies a common $K,T,M_0,H_*$ and a $\\mathsf C_0$ p",
+    "\\begin{proof}\nIf $p<1$, Theorem~\\ref{thm:v21-critical} supplies uniformly bounded gross sales, which a sufficiently larg",
+    "\\begin{proof}\nWork in the normalized units \\eqref{eq:power}, so the physical turnover differs by the fixed scale $D_F$. "
+  ],
+  "lostLabels": [],
+  "duplicateLabels": [],
+  "unresolved": [],
+  "lostCitationKeys": [],
+  "environmentErrors": [],
+  "mainCharsBefore": 62768,
+  "mainCharsAfter": 67005,
+  "totalCharsBefore": 244240,
+  "totalCharsAfter": 235129,
+  "mainSections": 8,
+  "appendixSections": 8,
+  "proofsMain": 11,
+  "figuresMain": 2,
+  "labels": 260,
+  "editorialEdits": 61
+}

@@ -33,6 +33,9 @@ def approved_graph_clarifications(s):
         block=s[i:j]
         assert block.count(before)==1, (label,before)
         s=s[:i]+block.replace(before,after,1)+s[j:]
+    # R7 removes redundant commentary in the uniform-resource statement/proof.
+    s = s.replace("The result is an existential classification over $K$, not a classification for every fixed $K$. ", "")
+    s = s.replace("The mesh may depend on $\\delta$; no uniform switch-count bound is needed or claimed.", "The mesh may depend on $\\delta$.")
     return s
 
 def check_source():
@@ -64,6 +67,7 @@ def check_source():
                 "cor:v22r2-hybrid-triangles","tab:r6-distance","tab:r6-capacity"):
         assert r"\label{" + lab + "}" in main
     assert {"app:r5-scope","app:r5-resources","app:r5-path","app:r5-variational","app:r5-distance","app:r5-constructions","app:r5-extensions","app:r5-evidence"} <= set(labels)
+    assert all(r"\label{"+lab+"}" in main for lab in ("fig:v22-area","fig:v22-floor-resource","eq:r7-distance-bracket","sec:v22r1-topology"))
     assert r"\title{When Can Markets Crash Without News?}" in new
     # The paired theorem and breadth corollary now reside in the main text.
     assert {"sec:r3-finance","eq:r3-wealth","sec:r3-hetero-calendar","app:r3-global","app:r3-witness"} <= set(labels)
@@ -506,7 +510,23 @@ def check_r6_degeneracy_and_distance():
     for row,ref in zip(rows,expected):
         assert max(abs(a-b) for a,b in zip(row[1:],ref))<1e-11
     assert abs(rows[-1][3]-rows[-1][4])<1e-14
-    print("PASS R6: 12 quartic coefficient and five distance table regressions")
+
+    # R7: a direct trial of each rounded-down exclusion budget.
+    for n, trial in ((0,.028282),(3,.047887),(5,.028183),(7,.029319)):
+        xi,yi=states[n]
+        assert trial <= (9-n)*z
+        if trial < max(map(abs,xi)):
+            continue
+        bounds=[]
+        for a,b in zip(xi,yi):
+            j=a-b; lo=min(b,0.)-trial; hi=max(b,0.)+trial
+            peak=(a+trial)/2
+            tent=max(peak-j,0.)**2-(max(a-j,0.)**2+max(-j,0.)**2)/2
+            U=min(max(hi,0.)*trial,max(0.,tent),max(peak-j,0.)*(-math.expm1(-trial)))
+            bounds.append(-math.log1p(max(lo,-j-U)))
+        assert min(bounds)<delta
+    assert abs(2*math.sqrt(-math.expm1(-delta))-.0282828570928233)<1e-14
+    print("PASS R7: quartic, prefix, and improved exclusion-budget regressions")
 
 
 if __name__ == "__main__":
