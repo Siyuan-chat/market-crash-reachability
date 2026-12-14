@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R5 concise theoretical preprint**
+**14 December 2026 · V22-R6 integrated theoretical preprint**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R5 is a purely editorial consolidation of R4. It reduces the expanded main text from 116,697 to 34,199 characters (70.7%), with seven main sections, 13 formal statements and one short formal proof. Eight thematic appendices contain the remaining proofs and all supporting evidence. All 69 R4 mathematical statements and 59 proofs are retained verbatim, with no changes to model, admissibility, assumptions or conclusions. The new source audit and CI layout checks document this structure. Exact graph capacities, global optimal resources, numerical state-dependent distance and calibration remain open. No journal submission or newly verified R5 rendering is claimed.
+R6 integrates dissipative wealth and benchmark share-round-trip cost, sharp two-asset cubic/quartic degeneracy, analytic small-graph capacity brackets, conceptual proofs and a numerical distance illustration. The full R5 mathematical content remains, with the exact-history result relabeled as a proposition and fixed positive holdings clarified. Full R6 source/build CI and independent review remain outstanding. The previously generated 68-page R5 PDF is historical. No journal submission is intended.
 
 ## Historical V21 status
 
