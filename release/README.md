@@ -1,6 +1,6 @@
 # Checksums and archived evidence
 
-For the current source edition use [V22 source R2](SHA256SUMS_V22_SOURCE_R2). [V22 source R1](SHA256SUMS_V22_SOURCE_R1) remains an unchanged historical manifest. [V21 source R1](SHA256SUMS_V21_SOURCE_R1) remains an unchanged historical manifest. The historical V20 rendering has its own [V20 file digests](../submission/v20-gate4-siam-review/SHA256SUMS). The [download folder](../submission/v20-gate4-siam-review/README.md) explains which source files reproduce its PDF.
+For the current source edition use [V22 source R3](SHA256SUMS_V22_SOURCE_R3). [V22 source R2](SHA256SUMS_V22_SOURCE_R2) remains an unchanged historical manifest. [V22 source R1](SHA256SUMS_V22_SOURCE_R1) remains an unchanged historical manifest. [V21 source R1](SHA256SUMS_V21_SOURCE_R1) remains an unchanged historical manifest. The historical V20 rendering has its own [V20 file digests](../submission/v20-gate4-siam-review/SHA256SUMS). The [download folder](../submission/v20-gate4-siam-review/README.md) explains which source files reproduce its PDF.
 
 ## Verifying a checkout
 
@@ -17,6 +17,7 @@ Run `python scripts/check_revision_hashes.py` from the repository root. The chec
 | [V21 source R1](SHA256SUMS_V21_SOURCE_R1) | V21 source, explicit arithmetic checks and narrowly scoped updated guides/checkers |
 | [V22 source R1](SHA256SUMS_V22_SOURCE_R1) | V22-R1 source and checks plus narrowly scoped navigation/validation updates |
 | [V22 source R2](SHA256SUMS_V22_SOURCE_R2) | R2 variational and hybrid results, source audit, regression and navigation updates |
+| [V22 source R3](SHA256SUMS_V22_SOURCE_R3) | Consolidated preprint, explicit graph corrections, economic interpretation, review response, audit and navigation updates |
 
 The [validation directory](validation) stores evidence for earlier runs. For example, the [PDF build summary](validation/pdf_build_summary.json) describes an earlier build. Use [version-specific reproduction instructions](../REPRODUCE.md) before comparing it to a fresh run.
 
