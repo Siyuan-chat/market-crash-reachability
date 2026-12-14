@@ -22,13 +22,42 @@
   "lostCitationKeys": [],
   "environmentErrors": [],
   "mainCharsBefore": 62768,
-  "mainCharsAfter": 67005,
+  "mainCharsAfter": 67088,
   "totalCharsBefore": 244240,
-  "totalCharsAfter": 235129,
+  "totalCharsAfter": 235212,
   "mainSections": 8,
   "appendixSections": 8,
   "proofsMain": 11,
   "figuresMain": 2,
   "labels": 260,
-  "editorialEdits": 61
+  "editorialEdits": 61,
+  "v21Baseline": "389f282a46bef2b1e03bb787b65bc92e29b7a822",
+  "v21MissingBlocksAfterApprovedWordingChanges": [],
+  "v21CitationsMissing": [],
+  "unknownCitationKeys": [],
+  "reviewExport": {
+    "sourceCommit": "9a4094c6b11ec46d7752d0d8f2408c3c8e8d917f",
+    "characters": 247492,
+    "lines": 2632,
+    "expandedModules": 12,
+    "bibliographyEntries": 37
+  },
+  "distanceChecks": {
+    "method": "closed-form normalized p=1 witness, double-precision bisection and separate 70-digit evaluation of downward-rounded exclusion budgets",
+    "initialExclusionRoot": 0.028282857092823327,
+    "strictExclusionBudgets": [
+      0.028282,
+      0.047887,
+      0.028183,
+      0.029319
+    ],
+    "positiveMargins": [
+      1.212275750226487e-8,
+      5.213532341068172e-9,
+      2.586457762453e-9,
+      2.4746872994002e-9
+    ],
+    "penultimateDistance": 0.02,
+    "terminalDistance": 0
+  }
 }
