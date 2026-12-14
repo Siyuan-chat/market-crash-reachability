@@ -1,0 +1,21 @@
+{
+  "base": "e25efc941a6767ddda16d672b48b50edf23ac027",
+  "originalLabels": 178,
+  "revisedLabels": 195,
+  "oldProofs": 45,
+  "revisedProofs": 50,
+  "oldStatements": 53,
+  "revisedStatements": 58,
+  "missing": [],
+  "duplicates": [],
+  "unresolved": [],
+  "lostProofs": 0,
+  "lostStatements": [
+    "\\begin{theorem}[Three levels of a deterministic crash test]\\label{thm:v22-unified}\nFor the specified market and target:\n\\begin{enumerate}[label=(\\roman*)]\n\\item A valid structural obstruction (for example Theor"
+  ],
+  "lostCites": [],
+  "invalidCites": [],
+  "abstractWords": 191,
+  "checkerLabels": [],
+  "environmentErrors": []
+}

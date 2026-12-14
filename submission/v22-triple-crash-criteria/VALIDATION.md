@@ -1,4 +1,4 @@
-# V22 internal validation record
+# V22 internal validation record (original revision, R1 and R2)
 
 Baseline: V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822. V22 is a source-level working revision, not a final typeset release.
 
@@ -13,3 +13,20 @@ Baseline: V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822. V22 is a source-l
 ## Outstanding acceptance
 
 The environment could not clone GitHub (network DNS unavailable) or obtain the pinned SIAM class, inherited binary figures and BibTeX executable together. Therefore no full manuscript compilation, full-page visual inspection, or new PDF/Word deliverable is claimed here. Run the repository regression checks and the authentic SIAM build in a repository checkout. CI status must be inspected before labeling V22 render-verified. No prior V21 interval witness has been recertified, and no new independent formal verification or peer review is claimed.
+
+## V22-R1 review-response checks
+
+The R1 revision starts at original V22 commit e25efc941a6767ddda16d672b48b50edf23ac027. The original audit record above is unchanged in scope. [SOURCE_AUDIT_R1.json](SOURCE_AUDIT_R1.json) records 195 unique labels (178 previously), 58 statement blocks (53 previously), 50 proofs (45 previously), no lost labels/proofs/citations, no unresolved references or unknown bibliography keys, and one intentionally clarified synthesis statement. The abstract has approximately 191 whitespace-separated words. All V21 baseline theorems and proof blocks remain subject to the repository checker.
+
+An independent exact integer/half-integer calculation verifies the sparse ten-leg path: gross activities (4,10,6) and areas (2,1,1), reversal giving (-2,-1,-1), all closing ledgers zero. Concatenated path-graph covers for N=3 through 11 retain positive areas. An independently executed floating-point RK4 reproduction of the new regression grid (six p values, three K values, three trade amounts, triangular and sparse patterns in both orders; 216 histories) satisfied every tested nodewise area and loss error bound and every tested coverage-level enclosure. Maximum observed ratios of error to stated bound were approximately 0.3750 and 0.3741, respectively; maximum kernel residual about 3.93e-15. These are floating-point supplemental checks, not a proof of the inequalities or interval certification. The repository Python checker was updated to run the new grid; its execution and complete SIAM build are separately subject to CI. Full-page visual inspection and new tracked PDF/Word publication are not claimed for R1.
+
+
+## V22-R2 mathematical-strengthening checks
+
+Baseline: R1 commit 45334b6135edd574699fb80f8f6df18ed8eaae47. The independently regenerated [R2 source audit](SOURCE_AUDIT_R2.json) records 195 original labels and 215 revised labels, 58 original and 65 revised statements, 50 original and 56 revised proofs, no lost statement or proof blocks, no duplicate or unresolved references, no changed citation keys, balanced environments and approximately 204 abstract words.
+
+- Independent exact rational calculations reproduced 49 cell-reordering checks for pure and mixed schedules, including disconnected components. The maximum observed error divided by the proved 1/n bound was 4/27. They also verify component scaling for copies of the sparse witness and the exact calendar moments of the triangle and sparse paths. The triangle's three moments vanish. These tests do not optimize over all histories; the compactness, capacity classification, asymptotic coefficient and approximation bound are analytical results.
+- Independent RK4 reproduction of 324 hybrid executions (two patterns, six exponents, three activity recovery parameters, three calendar-rate ratios and three turnover amounts) satisfied the explicit hybrid expansion bounds; largest observed absolute log-loss remainder divided by its conservative bound was approximately 0.01158. All tested smallest-turnover paths in the strict-margin regime or with vanishing triangle moments had positive losses. These are floating-point regressions, not interval certification or empirical evidence.
+- The six-leg path witness's equal areas and the three-node upper bound are established analytically. The optimal positive capacities of individual connected graphs remain unresolved. No additional global parameter-region or optimal-ordering assertion is made.
+
+The R2 full repository Python suite and authentic SIAM build require CI confirmation at the final commit. No complete page-render inspection, new PDF/Word delivery, new interval recertification, external peer review or Lean formalization is claimed. The mathematical text is ready for independent proof review; the proposed freeze is after that review and the build check, not a declaration of final acceptance.

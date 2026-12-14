@@ -1,12 +1,18 @@
 # When Can Markets Crash Without News?
 
-**Activity-Driven Recovery and Systemic Reachability**
+**Siyuan Ye · V22-R2 · Three crash criteria, final mathematical strengthening · 14 December 2026**
+
+**Current mathematical manuscript:** [V22-R2 LaTeX source](submission/v22-triple-crash-criteria/main.tex) · [Build and scope](submission/v22-triple-crash-criteria/README.md) · [Validation](submission/v22-triple-crash-criteria/VALIDATION.md)
+
+V22-R2 adds an exact local critical-turnover coefficient through graph path-area capacity, a certified finite-dimensional approximation, a coverage-dependent topology classification, and hybrid calendar-time recovery robustness to the R1 structural, resource and path criteria. This is a source revision; see the validation record for the scope of the checks.
+
+## Historical V21 mathematical source
 
 **Siyuan Ye · V21 · Analytical reachability revision · 14 December 2026**
 
-**Current mathematical manuscript:** [V21 LaTeX source](submission/v21-analytical-reachability/main.tex) · [Build and theorem scope](submission/v21-analytical-reachability/README.md) · [Analytical construction](submission/v21-analytical-reachability/paired_limits.tex) · [Resource classification](submission/v21-analytical-reachability/resource_extensions.tex)
+**V21 mathematical manuscript:** [V21 LaTeX source](submission/v21-analytical-reachability/main.tex) · [Build and theorem scope](submission/v21-analytical-reachability/README.md) · [Analytical construction](submission/v21-analytical-reachability/paired_limits.tex) · [Resource classification](submission/v21-analytical-reachability/resource_extensions.tex)
 
-V21 proves a scalable two-session lower-limit construction for floor(N/2) assets in any complete N-asset market, with exact dollar closure and per-asset gross sales and rate bounds independent of N. It also proves sequential approximation, a share-clock rate bound, and the sharp uniform-inventory exponent threshold p<1 for ten assets and 90% coverage at suitable recovery parameters. The source is current; a new V21 PDF and Word file have not yet been built and verified. 
+V21 proves a scalable two-session lower-limit construction for floor(N/2) assets in any complete N-asset market, with exact dollar closure and per-asset gross sales and rate bounds independent of N. It also proves sequential approximation, a share-clock rate bound, and the sharp uniform-inventory exponent threshold p<1 for ten assets and 90% coverage at suitable recovery parameters. The source is retained; a new V21 PDF and Word file have not yet been built and verified. 
 
 ## Historical V20 rendered edition
 
@@ -53,7 +59,7 @@ python scripts/check_revision_hashes.py
 python scripts/check_v20_review.py
 ```
 
-The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and the [English Gate 4 revision](submission/v20-gate4-siam-review/README.md) serve different purposes. Use the latter for the current paper and the former to reproduce the November audits. The [Lean proofs](formal/README.md) cover selected earlier results under their recorded hypotheses. The V20 manuscript is **not Lean-formalized**.
+The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and the [English Gate 4 revision](submission/v20-gate4-siam-review/README.md) serve different purposes. Use the latter for the historical V20 paper and the former to reproduce the November audits. Use V22-R2 source for the current mathematical manuscript. The [Lean proofs](formal/README.md) cover selected earlier results under their recorded hypotheses. The V20 manuscript is **not Lean-formalized**.
 
 ## Citation and rights
 

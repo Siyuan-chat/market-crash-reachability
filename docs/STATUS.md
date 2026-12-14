@@ -1,8 +1,16 @@
 # Research status
 
+**14 December 2026 · V22-R2 final mathematical strengthening**
+
+[Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
+
+R2 identifies the exact leading coefficient of local critical turnover as a graph-only variational capacity times the response scale. It proves compactness, sequential approximation with an explicit discretization bound, the positivity classification for all coverage levels, component factorization, explicit small-graph bounds and hybrid recovery persistence. The positive capacity's exact numerical value on general connected graphs, global turnover optimum and unresolved collective regimes remain open. Source-level and numerical regression evidence is not formal certification or an empirical probability forecast.
+
+## Historical V21 status
+
 **14 December 2026 · V21 analytical reachability revision**
 
-[Current source](../submission/v21-analytical-reachability/main.tex) · [Build and scope](../submission/v21-analytical-reachability/README.md) · [Arithmetic checks](../scripts/check_v21_analytic.py).
+[V21 source](../submission/v21-analytical-reachability/main.tex) · [Build and scope](../submission/v21-analytical-reachability/README.md) · [Arithmetic checks](../scripts/check_v21_analytic.py).
 
 The new analytical construction directly reaches floor(N/2) consecutive lower-limit targets in complete N-asset markets. It gives turnover < 4 floor(N/2), gross sales per asset < 4, and a common rate cap 4/15 for two 20-unit sessions. The sharp uniform-resource classification p<1 holds at 90% coverage in the complete ten-asset market with a suitable fixed K, now in the sequential class with bounded gross share rates. Exact halving in C1, the maximal rolling-limit breadth beyond floor(N/2), optimal budgets, higher-exponent two-asset reachability and global robustness remain open. V21 source has static reference and exact-rational comparison checks; a new PDF/Word rendering and external proof review are not claimed.
 

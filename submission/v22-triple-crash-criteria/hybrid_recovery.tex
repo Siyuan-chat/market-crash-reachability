@@ -1,0 +1,73 @@
+
+\subsection{Persistence under calendar-time recovery}\label{sec:v22r2-hybrid}
+
+A concern with the activity-only model is whether its local all-asset loss mechanism relies on the complete absence of natural-time recovery. Consider the comparison law, now as a separate model,
+\begin{equation}\label{eq:v22r2-hybrid}
+ dS_i=\frac{g(S_i)}{S_i}dX_i-(S_i-F)(\kappa\,dA_i+\rho\,dt),\qquad \rho\geq0.
+\end{equation}
+The benchmark remains fixed and the edge-dollar rules and terminal closure are unchanged. We restrict this discussion to absolutely continuous execution, common parameters, a fixed positive horizon $T$, and no binding intermediate price equalities or session bands. We do not transfer the global severe-loss constructions or the exact leading coefficient of the activity-only law to this comparison model.
+
+\begin{theorem}[Hybrid recovery: uniform local lower bound and persistence]\label{thm:v22r2-hybrid}
+For fixed $\rho\geq0$, all sufficiently small-turnover closed histories of \eqref{eq:v22r2-hybrid} satisfy $\mathcal C_\alpha(T)\leq B_\rho M^2$, where one may take
+\begin{equation}\label{eq:v22r2-hybrid-bound}
+ B_\rho=\frac{\kappa c+2\rho T c_1}{ND_F}+\frac{2c_\ell}{N}
+\end{equation}
+using the local constants of Theorem~\ref{thm:v22r1-finite-area}. Thus every positive small target requires turnover at least of square-root order.
+
+Let $Z$ be any finite sequential unit-turnover history with $p_i[Z]>0$ at every node. Define its calendar moments
+\[
+ q_i[Z]=\int_0^1 U_i(s)\,ds,\qquad
+ p_{\min}=\min_i p_i[Z]>0,\qquad q_{\max}=\max_i|q_i[Z]|.
+\]
+Choose a fixed total paired-dollar rate $Q>0$ and execute $MZ$ over the last $M/Q$ units of the horizon at constant total dollar rate, remaining idle at the benchmark beforehand. For sufficiently small $M$,
+\begin{equation}\label{eq:v22r2-hybrid-expansion}
+ L_i(T)=\frac{M^2}{D_F}\left(\kappa p_i[Z]+\frac{\rho}{Q}q_i[Z]\right)+O(M^3).
+\end{equation}
+Consequently, if
+\begin{equation}\label{eq:v22r2-hybrid-margin}
+ (\rho/Q) q_{\max}<\kappa p_{\min},
+\end{equation}
+every sufficiently small such execution gives full-coverage terminal loss. This holds with fixed positive inventory and gross-sales caps for small $M$. For a fixed positive gross-share-rate cap $v$, it suffices to choose $Q\leq vF/2$ and then choose $\rho$ to satisfy \eqref{eq:v22r2-hybrid-margin}. In the absence of a rate cap, one may choose sufficiently large finite $Q$ for any fixed finite $\rho$. Under these conditions the hybrid full-coverage critical turnover is $\Theta(\sqrt{\delta})$ as $\delta\downarrow0$ in both classes. The constants and feasible $\rho$ range may depend on the chosen witness and the caps.
+\end{theorem}
+\begin{proof}
+In transformed coordinates, with $y_i=\Phi(S_i)$ and $r(y)=\widetilde R(y)$, equation \eqref{eq:v22r2-hybrid} reads
+\[
+ dy_i=dX_i-r(y_i)(\kappa\,dA_i+\rho\,dt).
+\]
+On the local coordinate interval the ratio $r(y)/y$ is positive, with value 1 at zero. The integrating factor with the nonnegative measure $(r(y_i)/y_i)(\kappa\,dA_i+\rho\,dt)$ gives $|y_i(t)|\leq A_i(t)$, up to any putative first exit. Thus $M<a_*$ prevents exit and ensures continuation and positivity. Set $H=\sum_i y_i$. Using $\sum_i dX_i=0$,
+\[
+ dH=-\rho H\,dt-\rho\sum_i[r(y_i)-y_i]\,dt
+                 -\kappa\sum_i r(y_i)\,dA_i .
+\]
+The scalar integrating factor for the first term has weight at most one. Since $|r(y)-y|\leq c_1 y^2$, $|r(y)|\leq c|y|$ and $\sum_i A_i(T)^2\leq M\sum_i A_i(T)=2M^2$, integration yields
+\[
+ |H(T)|\leq \rho c_1 T\sum_i A_i(T)^2
+           +\frac{\kappa c}{2}\sum_i A_i(T)^2
+ \leq (2\rho c_1T+\kappa c)M^2 .
+\]
+The Taylor estimate for $\ell(y)$ gives $\bar L\leq |H|/(ND_F)+c_\ell\sum_i y_i(T)^2/N$, proving \eqref{eq:v22r2-hybrid-bound}. As in the proof of Theorem~\ref{thm:v22r2-exact-critical}, paths outside the small-turnover domain cannot improve the resulting local necessary lower bound for sufficiently small targets.
+
+For the specified final-window schedule, use $s=Q(t-T+M/Q)/M$ on its active interval. The earlier idle segment leaves every price at $F$, and $s$ runs from 0 to 1. Write $\lambda=\rho/Q$. Then
+\[
+ dy_i=M\,dU_i-Mr(y_i)(\kappa\,dV_i+\lambda\,ds).
+\]
+The integrating-factor bound is $|y_i(s)|\leq M V_i(s)\leq M$. Hence
+\[
+ |y_i(s)-M U_i(s)|\leq c M^2(\kappa+\lambda).
+\]
+Using $|r(y)-y|\leq c_1 y^2$ and $U_i(1)=0$ now gives the explicit estimate
+\[
+ \big|y_i(T)+M^2(\kappa p_i[Z]+\lambda q_i[Z])\big|
+ \leq M^3\{c_1+c(\kappa+\lambda)\}(\kappa+\lambda).
+\]
+At closure $|y_i(T)|\leq c M^2(\kappa+\lambda)$; Taylor expansion of $\ell$ proves \eqref{eq:v22r2-hybrid-expansion}, with error bounded by the preceding cubic term divided by $D_F$ plus $c_\ell c^2(\kappa+\lambda)^2M^4$. In particular the constants are uniform over the fixed amount-scaled sequence. The strict margin in \eqref{eq:v22r2-hybrid-margin} ensures that every leading loss coefficient is positive. For small $M$, the final window fits inside $T$, prices are at least $F/2$, and gross sales per node are at most $2M/F$. The sequential schedule has gross share rate at most $2Q/F$ and preserves exact dollar closure, so the stated caps are respected. A positive lower bound on all leading coefficients gives an admissible witness of turnover $O(\sqrt{\delta})$ for small targets, which together with \eqref{eq:v22r2-hybrid-bound} proves the order statement.
+\end{proof}
+
+Notice that $\sum_i q_i[Z]=0$ by pairing. Natural-time recovery can change individual leading coefficients even though its first-order common-clock contribution cancels in aggregate. The sufficient margin addresses this redistribution; a nonnegative average alone would not establish full coverage. Positive scalar floors of the activity-only law also remain obstructions under \eqref{eq:v22r2-hybrid}: on a downward excursion below $F$, the added term $\rho(F-S)\,dt$ is nonnegative and cannot help the pure-seller trajectory cross its barrier. Equivalently, on the positive side of a barrier $r$, local Lipschitz comparison bounds the decrease in $S-r$ by a constant times $(S-r)dA$ until any putative crossing, which finite activity excludes. Thus adding a modest natural-time recovery mechanism does not remove either the local path-order mechanism or this structural exclusion. The hybrid result concerns small targets and a specified executable schedule, not empirical calibration or a global equivalence of the two models.
+
+\begin{corollary}[Hybrid robustness on triangle-covered graphs]\label{cor:v22r2-hybrid-triangles}
+If every vertex of $G$ belongs to an undirected triangle, then for every fixed finite $\rho\geq0$, every positive horizon and any fixed strictly positive gross share rate and inventory caps, the hybrid model \eqref{eq:v22r2-hybrid} admits local full-coverage terminal losses and satisfies $M_{\rm crit}(1,\delta)=\Theta(\sqrt\delta)$ as $\delta\downarrow0$. This includes complete graphs with at least three vertices. No smallness assumption on $\rho$ relative to the cap is required; the domain of sufficiently small targets can depend on it.
+\end{corollary}
+\begin{proof}
+For the nine-leg triangle sequence of Theorem~\ref{thm:triangle}, give the legs equal amounts and use the total paired-turnover clock. Let $\sigma_{ij}\in\{-1,0,1\}$ be the signed incident coefficient of vertex $i$ on leg $j=1,\ldots,9$, including zero for idle vertices. The calendar moment of the unit sequence is $9^{-2}\sum_j(9+\tfrac12-j)\sigma_{ij}=0$. Indeed, each row has sum zero and $\sum_j j\sigma_{ij}=0$: for the three vertices these signed index sums are $-1+3+5-6+7-8$, $1-2-4+6+8-9$, and $2-3+4-5-7+9$, all zero. Its three node areas equal $1/81>0$. Choose finitely many triangles covering all vertices and concatenate their closed patterns with equal leg amounts, then normalize total turnover to one. Both the areas and the calendar moments add over closed blocks with the square of the allocated turnover as scale factor, because the ledgers vanish at every block boundary. Hence every area is strictly positive and every calendar moment is zero. In Theorem~\ref{thm:v22r2-hybrid}, $q_{\max}=0$ so the strict margin is automatic for any fixed finite $\rho$ and any chosen positive $Q$ respecting the caps. The claimed order follows.
+\end{proof}
