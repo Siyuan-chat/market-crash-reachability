@@ -4,6 +4,12 @@ Use the author, title, edition and Git commit to identify a working manuscript. 
 
 ## How to cite or reproduce the current working edition
 
+Siyuan Ye. *When Can Markets Crash Without News? Activity-Driven Recovery and Systemic Reachability*. V21, analytical reachability revision, 14 December 2026. [Source revision e124509f70e784aabd60e19b447598c0980aa0d6](https://github.com/Siyuan-chat/market-crash-reachability/commit/e124509f70e784aabd60e19b447598c0980aa0d6).
+
+[Current source](../submission/v21-analytical-reachability/main.tex) · [Build and scope](../submission/v21-analytical-reachability/README.md). This is a source edition; no new V21 PDF, Word rendering, archival DOI, external certification or journal acceptance is claimed.
+
+### Historical V20 Gate 4 citation
+
 Siyuan Ye. *When Can Markets Crash Without News? Activity-Driven Recovery and Systemic Reachability*. V20, Gate 4, English review edition, 14 December 2026. [Manuscript commit e04a6381affe8c73731b14be7659fff9ddb2a861](https://github.com/Siyuan-chat/market-crash-reachability/commit/e04a6381affe8c73731b14be7659fff9ddb2a861).
 
 [Permanent PDF link](https://github.com/Siyuan-chat/market-crash-reachability/blob/e04a6381affe8c73731b14be7659fff9ddb2a861/submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [File digests](../submission/v20-gate4-siam-review/SHA256SUMS) · [Build instructions](../submission/v20-gate4-siam-review/README.md)
@@ -14,7 +20,8 @@ This edition is a working manuscript. No separate V20 DOI, journal acceptance or
 
 | Edition | Source and PDF | Scope | Publication identity |
 |---|---|---|---|
-| **V20 Gate 4** | [PDF](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [Word](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1) · [LaTeX](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1) | English review edition with activity-driven recovery | Cite the manuscript commit above |
+| **V21** | [Source](../submission/v21-analytical-reachability/main.tex) · [Scope](../submission/v21-analytical-reachability/README.md) | General-N analytical rolling bands and uniform-resource classification | Cite the V21 source revision above |
+| **V20 Gate 4** | [PDF](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [Word](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1) · [LaTeX](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1) | English review edition with activity-driven recovery | Cite the historical V20 manuscript commit above |
 | **V20 Gate 3** | [Frozen TeX](../submission/v20-gate3-activity-recovery/main.tex) · [Scope assessment](../research/v20-gate3/GATE3_SCIENTIFIC_CONTENT_ACCEPTANCE_2026-11-10.md) | Scientific input to the November reviews | [Baseline commit](https://github.com/Siyuan-chat/market-crash-reachability/tree/cc9a5507e742c9db440441288249b9ad57ea85ca) |
 | **V19** | [Proofs and checks](../research/README.md) | Activity-driven model development | Research records |
 | **V16** | [Source](../submission/v16-three-certified-constructions/main.tex) · [Build script](../scripts/build_v16_three_constructions.py) · [Certificate](TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md) | Earlier physical-time model with a two-session example | Cite its own source commit and verification run |

@@ -1,5 +1,16 @@
 # Results and evidence
 
+## V21 analytical reachability revision
+
+| Result | Evidence and scope |
+|---|---|
+| General-N two-session lower closes | [Analytical paired construction](../submission/v21-analytical-reachability/paired_limits.tex): invariant intervals, scalar comparison and intermediate value theorem; no numerical root or interval certificate is required. |
+| Sequential approximation and bounded gross share rates | [Analytical resource extensions](../submission/v21-analytical-reachability/resource_extensions.tex): exact edge-dollar totals and uniform convergence; strict terminal targets only, without binding path constraints or exact terminal price equalities. |
+| Sharp uniform-resource exponent threshold | [Analytical resource extensions](../submission/v21-analytical-reachability/resource_extensions.tex): ten assets, 90% coverage, p<1 iff uniform finite resources are possible at a suitable fixed recovery parameter. |
+| Explicit rational bounds | [Arithmetic check](../scripts/check_v21_analytic.py) supplements the proofs, not a formal proof checker. |
+
+The V20 certificates and examples remain separate, including the lower-resource five-target interval-verified example. The V21 source has not been externally peer reviewed, Lean-formalized or typeset into a new verified PDF/Word file.
+
 ## V20 English review edition
 
 Use the [English manuscript](../submission/v20-gate4-siam-review/main.tex) for the statements and the [research timeline](../research/README.md) for the underlying checks. The November [43-item register](../research/v20-gate3/GATE3_43_ITEM_CONTENT_REGISTER.csv) refers to the frozen Gate 3 inputs. [Seven questions](STATUS.md) retain open parts.

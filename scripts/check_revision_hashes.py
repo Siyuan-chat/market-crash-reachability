@@ -14,6 +14,18 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 READER_REVISION = ROOT / "release/SHA256SUMS_V20_EDITORIAL_R2"
+V21_REVISION = ROOT / "release/SHA256SUMS_V21_SOURCE_R1"
+# Only these public guide/checker paths and the new V21 files may be pinned.
+V21_FILES = {
+    "README.md", "REPRODUCE.md", "docs/RESULTS_AND_EVIDENCE.md",
+    "docs/STATUS.md", "docs/VERSIONS.md", "submission/README.md",
+    "release/README.md", "scripts/check_revision_hashes.py",
+    "scripts/check_documentation.py", "scripts/check_v21_analytic.py",
+    "submission/v21-analytical-reachability/README.md",
+    "submission/v21-analytical-reachability/main.tex",
+    "submission/v21-analytical-reachability/paired_limits.tex",
+    "submission/v21-analytical-reachability/resource_extensions.tex",
+}
 READER_FILES = {
     "CONTRIBUTING.md",
     "README.md",
@@ -175,7 +187,10 @@ def main() -> None:
             f"Editorial R2 manifest paths differ: missing={sorted(READER_FILES - set(reviewed))}, "
             f"unexpected={sorted(set(reviewed) - READER_FILES)}"
         )
-    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed}
+    v21 = read_manifest(V21_REVISION)
+    if set(v21) != V21_FILES:
+        raise AssertionError("V21 source manifest must contain exactly the approved paths")
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21}
     mistakes = []
     for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()
@@ -188,7 +203,10 @@ def main() -> None:
 
     subprocess.run([sys.executable, str(ROOT / "scripts/check_v20_review.py")],
                    cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/check_v21_analytic.py")],
+                   cwd=ROOT, check=True)
     print(f"PASS: {len(expected_files)} distinct paths checked across all manifests")
+    print(f"V21 source R1: {len(v21)} paths.")
     print(f"Baseline: {len(frozen)} paths. V14-R1: {len(overlay)} paths.")
     print(f"V20 editorial R1: {len(editorial)} paths. R2: {len(reviewed)} paths.")
     print(f"Lean import records: {len(lean_import_prune)}. Lean workflow: {len(lean_ci)}.")

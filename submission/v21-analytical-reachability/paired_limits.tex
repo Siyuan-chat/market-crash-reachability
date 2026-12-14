@@ -1,0 +1,65 @@
+
+\begin{theorem}[Scalable analytical two-session lower closes]\label{thm:v21-paired-limits}
+Let $N\geq2$, $F=\eta=1$, $p=0$, $K=2$, and suppose the bidirectional graph contains a matching of $m=\lfloor N/2\rfloor$ disjoint pairs. For two sessions of length 20 with rolling bands $[3s/4,5s/4]$ about the preceding close $s$, there exists an absolutely continuous control in $\mathsf C_1$ such that one target in every pair closes at $3/4$ and then $9/16$. Every asset stays in its bands, and every terminal dollar ledger vanishes. The paired turnover satisfies $M<4m$, each asset's gross share sales satisfy $H_i^-<4$, and a common gross share rate cap $4/15$ suffices. Moreover,
+\begin{equation}\label{eq:v21-pair-loss}
+\mathcal C_{m/N}(40)>\frac{m}{N}\log\frac{128}{99}>0.
+\end{equation}
+A complete graph satisfies the matching condition. The construction is analytical and requires neither numerical root finding nor a computer-assisted certificate.
+\end{theorem}
+
+\begin{proof}
+It suffices to construct one pair, with target $x$ and compensator $y$, both initially 1. In the amount clock, pure buying and selling satisfy $x'=1/x-2(x-1)$ and $x'=-1/x-2(x-1)$, respectively. For $a<b$ in the relevant positive price range below the buying equilibrium $\beta=(1+\sqrt3)/2$, define
+\[
+ B(a,b)=\int_a^b\frac{s\,ds}{1-2s(s-1)},\qquad
+ D(a,b)=\int_a^b\frac{s\,ds}{1+2s(s-1)}.
+\]
+They are the dollar amounts needed to buy from $a$ to $b$ and sell from $b$ to $a$. Denote the positive integrands by $P_+'$ and $P_-'$. The scalar flows preserve order in the starting price by uniqueness and a buying trajectory starting below $\beta$ cannot cross it.
+
+Set $h_*=11/10$ and $\epsilon_{\max}=1/100$. First buy the target from 1 to $h_*$ using $B_0=B(1,h_*)$. Then execute $L$ identical cycles of buying it from $h_*$ to $h_*+\epsilon$ and selling it back to $h_*$. Set $b=B(h_*,h_*+\epsilon)$, $d=D(h_*,h_*+\epsilon)$ and $J(\epsilon)=b-d$. Since
+\[
+ J(\epsilon)=\int_{h_*}^{h_*+\epsilon}
+ \frac{4s^2(s-1)}{1-4s^2(s-1)^2}\,ds,
+\]
+$J$ is continuous and strictly increasing from zero on $[0,\epsilon_{\max}]$. Write $D_1=D(3/4,h_*)$, $D_2=D(9/16,3/4)$ and $D_*=D_1+D_2$. The estimates below give $D_*>B_0$. Choose $L=\lceil(D_*-B_0)/J(\epsilon_{\max})\rceil$ and let the unique $\epsilon\in(0,\epsilon_{\max}]$ satisfy $LJ(\epsilon)=D_*-B_0$. After the cycles sell the target down to $3/4$ by the first close, and down to $9/16$ in the second session. Its terminal ledger is exactly $B_0+LJ(\epsilon)-D_*=0$; the compensator's ledger is its negative.
+
+We next verify all intermediate price constraints. On $[1,h_*]$ the buying integrand is increasing and bounded by $55/39$, so $B_0\leq11/78<1/6$. On $[4/5,1]$ the selling integrand is at least one, because $s\geq1+2s(s-1)$ there. Hence the first compensator sale leaves $y\in(5/6,1)$. On the target cycle interval,
+\[
+ \frac35<\frac{3779}{6221}\leq
+ \frac{P_-'(s)}{P_+'(s)}\leq\frac{39}{61}<\frac23,
+ \qquad b<\frac3{200}.
+\]
+The last inequality follows from $P_+'(111/100)<3/2$. These pointwise inequalities imply $3b/5<d\leq39b/61$.
+
+For the compensator, a cycle consists of selling $b$ dollars and buying $d$ dollars. Starting at $5/6$, the sell leg stays above $4/5$, since $D(4/5,5/6)\geq1/30>b$. Over $[4/5,5/6]$, $P_+'/P_-'\leq13/23<3/5$, so the buy amount needed to restore $5/6$ is less than $d$. Starting at 1, the sell leg stays above $49/50$, since $D(49/50,1)\geq1/50>b$. Over $[49/50,1]$ we have $P_+'/P_-'\geq1201/1299>12/13>2/3$. Thus $d$ is insufficient to restore 1. Composition of the ordered scalar flows preserves order in the initial value, so the whole-cycle map sends $[5/6,1]$ into itself; both legs stay in $[4/5,1]$. In particular, every cycle satisfies the first-session bands and the compensator starts the final first-session buy in $[5/6,1]$.
+
+On $[3/4,11/10]$, $P_-'$ decreases, as its derivative has the sign of $1-2s^2$. Consequently
+\[
+ D_1\geq\frac7{20}\frac{55}{61}=\frac{77}{244},
+ \quad
+ D_1\leq\frac3{20}\frac65+\frac15\frac{45}{41}<\frac25 .
+\]
+Also $B(5/6,h_*)\leq1/6+11/78=4/13<77/244$. For $u=s-1\in[0,1/4]$, let $t=2(1+u)u<1$. The inequality $(1-t)^{-1}\geq1+t+t^2$ gives
+\[
+ B(1,5/4)\geq\int_0^{1/4}(1+u)(1+t+t^2)\,du
+ =\frac{12337}{30720}>\frac25.
+\]
+By order preservation and strict monotonicity, the compensator therefore closes the first day strictly between $11/10$ and $5/4$. The target closes exactly at $3/4$. This also verifies $D_*>B_0$ used above. On the second day the target sells monotonically to $9/16$. The compensator buys monotonically toward $\beta<11/8<(5/4)y(20)$, since $y(20)>11/10$. It remains above its opening price, hence in its rolling band. Thus the entire two-session path is admissible.
+
+For resources, $P_-'(s)<5/4$ for all $s>0$, since $10s^2-14s+5>0$. In particular $D_2<15/64$. From $d/b\leq39/61$,
+\[
+ b+d\leq\frac{50}{11}(b-d).
+\]
+The pair's turnover $M_{\rm pair}=B_0+D_*+L(b+d)$ is therefore at most $B_0+D_*+(50/11)(D_*-B_0)<(61/11)(2/5+15/64)<4$. Closure means each asset sells precisely $M_{\rm pair}/2$ dollars, at prices at least $9/16$, giving $H_i^-<32/9<4$. Execute the first day's ordered transfers at the constant absolute dollar rate $(M_{\rm pair}-D_2)/20$ and the second day at $D_2/20$. Every first-day price is at least $3/4$, hence the gross share rate is less than $4/15$. On the second day it is less than $(15/64)/(20\cdot9/16)=1/48$. These schedules are absolutely continuous and in $\mathsf C_1$.
+
+Run the same path in all disjoint pairs simultaneously, leaving any unmatched asset idle. Resources add across pairs without increasing the per-asset bounds. Each pair's terminal product is less than $(9/16)(11/8)=99/128$. Hence $\bar L>(m/N)\log(128/99)$. At least $m$ targets have log loss $\log(16/9)$, which is larger than the displayed lower bound, proving \eqref{eq:v21-pair-loss}.
+\end{proof}
+
+\begin{corollary}[General breadth bracket]\label{cor:v21-breadth}
+For the complete $N$-asset market of Theorem~\ref{thm:v21-paired-limits}, let $k_N^*$ be the maximum number of assets that can close twice at the lower limit under finite turnover, inventories and gross share rates in $\mathsf C_1$, without an additional fixed resource cap. Then $\lfloor N/2\rfloor\leq k_N^*\leq N-1$. Consequently $\liminf_{N\to\infty} k_N^*/N\geq1/2$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:v21-paired-limits} and Corollary~\ref{cor:at-most-n-minus-one}. Divide by $N$ and take the lower limit.
+\end{proof}
+
+\paragraph{A lower-resource ten-asset example.}
+The next theorem retains the earlier interval-certified witness, which provides tighter numerical resource and loss bounds at $N=10$. It is not needed for the analytical breadth result.

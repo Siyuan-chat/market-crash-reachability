@@ -12,10 +12,11 @@ PRIMARY = ['README.md', 'REPRODUCE.md', 'CONTRIBUTING.md',
            'docs/RESEARCH_OVERVIEW.md', 'docs/RESULTS_AND_EVIDENCE.md',
            'docs/REPRODUCIBILITY.md', 'docs/VERSIONS.md', 'formal/README.md',
            'submission/README.md', 'submission/v14-turnover-dissipation/README.md',
-           'submission/v20-gate4-siam-review/README.md', 'docs/README.md',
+           'submission/v20-gate4-siam-review/README.md', 'submission/v21-analytical-reachability/README.md', 'docs/README.md',
            'research/README.md', 'verification/README.md', 'scripts/README.md',
            'release/README.md']
 REVIEW = 'submission/v20-gate4-siam-review'
+V21_SOURCE = ROOT / 'submission/v21-analytical-reachability/main.tex'
 REVIEW_FILES = ('V20_EN_SIAM_Review.pdf', 'V20_EN_SIAM_Review.docx',
                 'V20_EN_SIAM_Review_Source.zip')
 # Historical technical records and manuscript disclosures are checked for links,
@@ -86,11 +87,13 @@ def check():
     for page in ('README.md', 'submission/README.md', 'docs/STATUS.md', 'docs/VERSIONS.md'):
         source = (ROOT / page).read_text(encoding='utf-8')
         if 'V20' not in source or 'Gate 4' not in source:
-            errors.append(f'{page}: missing current English edition')
-        # A historical edition or an expiring CI artifact cannot replace a current download.
+            errors.append(f'{page}: missing historical V20 English edition')
+        # Preserve the V20 rendered downloads; the V21 mathematical source is separately required.
         paths = re.findall(r'\]\(([^)\s]+)\)', source)
         links = {((ROOT / page).parent / unquote(urlsplit(link).path)).resolve()
                  for link in paths if not urlsplit(link).scheme}
+        if 'V21' not in source or V21_SOURCE not in links:
+            errors.append(f'{page}: missing current V21 source link')
         for filename in REVIEW_FILES:
             if (ROOT / REVIEW / filename) not in links:
                 errors.append(f'{page}: missing direct link to {filename}')

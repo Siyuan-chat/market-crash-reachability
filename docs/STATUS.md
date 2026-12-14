@@ -1,5 +1,13 @@
 # Research status
 
+**14 December 2026 · V21 analytical reachability revision**
+
+[Current source](../submission/v21-analytical-reachability/main.tex) · [Build and scope](../submission/v21-analytical-reachability/README.md) · [Arithmetic checks](../scripts/check_v21_analytic.py).
+
+The new analytical construction directly reaches floor(N/2) consecutive lower-limit targets in complete N-asset markets. It gives turnover < 4 floor(N/2), gross sales per asset < 4, and a common rate cap 4/15 for two 20-unit sessions. The sharp uniform-resource classification p<1 holds at 90% coverage in the complete ten-asset market with a suitable fixed K, now in the sequential class with bounded gross share rates. Exact halving in C1, the maximal rolling-limit breadth beyond floor(N/2), optimal budgets, higher-exponent two-asset reachability and global robustness remain open. V21 source has static reference and exact-rational comparison checks; a new PDF/Word rendering and external proof review are not claimed.
+
+## Historical V20 Gate 4 status
+
 **14 December 2026** · V20 · Gate 4 · English review edition
 
 [Read the paper](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [Editable Word](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1) · [LaTeX project](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1) · [Exact files](../submission/v20-gate4-siam-review/SHA256SUMS)
