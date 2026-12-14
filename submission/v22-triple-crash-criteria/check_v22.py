@@ -51,6 +51,7 @@ def check_source():
     assert cites(old) <= cites(new) <= keys
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
     assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid","cor:v22r2-hybrid-triangles"} <= set(labels)
+    assert {"def:r4-distance","prop:r4-distance","thm:r4-budget","prop:r4-resource","eq:r4-gap","eq:r4-bellman","eq:r4-lower-turnover"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
     # The only paired-limit edit is the prose pointer to its moved appendix.
     assert {"sec:r3-finance","eq:r3-wealth","sec:r3-hetero-calendar","app:r3-global","app:r3-witness"} <= set(labels)
@@ -343,6 +344,107 @@ def check_heterogeneous_calendar():
     print(f"PASS {count} finite-duration heterogeneous recovery regressions")
 
 
+
+def check_residual_budget():
+    # Exact piecewise-linear tent integrals: independent trapezoid splitting.
+    def positive(z):
+        return max(z,Q(0))
+    checks=0
+    for x in map(Q,(-3,-1,0,1,3)):
+        for a in (abs(x),abs(x)+1,abs(x)+4):
+            for j in map(Q,(-4,-1,0,2,5)):
+                h=(a+x)/2
+                analytical=positive(h-j)**2-(positive(x-j)**2+positive(-j)**2)/2
+                knots={Q(0),a,(a-x)/2}
+                for b in (j-x,a-j):
+                    if 0<=b<=a:
+                        knots.add(b)
+                knots=sorted(knots)
+                direct=sum((right-left)*(positive(min(x+left,a-left)-j)
+                         +positive(min(x+right,a-right)-j))/2
+                         for left,right in zip(knots,knots[1:]))
+                assert direct==analytical>=0
+                checks+=1
+    print(f"PASS {checks} exact residual tent-integral checks")
+
+    # Independent closed-form propagation under g(S)=S, F=1, kappa>0.
+    # Use only the previously established closed toy histories and their reversals;
+    # no optimization over new paths. Split them at open- and closed-ledger prefixes.
+    def propagate(y, sig, a, K):
+        return y*math.exp(-K*a)+sig*(-math.expm1(-K*a))/K
+
+    def criterion(loss,k):
+        return min(sum(loss)/len(loss),sorted(loss,reverse=True)[k-1])
+
+    checks=0
+    for edges in (EDGES,EDGES[::-1],TREE_EDGES,TREE_EDGES[::-1]):
+        for z in (.002,.01,.03):
+            for K in (.5,2.,4.):
+                y=[0.]*3; x=[0.]*3
+                states=[(x[:],y[:])]
+                for u,v in edges:
+                    for i,sig in ((u,-1),(v,1)):
+                        y[i]=propagate(y[i],sig,z,K)
+                        x[i]+=sig*z
+                    states.append((x[:],y[:]))
+                assert max(map(abs,x))<1e-12
+                final_y=y[:]; losses=[-math.log1p(w) for w in final_y]
+                for cut,(x0,y0) in enumerate(states):
+                    future=edges[cut:]
+                    B=z*len(future)
+                    if B==0:
+                        continue
+                    activity=[z*sum(i in e for e in future) for i in range(3)]
+                    upper=[]
+                    for i in range(3):
+                        a=activity[i]; xi=x0[i]; ji=xi-y0[i]
+                        assert abs(xi)<=a+1e-12 and a<=B+1e-12
+                        lo=min(y0[i],0.)-B; hi=max(y0[i],0.)+B
+                        assert lo>-1 and lo<=final_y[i]+1e-12 and final_y[i]<=hi+1e-12
+                        I=-final_y[i]-ji
+                        h=(xi+a)/2
+                        tent=max(0.,h-ji)**2-(max(0.,xi-ji)**2+max(0.,-ji)**2)/2
+                        bound=min(K*max(hi,0.)*a,K*max(0.,tent),max(0.,h-ji)*(-math.expm1(-K*a)))
+                        assert I<=bound+2e-12
+                        hB=(xi+B)/2
+                        tentB=max(0.,hB-ji)**2-(max(0.,xi-ji)**2+max(0.,-ji)**2)/2
+                        boundB=min(K*max(hi,0.)*B,K*max(0.,tentB),max(0.,hB-ji)*(-math.expm1(-K*B)))
+                        Y=max(lo,-ji-boundB)
+                        assert Y<=final_y[i]+2e-12 and Y<=hi+2e-12
+                        upper.append(-math.log1p(Y))
+                    for k in (1,2,3):
+                        assert criterion(losses,k)<=criterion(upper,k)+2e-12
+                    # Test lower-resource inequalities when the realized terminal
+                    # criterion is positive. For p=1 the primitives are elementary.
+                    for k in (1,2,3):
+                        C=criterion(losses,k)
+                        if C<=1e-12:
+                            continue
+                        delta=C/2
+                        s=math.exp(-delta); req=[]
+                        for i in range(3):
+                            xi=x0[i]; ji=xi-y0[i]; S0=1+y0[i]
+                            hi=max(y0[i],0.)+B
+                            target=1+final_y[i]<=s+1e-13
+                            if not target:
+                                continue
+                            gap=max(0.,1-s-ji)
+                            rec=gap/(K*max(hi,0.)) if gap else 0.
+                            sigma=min(S0,1.)
+                            m=0.
+                            if sigma>s:
+                                d0=1+K*(s-1); d1=1+K*(sigma-1)
+                                assert d0>0 and d1>0
+                                m=math.log(d1/d0)/K
+                            r=max(abs(xi),2*m-xi,m+rec)
+                            assert activity[i]+2e-12>=r
+                            req.append(r-abs(xi))
+                        assert len(req)>=k
+                        lower=max(max(map(abs,x0)),(sum(map(abs,x0))+sum(sorted(req)[:k]))/2)
+                        assert lower<=B+2e-12
+                    checks+=1
+    print(f"PASS {checks} completed-prefix budget-envelope and residual-resource regressions")
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -352,3 +454,4 @@ if __name__ == "__main__":
     check_variational_geometry()
     check_hybrid()
     check_heterogeneous_calendar()
+    check_residual_budget()
