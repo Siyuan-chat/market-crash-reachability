@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R6 integrated theoretical preprint**
+**14 December 2026 · V22-R7 concise reviewed theoretical preprint**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R6 integrates dissipative wealth and benchmark share-round-trip cost, sharp two-asset cubic/quartic degeneracy, analytic small-graph capacity brackets, conceptual proofs and a numerical distance illustration. The full R5 mathematical content remains, with the exact-history result relabeled as a proposition and fixed positive holdings clarified. Full R6 source/build CI and independent review remain outstanding. The previously generated 68-page R5 PDF is historical. No journal submission is intended.
+R7 preserves the integrated R6 mathematical theory, restores the two central full proofs and two analytical figures to the main text, reduces redundant defensive wording and strengthens the distance illustration using the existing budget exclusion theorem. All 71 statement blocks and 61 proofs are retained. The fixed benchmark and execution assumptions are unchanged. R7 build CI and independent review remain outstanding. The existing 68-page R5 PDF is historical.
 
 ## Historical V21 status
 

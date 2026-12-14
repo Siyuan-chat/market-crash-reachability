@@ -1,10 +1,10 @@
 # English manuscripts
 
-**V22-R6 · Integrated theoretical preprint · 14 December 2026**
+**V22-R7 · Reviewed theoretical preprint · 14 December 2026**
 
 [Current source](v22-triple-crash-criteria/main.tex) · [Build and scope](v22-triple-crash-criteria/README.md) · [Validation record](v22-triple-crash-criteria/VALIDATION.md)
 
-V22-R6 integrates the benchmark round-trip restriction and dissipative wealth functional, higher-order degeneracy, restored conceptual proofs, analytic graph bounds and a distance illustration. [Complete single-file TeX](v22-triple-crash-criteria/V22_R6_Full.tex) includes the bibliography. The [68-page R5 PDF](v22-triple-crash-criteria/V22_R5_EN_Review.pdf) is historical, not an R6 rendering.
+V22-R7 polishes the R6 dissipative reachability and graph-capacity theory, restores the main proofs and diagnostic figures, and improves the remaining-turnover lower bound in the distance example. [Complete single-file TeX](v22-triple-crash-criteria/V22_R7_Full.tex) includes the bibliography. The [68-page R5 PDF](v22-triple-crash-criteria/V22_R5_EN_Review.pdf) is historical.
 
 ## Historical V21
 
@@ -26,7 +26,7 @@ The paper examines which terminal losses are reachable when recovery depends on 
 
 | Edition | Read or build | Purpose |
 |---|---|---|
-| V22-R6 | [Source](v22-triple-crash-criteria/main.tex) · [Scope and build](v22-triple-crash-criteria/README.md) | Current mathematical working source |
+| V22-R7 | [Source](v22-triple-crash-criteria/main.tex) · [Scope and build](v22-triple-crash-criteria/README.md) | Current mathematical working source |
 | V21 | [Source](v21-analytical-reachability/main.tex) · [Scope and build](v21-analytical-reachability/README.md) | Historical mathematical source; rendering not yet verified |
 | V20 Gate 4 | [Source](v20-gate4-siam-review/main.tex) · [Checksums](v20-gate4-siam-review/SHA256SUMS) | English review manuscript with editable Word and a self-contained TeX bundle |
 | V20 Gate 3 | [Source](v20-gate3-activity-recovery/main.tex) · [Scientific review](../research/v20-gate3/GATE3_SCIENTIFIC_CONTENT_ACCEPTANCE_2026-11-10.md) | Frozen input to the bilingual review. Its directory note records an earlier stage. |
