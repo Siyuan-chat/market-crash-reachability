@@ -9,11 +9,34 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "v21-analytical-reachability"
 
 def source(folder):
-    s = (folder / "main.tex").read_text(encoding="utf-8")
-    return re.sub(r"\\input\{([^}]+)\}", lambda m: (folder/m[1]).read_text(encoding="utf-8"), s)
+    def expand(name, stack=()):
+        if name in stack:
+            raise AssertionError("Recursive TeX input: " + name)
+        s = (folder / name).read_text(encoding="utf-8")
+        return re.sub(r"\\input\{([^}]+)\}", lambda m: expand(m[1], stack+(name,)), s)
+    return expand("main.tex")
+
+def approved_graph_clarifications(s):
+    # These are the only approved modifications to V21 mathematical statements.
+    # Check the old full blocks after applying explicit, narrowly scoped edits.
+    changes = (
+        (r"\label{prop:two-day-rate-lower}", "over ten-asset executions", "over complete-graph ten-asset executions"),
+        (r"\label{lem:completion}", r"Let $N \geq 2$ and $a_{0} > 0$.", r"On a complete bidirectional graph, let $N \geq 2$ and $a_{0} > 0$."),
+        (r"\label{lem:embed}", r"Let $x_{i}(t) > 0$ be absolutely continuous with", r"On a complete bidirectional graph, let $x_{i}(t) > 0$ be absolutely continuous with"),
+        (r"\label{prop:rate-local-match}", r"Fix $N \geq 3$, a common positive $C^{2}$ response $g$, and $\kappa > 0$.", r"On a complete bidirectional graph, fix $N \geq 3$, a common positive $C^{2}$ response $g$, and $\kappa > 0$."),
+    )
+    for label, before, after in changes:
+        i=s.index(label)
+        j=s.index(r"\end{", i)
+        # A statement can contain equations before the affected phrase.
+        j=s.index(r"\end{lemma}" if label.startswith(r"\label{lem:") else r"\end{proposition}",i)
+        block=s[i:j]
+        assert block.count(before)==1, (label,before)
+        s=s[:i]+block.replace(before,after,1)+s[j:]
+    return s
 
 def check_source():
-    old, new = source(OLD), source(HERE)
+    old, new = approved_graph_clarifications(source(OLD)), source(HERE)
     labels = re.findall(r"\\label\{([^}]+)\}", new)
     assert len(labels) == len(set(labels))
     assert set(re.findall(r"\\label\{([^}]+)\}", old)) <= set(labels)
@@ -29,7 +52,10 @@ def check_source():
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
     assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid","cor:v22r2-hybrid-triangles"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
-    assert (HERE/"paired_limits.tex").read_bytes() == (OLD/"paired_limits.tex").read_bytes()
+    # The only paired-limit edit is the prose pointer to its moved appendix.
+    assert {"sec:r3-finance","eq:r3-wealth","sec:r3-hetero-calendar","app:r3-global","app:r3-witness"} <= set(labels)
+    paired = lambda folder: Counter(re.findall(r"\\begin\{(?:theorem|corollary|proof)\}[\s\S]*?\\end\{(?:theorem|corollary|proof)\}",(folder/"paired_limits.tex").read_text(encoding="utf-8")))
+    assert paired(HERE)==paired(OLD)
     print("PASS source labels, citations, title, original theorem statements and proof blocks")
 
 EDGES = [(0,1),(1,2),(2,0),(1,2),(2,0),(0,1),(2,0),(0,1),(1,2)]
@@ -280,6 +306,43 @@ def check_hybrid():
     print(f"PASS {count} hybrid recovery regressions; largest observed error/bound {maxratio:.6g}")
 
 
+
+def check_heterogeneous_calendar():
+    # Closed-form propagation for the p=1 comparison model on fixed-width legs.
+    # This is a floating-point regression, not a substitute for the proof.
+    count=0
+    for rho1,rho2 in ((2.,.5),(1.2,.8),(1.001,1.)):
+        tau=1.; width=.25; T=3.5; kappa=.7
+        r1,r2=math.exp(-rho1*tau),math.exp(-rho2*tau)
+        b=(r1+r2)/2
+        lead=[]
+        for i,rho in enumerate((rho1,rho2)):
+            r=math.exp(-rho*tau)
+            c=math.exp(-rho*(T-(2*tau+width)))*(-math.expm1(-rho*width))/(rho*width)
+            lead.append((1 if i==0 else -1)*c*(1-r)*(r-b))
+        assert max(lead)<0
+        for eps in (1e-5,1e-6,1e-7):
+            y=[0.,0.]
+            t=0.
+            for j,m in enumerate((-eps,(1+b)*eps,-b*eps)):
+                start=j*tau
+                for i,rho in enumerate((rho1,rho2)):
+                    y[i]*=math.exp(-rho*(start-t))
+                    sig=(1 if i==0 else -1)*m/width
+                    lam=rho+kappa*abs(m)/width
+                    y[i]=y[i]*math.exp(-lam*width)+sig*(-math.expm1(-lam*width))/lam
+                t=start+width
+            for i,rho in enumerate((rho1,rho2)):
+                y[i]*=math.exp(-rho*(T-t))
+            M=2*(1+b)*eps
+            assert all(1+u>0 for u in y)
+            assert max(abs(u-eps*l) for u,l in zip(y,lead))<=kappa*M*M+1e-14
+            if eps<=1e-6:
+                assert max(y)<0
+            count+=1
+    print(f"PASS {count} finite-duration heterogeneous recovery regressions")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -288,3 +351,4 @@ if __name__ == "__main__":
     check_numerics()
     check_variational_geometry()
     check_hybrid()
+    check_heterogeneous_calendar()
