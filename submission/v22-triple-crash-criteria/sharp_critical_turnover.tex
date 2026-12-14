@@ -105,3 +105,6 @@ It follows that $q(3+b_c/b_a+b_a/b_c)\leq2b_ab_c$. With $t=b_ab_c\leq1/16$ and $
 \end{proof}
 
 The leading coefficient \eqref{eq:v22r2-exact-critical} separates the response scale $\sqrt{D_F/\kappa}$ from the geometric factor $\Gamma_\alpha(G)^{-1/2}$. This is an exact local asymptotic law even when the graph-only optimization has not been solved in closed form. The finite-dimensional brackets in \eqref{eq:v22r2-discretization} permit controlled approximation of the latter, but computing sharp positive capacities and optimal orderings on individual graphs is a separate optimization problem.
+
+\paragraph{Computational scope.}
+The discretization guarantee \eqref{eq:v22r2-discretization} is absolute. For a relative tolerance $\varepsilon$ on a positive capacity, this particular guarantee alone requires $n\geq1/(\varepsilon\Gamma_\alpha(G))$; a known positive lower bound can be substituted for a sufficient choice of $n$. Since $\Gamma_1(G)\leq1/N^2$, a one-percent guarantee from this estimate can require at least $100N^2$ cells. The ordered problem has $n|E^\to|$ amount variables, or $nN(N-1)$ on a complete graph, before introducing any variables for its objective. Thus the convergence result is not a claim of an efficient large-market algorithm. A local optimizer by itself does not supply the certified global maximum.
