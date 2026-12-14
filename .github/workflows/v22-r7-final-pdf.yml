@@ -46,10 +46,21 @@ jobs:
         run: |
           set -euo pipefail
           unzip -jo ../../third_party/siam/siamonline_250211_complete.zip siamonline250211.cls siamplain.bst -d .
-          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          # The frozen source uses \mathscr without loading its font package.
+          # Supply it at startup on every pass and preserve the main.* job name.
+          kpsewhich mathrsfs.sty
+          kpsewhich rsfs10.tfm
+          compile_manuscript() {
+            pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error \
+              -jobname=main '\RequirePackage{mathrsfs}\input{main.tex}'
+          }
+          compile_manuscript
           bibtex main
-          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
-          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          compile_manuscript
+          compile_manuscript
+          if grep -Fq 'Label(s) may have changed' main.log; then
+            compile_manuscript
+          fi
           if grep -Ei 'There were undefined references|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed|multiply defined' main.log; then
             exit 1
           fi
@@ -62,7 +73,9 @@ jobs:
           info = Path("pdfinfo.txt").read_text()
           assert re.search(r"(?m)^Title:\s*When Can Markets Crash Without News\?\s*$", info)
           assert int(re.search(r"(?m)^Pages:\s*(\d+)", info)[1]) > 1
-          text = " ".join(Path("/tmp/v22-final-text.txt").read_text().split()).lower()
+          # Poppler can retain the fi ligature in "certificates".
+          extracted = Path("/tmp/v22-final-text.txt").read_text().replace("\ufb01", "fi")
+          text = " ".join(extracted.split()).lower()
           for marker in ("Market dynamics and dissipation",
                          "Path geometry and existence of loss paths",
                          "Variational capacity and critical turnover",
@@ -76,6 +89,7 @@ jobs:
             printf 'Manuscript: V22-R7 Final\n'
             printf 'Merged source commit: %s\n' "$SOURCE_COMMIT"
             printf 'Frozen scientific commit: %s\n' "$SCIENTIFIC_COMMIT"
+            printf 'Build input: main.tex with mathrsfs preloaded by pdfLaTeX (jobname main).\n'
             printf 'Workflow run: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
             printf 'Checks: final source checksums, scientific regression suite, pinned SIAM class, pdfLaTeX/BibTeX, cross-references, PDF metadata and selected section text passed.\n'
             printf 'Visual page-by-page review: not asserted by automated build.\n\n'
