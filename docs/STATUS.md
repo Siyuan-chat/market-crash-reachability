@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R1 three crash criteria review revision**
+**14 December 2026 · V22-R2 final mathematical strengthening**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-The new finite-activity error certificate, bidirectional graph theorem, local square-root turnover law, barrier divergence and genuine initial-holdings threshold supplement the earlier analytical constructions. The exact global turnover optimum, sharp leading local constant and unresolved collective regimes remain open. Source-level and numerical regression evidence is not formal certification or an empirical probability forecast.
+R2 identifies the exact leading coefficient of local critical turnover as a graph-only variational capacity times the response scale. It proves compactness, sequential approximation with an explicit discretization bound, the positivity classification for all coverage levels, component factorization, explicit small-graph bounds and hybrid recovery persistence. The positive capacity's exact numerical value on general connected graphs, global turnover optimum and unresolved collective regimes remain open. Source-level and numerical regression evidence is not formal certification or an empirical probability forecast.
 
 ## Historical V21 status
 
