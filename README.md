@@ -1,10 +1,10 @@
 # When Can Markets Crash Without News?
 
-**Siyuan Ye · V22-R3 · Consolidated theoretical preprint · 14 December 2026**
+**Siyuan Ye · V22-R4 · Conditional crash-distance preprint · 14 December 2026**
 
-**Current mathematical manuscript:** [V22-R3 LaTeX source](submission/v22-triple-crash-criteria/main.tex) · [Build and scope](submission/v22-triple-crash-criteria/README.md) · [Validation](submission/v22-triple-crash-criteria/VALIDATION.md)
+**Current mathematical manuscript:** [V22-R4 LaTeX source](submission/v22-triple-crash-criteria/main.tex) · [Build and scope](submission/v22-triple-crash-criteria/README.md) · [Validation](submission/v22-triple-crash-criteria/VALIDATION.md)
 
-V22-R3 consolidates the structural, resource and path criteria around the sharp local critical-turnover law. It retains the R2 variational results and all proofs, corrects explicit graph hypotheses, separates conditional stress reachability from endogenous order generation, accounts for benchmark-valued execution costs, and documents the heterogeneous-recovery limitation. Detailed global constructions and auxiliary results are in the appendices. [Response to critical review](submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R3.md). This is a working preprint source, not a journal submission; no newly verified PDF is claimed.
+V22-R4 retains the consolidated R3 theory and extends initial-state critical turnover to a conditional reachability distance from an executed prefix. It gives an exact residual path condition, an upper loss envelope for a remaining turnover budget, and necessary residual resource bounds. The paper distinguishes formal admissibility under its effective price law from legal certification or a general order-book theorem. [Crash-distance section](submission/v22-triple-crash-criteria/crash_distance.tex) · [Response to critical review](submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R3.md). This is a working preprint source, not a journal submission; no newly verified R4 PDF is claimed.
 
 ## Historical V21 mathematical source
 
@@ -59,7 +59,7 @@ python scripts/check_revision_hashes.py
 python scripts/check_v20_review.py
 ```
 
-The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and the [English Gate 4 revision](submission/v20-gate4-siam-review/README.md) serve different purposes. Use the latter for the historical V20 paper and the former to reproduce the November audits. Use V22-R3 source for the current mathematical manuscript. The [Lean proofs](formal/README.md) cover selected earlier results under their recorded hypotheses. The V20 manuscript is **not Lean-formalized**.
+The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and the [English Gate 4 revision](submission/v20-gate4-siam-review/README.md) serve different purposes. Use the latter for the historical V20 paper and the former to reproduce the November audits. Use V22-R4 source for the current mathematical manuscript. The [Lean proofs](formal/README.md) cover selected earlier results under their recorded hypotheses. The V20 manuscript is **not Lean-formalized**.
 
 ## Citation and rights
 
