@@ -131,7 +131,7 @@ Negative right-hand sides impose no additional restriction.
 With a budget $B$ and the preceding envelope, discard nodes from target eligibility if $a_i^{\rm req}>a_i(B)$, if $s_\delta<l_i$, if $h_i$ exceeds an imposed remaining gross-sales or total gross-share rate allowance $v_i\tau$, or if \eqref{eq:r4-holdings} fails when nonnegative terminal holdings are required. If fewer than $k$ eligible nodes remain, the target is excluded for that budget. Otherwise let $e_{(1)},\ldots,e_{(k)}$ be the $k$ smallest numbers $a_i^{\rm req}-|\xi_i|$ over eligible nodes. Every reaching continuation within that budget satisfies
 \begin{equation}\label{eq:r4-lower-turnover}
  M_f\geq \mathcal L(B):=
- \max\left\{\ma\xi_i |\xi_i|,\ \frac12\left(\sum_i |\xi_i|+\sum_{j=1}^k e_{(j)}\right)\right\}.
+ \max\left\{\max_i |\xi_i|,\ \frac12\left(\sum_i |\xi_i|+\sum_{j=1}^k e_{(j)}\right)\right\}.
 \end{equation}
 These tests are necessary only. They do not impose counterparty routing or the mean-loss condition, which remain part of admissibility and the terminal target.
 \end{proposition}
