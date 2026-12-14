@@ -52,7 +52,7 @@ For absolutely continuous controls the gross share rate is $r_{i}^{\mathrm{gross
 \end{definition}
 
 \subsection{Admissible controls and turnover clock}
-A calendar-time history consists of absolutely continuous, nonnegative edge rates and, when no rate restriction excludes them, finitely many ordered completed transfers. Each such transfer is integrated continuously in its dollar amount; simultaneous trades in the relaxed class are interpreted through their gross and signed ledgers. All intermediate prices must remain positive. On the completed path define the total paired-turnover clock $m=\sum_e z_e$, with terminal value $M$. Collapsing intervals on which $m$ is constant defines edge ledgers $Z_e(m)$ on $[0,M]$ with
+A history is represented either by absolutely continuous nonnegative edge ledgers or by finitely many ordered completed transfers, with the latter convention subject to any imposed timing restrictions. Each such transfer is integrated continuously in its dollar amount; simultaneous trades in the relaxed class are interpreted through their gross and signed ledgers. All intermediate prices must remain positive. On the completed path define the total paired-turnover clock $m=\sum_e z_e$, with terminal value $M$. Collapsing intervals on which $m$ is constant defines edge ledgers $Z_e(m)$ on $[0,M]$ with
 \begin{equation}\label{eq:r6-clock}
  Z_e(0)=0,\qquad Z_e \text{ nondecreasing},\qquad
  \sum_e Z_e(m)=m,\qquad
@@ -283,7 +283,7 @@ Let $N\geq2$, $F=\eta=1$, $p=0$, $K=2$, and suppose the bidirectional graph cont
 A complete graph satisfies the matching condition. The construction is analytical and requires neither numerical root finding nor a computer-assisted certificate.
 \end{theorem}
 
-The construction works pairwise. On each pair it first brings one asset to the lower close and then uses bounded alternating controls to close the dollar ledger while maintaining the prescribed bands. The exact second-session target is attained by continuous adjustment of the controls. Independent matched pairs can be run concurrently; the per-asset resource caps do not grow with the number of pairs. The detailed scalar integrals and closure argument are in Appendix~\ref{sec:conIII}.
+The construction works pairwise. On each pair, initial buying and bounded alternating cycles build the dollar ledger needed for the prescribed subsequent pure-sale descents. The cycle amplitude is chosen by continuity to close both ledgers at the second lower close; the first and second price bands are verified separately. Independent matched pairs can be run concurrently; the per-asset resource caps do not grow with the number of pairs. The detailed scalar integrals and closure argument are in Appendix~\ref{sec:conIII}.
 
 \begin{corollary}[General breadth bracket]\label{cor:v21-breadth}
 For the complete $N$-asset market of Theorem~\ref{thm:v21-paired-limits}, let $k_N^*$ be the maximum number of assets that can close twice at the lower limit under finite turnover, inventories and gross share rates in $\mathsf C_1$, without an additional fixed resource cap. Then $\lfloor N/2\rfloor\leq k_N^*\leq N-1$. Consequently $\liminf_{N\to\infty} k_N^*/N\geq1/2$.
@@ -538,7 +538,7 @@ For the residual resource certificate, closure alone requires at least $|\xi_i|$
 
 
 \subsection{An illustrative distance bracket}
-Consider the normalized three-node model $p=1$, $K=1$ on a fixed positive horizon without binding bands or resource caps. Use the existing closed triangular witness of Theorem~\ref{thm:triangle}, with nine equal legs of amount $0.02$, and fix full coverage and $\delta=0.0002$. This is a model example, not a calibrated market scenario. For each incident leg of signed direction $\sigma=\pm1$ and dollar amount $z$, the exact update is $y_{\rm out}=e^{-z}y_{\rm in}+\sigma(1-e^{-z})$, where $y=x-1$. The terminal losses are approximately $(0.00040695,0.00037739,0.00034663)$, so the prescribed history reaches the target.
+Consider the normalized three-node model $p=1$, $K=1$ on a fixed positive horizon without binding bands or resource caps. Use the closed triangular witness of Theorem~\ref{thm:triangle}, with nine equal legs of amount $0.02$, and fix full coverage and $\delta=0.0002$. This is a model example, not a calibrated market scenario. For each incident leg of signed direction $\sigma=\pm1$ and dollar amount $z$, the exact update is $y_{\rm out}=e^{-z}y_{\rm in}+\sigma(1-e^{-z})$, where $y=x-1$. The terminal losses are approximately $(0.00040695,0.00037739,0.00034663)$, so the prescribed history reaches the target.
 
 At a completed prefix, the remaining part of this already admissible witness has cost $M_w$. For the envelope test choose $B=M_w$ and use \eqref{eq:r4-budget-domain}; its inverse endpoints are $1+\min(y_i,0)-B$ and $1+\max(y_i,0)+B$. Evaluate the residual gap and resource lower bound by \eqref{eq:r4-gap} and \eqref{eq:r4-lower-turnover}. The lower bound shown is $\min(B,\mathcal L(B))$, which also accounts for potential reaching paths outside the chosen budget. The entries are rounded floating-point evaluations of the analytic formulas, not interval certificates.
 \begin{table}[htbp]
