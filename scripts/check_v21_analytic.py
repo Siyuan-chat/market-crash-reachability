@@ -4,6 +4,8 @@ These are supplementary checks of explicit inequalities, not a proof engine.
 No numerical root or numerical ODE integration is used.
 """
 from fractions import Fraction as Q
+from pathlib import Path
+import re
 
 def check():
     P=lambda x:x/(1-2*x*(x-1))
@@ -36,7 +38,31 @@ def check():
         assert rho*(18*(E+4*rho)+36*rho+18*rho*4)+4*rho*rho*4<de
     print("PASS: exact rational comparisons for pair construction, resource bounds, Appendix C error constants")
 
+def check_source():
+    root=Path(__file__).resolve().parents[1]
+    path=root/"submission/v21-analytical-reachability"
+    source=(path/"main.tex").read_text(encoding="utf-8")
+    for name in ("paired_limits.tex","resource_extensions.tex"):
+        marker=r"\input{"+name+"}"
+        assert source.count(marker)==1
+        source=source.replace(marker,(path/name).read_text(encoding="utf-8"))
+    labels=re.findall(r"\\label\{([^}]+)\}",source)
+    refs=re.findall(r"\\(?:ref|eqref)\{([^}]+)\}",source)
+    assert len(labels)==len(set(labels))
+    assert set(refs)<=set(labels)
+    assert source.count(r"\begin{proof}")==source.count(r"\end{proof}")==38
+    assert {"thm:v21-paired-limits","cor:v21-breadth","thm:v21-sequential",
+            "prop:v21-shareclock","thm:v21-critical"}<=set(labels)
+    bib=(path.parent/"v20-gate4-siam-review/references.bib").read_text(encoding="utf-8")
+    keys=set(re.findall(r"^@\w+\{([^,]+),",bib,re.M))
+    cites={key for group in re.findall(r"\\cite\{([^}]+)\}",source) for key in group.split(",")}
+    assert cites<=keys
+    abstract=source.split(r"\begin{abstract}",1)[1].split(r"\end{abstract}",1)[0]
+    assert len(re.sub(r"\$[^$]+\$","FORMULA",abstract).split())<=250
+    print("PASS: V21 source labels, proof environments, citations and abstract length")
+
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     check()
+    check_source()
