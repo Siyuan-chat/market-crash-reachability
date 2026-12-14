@@ -1,6 +1,6 @@
 # Checksums and archived evidence
 
-For the current source edition use [V21 source R1](SHA256SUMS_V21_SOURCE_R1). The historical V20 rendering has its own [V20 file digests](../submission/v20-gate4-siam-review/SHA256SUMS). The [download folder](../submission/v20-gate4-siam-review/README.md) explains which source files reproduce its PDF.
+For the current source edition use [V22 source R1](SHA256SUMS_V22_SOURCE_R1). [V21 source R1](SHA256SUMS_V21_SOURCE_R1) remains an unchanged historical manifest. The historical V20 rendering has its own [V20 file digests](../submission/v20-gate4-siam-review/SHA256SUMS). The [download folder](../submission/v20-gate4-siam-review/README.md) explains which source files reproduce its PDF.
 
 ## Verifying a checkout
 
@@ -15,6 +15,7 @@ Run `python scripts/check_revision_hashes.py` from the repository root. The chec
 | [V20 Lean workflow](SHA256SUMS_V20_LEAN_WORKFLOW_R1) | Runner installation fix confined to the Lean workflow |
 | [V20 editorial R2](SHA256SUMS_V20_EDITORIAL_R2) | Historical V20 navigation and download checks |
 | [V21 source R1](SHA256SUMS_V21_SOURCE_R1) | V21 source, explicit arithmetic checks and narrowly scoped updated guides/checkers |
+| [V22 source R1](SHA256SUMS_V22_SOURCE_R1) | V22-R1 source and checks plus narrowly scoped navigation/validation updates |
 
 The [validation directory](validation) stores evidence for earlier runs. For example, the [PDF build summary](validation/pdf_build_summary.json) describes an earlier build. Use [version-specific reproduction instructions](../REPRODUCE.md) before comparing it to a fresh run.
 
