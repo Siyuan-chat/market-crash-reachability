@@ -1,4 +1,4 @@
-% V22-R2 final mathematical strengthening of R1 (45334b6135edd574699fb80f8f6df18ed8eaae47); original versions are retained in Git history.
+% V22-R3 consolidated preprint revision of c9b06c29a620eccf329d4e8238ff790e213cd81f. Earlier editions remain in Git history.
 % Compile from this directory using the SIAM class and bibliography style from the pinned distribution.
 \documentclass[review,hidelinks,onefignum,onetabnum]{siamonline250211}
 \usepackage{microtype,xurl,needspace}
@@ -13,39 +13,27 @@
 \renewcommand{\footercopyright}{}
 \setlength{\headheight}{14pt}
 \title{When Can Markets Crash Without News?}
-\author{Siyuan Ye\thanks{Independent Researcher. V22-R2 working manuscript, 14 December 2026.}}
+\author{Siyuan Ye\thanks{Independent Researcher. V22-R3 working preprint, 14 December 2026.}}
 \hypersetup{pdftitle={When Can Markets Crash Without News?},pdfauthor={Siyuan Ye}}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \raggedbottom
 \maketitle
 \begin{abstract}
-When can prices fall together without an adverse change in fundamentals? We study a deterministic multiasset market with paired executed-dollar transfers, closed terminal dollar ledgers and recovery driven by asset-specific gross trading activity. Structural, resource and path criteria distinguish exclusion, feasibility and realized losses. Impact--recovery barriers yield necessary sale integrals whose divergence distinguishes simple from degenerate floors. A signed trading-path area controls the local loss, with explicit finite-activity error bounds. We characterize the sharp small-target critical turnover by a compact variational problem over unit-turnover histories. The leading coefficient separates the response scale from a graph-only area capacity, whose positivity is classified for every coverage level and whose finite-dimensional approximation has a certified error bound. Optimizing over finite sequential histories yields the same coefficient as relaxed controls. Local all-asset loss and square-root turnover scaling persist under specified hybrid recovery conditions, for every fixed finite calendar-time recovery coefficient on triangle-covered graphs. For ten assets, sublinear responses characterize arbitrary 90\% coverage losses under uniform finite holdings, turnover and rate budgets for suitable recovery parameters. A scalable construction attains two successive lower-limit closes in at least $\lfloor N/2\rfloor$ assets under rolling 25\% bands. These are deterministic reachability results, not an equilibrium theory or a forecast of future orders.
+Can broad market prices fall while fundamental benchmarks remain fixed and every asset's dollar ledger closes? We study conditional, deterministic stress reachability under paired executed-dollar transfers, asset-specific activity-driven resilience, and finite trading resources. Price barriers and recovery-adjusted resource bounds characterize exclusions. An exact history identity and a signed path-area expansion characterize realized losses; explicit error bounds give local path certificates. The sharp small-target turnover coefficient is characterized by a compact graph-only variational capacity, whose positivity is classified at every coverage level. Ordered histories approximate relaxed capacity with a controlled absolute error. Local full-coverage loss persists with common calendar-time recovery, whereas unequal calendar coefficients can change the turnover exponent. Global analytical constructions demonstrate exact halving, severe partial-coverage losses, and repeated lower-limit closes under stated assumptions. A closed-dollar history incurs benchmark-valued execution cost; these constructions are feasibility witnesses, not profitable strategies or self-generating equilibria. We distinguish geometric terminal price loss from market wealth, and finite resource bounds from economically calibrated budgets. The contribution is a model-specific structural, resource and path theory for price stress without an adverse fundamental shock, not a prediction of crash occurrence.
 \end{abstract}
 \begin{keywords}market crashes, trading activity, price impact, systemic loss, reachability, structural barriers, path dependence, execution constraints\end{keywords}
 \begin{MSCcodes}91G15, 91G45, 93B03, 65G30\end{MSCcodes}
 
 \section{Introduction}\label{sec:intro}
+Can a market experience broad terminal price losses with unchanged fundamental values, even though every asset has equal total executed-dollar purchases and sales? We answer a conditional feasibility question. Given a specified price law, reallocations by a controlled portfolio or cohort, and resource constraints, can such a price state be attained? By \emph{without news} we mean no adverse change in the fundamental benchmark; order arrivals may still be externally specified and informative in other models. We do not claim to explain why a particular market chooses a loss-producing history. This distinction makes the problem a deterministic stress test rather than an endogenous equilibrium or statistical forecast.
 
-When can markets crash without news? If fundamental benchmarks are unchanged and the proceeds of each sale fund an equal purchase of another asset, it may seem that broad price losses should be impossible once every asset's cumulative dollar ledger closes. But equal dollar purchases and sales do not imply equal price effects. The order of trades and the activity during which prices recover can leave persistent terminal losses.
+Market crashes can involve information inferred from prices, forced sales and liquidity feedback \cite{GennotteLeland1990,Romer1993,HuangWang2009,CespaFoucault2014,ContWagalath2013,ContSchaanning2017}; predatory trading can respond to other investors' positions \cite{BrunnermeierPedersen2005}. Bouchaud \cite{Bouchaud2010Endogenous} discusses endogenous fluctuations and feedback. These models motivate our question but do not imply the paired-dollar restriction. Impact and resilience are central to execution models \cite{ObizhaevaWang2013,AlfonsiSchied2010}, including restrictions on manipulation and multivariate transient impact \cite{Gatheral2010,HubermanStanzl2004,AlfonsiKlockSchied2016,SchneiderLillo2019,CordoniLillo2024}. State-dependent liquidity-adjusted prices and large-trader models \cite{BankBaum2004,CetinJarrowProtter2004} likewise provide context, rather than a derivation of our law. Replenishment depends on orders, cancellations and time \cite{Large2007Resiliency}, and execution scheduling matters in state-dependent impact estimation \cite{BellaniEtAl2023}. We isolate one activity-dependent component of resilience and analyze its consequences mathematically. No calibration or empirical identification is assumed.
 
-We distinguish three questions. First, does market structure prohibit a specified crash regardless of a fixed trading budget? Second, what turnover, inventories and execution rates are necessary to make it feasible? Third, does a particular admissible trading history actually realize it? The first two are reachability questions; the third is an exact path test. Together they answer when the model permits, excludes or realizes a systemic crash, rather than merely exhibiting one possible crash sequence.
+The organizing distinction is between structural exclusion, resource feasibility, and realization by a specified history. A price coordinate makes direct paired-dollar impacts additive, leaving the recovery component sensitive to how individual activity clocks advance. In the small-turnover limit, a signed area is the leading loss term. Iterated integrals and ordered-flow expansions are standard in control theory \cite{AgrachevGamkrelidze1979}; our contribution is the specific constrained area geometry and its graph-dependent resource consequences. In particular, Theorem~\ref{thm:v22r2-exact-critical} gives, for positive path-area capacity, the exact leading coefficient of critical turnover by a graph-only variational characterization, not a closed-form solution for arbitrary graphs. Corollary~\ref{cor:v22r2-topology-capacity} classifies positive capacity at all coverages, and Theorem~\ref{thm:v22r1-finite-area} bounds the error of the local path test. The hybrid comparison in Section~\ref{sec:v22r2-hybrid} tests persistence with common natural-time recovery; unequal coefficients illustrate a limit of this symmetry-dependent scaling.
 
-Public news, forced sales, liquidity withdrawal and information revealed through trading all figure in theories of market crashes \cite{GennotteLeland1990,Romer1993,HuangWang2009,CespaFoucault2014,ContWagalath2013}. Predatory trading involves strategic responses to other investors' positions \cite{BrunnermeierPedersen2005}. We instead take trades as controls and ask which terminal price states obey the execution and settlement rules. Signed flows describe a designated reallocating portfolio or controlled cohort, not all buyers and sellers in the market. Counterparties absorb the opposite share and cash transfers; their submission of orders and the causes of any historical crash are not endogenized.
+The global existence results supplement this local theory rather than serve as estimates of realistic crash budgets. Section~\ref{sec:examples} summarizes the large-loss constructions and proves the scalable rolling-band example. The appendices retain the full proofs of the large-loss constructions, additional rate and inventory bounds, two-asset classification, numerical evidence and technical estimates. The accounting identity in Section~\ref{sec:r3-finance} explains why these loss paths are costly to the controlled cohort. Neither this cost nor mere mathematical reachability provides an economic motive to trade. The paper is a theoretical preprint; it does not claim external peer review, a general no-arbitrage result, or a calibrated explanation of historical crashes.
 
-In resilient execution models the state of liquidity typically evolves with calendar time \cite{ObizhaevaWang2013,AlfonsiSchied2010}. Here an asset recovers toward its benchmark only as dollars trade in that asset. Equal simultaneous purchases and sales can leave net flow unchanged while increasing gross activity. We study both a permissive control class and a stricter one-direction class. A comparison law is $dS_i=(g(S_i)/S_i)dX_i-(S_i-F)(\rho\,dt+\kappa\,dA_i)$: calendar-time recovery corresponds to $\kappa=0$ and the present model to $\rho=0$. We do not claim that real prices cease to recover during inactivity. Section~\ref{sec:v22r2-hybrid} establishes local persistence under the hybrid law and specifies the additional schedule and rate assumptions. Triangle-covered graphs require no smallness condition on the fixed calendar-time recovery coefficient. The remaining results concern the activity-only law. Multivariate transient impact, cross-impact restrictions and strategic instability are treated in \cite{AlfonsiKlockSchied2016,SchneiderLillo2019,CordoniLillo2024}. The price law is also distinct from equilibrium and manipulation restrictions \cite{Gatheral2010,HubermanStanzl2004}; large-trader and liquidity-adjusted pricing models \cite{BankBaum2004,CetinJarrowProtter2004} motivate state-dependent responses without supplying our execution law.
-
-The endogenous-market perspective in \cite{Bouchaud2010Endogenous} emphasizes order-flow and liquidity feedback, and \cite{BellaniEtAl2023} relates the scheduling of individual executions to price impact in a state-dependent order-book model. Our deterministic paired-flow setting neither models those stochastic feedback mechanisms nor estimates impact from data. The signed area is a second-order iterated integral, consistent with the role of chronological calculus in noncommuting controlled flows \cite{AgrachevGamkrelidze1979}. The contribution here is the model-specific coefficient, rigorous finite-activity enclosure and graph-constrained reachability consequences, not the invention of iterated-integral or integrating-factor methods.
-
-Our main mathematical device is the generalized price coordinate in which direct executed-dollar transfers are additive and cancel in aggregate. Activity-driven recovery nevertheless depends on the price at which each node trades. This leads to three criteria.
-
-\emph{Structural criterion.} An impact--recovery ratio yields an exclusion barrier at a general response function. Collective constraints from the common clock of a homogeneous two-asset market, or from the aggregate potential, can prohibit crashes even when a scalar price target is not excluded. The topology and the breadth of the required loss matter. A two-edge path suffices for local full-coverage loss; covering each component by these paths extends the construction beyond complete markets (Theorem~\ref{thm:v22r1-topology}).
-
-\emph{Resource criterion.} Pure-seller comparison yields recovery-adjusted lower bounds on turnover and shares, supplemented by constraints from ledger closure, above-benchmark activity, execution speed, inventories and market cuts. A critical-turnover infimum separates budgeted reachability from necessary lower bounds and constructive witnesses. Theorem~\ref{thm:v22r2-exact-critical} identifies its sharp small-target coefficient by a graph-only optimization over normalized histories, rather than merely establishing its square-root order. Resource divergence at a scalar floor depends on the order of its root. For severe partial-coverage losses, the inventory-exponent theorem gives an exact threshold in a specified ten-asset family even under genuine initial-holdings constraints (Corollary~\ref{cor:v22r1-holdings}).
-
-\emph{Path criterion.} An exact nonlinear history kernel connects terminal prices to signed ledgers weighted by effective recovery. Its local expansion is governed by the signed area under the ledger in each asset's own activity clock. A chronological reversal of the same nine-transfer triangular pattern changes all local losses into gains while preserving every directed-edge total and gross dollar activity. Two-asset common-clock cancellation and heterogeneous responses explain why higher-order terms and parameter equality matter. Theorem~\ref{thm:v22r1-finite-area} gives explicit componentwise errors and a two-sided terminal loss certificate for a specified small-activity history. It avoids solving the full price equation but leaves additional execution constraints to be checked. This uniform approximation also supports optimization over paths: Theorem~\ref{thm:v22r2-compact} gives a compact unit-history problem and a controlled approximation by finite sequential schedules, while Corollary~\ref{cor:v22r2-topology-capacity} classifies its positive-capacity graphs at any coverage.
-
-We then relate these levels in a reachability classification and use the results to interpret three analytical constructions: halving all ten prices, driving nine arbitrarily close to zero under uniform resource budgets, and achieving repeated lower-limit closes for at least half the assets (rounded down) in a general complete market. The separate ten-asset interval witness is retained for its tighter bounds. We preserve the distinction between a proof of feasibility, a lower bound excluding feasibility, and a floating-point illustration. No order-selection mechanism or statistical prediction is implied. In particular, where no obstruction or construction resolves the target we leave the region open.
 \section{The activity-driven paired-dollar market}\label{sec:model}
 
 Consider $N \geq 2$ assets with a common fixed benchmark $F > 0$, transaction prices $S_{i}$ and a positive, locally $C^{2}$ response function $g$. For a specified undirected trading graph, each allowed edge between distinct assets is represented by both orientations. Results requiring a complete graph or a particular matching state this separately. In its incidence matrix $B$, an edge from seller $i$ to buyer $j$ has entries $B_{ie} = - 1$ and $B_{je} = 1$. The controlled portfolio reallocates dollars along the directed edges; a sale by this portfolio finances its purchase in another asset. Gross activity below is the sum of its own purchases and sales, not exchange-wide volume. Set all signed and gross ledgers initially to zero. The control consists of nonnegative measures $\,\mathrm{d}z_{e}$ of dollars traded along the edges. For asset $i$, the signed dollar ledger, gross dollar activity and price obey
@@ -78,27 +66,7 @@ In these units, \eqref{eq:model} becomes
 \begin{equation}\label{eq:normalized}
 \boxed{\,\mathrm{d}x_{i} = x_{i}^{p - 1}\,\mathrm{d}u_{i} - K\left( x_{i} - 1 \right)\,\mathrm{d}a_{i}},\quad \left| \,\mathrm{d}u_{i} \right| \leq \,\mathrm{d}a_{i},\quad\sum_{i}\,\mathrm{d}u_{i} = 0.
 \end{equation}
-Where stated, we set $F = \eta = 1$ to normalize prices, dollars and shares. Since trading is the only source of price changes, the same sequence of trades can run on any positive time horizon if execution rates are unrestricted.
-
-\begin{proposition}[Time rescaling without a rate cap]\label{prop:time-change}
-Fix the graph and model parameters. Consider an admissible path on $[ 0,T]$, with $T > 0$, positive prices, finite turnover and finite gross share sales. Allow absolutely continuous nonnegative edge flows and finitely many ordered, flow-completed transfers. For every $T' > 0$, a path on $[ 0,T']$ in the same class, $\mathsf{C}_{0}$ or $\mathsf{C}_{1}$, attains the same terminal prices and individual dollar balances with identical turnover and gross share sales. Thus the set of attainable terminal losses is independent of the positive horizon. Price and budget constraints still restrict that set.
-\end{proposition}
-
-\begin{proof}
-For an arbitrary $T' > 0$ put $\lambda = T/T'$ and, for $t \in [ 0,T']$, define
-\begin{equation*}
-\begin{gathered}
-{\widetilde{S}}_{i}(t) = S_{i}(\lambda t),\quad{\widetilde{X}}_{i}(t) = X_{i}(\lambda t), \\
-{\widetilde{A}}_{i}(t) = A_{i}(\lambda t),\quad{\dot{\widetilde{z}}}_{e}(t) = \lambda{\dot{z}}_{e}(\lambda t) \geq 0.
-\end{gathered}
-\end{equation*}
-Equation \eqref{eq:model} has no separate $\,\mathrm{d}t$ term, so the chain rule gives the same dynamics after rescaling. A positive change of time preserves prices along the path, the order and orientation of trades and the one-direction restriction in $\mathsf{C}_{1}$. Move each ordered event from $\tau$ to $\tau/\lambda$ without changing its dollar amount or its position in the sequence. Since the event evolves in units of dollars traded, its price map and share increments are unchanged. A change of variables in the integrals for net dollars, turnover and gross share sales yields
-\begin{equation*}
-{\widetilde{X}}_{i}(T') = X_{i}(T),\quad \widetilde{M} = M,\quad {\widetilde{H}}_{i}^{-} = H_{i}^{-},\quad {\widetilde{S}}_{i}(T') = S_{i}(T).
-\end{equation*}
-Both dollar closure and the terminal loss are unchanged. The gross share rate scales as ${\widetilde{r}}_{i}^{\mathrm{gross}}(t) = \lambda r_{i}^{\mathrm{gross}}(\lambda t)$, so shortening the horizon can violate a fixed cap $r_{i}^{\mathrm{gross}} \leq v$ when $\lambda > 1$.
-\end{proof}
-
+Where stated, we set $F = \eta = 1$ to normalize prices, dollars and shares. The local log-price response to a net dollar at price $S$ is $g(S)/S^2$, so $S^2/g(S)$ is its inverse local dollar scale and $D_F$ is that scale at the benchmark. In a power law, $p$ is the elasticity of $g$ with respect to the price level, not the empirical impact exponent of a metaorder's size. No calibration of $p$ or $K$ is implied. Since trading is the only source of price changes, the same sequence of trades can run on any positive time horizon if execution rates are unrestricted.
 \begin{definition}[Terminal systemic crisis]\label{def:crisis}
 Let $L_{i}(T) = \log\left( F/S_{i}(T) \right)$, $\bar{L} = N^{- 1}\sum_{i}L_{i}$ and $k = \lceil\alpha N\rceil$. Write $Q_{\alpha}$ for the $k$th largest value of $L_{i}$ and set
 \begin{equation}\label{eq:crisis}
@@ -147,6 +115,8 @@ w_{p}(x) = \int_{1}^{x}s^{1 - p}\,\mathrm{d}s = \begin{cases}
 \end{cases}\quad  r_{p}\left( w_{p}(x) \right) = x^{1 - p}(x - 1).
 \end{equation}
 In this coordinate, $\,\mathrm{d}w_{i} = \,\mathrm{d}u_{i} - Kr_{p}\left( w_{i} \right)\,\mathrm{d}a_{i}$, with $r_{p}(0) = 0$ and $r_{p}'(0) = 1$. For a general smooth positive response $g$, scaling the transformed price and executed dollars by $F^{2}/g(F)$ gives the same linearization at the benchmark.
+
+\input{economic_scope.tex}
 
 \input{structural_criterion.tex}
 \subsection{Power-law price floors and collective barriers}
@@ -199,146 +169,7 @@ If every first close equals $(1 - \ell)F$, the second session has upper limit $(
 \end{proof}
 
 \input{resource_criterion.tex}
-\subsection{Other necessary resource inequalities}
-\begin{theorem}[Necessary turnover, inventory and activity]\label{thm:lower}
-Suppose at least $k$ assets satisfy $S_{i}(T) \leq s = Fe^{- \delta} < F$. Every control in $\mathsf{C}_{0}$ then obeys
-\begin{equation}\label{eq:bounds}
-M \geq k\left[ - \Phi(s) \right],\quad \sum_{i}H_{i}^{-} \geq k\left[ - \Psi(s) \right].
-\end{equation}
-If $X_{i}(T) = 0$ and initial holdings of $H_{i}$ shares preclude short sales, then $E\left( S_{i}(T) \right) \leq FH_{i}$. Suppose $R(S) \leq R_{\max}$ for all $S \in [ F,U]$ and $S_{i}(t) \leq U$ along the path. An asset with a closed dollar ledger and a terminal price below $s$ must accumulate the following activity above the benchmark.
-\begin{equation}\label{eq:above}
-\int_{S_{i} > F}\,\mathrm{d}A_{i} \geq \frac{- \Phi(s)}{\kappa R_{\max}}\quad\left( R_{\max} > 0 \right).
-\end{equation}
-\end{theorem}
-\begin{proof}
-Consider the last excursion from $F$ down to $s$. We have $\,\mathrm{d}\Phi = \,\mathrm{d}X - \kappa R\,\mathrm{d}A \geq \,\mathrm{d}X$, since $R < 0$ below $F$. The negative variation of each target's dollar ledger is therefore at least $- \Phi(s)$. Actual gross sales dominate this variation, and each paired dollar is sold exactly once. Below $F$, the inequality $\,\mathrm{d}S \geq - g(S)( - \,\mathrm{d}\theta)_{+}$ likewise requires at least $- \Psi(s)$ shares to be sold. Appendix~\ref{app:bv} gives the argument for paths of finite variation. Combining \eqref{eq:cost} with $\Delta\theta_{i} \geq - H_{i}$ proves the inventory bound. Finally, dollar closure gives $- \Phi\left( S_{i}(T) \right) = \kappa\int R\,\mathrm{d}A$. Only activity above $F$ contributes positively to the integral, and there $R \leq R_{\max}$. For $S_{i}(T) \leq s$, this proves \eqref{eq:above}.
-\end{proof}
 
-\begin{theorem}[Turnover as a function of $K$]\label{thm:kresource}
-For $p = 0$, let $D_{F} = F^{2}/\eta$. If $k$ assets close their dollar ledgers and finish at or below $s = Fe^{- \delta}$, then
-\begin{equation}\label{eq:Kbound}
-M \geq kD_{F}\sqrt{\frac{1 - e^{- 2\delta}}{2K(2 + K)}}.
-\end{equation}
-For fixed positive severity this lower bound grows as $K^{- 1/2}$ when $K \downarrow 0$.
-\end{theorem}
-
-\begin{proof}
-Set $F = \eta = 1$ and use node $i$'s activity clock $a \in [ 0,2b]$. Purchases and sales each total $b$ by dollar closure. Thus $u(0) = u(2b) = 0$ and $u(a) \leq \min(a,2b - a)$. For $w = \left( x^{2} - 1 \right)/2$ and $r = x(x - 1)$, $\,\mathrm{d}w = \,\mathrm{d}u - Kr\,\mathrm{d}a$. Since $r \geq - 1/4$ and $r \leq 2[ w]_{+}$ for every $x > 0$,
-\begin{equation*}
-\left[ w(a) \right]_{+} \leq \min(a,2b - a) + Ka/4,\quad \int_{0}^{2b}r\,\mathrm{d}a \leq (2 + K)b^{2}.
-\end{equation*}
-At the terminal time, $- w(T) = K\int r\,\mathrm{d}a \geq \left( 1 - s^{2} \right)/2$. Hence $b \geq \sqrt{\left( 1 - s^{2} \right)/\left[ 2K(2 + K) \right]}$. The sum of all dollar purchases equals paired turnover $M$. Restore the executed-dollar unit $D_{F}$.
-\end{proof}
-
-\subsection{Bounded gross share rates and local speed constraints}\label{sec:rates}
-
-Whenever we impose a finite rate cap, we restrict attention to absolutely continuous execution. The cap applies to all shares traded by each asset, including purchases and sales that offset in its dollar ledger.
-\begin{equation}\label{eq:grossrate}
-\frac{{\dot{A}}_{i}(t)}{S_{i}(t)} \leq v\quad\text{for almost every }t \in [ 0,T],\quad  v < \infty.
-\end{equation}
-Write $h(S) = g(S)/S$. At the common benchmark, the pairing identity $\sum_{i}{\dot{X}}_{i} = 0$ cancels the first-order effect of signed trades on the mean price. Away from the benchmark, impact varies across assets, and this cancellation need no longer hold. Optimal execution models such as \cite{AlmgrenChriss2001}, \cite{Yang2019} study how to choose rates subject to costs and speed constraints. Here we ask which terminal losses a given speed limit excludes.
-
-\begin{theorem}[Quadratic bound at low rates]\label{thm:ratequadratic}
-Let $I = [ F - d,F + d] \subset (0,\infty)$ be a compact interval on which $g$ is positive and of class $C^{2}$. Define
-\begin{equation*}
-C_{I} = \sup_{S \in I}\{ g(S) + \kappa S|S - F|\},\quad U_{I} = \sup I,\quad L_{I} = \sup_{S \in I}\left| h'(S) \right|.
-\end{equation*}
-If $vC_{I}T < d$, every path satisfying \eqref{eq:grossrate} stays in $I$ and obeys
-\begin{equation}\label{eq:ratebarrier}
-\left| \bar{S}(T) - F \right| \leq \frac{1}{2}v^{2}T^{2}C_{I}U_{I}\left( L_{I} + \kappa \right),\quad\mathcal{C}_{\alpha}(T) \leq \bar{L}(T) \leq B_{I}v^{2}T^{2}.
-\end{equation}
-Here $B_{I}$ follows by combining the mean price estimate with the Taylor bound $- \log(1 + y) \leq - y + y^{2}/\left[ 2(1 - b)^{2} \right]$ for $|y| \leq b = vC_{I}T/F < 1$. Under a fixed rate cap, a crisis of fixed positive severity therefore requires a positive amount of time.
-\end{theorem}
-
-\begin{proof}
-The inequalities $\left| {\dot{X}}_{i} \right| \leq {\dot{A}}_{i} \leq vS_{i}$ imply $\left| {\dot{S}}_{i} \right| \leq vC_{I}$ as long as $S_{i} \in I$. A first-exit argument establishes invariance of $I$ under $vC_{I}T < d$. Let $y_{i} = S_{i} - F$. Summing the price equations and subtracting the common coefficient $h(F)$ from their trade terms gives
-\begin{equation*}
-\dot{\bar{S}} = \frac{1}{N}\sum_{i}\left[ h\left( S_{i} \right) - h(F) \right]{\dot{X}}_{i} - \frac{\kappa}{N}\sum_{i}\left( S_{i} - F \right){\dot{A}}_{i}.
-\end{equation*}
-Apply $\left| y_{i}(t) \right| \leq vC_{I}t$, $\left| h\left( S_{i} \right) - h(F) \right| \leq L_{I}\left| y_{i} \right|$ and ${\dot{A}}_{i} \leq vU_{I}$, then integrate with respect to $t$ from $0$ to $T$. The Taylor bound and $\mathcal{C}_{\alpha} \leq \bar{L}$ give the claim. The argument uses gross activity throughout, so it applies in both $\mathsf{C}_{0}$ and $\mathsf{C}_{1}$. Proposition~\ref{prop:rate-explicit} gives an explicit rate-independent constant for a fixed margin. Proposition~\ref{prop:rate-local-match} shows that the quadratic order is attainable locally.
-\end{proof}
-
-\begin{proposition}[Minimum time for a price decline]\label{prop:pure-sale}
-Suppose a price moves from $s_{0}$ to $s_{1} < s_{0}$ in time $\tau$ under a gross share rate cap $v$. If $G_{-}(S) = g(S) + \kappa S(S - F) > 0$ on the intervening price interval, then
-\begin{equation}\label{eq:puresell}
-v\tau \geq \int_{s_{1}}^{s_{0}}\frac{dS}{G_{-}(S)}.
-\end{equation}
-For the normalized model with $p = 0,K = 2$, we have $G_{-}(x) = 2\left( x - \frac{1}{2} \right)^{2} + \frac{1}{2}$, and the integral equals $\arctan\left( 2s_{0} - 1 \right) - \arctan\left( 2s_{1} - 1 \right)$.
-\end{proposition}
-
-\begin{proof}
-The greatest downward pressure at a given gross rate comes from selling alone, since ${\dot{X}}_{i} \geq - {\dot{A}}_{i}$. Thus $- {\dot{S}}_{i} \leq \left[ g\left( S_{i} \right)/S_{i} + \kappa\left( S_{i} - F \right) \right]{\dot{A}}_{i} \leq vG_{-}\left( S_{i} \right)$ wherever $G_{-} > 0$. Between the last visit to the upper price and the next visit to the lower one, divide by the positive factor and integrate. The chain rule gives \eqref{eq:puresell} even if the price reverses along the way. This scalar test leaves counterparty feasibility and dollar closure to be checked separately.
-\end{proof}
-
-\paragraph{Attaining the quadratic order.}
-
-Divide a fixed positive horizon among the nine transfers in Theorem~\ref{thm:triangle}. For small equal transfer sizes the prices remain in a compact neighborhood of $F$. Gross share rates are of order $z/T$ and terminal losses of order $z^{2}$. Repeating the construction on overlapping triples gives the quadratic order in \eqref{eq:ratebarrier} for $N \geq 3$. The argument leaves the sharp constant and the optimal execution for large losses open.
-
-\subsection{Rolling price limits, breadth, and market cuts}\label{sec:bands}
-
-Index trading sessions by $d = 1,\ldots,D$ and fix a fractional limit $\ell \in (0,1)$. Given the preceding close $s_{i,d - 1}$, each price must satisfy $(1 - \ell)s_{i,d - 1} \leq S_{i}(t) \leq (1 + \ell)s_{i,d - 1}$ throughout the session. At the next opening the band moves with the latest close, while the fundamental benchmark $F$ remains fixed. Actual limits can depend on the price level, as in the domestic equity rules of Japan Exchange Group \cite{JPX2026}. We use rolling $\pm 25\%$ bands as a hypothetical stress scenario.
-
-\begin{proposition}[Compensation by the remaining assets]\label{prop:breadthprod}
-Suppose the same $k$ assets close at the lower band ratio $q = 1 - \ell$ for $D$ consecutive sessions. Thus $S_{i}(T) = Fq^{D}$ for all assets in the target set $J$. Put $\lambda = - \log q$. For any coverage level $\alpha$ satisfying $\lceil\alpha N\rceil \leq k$, the condition $\mathcal{C}_{\alpha}(T) \geq \delta$ is equivalent to
-\begin{equation}\label{eq:product}
-\delta \leq D\lambda\quad\text{and}\quad\prod_{j \notin J}\frac{S_{j}(T)}{F} \leq \exp\{ kD\lambda - N\delta\}.
-\end{equation}
-\end{proposition}
-\begin{proof}
-The $k$ targets give $Q_{\alpha}(T) \geq D\lambda$. The rolling lower bounds prevent any asset from losing more than this amount in log terms, so equality holds. The mean log loss is
-\begin{equation*}
-\bar{L}(T) = \frac{kD\lambda - \sum_{j \notin J}\log\left( S_{j}(T)/F \right)}{N}.
-\end{equation*}
-Requiring this mean to be at least $\delta$ and exponentiating gives the product condition in \eqref{eq:product}.
-\end{proof}
-
-\begin{proposition}[Capacity across a market cut]\label{prop:cutcap}
-Under \eqref{eq:grossrate}, every nonempty proper subset of assets $J$ satisfies
-\begin{equation}\label{eq:cutcap}
-\left| \sum_{i \in J}{\dot{X}}_{i}(t) \right| \leq v\min\left\{ \sum_{i \in J}S_{i}(t),\sum_{j \notin J}S_{j}(t) \right\}
-\end{equation}
-at almost every active time. Integration bounds the net dollars that can cross the cut in a given period and thus constrains the time needed for a proposed trading path.
-\end{proposition}
-
-\begin{proof}
-Transfers within $J$ cancel in the sum of its net flows. The absolute net flow across the cut is bounded by gross trading on either side. On each side that volume per unit time is at most $v$ times the sum of current prices.
-\end{proof}
-
-\begin{proposition}[Rate bounds for successive lower closes]\label{prop:two-day-rate-lower}
-Consider the normalized law with $p = 0$, $K = 2$ and sessions $[ 0,20]$ and $[ 20,40]$. Suppose an asset closes at $x(20) = 3/4$ and then at $x(40) = 9/16$ under absolutely continuous execution with $\dot{A}(t)/x(t) \leq v$ almost everywhere. Necessarily,
-\begin{equation}\label{eq:two-day-rate-lower}
-v \geq v_{\mathrm{necessary}}:= \frac{\arctan(1/2) - \arctan(1/8)}{20} > 0.0169.
-\end{equation}
-Let $v_{5}^{*}$ be the infimum of the common rate cap over ten-asset executions in $\mathsf{C}_{1}$ with five such targets, closed terminal dollar ledgers and the same rolling bands. Then
-\begin{equation}\label{eq:five-rate-bracket}
-\frac{\arctan(1/2) - \arctan(1/8)}{20} \leq v_{5}^{*} < 0.133.
-\end{equation}
-The upper bound assumes that the turnover and inventories of the interval-verified example in Theorem~\ref{thm:two} are available. The exact infimum remains open.
-\end{proposition}
-
-\begin{proof}
-In the normalized constant-impact model the absolutely continuous activity dynamics satisfy
-\begin{equation*}
-\dot{x} = \frac{\dot{u}}{x} - 2(x - 1)\dot{a},\quad \left| \dot{u} \right| \leq \dot{a},\quad \dot{a}/x \leq v.
-\end{equation*}
-Because $1 + 2x(x - 1) = 2(x - 1/2)^{2} + 1/2 > 0$ for every $x > 0$, scalar comparison gives
-\begin{equation*}
-\dot{x} \geq - \frac{\dot{a}}{x}\left[ 1 + 2x(x - 1) \right] \geq - v\left[ 1 + 2x(x - 1) \right].
-\end{equation*}
-Set $\varphi(x) = \arctan(2x - 1)$. Its derivative is $\varphi'(x) = 1/\left[ 1 + 2x(x - 1) \right]$, so $\frac{\,\mathrm{d}}{\,\mathrm{d}t}\varphi\left( x(t) \right) \geq - v$. Integration over the second session yields
-\begin{equation*}
-\varphi(9/16) - \varphi(3/4) \geq - 20v.
-\end{equation*}
-The identities $\varphi(3/4) = \arctan(1/2)$ and $\varphi(9/16) = \arctan(1/8)$ give the first inequality. To verify the decimal bound using rational arithmetic, integrate $1/\left( 1 + t^{2} \right) \geq 1 - t^{2} + t^{4} - t^{6}$ over the relevant subinterval of $0 \leq t \leq 1/2$. This gives
-\begin{equation*}
-\arctan(1/2) - \arctan(1/8) = \int_{1/8}^{1/2}\frac{\,\mathrm{d}t}{1 + t^{2}} \geq \frac{24890949}{73400320} > \frac{169}{500}.
-\end{equation*}
-Each of five named targets satisfies the same inequality. Theorem~\ref{thm:two} supplies one admissible five-target $\mathsf{C}_{1}$ path with strict maximum gross share rate below $0.133$, hence the stated upper bound on the infimum.
-\end{proof}
-
-The construction leaves open whether the upper bound of $N - 1$ assets can be attained. For ten assets the feasible maximum lies between five and nine. A seven-asset bound derived under recovery in calendar time need not apply here. The infimum in Proposition~\ref{prop:two-day-rate-lower} may equal the analytic lower bound and is strictly below $0.133$. The tests in Propositions~\ref{prop:cutcap} and \ref{prop:pure-sale} give necessary conditions alone.
-
-\input{resource_extensions.tex}
 \input{path_criterion.tex}
 \subsection{Local all-asset reachability}\label{sec:local}
 \begin{theorem}[Local reachability by triangular trades]\label{thm:triangle}
@@ -406,472 +237,59 @@ An isolated vertex never trades, so its price remains $F$. A two-vertex componen
 
 The construction applies also to trees; a triangle is not necessary. The complete-graph triangle theorem remains a shorter witness on that graph. These are finite-graph results, with constants that can depend on graph size and the chosen cover; no uniform large-$N$ rate or turnover bound is inferred here.
 
-\subsection{The two-asset boundary and partial coverage}\label{sec:twoasset}
+\section{Critical turnover: a variational characterization}\label{sec:v22-unified}
 
-With only two assets, every transfer advances both activity clocks by the same amount. A third asset allows one clock to stand still while the other two advance. This freedom underlies Theorem~\ref{thm:triangle}. We now ask how the common clock constrains a two-asset market when the loss criterion requires a positive mean log loss and a decline in at least one asset.
+Fix $N$, the price law, the trading graph, execution class, $\alpha,\delta$ and any required rolling session rules. Define $\mathcal A$ to be the set of positive, finite-turnover, dollar-closed executions on the specified horizon, with any prescribed inventory or gross-sales and gross-rate constraints, but without an upper cap on paired dollar turnover. When a rate cap is imposed, use absolutely continuous execution. When budgets are relaxed for a structural test, the graph, price law, class, closure and required session rules remain fixed. The loss functional is exactly that of Definition~\ref{def:crisis}.
 
-\begin{theorem}[Two-asset power laws at low turnover]\label{thm:two-local}
-Fix $N = 2$, $K > 0$ and $p \geq 0$. For $0 \leq p \leq 1$, a sufficiently small transfer followed by its exact dollar reversal gives $\mathcal{C}_{1/2}(T) > 0$. For $0 \leq p < 1$, the mean terminal log loss satisfies
-\begin{equation}\label{eq:two-loss}
-\bar{L} = \frac{K(1 - p)}{3}z^{3} + O\left( z^{4} \right) > 0.
+\begin{definition}[Critical paired turnover]\label{def:v22-critical}
+The infimal resource requirement for the specified target is
+\begin{equation}\label{eq:v22-critical}
+M_{\rm crit}(\alpha,\delta;\mathcal A)=
+\inf\{M[z]:z\in\mathcal A,\ \mathcal C_\alpha(T;z)\geq\delta\},
 \end{equation}
-For each fixed $1 < p < 2$, there exists $\varepsilon(p,K) > 0$ such that every path with closed dollar ledgers and paired turnover $A < \varepsilon$ has nonpositive mean log loss. For $p \geq 2$, a positive systemic loss is impossible at any turnover. The exclusion for $1 < p < 2$ applies only to small turnover.
-\end{theorem}
+where $\inf\varnothing=+\infty$. It is a constrained reachability quantity, not an observed turnover statistic or a crash probability. A budget on $M$ can be imposed in addition to the other constraints.
+\end{definition}
 
-\begin{proof}
-In the common activity clock $a$, put $w = \left( x^{\nu} - 1 \right)/\nu$, $\nu = 2 - p$ (with $w = \log x$ for $p = 2$) and $r(w) = x^{\nu - 1}(x - 1)$. For two opposite transfers of size $z$, the leading paths in the coordinate $w$ are $\pm a$ on $[ 0,z]$ and $\pm (2z - a)$ on $[ z,2z]$. Since
-\begin{equation*}
-r(w) = w - \frac{1}{2}(p - 1)w^{2} + O\left( w^{3} \right),
-\end{equation*}
-the sum $H = w_{1} + w_{2}$ satisfies $H(2z) = - (2/3)K(1 - p)z^{3} + O\left( z^{4} \right)$. Indeed, the signed inputs cancel. The true paths differ from the triangles by at most second order in the transfer size. Substitution into the quadratic term and integration with the linear integrating factor therefore give the displayed cubic coefficient, with an error of fourth order. Each terminal value satisfies $w_{i} = O\left( z^{2} \right)$, so $\log x_{i} = w_{i} + O\left( w_{i}^{2} \right)$ proves \eqref{eq:two-loss}. One node has a negative terminal value of $w_{i}$ of order $z^{2}$, as required for half coverage. For $p = 1$, the sum $H$ solves $H' = - KH$ exactly. Hence $x_{1} + x_{2} = 2$ at the terminal time. The two terminal prices differ after a nonzero reversal, so the strict arithmetic--geometric mean inequality yields $\bar{L} > 0$.
+This infimum distinguishes an excluded budget from a feasible one: a budget below it is impossible, and a strictly larger finite budget is feasible when the infimum is finite. Attainment at equality need not hold. Appendix~\ref{app:r3-synthesis} records the combined necessary and sufficient tests; the next results characterize the sharp leading coefficient locally.
 
-For $1 < p < 2$, put $b(w) = w - r(w)$, so $b(w) = (p - 1)w^{2}/2 + O\left( w^{3} \right)$. In a sufficiently small fixed neighborhood of zero choose constants $c,L,C > 0$ with $b(w) \geq cw^{2}$, $\left| r(w) \right| \leq L|w|$ and $\log x(w) \geq w - Cw^{2}$. Under the shared gross clock $a \in [ 0,A]$, $w_{i}' = \sigma_{i} - Kr\left( w_{i} \right)$, $\left| \sigma_{i} \right| \leq 1$, $\sigma_{1} + \sigma_{2} = 0$ and $\int_{0}^{A}\sigma_{i}\,\mathrm{d}a = 0$. Gronwall bounds $\left| w_{i}(a) \right| \leq a\exp(KLa)$, so all admissible controls stay in the chosen neighborhood for small enough $A$. Let $J = \int_{0}^{A}\left( w_{1}^{2} + w_{2}^{2} \right)\,\mathrm{d}a$. Then
-\begin{equation*}
-H(A) = K\int_{0}^{A}e^{- K(A - a)}\sum_{i}b\left( w_{i}(a) \right)\,\mathrm{d}a \geq Kce^{- KA}J.
-\end{equation*}
-Integrating the individual equations and using dollar closure and the Cauchy--Schwarz inequality gives $\sum_{i}w_{i}(A)^{2} \leq K^{2}L^{2}AJ$. Consequently
-\begin{equation*}
-\sum_{i}\log x_{i}(A) \geq K\{ ce^{- KA} - CKL^{2}A\} J \geq 0
-\end{equation*}
-whenever $A$ lies below a positive threshold depending only on $p,K$. Proposition~\ref{prop:two-node-barriers} covers the remaining case $p \geq 2$.
-\end{proof}
-
-\begin{theorem}[Two-asset losses at finite turnover]\label{thm:two-large-turnover}
-Let $N = 2$, $F = \eta = 1$, $K > 0$ and $1 < p < 3/2$. A sequential path in $\mathsf{C}_{1}$ can keep prices positive, close both dollar ledgers and achieve $\mathcal{C}_{1/2}(T) > 0$ with finite turnover, finite share inventories and a bounded gross share rate. In particular, for $p = 5/4$ and $K = 1$, execute two opposite four-dollar transfers at unit dollar rate over $[ 0,4]$ and $[ 4,8]$. This path satisfies
-\begin{equation}\label{eq:two-explicit-witness}
-\begin{gathered}
-T = 8,\quad M = 8,\quad X_{1}(T) = X_{2}(T) = 0, \\
-H_{i}^{-} < 16,\quad\sup_{i,t}r_{i}^{\mathrm{gross}}(t) < 4, \\
-S_{1}(T)S_{2}(T) < \frac{7555}{7716} < 1,\quad \mathcal{C}_{1/2}(T) > \frac{1}{2}\log\frac{7716}{7555} > 0.
-\end{gathered}
-\end{equation}
-The upper bound on cumulative sales gives a sufficient initial inventory for each asset. The gross rate includes purchases and sales.
-\end{theorem}
-
-\begin{proof}
-Write $r = p - 1 \in (0,1/2)$ and use each node's incident dollar amount as its activity clock. On an edge, the buyer and seller prices respectively solve
-\begin{equation*}
-\frac{\,\mathrm{d}x}{\,\mathrm{d}a} = f_{+}(x):= x^{r} - K(x - 1),\quad \frac{\,\mathrm{d}x}{\,\mathrm{d}a} = f_{-}(x):= - x^{r} - K(x - 1).
-\end{equation*}
-The seller has a unique attracting equilibrium $x_{-} \in (0,1)$ because $f_{-}(0 + ) = K$, $f_{-}(1) = - 1$ and $f_{-}'(x) = - rx^{r - 1} - K < 0$. The buyer also has a unique attracting equilibrium $x_{+} > 1$, since $x^{r}/(x - 1)$ decreases strictly from $+ \infty$ to zero on $(1,\infty)$. Using $K\left( x_{+} - 1 \right) = x_{+}^{r}$ gives
-\begin{equation*}
-f_{-}\left( 1/x_{+} \right) = x_{+}^{r - 1} - x_{+}^{- r} < 0\quad (r < 1/2).
-\end{equation*}
-As $f_{-}$ is strictly decreasing, $x_{-} < 1/x_{+}$, so $x_{-}x_{+} < 1$.
-
-Transfer $z$ dollars from asset 2 to asset 1, then transfer $z$ dollars back, each at unit rate. The two successive trades close both ledgers and satisfy $\mathsf{C}_{1}$. Starting at $x_{i} = 1$, both prices remain between $x_{-}$ and $x_{+}$ during the first trade. During the reversal, the selling price converges to $x_{-}$ uniformly over starting values in $\left[ 1,x_{+} \right]$, and the buying price converges to $x_{+}$ uniformly over starting values in $\left[ x_{-},1 \right]$. For each flow, scalar comparison bounds the trajectory by those starting at the two endpoints. Hence, as $z \rightarrow \infty$,
-\begin{equation*}
-\left( x_{1}(2z),x_{2}(2z) \right) \rightarrow \left( x_{-},x_{+} \right),\quad  x_{1}(2z)x_{2}(2z) \rightarrow x_{-}x_{+} < 1.
-\end{equation*}
-It follows that some finite $z$ gives a negative mean log return. For $N = 2$ and $\alpha = 1/2$ the larger loss is at least the mean, so $\mathcal{C}_{1/2} = \bar{L} = - \frac{1}{2}\log\left( x_{1}x_{2} \right) > 0$. Since $x_{i} \geq x_{-} > 0$ throughout, the resource bounds $M = 2z$, $H_{i}^{-} \leq z/x_{-}$ and $r_{i}^{\mathrm{gross}} \leq 1/x_{-}$ are finite.
-
-To obtain \eqref{eq:two-explicit-witness}, take $p = 5/4$, $K = 1$ and $z = 4$. The rational comparisons
-\begin{equation*}
-(3/4)^{4} > 1/4,\quad(2/3)^{4} < 1/3,\quad(3/2)^{4} > 5/2
-\end{equation*}
-imply $1/4 < x_{-} < 1/3$ and $1 < x_{+} < 5/2$. The seller flow satisfies $f_{-}'(x) < - 1$, so during the second four-dollar period,
-\begin{equation*}
-x_{1}(8) - x_{-} \leq e^{- 4}\left( x_{1}(4) - x_{-} \right) < \frac{5}{2}e^{- 4}.
-\end{equation*}
-The second-period buyer price remains below $x_{+} < 5/2$. Since the positive exponential series gives $e^{4} > \sum_{k = 0}^{5}4^{k}/k! = 643/15$, it follows that
-\begin{equation*}
-x_{1}(8)x_{2}(8) < \frac{5}{2}\left( \frac{1}{3} + \frac{5}{2}\cdot\frac{15}{643} \right) = \frac{7555}{7716} < 1.
-\end{equation*}
-Both prices stay above $x_{-} > 1/4$. Each asset sells four dollars in a single trade, so the shares sold total less than $4/(1/4) = 16$ per asset. The unit dollar rate implies $r_{i}^{\mathrm{gross}} < 4$. This proves \eqref{eq:two-explicit-witness} without numerical integration.
-\end{proof}
-
-\begin{proposition}[The endpoint $p = 3/2$]\label{prop:two-critical-p}
-Let $N = 2$, $F = \eta = 1$, $K > 0$ and $p = 3/2$. A finite transfer followed by its reversal in $\mathsf{C}_{1}$ can close both dollar ledgers with positive prices and strictly positive $\mathcal{C}_{1/2}(T)$. The execution requires finite inventories and has a bounded gross share rate.
-\end{proposition}
-
-\begin{proof}
-Consider the buyer and seller equations $x' = f_{\pm}(x)$ of Theorem~\ref{thm:two-large-turnover} with $r = p - 1 = 1/2$. Now the equilibrium product satisfies $x_{-}x_{+} = 1$, since $f_{-}\left( 1/x_{+} \right) = 0$. The sign of the loss at finite turnover therefore depends on how quickly the two prices approach equilibrium. The linearized rates of convergence are
-\begin{equation*}
-\gamma_{-} = - f_{-}'\left( x_{-} \right) = \frac{K}{2}\left( 1 + \frac{1}{x_{-}} \right),\quad \gamma_{+} = - f_{+}'\left( x_{+} \right) = \frac{K}{2}\left( 1 + \frac{1}{x_{+}} \right).
-\end{equation*}
-Since $x_{-} < 1 < x_{+}$, one has $\gamma_{-} > \gamma_{+} > 0$.
-
-Write $\phi_{\pm}(a;y)$ for the scalar flow of $x' = f_{\pm}(x)$ after executed-dollar activity $a$, started from $x(0) = y$. After the first of two opposite transfers of equal dollar amount $z$, the first asset is in $\left[ 1,x_{+} \right]$ and the second in $\left[ x_{-},1 \right]$. Scalar order preservation gives
-\begin{equation*}
-\begin{aligned}
-0 < \Delta_{-}(z)\mathrel{:=}x_{1}(2z) - x_{-} & \leq \phi_{-}\left( z;x_{+} \right) - x_{-} = :A(z), \\
-0 < \Delta_{+}(z)\mathrel{:=}x_{+} - x_{2}(2z) & \geq x_{+} - \phi_{+}(z;1) = :B(z) > 0.
-\end{aligned}
-\end{equation*}
-Consider a nonconstant scalar $C^{1}$ trajectory tending to a stable equilibrium $x_{*}$ with $f'\left( x_{*} \right) = - \gamma$. The logarithmic derivative of its distance from equilibrium tends to $- \gamma$. Integrating and dividing by elapsed activity gives
-\begin{equation*}
-\lim_{a \rightarrow \infty}\frac{1}{a}\log\left| x(a) - x_{*} \right| = - \gamma.
-\end{equation*}
-Applying this result to $A(z)$ and $B(z)$ shows that $A(z)/B(z) \rightarrow 0$, because $\gamma_{-} > \gamma_{+}$. Hence $\Delta_{-}(z)/\Delta_{+}(z) \rightarrow 0$, and for all sufficiently large finite $z$,
-\begin{equation*}
-x_{1}(2z)x_{2}(2z) - 1 = x_{+}\Delta_{-}(z) - x_{-}\Delta_{+}(z) - \Delta_{-}(z)\Delta_{+}(z) < 0.
-\end{equation*}
-Thus $\mathcal{C}_{1/2} = - \frac{1}{2}\log\left( x_{1}x_{2} \right) > 0$. The dollar ledgers close exactly, each asset's true seller shares do not exceed $z/x_{-}$, and unit dollar execution rate gives a finite gross share rate at most $1/x_{-}$.
-\end{proof}
-
-\begin{corollary}[Reachability beyond $p = 3/2$]\label{cor:nearcritical-beyond}
-For each $K > 0$, there exists $\varepsilon(K) \in (0,1/2)$ such that all exponents $3/2 \leq p < 3/2 + \varepsilon(K)$ admit the same finite transfer size $z_{K} > 0$. A transfer of that size and its reversal form a path in $\mathsf{C}_{1}$ with closed dollar ledgers and $\mathcal{C}_{1/2}\left( 2z_{K} \right) > 0$. At unit dollar rate the prices remain positive, turnover is $M = 2z_{K}$, and both the shares sold and gross share rates are bounded. The argument gives neither a numerical value for $\varepsilon(K)$ nor a sharp threshold.
-\end{corollary}
-
-\begin{proof}
-Fix $K > 0$. Proposition~\ref{prop:two-critical-p} provides a finite $z_{K}$ whose two consecutive oppositely directed transfers, each of dollar amount $z_{K}$, have terminal positive prices and strict product $x_{1}\left( 2z_{K} \right)x_{2}\left( 2z_{K} \right) < 1$ at $p = 3/2$. The entire reference trajectory is positive and continuous on the compact amount interval $\left[ 0,2z_{K} \right]$, and therefore has a positive minimum price. On a compact positive neighborhood of this reference path, the two scalar edge-flow vector fields
-\begin{equation*}
-f_{\pm}(x;p) = \pm x^{p - 1} - K(x - 1)
-\end{equation*}
-are continuously differentiable in $(x,p)$. Continuous dependence on parameters, applied successively to the two trades, gives uniform convergence of the paths and convergence of the terminal price product as $p \rightarrow 3/2$. The strict product inequality therefore persists on some interval $[ 3/2,3/2 + \varepsilon(K))$. Shrinking this interval if necessary, all prices exceed half the minimum along the reference path. This bounds gross share sales and rates uniformly in $p$. Since the two transfers are equal and opposite for every such $p$, the dollar ledgers close and the path belongs to $\mathsf{C}_{1}$. For two assets and $\alpha = 1/2$, a terminal price product below one gives positive $\mathcal{C}_{1/2}$.
-\end{proof}
-
-\paragraph{Local-to-global classification for two assets.}
-For a fixed $K>0$, the preceding results classify the half-coverage criterion as follows. For $0\leq p\leq1$, a sufficiently small reversal suffices. For $1<p<2$, all sufficiently small closed paths are excluded; finite reversals nevertheless succeed for $1<p\leq3/2$ and for $3/2<p<3/2+\varepsilon(K)$. For $p\geq2$, the barrier holds at every turnover. The remaining interval below two is not classified. These statements concern positive mean log loss, not full-coverage loss.
-
-
-For $1 < p \leq 3/2$, Theorems~\ref{thm:two-local} and \ref{thm:two-large-turnover} and Proposition~\ref{prop:two-critical-p} separate two regimes. Every sufficiently small closed path fails to produce a positive mean log loss, yet a sufficiently large finite reversal succeeds. Corollary~\ref{cor:nearcritical-beyond} extends this conclusion to an interval above $p = 3/2$ for each fixed $K$. Reachability for $p \in [ 3/2 + \varepsilon(K),2)$ remains open, as do the minimum successful turnover and the joint dependence on $p,K,N$ and graph topology.
-
-\input{unified_criteria.tex}
 \input{sharp_critical_turnover.tex}
+
 \section{Analytical crash constructions}\label{sec:examples}
+The local variational law does not establish severe finite losses. The following three constructions are separate feasibility results. Full proofs of the first two, together with their rate, inventory and sequential extensions, are in Appendix~\ref{app:r3-global}; the third is proved here because it uses a general market size and explicit rolling limits.
 
-Set $F = \eta = 1$ and take the complete graph. We first specify the net dollar rates needed to generate a price path. The next two lemmas show how to realize these rates through paired trades when all assets have the same gross activity rate. In these lemmas, the variables denoting net flows are rates.
+\paragraph{I. All-asset halving.}
+For ten assets at $p=0$ and $F=\eta=1$, Theorem~\ref{thm:tenhalf} attains $x_i(T)=1/2$ for all $i$ with exact closed dollar ledgers. It chooses $K=4\cdot10^{-18}$, $T=40$, $M/D_F=2\cdot10^{19}$ and finite gross sales. Its radial construction assigns a high coordinate in turn to every asset, equalizes integrated recovery contributions, and smooths the transitions. A contraction argument and an intermediate value theorem close every ledger and set the terminal radius exactly. These are existence parameters. At the very same $K$, \eqref{eq:Kbound} implies for $k=10$ and $\delta=\log2$ that $M/D_F\geq 2.16\cdot10^9$. Hence the large normalized turnover is not solely a numerical tolerance issue. Neither the sufficient budget nor this necessary bound should be interpreted as a dollar amount or as a plausible liquidity requirement without calibration.
 
-\begin{lemma}[Pairing flows with equal gross activity]\label{lem:completion}
-Let $N \geq 2$ and $a_{0} > 0$. Suppose the prescribed measurable rates satisfy $\sum_{i}u_{i}(t) = 0$ and $\left| u_{i}(t) \right| \leq a_{0}$ almost everywhere. Then the class $\mathsf{C}_{0}$ admits nonnegative edge rates with ${\dot{X}}_{i} = u_{i}(t)$ and ${\dot{A}}_{i} = a_{0}$ for every $i$.
-\end{lemma}
+\paragraph{II. Severe partial coverage.}
+Theorem~\ref{thm:nine-general} extends the radial argument for every fixed $0\leq p<1$, choosing a fixed suitable recovery parameter, horizon and finite budgets independently of the severity. Nine terminal coordinates shrink together while one compensator remains positive. The uniform share integral on the terminal ramp is finite because $2-p>1$. Theorem~\ref{thm:v21-critical} and Corollary~\ref{cor:v22r1-holdings} extend this to sequential execution, fixed finite share rates and genuine initial holdings, and exclude a uniform holdings budget for unbounded severity when $p\geq1$. The exponent condition is existential in the recovery parameter, not a criterion for every fixed $K$. At $p=0$ the explicit analytic witness in Theorem~\ref{thm:nine} uses $M/D_F=10^{20}$; the lower-budget trials in Appendix~\ref{sec:figures} are floating-point illustrations with different parameters, not certificates of those budgets. The continuous-price, arbitrarily divisible execution model is not calibrated at near-zero prices.
 
-\begin{proof}
-Prescribe purchases $b_{i} = \left( a_{0} + u_{i} \right)/2$ and sales $s_{i} = \left( a_{0} - u_{i} \right)/2$ at each node. Total demand and supply both equal $Na_{0}/2$. Each seller $i$ can reach every buyer except itself, so the singleton capacity condition is $s_{i} + b_{i} = a_{0} \leq Na_{0}/2$. Any two distinct sellers together reach every buyer. The remaining cut inequalities therefore hold, and the max-flow/min-cut theorem gives a nonnegative transportation matrix with zero diagonal. Measurable rates can be obtained by fixing an order on the finitely many transportation bases and taking the first feasible one at each time.
-\end{proof}
+\paragraph{III. Two consecutive lower closes.}
+The rolling $\pm25\%$ bands are hypothetical symmetric percentage bands, not a representation of a particular exchange's price-level-dependent rule \cite{JPX2026}. The construction below uses disjoint pairs, no simultaneous netting, and much smaller normalized sufficient resources than the preceding existence examples. It leaves maximal coverage and minimal required rate unresolved.
 
-\begin{lemma}[Implementing a continuous price path]\label{lem:embed}
-Let $x_{i}(t) > 0$ be absolutely continuous with $\sum_{i}x_{i}(t)\left[ {\dot{x}}_{i}(t) + \rho\left( x_{i}(t) - 1 \right) \right] = 0$ and $\left| u_{i}(t) \right| \leq a_{0}$, where $u_{i} = x_{i}\left[ {\dot{x}}_{i} + \rho\left( x_{i} - 1 \right) \right]$ and $\rho > 0$. For $p = 0$ and $K = \rho/a_{0}$, there exist controls in $\mathsf{C}_{0}$ that generate the path $x_{i}$ with ${\dot{A}}_{i} = a_{0}$ and ${\dot{X}}_{i} = u_{i}$.
-\end{lemma}
-
-\begin{proof}
-Lemma~\ref{lem:completion} supplies the paired trades. Substituting their rates gives ${\dot{x}}_{i} = u_{i}/x_{i} - K\left( x_{i} - 1 \right)a_{0} = u_{i}/x_{i} - \rho\left( x_{i} - 1 \right)$. Gross trading generates the recovery term, and total paired turnover equals $Na_{0}T/2$.
-\end{proof}
-
-\Needspace{6\baselineskip}
-\subsection{Construction I. Halving all ten prices}\label{sec:conI}
-
-\begin{theorem}[Exact halving with finite resources]\label{thm:tenhalf}
-Take $N = 10$, $p = 0$ and $F = \eta = 1$. There is an absolutely continuous execution in $\mathsf{C}_{0}$ on the horizon $T = 40$ with parameters
-\begin{equation}\label{eq:tenhalfcert}
-\rho = \frac{2}{5},\quad  h = 10^{- 16},\quad  a_{0} = 10^{17},\quad  K = 4 \cdot 10^{- 18},
-\end{equation}
-that keeps all prices positive and satisfies $X_{i}(T) = 0$ and $x_{i}(T) = 1/2$ for each $i$. It uses paired turnover $M = 2 \cdot 10^{19}$ and gross share sales $H_{i}^{-} < 10^{20}$. The smaller numerical trial with $K = 1/75$ and $M = 6000$ has only floating-point support.
-\end{theorem}
-
-\begin{proof}
-Write $x_{i}(t) = R(t)\sqrt{Y_{i}(t)}$, with $\sum_{i}Y_{i} \equiv 1$, and solve $\dot{R} = \rho\left( \sum_{i}\sqrt{Y_{i}} - R \right)$ from $R(0) = \sqrt{10}$. First consider ten stages with piecewise constant directions. Each asset in turn takes the high component $a = \sqrt{1 - 9b^{2}}$ for one stage and the common low component $b$ for the other nine, where $b \in [.06,.07]$. The initial and terminal directions are uniform. Since the stages differ only by a permutation, the radial solution is $R_{b}(t) = H_{b} + \left( \sqrt{10} - H_{b} \right)e^{- \rho t}$, where $H_{b} = a + 9b$. The terminal residual $E(b) = R_{b}(40)/\sqrt{10} - 1/2$ has opposite signs at the two endpoints, with $E(.06) < - .018$ and $E(.07) > .001$.
-
-To equalize the ledgers, define the difference between the high and low integrands by $W_{b}(t) = \psi\left( aR_{b}(t) \right) - \psi\left( bR_{b}(t) \right)$, where $\psi(z) = z(z - 1)$. This weight exceeds $.7$ throughout the parameter interval. Dividing the horizon into stages of equal integrated weight $W_{b}$ therefore equalizes all ten ledgers. The discrete Green kernel in Appendix~\ref{app:smoothing} gives $\Vert J_{0}^{- 1} \Vert_{\infty} < 45$ for the Jacobian of the nine internal cut times.
-
-Replace each jump, including both endpoint transitions, by a ramp of width $h$ that is affine in $Y$. Each ledger changes by less than $2800h$ and each derivative with respect to a cut time by less than $200h$. These bounds hold uniformly within the radius $r = 10^{- 6}$ of the equal-weight cuts. The map $t \mapsto t - J_{0}^{- 1}D^{h}(b,t)$ has derivative norm below $1/4$ and moves the center by less than $r/2$. The contraction theorem gives a unique set of equalizing cuts in each ball for every $b$.
-
-These cuts depend continuously on the parameter, and the terminal residual retains its endpoint signs. The intermediate value theorem gives $b^{*}$ such that $R_{h}(T) = \sqrt{10}/2$. The ledgers are equal and satisfy $\sum_{i}X_{i}(T) = 0$, so all vanish. Since $\left| u_{i} \right| < 5/h + 8 < a_{0}$, Lemma~\ref{lem:completion} realizes the net rates by paired transfers between distinct nodes with gross dollar rate $a_{0}$ at each node. All prices exceed $.06$, so gross share sales per node are below $a_{0}T/.06 < 10^{20}$. Appendix~\ref{app:smoothing} gives the constants and the $L^{1}$ estimate for moving the cut times.
-\end{proof}
-
-\Needspace{6\baselineskip}
-\subsection{Construction II. Arbitrarily large losses in nine assets}\label{sec:conII}
-
-\begin{theorem}[Fixed resources at 90\% coverage]\label{thm:nine}
-Take $N = 10$, $p = 0$ and $F = \eta = 1$, and choose
-\begin{equation}\label{eq:ninecert}
-\rho = 1,\quad T = 200,\quad h = 10^{- 16},\quad a_{0} = 10^{17},\quad K = 10^{- 17},\quad c = \frac{1}{100}.
-\end{equation}
-For each $\delta > 0$, an admissible path in $\mathsf{C}_{0}$ on this horizon with these parameters keeps prices positive, satisfies $X_{i}(T) = 0$ for all $i$ and achieves
-\begin{equation}\label{eq:nineresult}
-\mathcal{C}_{0.9}(T) > \delta,\quad  M = 10^{20},\quad  H_{i}^{-} < 3 \cdot 10^{24}\quad(i = 1,\ldots,10).
-\end{equation}
-This analytic construction uses different parameters from the floating-point trial with $T = 4$, $h = .012$, $K = .002$ and $M = 10000$. The latter remains a numerical illustration.
-\end{theorem}
-
-\begin{proof}
-During each of nine stages, one target takes the high component $a = \sqrt{1 - 8c^{2} - b^{2}}$, the other eight take the low component $c$, and the tenth asset, called the compensator, takes $b \in \left[ 10^{- 5},.05 \right]$. Each target takes the high component once. At the endpoint give every target component $q \in (0,.01]$ and the compensator component $\sqrt{1 - 9q^{2}}$. Before smoothing, the radius is $R_{b}(t) = H_{b} + \left( \sqrt{10} - H_{b} \right)e^{- t}$, where $H_{b} = a + 8c + b$. The compensator's dollar ledger
-\begin{equation*}
-F_{q}(b) = \frac{R_{b}(T)^{2}\left( 1 - 9q^{2} \right) - 1}{2} + \int_{0}^{T}\psi\left( bR_{b}(t) \right)\,\mathrm{d}t
-\end{equation*}
-satisfies $F_{q}\left( 10^{- 5} \right) > .06$ and $F_{q}(.05) < - 3$ uniformly for $0 \leq q \leq .01$. The positive weight $W_{b}(t) = \psi\left( aR_{b} \right) - \psi\left( cR_{b} \right) > .08$ determines a unique partition into nine stages of equal integrated weight and gives the bound $\Vert J_{0}^{- 1} \Vert_{\infty} \leq 125$.
-
-For $h = 10^{- 16}$, smoothing changes each ledger by at most $72400h$ and each cut derivative by at most $1000h$, uniformly in $b,q$ within radius $10^{- 6}$ of the original cuts. The contraction map has derivative norm below $1/4$ and center displacement below $r/2$. Thus for each $b,q$ there are ordered cut times that equalize all nine target ledgers. The compensator ledger retains opposite signs at the two endpoints, so it vanishes at some intermediate parameter value. The nine equal target ledgers must then vanish because the sum of all ten is zero.
-
-Radial comparison gives $1 \leq R \leq \sqrt{10} < 4$. Hence the terminal target prices $x_{i}(T) = qR(T)$ tend to zero as $q \downarrow 0$. The compensator's terminal price stays bounded above and away from zero, so both the ninth-largest and mean log losses diverge. Lemma~\ref{lem:completion} realizes the gross dollar rate $a_{0}$ at every node, fixing paired turnover at $Na_{0}T/2 = 10^{20}$.
-
-Until the last interval of width $h$, every price exceeds $10^{- 5}$. Over that interval the targets satisfy $x_{i}(t) \geq c\sqrt{1 - s}$, with $s \in [ 0,1]$ denoting the fraction of the interval elapsed. Thus $\int_{T - h}^{T}dt/x_{i} \leq 2h/c$ uniformly in $q$. It follows that $H_{i}^{-} \leq a_{0}\left( T/10^{- 5} + 2h/c \right) < 3 \cdot 10^{24}$. Prices remain positive for all $q > 0$. The endpoint $q = 0$ enters only the continuity argument.
-\end{proof}
-
-\begin{theorem}[Uniform resource bounds for fixed $p < 1$]\label{thm:nine-general}
-Fix $N = 10$, $F = \eta = 1$ and $0 \leq p < 1$. There exist constants $T,K,M_{0},H_{0} \in (0,\infty)$ depending on $p$ alone, independent of the required severity $\delta$. For every $\delta > 0$, an absolutely continuous execution in $\mathsf{C}_{0}$ on $[ 0,T]$ keeps prices positive, satisfies $X_{i}(T) = 0$ for all ten assets and achieves
-\begin{equation}\label{eq:general-severity}
-\mathcal{C}_{0.9}(T) > \delta,\quad  M \leq M_{0},\quad  H_{i}^{-} \leq H_{0}\quad(i = 1,\ldots,10).
-\end{equation}
-The horizon $T$, recovery parameter $K$ and budgets $M_{0},H_{0}$ are fixed as $\delta$ varies. The estimates need not be uniform as $p \uparrow 1$. The particular schedule used in this proof need not have a common pointwise gross share rate cap as $\delta\rightarrow\infty$; Section~\ref{sec:v21extensions} constructs a reparameterized sequential schedule that does.
-\end{theorem}
-
-\begin{proof}
-Set $\nu = 2 - p > 1$, assign each node gross dollar rate $a_{0}$ and take $\rho = Ka_{0} = 1$. For positive fractions $Y$ summing to one, write $x_{i} = RY_{i}^{1/\nu}$. Equations \eqref{eq:radial-general}--\eqref{eq:ledger-general} give the radius and ledgers. In nine successive stages, give each target the high component once and the low component otherwise. Keep the compensator component fixed. Use
-\begin{equation*}
-c = b_{+} = \frac{1}{100},\quad 0 < b < b_{+},\quad  a(b) = (1 - 8c^{\nu} - b^{\nu})^{1/\nu}.
-\end{equation*}
-The radial source $H_{b} = a^{\nu - 1} + 8c^{\nu - 1} + b^{\nu - 1}$ is independent of the active target, so $R_{b}(t) = H_{b} + \left( 10^{1/\nu} - H_{b} \right)e^{- t}$. Throughout these stages, $aR_{b}(t) > 1 > cR_{b}(t)$. Hence $W_{b}(t) = \psi_{\nu}\left( aR_{b} \right) - \psi_{\nu}\left( cR_{b} \right) > 0$, where $\psi_{\nu}(x) = x^{\nu - 1}(x - 1)$. Dividing the integral of $W_{b}$ into nine equal parts uniquely determines the ordered cut times that equalize the target ledgers. The Jacobian $J_{0} = L_{8}\operatorname{diag}\left( W_{b}\left( t_{j} \right) \right)$ has positive determinant and a uniformly bounded inverse as $b$ ranges over a fixed compact subinterval of the positive axis.
-
-At the formal endpoint $q = 0$, the compensator ledger is positive at $b = 0$. At $b_{+}$ it becomes negative for sufficiently large finite $T$. Fix such a horizon $T$, then choose $b_{-} > 0$ small enough to preserve the opposite signs at $b_{-}$ and $b_{+}$. Finally choose $q_{0} > 0$ small enough that these signs persist for all $q \in \left[ 0,q_{0} \right]$. Appendix~\ref{app:general-p} proves the sign estimates.
-
-Interpolate linearly in the fractions $Y$ over ramps of a common width, ending with a ramp to target fractions $q^{\nu}$. The errors in the ledger differences and their cut-time Jacobian vanish uniformly as $h \downarrow 0$ over $b \in \left[ b_{-},b_{+} \right]$ and $q \in \left[ 0,q_{0} \right]$. Equation \eqref{eq:movingsensitivity} controls the radial derivative in $L^{1}$. The direct effect of translating the ramp converges to the jump between the adjacent integrands. A uniform contraction therefore yields ordered cuts for a single positive width $h$, independent of $q$. The compensator ledger retains opposite endpoint signs, so a choice $b = b(q)$ closes it exactly. Equality of the target ledgers and zero aggregate net flow close the other nine.
-
-With $h$ fixed, all $\left| {\dot{u}}_{i} \right|$ are bounded independently of $q$. Choose a finite $a_{0}$ above this bound and set $K = 1/a_{0}$. Lemma~\ref{lem:completion} gives nonnegative paired flows with $M_{0} = 10a_{0}T/2$. Before the final ramp every target price is at least $c$. On that ramp, \eqref{eq:inventory-general} bounds cumulative share sales independently of $q$. The compensator price stays at or above $b_{-}$. One finite inventory $H_{0}$ therefore covers the gross sales of each asset.
-
-Finally, $1 \leq R(T) \leq 10^{1/\nu}$ and each target finishes at $x_{i}(T) = qR(T)$. The ninth-largest and mean log losses diverge as $q \downarrow 0$. Choose $q > 0$ small enough to exceed the prescribed severity $\delta$. Every executed path has strictly positive prices. The case $q = 0$ enters only the limiting argument for the endpoint signs.
-\end{proof}
-
-\begin{remark}[Explicit constants for $p = 0$]\label{rem:8.6}
-Theorem~\ref{thm:nine-general} applies to every fixed $0 \leq p < 1$, although the required resources can depend strongly on $p$. The explicit bounds $h = 10^{- 16}$, $M = 10^{20}$ and $H_{i}^{-} < 3 \cdot 10^{24}$ in Theorem~\ref{thm:nine} apply only to $p = 0$. The bound for share sales during the terminal ramp diverges as $\nu \downarrow 1$.
-\end{remark}
-
-\Needspace{6\baselineskip}
 \subsection{Construction III. Scalable analytical successive lower closes}\label{sec:conIII}
 \input{paired_limits.tex}
 
-\begin{theorem}[An interval-checked path in $\mathsf{C}_{1}$]\label{thm:two}
-Consider ten assets with $p = 0$, $F = \eta = 1$, $K = 2$ and sessions $[ 0,20]$ and $[ 20,40]$. There is an absolutely continuous execution in $\mathsf{C}_{1}$ in which the same five assets close at $3/4$ and then at $9/16$. All prices stay within the rolling $\pm 25\%$ bands, every dollar ledger closes at time $40$, and an initial inventory of $2$ shares suffices for each asset. Moreover,
-\begin{equation}\label{eq:certresult}
-M < 11.261627 < 14,\quad\sup_{i,t}r_{i}^{\mathrm{gross}}(t) < 0.133,\quad G(40) < 0.84,
-\end{equation}
-where $G = \left( \prod_{i}x_{i} \right)^{1/10}$ denotes the equal-weight geometric price index. Hence $\mathcal{C}_{1/2}(40) > - \log(.84) > 0$ and $1 - G(40) > 16\%$. These inequalities rely on the internal interval calculations described in Appendix~\ref{app:interval}. No external certification is claimed.
-\end{theorem}
-
-\begin{proof}
-Form five disjoint pairs $\left( x_{j},y_{j} \right)$, each consisting of one target and one compensator. For $K = 2$, the dollar amounts required to move a buying or selling price are determined by primitives with derivatives
-\begin{equation}\label{eq:primitives}
-P_{+}'(s) = \frac{s}{1 - 2s(s - 1)},\quad  P_{-}'(s) = \frac{s}{1 + 2s(s - 1)}.
-\end{equation}
-Both primitives increase strictly over the price ranges used here. Buying $z$ dollars moves $x$ to the unique value $x'$ satisfying $P_{+}(x') - P_{+}(x) = z$. Selling $z$ dollars moves $y$ to $y'$ satisfying $P_{-}(y) - P_{-}(y') = z$. These flows include recovery throughout the trade.
-
-Each pair makes nine excursions. On each outward leg, buy the target and sell the compensator until the latter reaches the common level $c$. On the first eight return legs sell the target down to the successive levels
-\begin{equation}\label{eq:lows}
-(1.085409,1.087707,1.085158,1.099042,1.106127,1.122661,1.14,1.15).
-\end{equation}
-After the ninth purchase, sell the target to $3/4$ at the first close and then to $9/16$ in the second session. The compensator buys on both legs. Equation \eqref{eq:primitives} determines all dollar amounts uniquely. Denote the target's signed dollar balance by $f(c)$. Outward-rounded interval evaluation gives
-\begin{equation}\label{eq:root}
-f(0.76065368494358) > 0 > f(0.76065368494359).
-\end{equation}
-The inverse branches are continuous and strictly monotone, so the balance is continuous. The intermediate value theorem gives a point $c_{*}$ in the bracket with $f\left( c_{*} \right) = 0$. The paired compensator's balance also vanishes.
-
-Complete the second session by executing the five transfers in the cycle $y_{1} \rightarrow y_{2} \rightarrow y_{3} \rightarrow y_{4} \rightarrow y_{5} \rightarrow y_{1}$ one at a time, each for $1/25 = 0.04$ dollars. Every compensator sends and receives the same amount without buying and selling simultaneously. The interval calculation bounds the endpoints of all 19 segments in each pair and of the five cycle transfers. Monotonicity on each segment extends the band checks to the full path.
-
-Let $A_{1},A_{2}$ be the dollar amounts traded by each pair in the first and second sessions. In the first session the five pairs trade in parallel at rate $A_{1}/20$ per pair. In the second session they again trade in parallel, then the five cycle edges execute in sequence. Each active edge in this session trades at rate $\left( A_{2} + 5/25 \right)/20$. Both sessions therefore last exactly 20 time units. The interval bounds give $A_{1}/20/(3/4) < 0.133$ and $\left( A_{2} + 1/5 \right)/20/(9/16) < 0.133$.
-
-The target's gross share sales are at most $A/(2 \cdot 9/16) < 2$, where $A = A_{1} + A_{2}$. The corresponding bound for a compensator is $A/\left( 2c_{*} \right) + (1/25)/1.2 < 2$. Each compensator finishes below $1.23$, so $G^{2} < (9/16) \cdot 1.23 < {0.84}^{2}$. Appendix~\ref{app:interval} specifies the interval calculations and their scope.
-\end{proof}
-
-\section{Illustrations and verification}\label{sec:figures}
-
-All figures use activity-driven recovery. Figures~\ref{fig:ten-trial} and \ref{fig:nine-trial} reconstruct floating-point trials and carry the label \nolinkurl{NUMERIC_ONLY}. Their parameter choices differ from the analytic constructions in Theorems~\ref{thm:tenhalf} and \ref{thm:nine}, which allow much larger resource budgets. Figures~\ref{fig:twosession} and \ref{fig:grossrate} show the separate execution checked by interval arithmetic in Appendix~\ref{app:interval}.
-\input{criteria_figures.tex}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[trim=0bp 14bp 0bp 25bp,clip,width=.87\linewidth]{figures/Fig01_trade_activity_not_conservation.pdf}
-\caption{A paired transfer cancels in the aggregate dollar ledger and adds to gross activity at both nodes. The resulting recovery can change the aggregate potential.}\label{fig:activity}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.87\linewidth]{figures/Fig02_powerlaw_log_response.pdf}
-\caption{Power-law response and normalized sensitivity of log prices. These scalar curves illustrate how the exponent affects impact. Joint reachability also depends on the market parameters $(p,K,N)$.}\label{fig:response}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.86\linewidth]{figures/Fig03_I_ten_asset_float_paths.pdf}
-\caption{Ten price paths in the floating-point halving trial with $K = 1/75$, $T = 40$ and $M = 6000$. Theorem~\ref{thm:tenhalf} establishes exact halving under a different parameter choice.}\label{fig:ten-trial}
-\end{figure}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.93\linewidth]{figures/Fig04_II_nine_target_float_paths.pdf}
-\caption{Floating-point reconstruction of the nine-target trial with $T = 4$, $K = .002$ and $M = 10000$. Numerical integration of gross share sales becomes unreliable at very small $q$.}\label{fig:nine-trial}
-\end{figure}
-
-\begin{table}[!htbp]
-\centering
-\caption{Guaranteed losses at 90\% coverage under Theorem~\ref{thm:nine}. Each row uses $q_{\delta} = e^{- 2\delta - 5} \leq 0.01$ in the analytic construction and the same turnover and inventory bounds.}\label{tab:analytic-severity}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
-\toprule
-Target $\delta$ & Direction $q_{\delta}$ & Guarantee $\mathcal{C}_{0.9}(T)$ & $M$ & $\max_i H_i^-$ \\
-\midrule
-$3$ & $e^{-11}$ & $> 3$ & $10^{20}$ & $<3\times 10^{24}$ \\
-$5$ & $e^{-15}$ & $> 5$ & $10^{20}$ & $<3\times 10^{24}$ \\
-$10$ & $e^{-25}$ & $> 10$ & $10^{20}$ & $<3\times 10^{24}$ \\
-$20$ & $e^{-45}$ & $> 20$ & $10^{20}$ & $<3\times 10^{24}$ \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-To obtain the guarantees, use $1 \leq R(T) < 4$ and $x_{i}(T) = q_{\delta}R(T)$ for each of the nine targets. Every target loses more than $2\delta + 5 - \log 4$ in log terms. The compensator's log loss exceeds $- \log 4$. Taking the minimum of the coverage and mean bounds gives
-\begin{equation*}
-\mathcal{C}_{0.9}(T) \geq \min\left\{ 2\delta + 5 - \log 4,\,\frac{9\left( 2\delta + 5 - \log 4 \right) - \log 4}{10} \right\} > \delta.
-\end{equation*}
-\looseness=-1 Decreasing the terminal target fraction raises the guaranteed loss while leaving the turnover and inventory bounds unchanged. The table requires no numerical solution of the ledger equations.
-
-\begin{table}[!htbp]
-\centering
-\caption{Floating-point trials under activity-driven recovery. The ledger residuals measure numerical error and give no exact root certificate. The gross share total for $q = 10^{- 8}$ is omitted because the quadrature was unstable. Table~\ref{tab:analytic-severity} reports the separate analytic bounds.}\label{tab:reconstruction}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
-\toprule
-Trial & $M$ & $\mathcal{C}_{0.9}(T)$ & Max. residual & Max. shares sold \\
-\midrule
-I  Halving & $6000$ & — & $1.03\cdot 10^{-9}$ & $6724.54$ \\
-II   $q=10^{-2}$ & $10000$ & $4.08329$ & $2.16\cdot10^{-10}$ & $698769.15$ \\
-II   $q=10^{-4}$ & $10000$ & $8.22846$ & $2.16\cdot10^{-10}$ & $703402.95$ \\
-II   $q=10^{-8}$ & $10000$ & $16.51777$ & $1.25\cdot10^{-10}$ & Unreliable integral \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\clearpage
-\begin{figure}[!t]
-\centering
-\includegraphics[width=.87\linewidth]{figures/Fig05_III_C1_two_session_prices.pdf}
-\caption{Target and compensator prices across the two sessions of the five-target execution in $\mathsf{C}_{1}$. Appendix~\ref{app:interval} describes the interval bounds on the root and the price path.}\label{fig:twosession}
-\end{figure}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=.87\linewidth]{figures/Fig06_III_C1_max_gross_share_rate.pdf}
-\caption{Gross share rates for the interval-verified schedule in Theorem~\ref{thm:two}. Each asset trades at less than $0.133$ shares per unit time throughout both sessions.}\label{fig:grossrate}
-\end{figure}
-
-\FloatBarrier
-\section{Conditional robustness and heterogeneous quadratic response}\label{sec:robustness}
-
-We examine two changes to the model separately. The first adds an unmatched term to the dollar ledger while leaving gross trading activity unchanged. The second retains exact pairing and lets the response parameters vary by asset. These changes isolate the roles of pairing and homogeneity in the preceding bounds. Definition~\ref{def:controls} continues to govern the baseline model.
-
-\begin{proposition}[Sensitivity to unpaired forcing]\label{prop:unmatched}
-Consider the perturbation
-\begin{equation}\label{eq:unmatched}
-\,\mathrm{d}X_{i} = \sum_{e}B_{ie}\,\,\mathrm{d}z_{e} + e_{i}(t)\,\mathrm{d}t,\quad \,\mathrm{d}A_{i} = \sum_{e}\left| B_{ie} \right|\,\,\mathrm{d}z_{e},\quad  e_{i} \in L^{1}(0,T).
-\end{equation}
-The added term affects the signed ledger alone and contributes no matched volume or gross activity. Let $S^{e},S^{0}$ be the solutions for the same nonnegative edge flows, parameters and initial prices, with forcing $e$ and $0$, respectively. Assume both price paths remain in a common compact interval $I = [ m,U]$ of positive prices. Set $y = \Phi(S)$, let $L$ be a Lipschitz constant for $R \circ \Phi^{- 1}$ on $\Phi(I)$, and put $G = \sup_{S \in I}g(S)/S$. Then
-\begin{align}
-\sup_{0 \leq t \leq T}\left| y_{i}^{e}(t) - y_{i}^{0}(t) \right| & \leq e^{\kappa LA_{i}(T)}\, \Vert e_{i} \Vert_{L^{1}(0,T)},\label{eq:robust} \\
-\sup_{0 \leq t \leq T}\left| S_{i}^{e}(t) - S_{i}^{0}(t) \right| & \leq Ge^{\kappa LA_{i}(T)}\, \Vert e_{i} \Vert_{L^{1}(0,T)}.\label{eq:price-robust}
-\end{align}
-For every $\alpha \in (0,1]$, it follows that
-\begin{equation}\label{eq:crisis-robust}
-\left| \mathcal{C}_{\alpha}^{e}(T) - \mathcal{C}_{\alpha}^{0}(T) \right| \leq \frac{G}{m}\max_{i}\left[ e^{\kappa LA_{i}(T)} \Vert e_{i} \Vert_{L^{1}(0,T)} \right].
-\end{equation}
-If the baseline dollar ledgers close, the perturbed ledgers close exactly when $\int_{0}^{T}e_{i}(t)\,\mathrm{d}t = 0$ for every asset.
-\end{proposition}
-
-\begin{proof}
-In transformed coordinates the common paired flow cancels upon subtraction, leaving $\,\mathrm{d}\left( y_{i}^{e} - y_{i}^{0} \right) = e_{i}(t)\,\mathrm{d}t - \kappa\{ R\left( S_{i}^{e} \right) - R\left( S_{i}^{0} \right)\}\,\mathrm{d}A_{i}$. Gronwall's inequality with respect to the activity measure gives \eqref{eq:robust}. The derivative bound $\left( \Phi^{- 1} \right)'(y) = g(S)/S \leq G$ on the common interval yields \eqref{eq:price-robust}. The loss function $S \mapsto \log(F/S)$ is $1/m$-Lipschitz on $I$. Both the mean and the $k$th largest loss are 1-Lipschitz in the sup norm of the loss vector, and so is their minimum. This proves \eqref{eq:crisis-robust}. Finally, integrating \eqref{eq:unmatched} gives $X_{i}^{e}(T) - X_{i}^{0}(T) = \int_{0}^{T}e_{i}(t)\,\mathrm{d}t$.
-\end{proof}
-
-\begin{proposition}[Weighted balance for heterogeneous quadratic responses]\label{prop:hetero-weighted}
-Fix $F > 0$. At node $i$, take $g_{i}(S) = \eta_{i}(S/F)^{2}$ and $\kappa_{i} > 0$, and write $D_{i} = F^{2}/\eta_{i} > 0$ and $q_{i} = \log\left( S_{i}/F \right)$. Apply \eqref{eq:model} to paired flows with asset-specific values of $\eta_{i}$ and $\kappa_{i}$. Every flow-completed path satisfies
-\begin{align}
-D_{i}\,\mathrm{d}q_{i} & = \,\mathrm{d}X_{i} - \kappa_{i}D_{i}\left( 1 - e^{- q_{i}} \right)\,\mathrm{d}A_{i},\label{eq:hetero-node} \\
-\,\mathrm{d}\left( \sum_{i}D_{i}q_{i} \right) & = - \sum_{i}\kappa_{i}D_{i}\left( 1 - e^{- q_{i}} \right)\,\mathrm{d}A_{i}.\label{eq:hetero-balance}
-\end{align}
-For arbitrary fixed weights $w_{i}$, the corresponding identity is
-\begin{equation}\label{eq:hetero-imbalance}
-\,\mathrm{d}\left( \sum_{i}w_{i}q_{i} \right) = \sum_{e}\left( \frac{w_{b(e)}}{D_{b(e)}} - \frac{w_{s(e)}}{D_{s(e)}} \right)\,\mathrm{d}z_{e} - \sum_{i}w_{i}\kappa_{i}\left( 1 - e^{- q_{i}} \right)\,\mathrm{d}A_{i}.
-\end{equation}
-Suppose $S_{i}(t) \leq U_{i}$ throughout the path. Write $A_{i}^{+} = \int_{S_{i} > F}\,\mathrm{d}A_{i}$ and set $\chi_{i}^{+} = \left[ 1 - F/U_{i} \right]_{+}$. Then
-\begin{equation}\label{eq:hetero-high}
-\sum_{i}D_{i}q_{i}(T) \geq - \sum_{i}\kappa_{i}D_{i}\chi_{i}^{+}A_{i}^{+}.
-\end{equation}
-If all assets finish below their benchmarks with $q_{i}(T) \leq - \delta_{i}$ and $\delta_{i} \geq 0$, we must have
-\begin{equation}\label{eq:hetero-resource}
-\sum_{i}D_{i}\delta_{i} \leq \sum_{i}\kappa_{i}D_{i}\chi_{i}^{+}A_{i}^{+}.
-\end{equation}
-These inequalities give necessary conditions for weighted losses. They do not establish an unweighted systemic loss or determine the sharp turnover bound.
-\end{proposition}
-
-\begin{proof}
-For $g_{i}(S) = \eta_{i}(S/F)^{2}$, the transformed functions are $\Phi_{i}(S) = D_{i}\log(S/F)$ and $R_{i}(S) = D_{i}(1 - F/S)$. Apply the chain rule along each completed edge. Summing and using $\sum_{i}\,\mathrm{d}X_{i} = 0$ gives \eqref{eq:hetero-balance}. With general weights the incidence term remains, yielding \eqref{eq:hetero-imbalance}. Where $S_{i} \leq F$, the inequality $1 - F/S_{i} \leq 0$ makes the contribution to \eqref{eq:hetero-balance} nonnegative. Where $S_{i} > F$, the factor multiplying the negative activity coefficient is at most $\chi_{i}^{+}$. Integrating gives \eqref{eq:hetero-high}, and substitution of the terminal bounds yields \eqref{eq:hetero-resource}.
-\end{proof}
-
-\begin{proposition}[A two-asset quadratic counterexample]\label{prop:hetero-two}
-Consider two assets with heterogeneous quadratic responses satisfying $\kappa_{1}/D_{1} > \kappa_{2}/D_{2} > 0$. Transfer $z$ dollars from asset $2$ to asset $1$ and immediately reverse the transfer for the same amount $z$. This ordered execution belongs to $\mathsf{C}_{1}$, keeps prices positive for sufficiently small $z > 0$ and satisfies $X_{1}(T) = X_{2}(T) = 0$. Its terminal losses obey
-\begin{equation}\label{eq:hetero-two-loss}
-\overline{L}(T) = \frac{1}{2}\left( \frac{\kappa_{1}}{D_{1}} - \frac{\kappa_{2}}{D_{2}} \right)z^{2} + O\left( z^{3} \right) > 0,\quad  Q_{1/2}(T) > 0.
-\end{equation}
-Thus $\mathcal{C}_{1/2}(T) > 0$ even though both elasticities equal two. The common parameters in Proposition~\ref{prop:two-node-barriers} are essential.
-\end{proposition}
-
-\begin{proof}
-Let $a$ be cumulative dollar activity. On each leg the current incidence sign $\sigma_{i} \in \{ - 1,1\}$ determines the log price through
-\begin{equation}\label{eq:hetero-edge}
-\frac{\,\mathrm{d}q_{i}}{\,\mathrm{d}a} = \frac{\sigma_{i}}{D_{i}} - \kappa_{i}\left( 1 - e^{- q_{i}} \right).
-\end{equation}
-Use the sign of the first leg in the following triangular approximation. The leading log price is $q_{i}^{(0)}(a) = \sigma_{i}a/D_{i}$ for $0 \leq a \leq z$ and $q_{i}^{(0)}(a) = \sigma_{i}(2z - a)/D_{i}$ for $z \leq a \leq 2z$. Its integral is $\sigma_{i}z^{2}/D_{i}$. The recovery term changes the triangle by at most second order in the trade size, uniformly along both legs. Since $1 - e^{- q} = q + O\left( q^{2} \right)$ uniformly for $|q| = O(z)$, this change affects the integrated recovery only at third order. The instantaneous sign reverses on the second leg, so $\int_{0}^{2z}\sigma_{i}\,\mathrm{d}a = 0$. Integrating \eqref{eq:hetero-edge} now gives $q_{i}(2z) = - \sigma_{i}\kappa_{i}z^{2}/D_{i} + O\left( z^{3} \right)$, with the sign on the right denoting the first leg.
-
-For the specified transfers the initial signs are $\sigma_{1} = + 1$ and $\sigma_{2} = - 1$. For sufficiently small positive trade sizes, the first log price is negative and the second positive. Their mean is negative under the stated strict coefficient inequality. The leading term vanishes when the coefficients are equal. All prices stay in a compact positive neighborhood of $F$, so gross share sales are finite.
-\end{proof}
-
-The estimate \eqref{eq:robust} compares prices at fixed edge flows and need not preserve an exact target price. The weighted balance describes a market with heterogeneous parameters and cannot classify unweighted losses in a homogeneous one. For the latter, Theorem~\ref{thm:two-large-turnover}, Proposition~\ref{prop:two-critical-p} and Corollary~\ref{cor:nearcritical-beyond} establish reachability up to and slightly beyond $p = 3/2$ in the range above one. The higher-exponent gap, the sharp bound for full coverage, the greatest possible number of repeated lower closes and the minimum feasible execution rates remain open.
-
 \input{hybrid_recovery.tex}
 
-\section{Interpretation and limitations}\label{sec:discussion}
+\input{heterogeneous_calendar.tex}
 
-Equation \eqref{eq:potential} locates the source of the aggregate loss. The potential $\sum_{i}\Phi\left( S_{i} \right)$ changes by $- \kappa\sum_{i}R\left( S_{i} \right)\,\mathrm{d}A_{i}$. Trading above the benchmark lowers the potential, while trading below it raises the potential. Closing every dollar ledger leaves the distribution of gross activity across these price regions undetermined.
+\section{Scope, limitations and open problems}\label{sec:discussion}
+The main contribution is the separation of a dynamical scale from a graph-only capacity in the local resource law. This is a variational characterization of the leading coefficient, not an analytic evaluation of every positive graph capacity. For example, the bounds for $P_3$ are approximately $0.01350$ and $0.02500$; neither endpoint is proved optimal. The graph problem is compact and admits a finite-dimensional approximation with a certified absolute discretization error, but solving its nonconvex global optimization is not addressed. The local $\Theta(\sqrt\delta)$ law depends on the activity-driven dynamics and common parameters; the heterogeneous calendar example demonstrates that a small change of assumptions can change the leading exponent. The hybrid result establishes local existence for a specified schedule, not a global large-loss theorem.
 
-The local triangular sequence satisfies $\mathsf{C}_{1}$. Constructions I and II use the greater freedom of $\mathsf{C}_{0}$ to maintain the same gross activity at every node, even where net flow is small. This can require large offsetting trades. The model counts those trades in full and supplies no incentive for investors to undertake them. Theorem~\ref{thm:v21-sequential} shows that simultaneous netting is not essential to strict terminal reachability without bands, while Proposition~\ref{prop:v21-shareclock} provides a uniform bounded-rate schedule. Neither result supplies incentives or proves exact price equalities after approximation. Construction III belongs to $\mathsf{C}_{1}$ and relies on repeated reversals over time. Excluding such round trips would impose a further restriction.
+The controlled cohort's clock and its executed-dollar flows are stipulated inputs. The conclusions are conditional on those inputs, the homogeneous benchmark, the response function, and the resource and execution restrictions. They do not imply that such costly closed-dollar paths would be chosen in equilibrium, that the model is immune to manipulation under other strategy constraints, or that historical collapses were caused by this mechanism. An empirically usable stress test would require calibration, a justified cohort or aggregate-flow specification, and economically motivated constraints on trades and liquidity. In particular, imposing fees, a price tick, finite order-book depth, feedback policies, or heterogeneous replenishment would change the admissible model. Full coverage is stronger than a geometric-index decline, and partial-coverage conclusions concern the specified breadth-and-depth metric.
 
-Proposition~\ref{prop:hetero-two} shows that differences in recovery relative to the dollar scale allow a small quadratic round trip to produce a systemic loss. Even with common parameters, turnover matters. Theorem~\ref{thm:two-large-turnover} and Proposition~\ref{prop:two-critical-p} together establish finite-turnover losses throughout $1 < p \leq 3/2$, where Theorem~\ref{thm:two-local} excludes sufficiently small trades. The explicit example with $p = 5/4$ belongs to $\mathsf{C}_{1}$ and obeys a finite gross share rate cap. Corollary~\ref{cor:nearcritical-beyond} extends reachability to an interval above $p = 3/2$ for each fixed $K$. The upper boundary of this region remains open.
-
-For $p < 1$, the threshold $K_{c}(p)$ gives a positive price floor at sufficiently large $K$, ruling out unbounded losses. Theorem~\ref{thm:nine-general} supplies a parameter choice for each nonnegative sublinear exponent that allows nine arbitrarily large losses. Theorem~\ref{thm:nine} gives explicit constants for $p = 0$. The absence of a floor alone does not establish reachability. The intermediate parameter range and the smallest sufficient resource budgets remain open.
-
-With rolling limits, Theorem~\ref{thm:v21-paired-limits} reaches $\lfloor N/2\rfloor$ targets for general $N$ and Corollary~\ref{cor:at-most-n-minus-one} excludes full coverage. For ten assets the maximum therefore lies between five and nine. The seven-target restriction derived for recovery in calendar time does not follow under the present dynamics.
-
-\subsection{Bounds and open questions}\label{sec:open-sharpness}
-
-The exact local coefficient is now characterized by the area capacity, though its positive value and optimal ordering on individual connected graphs generally remain to be computed. Three global quantities also remain to be optimized: the loss shared by every asset, the number of assets closing twice at the lower limit and the gross share rate needed for five such assets.
-
-\paragraph{Maximum loss at full coverage (A04).}
-
-For $N = 10$, $p = 0$, $F = \eta = 1$ and fixed $K_{0} = 4 \cdot 10^{- 18}$, define
-\begin{equation*}
-\delta_{\mathrm{all}}^{*}\left( K_{0} \right):= \sup_{\substack{\mathsf{C}_{0}\text{ positive execution} \\ X_{i}(T) = 0\ \forall i \\ M < \infty,\ H_{i}^{-} < \infty\ \forall i}}\min_{1 \leq i \leq 10}\log\left( 1/x_{i}(T) \right).
-\end{equation*}
-Construction I gives a lower bound, and the aggregate inequality \eqref{eq:aggregate} gives an upper bound. Together they yield
-\begin{equation}\label{eq:open-all-bracket}
-\log 2 \leq \delta_{\mathrm{all}}^{*}\left( K_{0} \right) \leq \frac{1}{2}\log 10.
-\end{equation}
-The exact supremum remains unknown. By Proposition~\ref{prop:time-change}, shortening the calendar horizon alone cannot improve the upper bound when rates are unrestricted.
-
-\paragraph{Coverage and speed under rolling limits (P10/R03).}
-
-Take ten assets with $p = 0$, $K = 2$ and two sessions with rolling $\pm 25\%$ bands. Restrict attention to executions in $\mathsf{C}_{1}$ with finite turnover, gross share rates and inventories. Let $k_{*}^{\mathrm{band}}$ be the largest feasible number of assets closing at both lower limits. Construction III and Corollary~\ref{cor:at-most-n-minus-one} give
-\begin{equation}\label{eq:open-coverage-bracket}
-5 \leq k_{*}^{\mathrm{band}} \leq 9.
-\end{equation}
-For five prescribed targets, Proposition~\ref{prop:two-day-rate-lower} bounds the infimum of the common gross share rate cap by
-\begin{equation}\label{eq:open-speed-bracket}
-\frac{\arctan(1/2) - \arctan(1/8)}{20} \leq v_{5}^{*} < 0.133.
-\end{equation}
-The upper rate bound assumes the turnover and inventories used in Theorem~\ref{thm:two}. Whether six, seven, eight or nine assets can close at both limits remains open, as does the exact infimum for five targets.
-
-\paragraph{Two-asset reachability and sensitivity to perturbations (T03/R01/R02).}
-
-For each $K > 0$, the homogeneous two-asset model admits positive systemic loss at half coverage for all $1 < p \leq 3/2$ and for some interval $3/2 < p < 3/2 + \varepsilon(K)$. We have no complete classification for $3/2 + \varepsilon(K) \leq p < 2$, and the arguments do not establish monotonicity in $p$ or $K$. Varying the parameters by asset changes the model. Estimate \eqref{eq:crisis-robust} instead fixes the paired flows, bounds the unmatched forcing and assumes a common compact interval of positive prices. It gives no global guarantee for feedback controls or optimal policies.
-
-The three ten-asset constructions require none of these open questions to be resolved.
-
+Appendix~\ref{app:r3-open} collects unresolved global optima and two-node parameter intervals. The exact capacities of individual connected graphs, efficient globally certified area optimization, sharp hybrid coefficients and calibration are also open. We leave these questions for separate research rather than treating them as solved by the present bounds.
 
 \section{Conclusion}\label{sec:12}
+Under a fixed benchmark and closed dollar ledgers, paired trading need not close the price path. The activity clock determines how recovery accumulates along the history. Structural barriers restrict admissible losses; resource integrals quantify necessary activity; and a signed path area determines the leading local terminal loss. Their combination yields a graph-constrained variational law for the sharp small-target turnover coefficient. The topology classification, explicit finite-activity error bounds and hybrid comparison establish a local theory, while the three global constructions show feasibility under specific, sometimes very large, budgets. The mathematical claim is deterministic price-stress reachability despite fixed fundamentals, not spontaneous crash formation or a probability forecast. This conditional interpretation, and the benchmark-valued execution cost of nontrivial histories, delimit the financial significance of the results.
 
-The answer to when markets can crash without news is conditional on the specified price law, resources and path. Structural tests can rule out a target independently of budgets: an individual price floor, a collective invariant, a common clock or a rolling-band restriction can prevent a sufficiently broad and deep loss. Resource tests sharpen the question with recovery-adjusted sale integrals, closure requirements, inventory limits, speed and market cuts. A critical paired-turnover infimum distinguishes a genuine feasibility threshold from a lower bound. The exact history criterion then identifies whether a given admissible execution realizes the required mean log loss and breadth.
+\paragraph{Research and AI assistance disclosure.}
+This working preprint was developed with generative AI assistance in mathematical exploration, formulation and revision of proofs, manuscript drafting, software and verification-script development, literature lookup, and adversarial internal review. The author is responsible for the content released under their name. Automated checks, arithmetic calculations and model-assisted reviews are not independent human peer review or formal proof certification. The version-specific validation records distinguish checks performed from outstanding acceptance tasks.
 
-The mechanism is not a negative terminal dollar balance. Even when every ledger closes, the activity-driven recovery term depends on the path. Its exact history kernel and local signed-area expansion explain why identical dollar transfers in a different order can produce opposite all-asset price changes. With a common two-asset clock the second-order aggregate cancels for homogeneous parameters, and higher-order effects and resource size decide the remaining regimes. Heterogeneity can remove this cancellation.
-
-The existing constructions show that these criteria do not make crashes merely hypothetical at the mathematical level: exact halving, arbitrary partial-coverage severity under suitable uniform finite resources, and rolling-limit losses are all attainable in specified models. A positive floor at strong recovery and the sharp inventory threshold for sublinear responses delimit those severe-loss results. The finite-activity enclosure and sparse-graph construction connect the path and resource criteria locally. The sharp variational law separates a graph-only capacity from the response scale, classifies positive second-order capacity at arbitrary coverage, and gives the same critical-turnover leading coefficient for sequential and relaxed controls. A separate hybrid-recovery theorem shows that the local full-coverage mechanism and square-root order persist under specified natural-time recovery and execution-rate conditions. The scalar floor asymptotics describe the divergent resource requirement at structural barriers. The initial-holdings threshold distinguishes actual no-short feasibility from gross-sales budgets. Some exact resource optima and collective reachability boundaries remain unknown. The three criteria establish exclusion, possible reachability or realization by a prescribed path, not inevitable collapse. Inferring future trades, calibrating the price law and constructing an empirically validated warning signal require further assumptions and data.
-\Needspace{6\baselineskip}
+\FloatBarrier
 \appendix
+\input{appendix_r3.tex}
+
 \section{One-sided variation and gross share sales}\label{app:bv}
 
 The last excursion below the benchmark yields the bounds on dollar and share sales in Theorem~\ref{thm:lower}. We prove the two estimates separately because simultaneous purchases can conceal sales in a net ledger.
@@ -933,7 +351,7 @@ Substituting the bound $\left| y_{i}(T) \right| \leq vC_{I}T < F/2$ proves \eqre
 \end{proof}
 
 \begin{proposition}[Quadratic losses in $\mathsf{C}_{1}$]\label{prop:rate-local-match}
-Fix $N \geq 3$, a common positive $C^{2}$ response $g$, and $\kappa > 0$. There exist constants $\varepsilon,C_{1},C_{2} > 0$ depending on $N,F,g,\kappa$ such that, whenever $0 < vT < \varepsilon$, a path in $\mathsf{C}_{1}$ on $[ 0,T]$ closes every dollar ledger and satisfies the rate bound $\sup_{i,t}{\dot{A}}_{i}/S_{i} \leq v$ and the loss and turnover bounds
+On a complete bidirectional graph, fix $N \geq 3$, a common positive $C^{2}$ response $g$, and $\kappa > 0$. There exist constants $\varepsilon,C_{1},C_{2} > 0$ depending on $N,F,g,\kappa$ such that, whenever $0 < vT < \varepsilon$, a path in $\mathsf{C}_{1}$ on $[ 0,T]$ closes every dollar ledger and satisfies the rate bound $\sup_{i,t}{\dot{A}}_{i}/S_{i} \leq v$ and the loss and turnover bounds
 \begin{equation}\label{eq:rate-match}
 \mathcal{C}_{1}(T) \geq C_{1}(vT)^{2} > 0,\quad  M \leq C_{2}vT.
 \end{equation}
@@ -1153,4 +571,3 @@ The checker also bounds $M$, dollar sales and share inventories for each asset, 
 \bibliographystyle{siamplain}
 {\small\bibliography{../v20-gate4-siam-review/references,references_r1}}
 \end{document}
-
