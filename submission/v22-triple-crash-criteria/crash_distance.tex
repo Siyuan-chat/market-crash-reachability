@@ -4,7 +4,7 @@
 The preceding results start at the benchmark and zero dollar ledgers. A monitoring question instead starts at an already executed prefix. We retain the activity-only law \eqref{eq:model} and its completed-path convention; this section does not extend its certificates to the hybrid calendar-time law. We seek a conditional distance to a set of terminal crisis states, not a probability of reaching that set, a calendar-time countdown, or a distinguished absorbing crash point.
 
 \begin{definition}[Conditional crash reachability distance]\label{def:r4-distance}
-Fix the graph, parameters, execution class, terminal time $T$ and target $(\alpha,\delta)$, with $\delta>0$. At time $t$ let $q$ record current positive prices, current signed dollar ledgers, holdings, remaining cumulative resource allowances, and the current session references and remaining session rules, whenever applicable. A state is taken from an admissible completed prefix; splitting is allowed only at boundaries consistent with the execution convention. All data needed to enforce the remaining constraints are retained. Write $x_i=X_i(t)$ in dollars in this section (not the normalized price $x_i$ of \eqref{eq:power}), $y_i=\Phi(S_i(t))$, and $j_i=x_i-y_i=J_i(t)$. Define the terminal set
+Fix the graph, parameters, execution class, terminal time $T$ and target $(\alpha,\delta)$, with $\delta>0$. At time $t$ let $q$ record current positive prices, current signed dollar ledgers, holdings, remaining cumulative resource allowances, and the current session references and remaining session rules, whenever applicable. A state is taken from an admissible completed prefix; splitting is allowed only at boundaries consistent with the execution convention. All data needed to enforce the remaining constraints are retained. Write $\xi_i=X_i(t)$ for the current dollar ledger, $y_i=\Phi(S_i(t))$, and $j_i=\xi_i-y_i=J_i(t)$. Define the terminal set
 \[
  \mathcal K_{\alpha,\delta}
  =\{q_T:\ \mathbf X(T)=0,\ \mathcal C_\alpha(T)\geq\delta\}
@@ -59,13 +59,13 @@ Suppose every continuation of future turnover at most $B<\infty$ is constrained 
  \quad R_i^+=\max_{S\in[l_i,u_i]}[R(S)]_+,\quad
  c_i=\max_{S\in[l_i,u_i]}\frac{R(S)}{\Phi(S)} ,
 \]
-where $[z]_+=\max(z,0)$ and the ratio at $F$ is defined to be one. If any $|x_i|>a_i(B)$, no closed-ledger continuation fits the budget. Otherwise, for $a\geq |x_i|$ define the scalar bound
+where $[z]_+=\max(z,0)$ and the ratio at $F$ is defined to be one. If any $|\xi_i|>a_i(B)$, no closed-ledger continuation fits the budget. Otherwise, for $a\geq |\xi_i|$ define the scalar bound
 \begin{align}
  U_i(a)&=\min\left\{
  \kappa R_i^+ a,\
- \kappa c_i\int_0^a [\min(x_i+b,a-b)-j_i]_+\,db,\right.\notag\\[-2pt]
+ \kappa c_i\int_0^a [\min(\xi_i+b,a-b)-j_i]_+\,db,\right.\notag\\[-2pt]
  &\hspace{6em}\left.
- \left[\frac{x_i+a}{2}-j_i\right]_+(1-e^{-\kappa c_i a})
+ \left[\frac{\xi_i+a}{2}-j_i\right]_+(1-e^{-\kappa c_i a})
  \right\},\label{eq:r4-recovery-upper}\\
  Y_i^-(B)&=\max\{\Phi(l_i),-j_i-U_i(a_i(B))\}.\label{eq:r4-y-lower}
 \end{align}
@@ -76,17 +76,22 @@ If any $Y_i^-(B)>\Phi(u_i)$, no such closed continuation exists. Otherwise put
 \end{equation}
 
 \begin{theorem}[Remaining-budget exclusion certificate]\label{thm:r4-budget}
-Under the preceding envelope hypothesis, every closed-ledger continuation with $M_f\leq B$ satisfies $L_i(T)\leq\widehat L_i^+(B)$ and $\mathcal C_\alpha(T)\leq\mathcal U_\alpha(B)$ whenever the envelope test has not already excluded closure. Hence $\mathcal U_\alpha(B)<\delta$ rules out the target for that budget, and implies $\mathfrak D(t,q)\geq B$. Neither passing the test nor equality with the target establishes attainability. At $q_0$, where $x_i=j_i=0$, the node bound at actual incident turnover $a$ reduces in particular to $I_i\leq\kappa c_i a^2/4$, the quadratic estimate underlying the earlier resource criterion.
+Under the preceding envelope hypothesis, every closed-ledger continuation with $M_f\leq B$ satisfies $L_i(T)\leq\widehat L_i^+(B)$ and $\mathcal C_\alpha(T)\leq\mathcal U_\alpha(B)$ whenever the envelope test has not already excluded closure. Hence $\mathcal U_\alpha(B)<\delta$ rules out the target for that budget, and implies $\mathfrak D(t,q)\geq B$. Neither passing the test nor equality with the target establishes attainability. At $q_0$, where $\xi_i=j_i=0$, the node bound at actual incident turnover $a$ reduces in particular to $I_i\leq\kappa c_i a^2/4$, the quadratic estimate underlying the earlier resource criterion.
 \end{theorem}
 \begin{proof}
-For any continuation write $a=\Delta A_i$; it is at most $M_f$ because each edge is incident to a given node at most once. The rate bound, if imposed, gives $a\leq u_i v_i\tau$. In the incident activity clock $b\in[0,a]$, closure implies $X_i(a)=0$ and $X_i(b)\leq\min(x_i+b,a-b)$; also $|x_i|\leq a$. Write $\lambda(b)=\kappa\int_0^b R(S_i)/\Phi(S_i)\,da_i$. The ratio is positive (including its removable singularity at $F$), and $d\lambda\leq\kappa c_i\,db$. The equation $dJ_i=(X_i-J_i)d\lambda$ and the integrating factor starting from $J_i(0)=j_i$ give
+For any continuation write $a=\Delta A_i$; it is at most $M_f$ because each edge is incident to a given node at most once. The rate bound, if imposed, gives $a\leq u_i v_i\tau$. In the incident activity clock $b\in[0,a]$, closure implies $X_i(a)=0$ and $X_i(b)\leq\min(\xi_i+b,a-b)$; also $|\xi_i|\leq a$. Write $\lambda(b)=\kappa\int_0^b R(S_i)/\Phi(S_i)\,da_i$. The ratio is positive (including its removable singularity at $F$), and $d\lambda\leq\kappa c_i\,db$. The equation $dJ_i=(X_i-J_i)d\lambda$ and the integrating factor starting from $J_i(0)=j_i$ give
 \[
  I_i=\int_0^a e^{-(\lambda(a)-\lambda(b))}(X_i(b)-j_i)\,d\lambda(b).
 \]
-Dropping the negative part gives the second bound in \eqref{eq:r4-recovery-upper}; the first follows directly from $I_i=\kappa\int R\,dA_i$. The tent bound has maximum $(x_i+a)/2$, and integrating the exponential weight gives $1-e^{-\lambda(a)}$, proving the third bound. Each of the three upper bounds is nondecreasing in $a\geq |x_i|$ (for the integral the integrand increases on the old interval as $a$ grows). Thus $I_i\leq U_i(a_i(B))$. Under closure $\Phi(S_i(T))=-j_i-I_i$, which is bounded below by $Y_i^-(B)$. Monotonicity of $\Phi$, the decreasing log-loss map, and the coordinatewise monotonicity of the mean and order statistic yield the conclusion. If no path of cost at most $B$ reaches the target, its infimum is at least $B$, including the possibility of nonattainment at equality. At the benchmark state, $\int_0^a\min(b,a-b)\,db=a^2/4$.
+Dropping the negative part gives the second bound in \eqref{eq:r4-recovery-upper}; the first follows directly from $I_i=\kappa\int R\,dA_i$. The tent bound has maximum $(\xi_i+a)/2$, and integrating the exponential weight gives $1-e^{-\lambda(a)}$, proving the third bound. Each of the three upper bounds is nondecreasing in $a\geq |\xi_i|$ (for the integral the integrand increases on the old interval as $a$ grows). Thus $I_i\leq U_i(a_i(B))$. Under closure $\Phi(S_i(T))=-j_i-I_i$, which is bounded below by $Y_i^-(B)$. Monotonicity of $\Phi$, the decreasing log-loss map, and the coordinatewise monotonicity of the mean and order statistic yield the conclusion. If no path of cost at most $B$ reaches the target, its infimum is at least $B$, including the possibility of nonattainment at equality. At the benchmark state, $\int_0^a\min(b,a-b)\,db=a^2/4$.
 \end{proof}
 
-The one-dimensional integral in \eqref{eq:r4-recovery-upper} is over a piecewise linear nonnegative function and requires no solution of a future nonlinear price equation. An envelope can be obtained without assuming an exogenous global price cap: if the interval
+The integral in \eqref{eq:r4-recovery-upper} has an elementary evaluation. For $h=(\xi_i+a)/2$,
+\[
+ \int_0^a[\min(\xi_i+b,a-b)-j_i]_+\,db
+ =[h-j_i]_+^2-\tfrac12[\xi_i-j_i]_+^2-\tfrac12[-j_i]_+^2 .
+\]
+This follows by splitting the tent at $(a-\xi_i)/2$. No solution of a future nonlinear price equation is required to compute the upper envelope. An envelope can be obtained without assuming an exogenous global price cap: if the interval
 \begin{equation}\label{eq:r4-budget-domain}
  [\,\min(y_i,0)-B,\ \max(y_i,0)+B\,]
 \end{equation}
@@ -111,29 +116,29 @@ Define $\sigma_i=\min(F,S_i(t))$. If $\sigma_i\leq s_\delta$, set $m_i=h_i=0$. O
 If $D_-$ is nonpositive anywhere in that interval, set $m_i=h_i=+\infty$: the intervening scalar barrier excludes the target at finite activity from this prefix. The quantities depend on the current price and may be zero even if the future closing requirement is large.
 
 \begin{proposition}[State-dependent resource exclusion]\label{prop:r4-resource}
-For a reaching continuation, denote its target set by $J=\{i:S_i(T)\leq s_\delta\}$, so $|J|\geq k=\lceil\alpha N\rceil$. Every node requires $\Delta A_i\geq|x_i|$. Each target additionally requires
+For a reaching continuation, denote its target set by $J=\{i:S_i(T)\leq s_\delta\}$, so $|J|\geq k=\lceil\alpha N\rceil$. Every node requires $\Delta A_i\geq|\xi_i|$. Each target additionally requires
 \begin{equation}\label{eq:r4-required-activity}
  \Delta A_i\geq a_i^{\rm req}
- =\max\{|x_i|,\ 2m_i-x_i,\ m_i+b_i^{\rm rec}\},\qquad
+ =\max\{|\xi_i|,\ 2m_i-\xi_i,\ m_i+b_i^{\rm rec}\},\qquad
  H_i^{-,f}\geq h_i .
 \end{equation}
 Here $H_i^{-,f}$ is future actual cumulative gross share sales, not current holdings. In the no-short-sale class a further necessary condition at a target is
 \begin{equation}\label{eq:r4-holdings}
- \theta_i(t)\geq \frac{x_i+E(s_\delta)-E(S_i(t))}{F}.
+ \theta_i(t)\geq \frac{\xi_i+E(s_\delta)-E(S_i(t))}{F}.
 \end{equation}
 Negative right-hand sides impose no additional restriction.
 
-With a budget $B$ and the preceding envelope, discard nodes from target eligibility if $a_i^{\rm req}>a_i(B)$, if $s_\delta<l_i$, if $h_i$ exceeds an imposed remaining gross-sales or total gross-share rate allowance $v_i\tau$, or if \eqref{eq:r4-holdings} fails when nonnegative terminal holdings are required. If fewer than $k$ eligible nodes remain, the target is excluded for that budget. Otherwise let $e_{(1)},\ldots,e_{(k)}$ be the $k$ smallest numbers $a_i^{\rm req}-|x_i|$ over eligible nodes. Every reaching continuation within that budget satisfies
+With a budget $B$ and the preceding envelope, discard nodes from target eligibility if $a_i^{\rm req}>a_i(B)$, if $s_\delta<l_i$, if $h_i$ exceeds an imposed remaining gross-sales or total gross-share rate allowance $v_i\tau$, or if \eqref{eq:r4-holdings} fails when nonnegative terminal holdings are required. If fewer than $k$ eligible nodes remain, the target is excluded for that budget. Otherwise let $e_{(1)},\ldots,e_{(k)}$ be the $k$ smallest numbers $a_i^{\rm req}-|\xi_i|$ over eligible nodes. Every reaching continuation within that budget satisfies
 \begin{equation}\label{eq:r4-lower-turnover}
  M_f\geq \mathcal L(B):=
- \max\left\{\max_i |x_i|,\ \frac12\left(\sum_i |x_i|+\sum_{j=1}^k e_{(j)}\right)\right\}.
+ \max\left\{\ma\xi_i |\xi_i|,\ \frac12\left(\sum_i |\xi_i|+\sum_{j=1}^k e_{(j)}\right)\right\}.
 \end{equation}
 These tests are necessary only. They do not impose counterparty routing or the mean-loss condition, which remain part of admissibility and the terminal target.
 \end{proposition}
 \begin{proof}
-For future dollar sales $B_i^f$ and purchases $P_i^f$, $\Delta X_i=-x_i$ yields $B_i^f-P_i^f=x_i$ and $\Delta A_i=P_i^f+B_i^f$, so $B_i^f=(\Delta A_i+x_i)/2$. A target that starts above $s_\delta$ must cross the below-benchmark segment from $\sigma_i$ to $s_\delta$. Between its last crossing of $\sigma_i$ before its first crossing of $s_\delta$ and that lower crossing, the path is contained in $[s_\delta,\sigma_i]$. The comparison and chain-rule argument of Theorem~\ref{thm:v22-resource} on this segment gives $B_i^f\geq m_i$ and $H_i^{-,f}\geq h_i$, including the barrier exclusion by scalar uniqueness/comparison. The required signed recovery increment is $I_i\geq d_i^\delta$. Its positive contribution can occur only above $F$, so for a positive deficit the activity there must be at least $b_i^{\rm rec}$. This activity is disjoint from the descending segment below or at $F$. The total future activity is consequently at least $m_i+b_i^{\rm rec}$; when either requirement vanishes the same inequality holds. Combined with closure and the sales bound, this proves \eqref{eq:r4-required-activity}.
+For future dollar sales $B_i^f$ and purchases $P_i^f$, $\Delta X_i=-\xi_i$ yields $B_i^f-P_i^f=\xi_i$ and $\Delta A_i=P_i^f+B_i^f$, so $B_i^f=(\Delta A_i+\xi_i)/2$. A target that starts above $s_\delta$ must cross the below-benchmark segment from $\sigma_i$ to $s_\delta$. Between its last crossing of $\sigma_i$ before its first crossing of $s_\delta$ and that lower crossing, the path is contained in $[s_\delta,\sigma_i]$. The comparison and chain-rule argument of Theorem~\ref{thm:v22-resource} on this segment gives $B_i^f\geq m_i$ and $H_i^{-,f}\geq h_i$, including the barrier exclusion by scalar uniqueness/comparison. The required signed recovery increment is $I_i\geq d_i^\delta$. Its positive contribution can occur only above $F$, so for a positive deficit the activity there must be at least $b_i^{\rm rec}$. This activity is disjoint from the descending segment below or at $F$. The total future activity is consequently at least $m_i+b_i^{\rm rec}$; when either requirement vanishes the same inequality holds. Combined with closure and the sales bound, this proves \eqref{eq:r4-required-activity}.
 
-Integrating \eqref{eq:cost} from $t$ to $T$ replaces its left side by $-x_i$ and its endpoint potential by $E(S_i(T))-E(S_i(t))$. The dissipative integral is nonnegative and $\theta_i(T)\geq0$. Since $E(S_i(T))\geq E(s_\delta)$ when $S_i(T)\leq s_\delta<F$, rearrangement yields \eqref{eq:r4-holdings}. A gross share rate allowance bounds actual sales from above. Finally $\sum_i\Delta A_i=2M_f$, and every node has $\Delta A_i\leq M_f$. Summing closure requirements plus at least $k$ eligible target increments gives \eqref{eq:r4-lower-turnover}; using the $k$ smallest increments only weakens the necessary bound.
+Integrating \eqref{eq:cost} from $t$ to $T$ replaces its left side by $-\xi_i$ and its endpoint potential by $E(S_i(T))-E(S_i(t))$. The dissipative integral is nonnegative and $\theta_i(T)\geq0$. Since $E(S_i(T))\geq E(s_\delta)$ when $S_i(T)\leq s_\delta<F$, rearrangement yields \eqref{eq:r4-holdings}. A gross share rate allowance bounds actual sales from above. Finally $\sum_i\Delta A_i=2M_f$, and every node has $\Delta A_i\leq M_f$. Summing closure requirements plus at least $k$ eligible target increments gives \eqref{eq:r4-lower-turnover}; using the $k$ smallest increments only weakens the necessary bound.
 \end{proof}
 
 A known, admissible reaching continuation of cost $M_w$ gives $\mathfrak D(t,q)\leq M_w$. If the budget tests exclude all reaching continuations of cost at most $B$, then $\mathfrak D(t,q)\geq B$. If \eqref{eq:r4-lower-turnover} applies to all reaching continuations within $B$, then $\mathfrak D(t,q)\geq\min\{B,\mathcal L(B)\}$, since all continuations outside that budget cost more than $B$. When an envelope and the same bounds hold independently of a turnover cap, the corresponding necessary resource bound is a direct lower bound on the distance. In this way structural barriers, residual recovery, closure and execution resources provide certified exclusions and lower bounds; feasible continuations provide upper bounds. The interval between these bounds is unresolved in general. It must not be reported as a measured probability or an exact state-dependent numerical warning signal.
