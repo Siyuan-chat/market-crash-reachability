@@ -1,65 +1,73 @@
 # When Can Markets Crash Without News?
 
-**Siyuan Ye · Independent Researcher · 14 December 2026**
+**Siyuan Ye** · Independent Researcher · 14 December 2026 · **V22-R7 Final**
 
-*Final English preprint — V22-R7 Final*
+[**Read the paper · PDF, 71 pages**](submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [**Interactive project page**](https://siyuan-chat.github.io/market-crash-reachability/) · [Complete LaTeX](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex) · [Reproduce](REPRODUCE.md) · [Cite](#citation)
 
-**[Read the paper (PDF; published on successful build)](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/submission/v22-triple-crash-criteria/V22_R7_Final.pdf)** · [PDF build and verification](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49291458983) · **[Complete LaTeX source](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex)**
+Can every asset finish lower when fundamentals stay fixed and each asset has exactly as many dollars bought as sold? **Yes, under the trading rules studied here.** Each sale funds an equal purchase. Subsequent trades also let earlier price changes decay. Reversing the same nine transfers can turn a loss on all three assets into a gain on all three.
 
-[Modular source](submission/v22-triple-crash-criteria/main.tex) · [Reproduction guide](REPRODUCE.md) · [Previous versions](docs/VERSIONS.md)
+The paper asks which losses are reachable, how much turnover they require and which targets are impossible. The conclusions are conditional on the impact law and execution constraints. They give no estimate of crash probability.
 
-## Research question
+## Watch the film
 
-Can a market experience broad price losses even when fundamental values are unchanged and every asset's executed-dollar purchases and sales balance?
+**3:08 · 1080p · English narration and captions** &nbsp; [Open the chapter player](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Download MP4](video/When-Can-Markets-Crash-Without-News.mp4?raw=1)
 
-This work studies deterministic reachability under an effective price-impact and resilience law. Each paired trade reallocates dollars between two assets. Signed dollar flow moves prices; gross trading activity drives recovery toward a fixed benchmark. Although the dollar ledger closes, the price path can remain displaced because the recovery experienced by each asset depends on the sequence of trades.
+https://github.com/user-attachments/assets/dd9e5f40-3455-4f05-9e71-8155fc0d1b1a
 
-In the response-adapted price coordinate, this mechanism is expressed by the signed trading-path area:
+[00:15 · Trade order](https://siyuan-chat.github.io/market-crash-reachability/?t=15#film) · [00:50 · N-asset bound](https://siyuan-chat.github.io/market-crash-reachability/?t=50#film) · [01:25 · Ten-asset construction](https://siyuan-chat.github.io/market-crash-reachability/?t=85#film) · [02:04 · Rolling limits](https://siyuan-chat.github.io/market-crash-reachability/?t=124#film) · [02:53 · Distance to crisis](https://siyuan-chat.github.io/market-crash-reachability/?t=173#film)
+
+<details>
+<summary>Film cover, animated preview and production files</summary>
+
+| [Watch the film](https://siyuan-chat.github.io/market-crash-reachability/#film) | Signed area and price paths |
+|---|---|
+| [![Film cover with computed asset paths](video/Cover.png)](https://siyuan-chat.github.io/market-crash-reachability/#film) | ![Reversing trade order reverses the signed area and changes terminal prices](video/Preview.gif) |
+
+[Script](video/Narration.md) · [Subtitles](video/English.srt) · [Derivations](video/Derivations.md) · [Equations](video/Equations.pdf) · [Animation source and checks](video/README.md)
+
+</details>
+
+## From trade order to market-wide loss
+
+For asset $i$, let $X_i$ be purchases minus sales in dollars and $A_i$ be purchases plus sales. When every ledger closes, $X_i(T)=0$. At small paired turnover $M$, the leading term in terminal log loss is the **signed area** traced by the ledger against gross activity.
 
 $$
-\mathcal P_i=\int_0^T X_i\,dA_i,\qquad
-L_i(T)=\frac{\kappa}{D_F}\mathcal P_i+O(M^3).
+L_i(T)=\frac{\kappa}{D_F}\int_0^T X_i\,dA_i+O(M^3).
 $$
 
-Here $X_i$ is the signed dollar ledger, $A_i$ is gross dollar activity, $L_i$ is terminal log loss, and $M$ is total paired turnover.
+Here $\kappa$ sets recovery strength and $D_F$ is the benchmark depth scale. Positive graph capacity gives a sharp square-root law for the minimum turnover needed to reach a small target. In degenerate two-asset cases the exponent can change to one third or one quarter.
 
-## Scientific contribution
-
-- **Dissipative market dynamics.** Nonnegative share-round-trip execution costs from the benchmark state coexist with reachable systemic price losses under closed dollar ledgers.
-- **Geometry of market stress.** A graph-only path-area capacity characterizes positive second-order reachability and gives the sharp critical-turnover coefficient. Degenerate homogeneous two-asset cases exhibit cubic and quartic loss orders.
-- **Global reachability and limits.** Analytical constructions establish severe full or partial coverage under specified resources, together with structural barriers, uniform-resource thresholds and successive lower closes under rolling price bands.
-- **Robustness and distance to crisis.** Calendar-time recovery tests the mechanism's dependence on symmetry. A state-dependent minimum remaining-turnover distance and budget-exclusion certificates quantify proximity to a specified terminal crisis set.
-
-The central small-target resource law, for positive graph capacity, is
+For the power law with $p<2$, write $x_i=S_i/F$. Paired transfers cancel in the aggregate $Q=\sum_i x_i^{2-p}$. Recovery prevents $Q$ from crossing below one. If all $N$ assets lose at least $\delta$ in log terms, then
 
 $$
-M_{\mathrm{crit}}(\alpha,\delta)
-=\sqrt{\frac{D_F}{\kappa\Gamma_\alpha(G)}}\,\sqrt{\delta}+O(\delta).
+1\le Q(T)\le N e^{-(2-p)\delta}
+\quad\Longrightarrow\quad
+\delta\le\frac{\log N}{2-p}.
 $$
 
-The theory concerns conditional stress reachability in the stated model and execution constraints. Empirical calibration and endogenous trading incentives are separate research questions.
+The bound limits the loss **shared by all assets**. A construction at $p=0$ brings all ten normalized prices to one half under the paper's stated resources. A different construction sends nine prices arbitrarily close to zero.
 
-## Reproduce
+| Question | Result and evidence |
+|---|---|
+| Can a closed dollar ledger generate a profit on a share round trip? | The [dissipation identity](submission/v22-triple-crash-criteria/main.tex#L35-L130) rules out profitable share round trips from the benchmark. Balancing dollars need not restore share holdings. |
+| How many prices can close at the lower limit twice? | Under the specified rolling ±25% bands, [analytical bounds](submission/v22-triple-crash-criteria/main.tex#L235-L346) put the ten-asset maximum between five and nine. A [separate interval-verified path](video/global_notes.md) attains five. |
+| How far is the current state from crisis? | A [feasible completion](submission/v22-triple-crash-criteria/main.tex#L525-L632) bounds the required additional turnover from above. Excluding insufficient budgets bounds it from below. |
 
-The final scientific text is fixed at [9d23b3b](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1). For a complete, reproducible checkout including the final integrity manifest, use the merged source commit:
+[Research overview](docs/RESEARCH_OVERVIEW.md) · [Results, assumptions and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Guide to the repository](docs/REPOSITORY_STRUCTURE.md)
+
+## Reproduce the final paper
+
+Use Python 3.11 with assertions enabled. From a current checkout, run
 
 ~~~sh
-git clone https://github.com/Siyuan-chat/market-crash-reachability.git
-cd market-crash-reachability
-git checkout a9b27af71915f45b50e228c7e10b52062f1444c1
-sha256sum -c release/SHA256SUMS_V22_R7_FINAL
-python scripts/check_v21_analytic.py
+python scripts/check_revision_hashes.py
 python submission/v22-triple-crash-criteria/check_v22.py
 ~~~
 
-Use Python 3.11 with assertions enabled. To compile the paper, install pdfLaTeX, BibTeX, the TeX Live mathematical and PGFPlots packages, and unzip the pinned SIAM distribution as described in the [build instructions](submission/v22-triple-crash-criteria/README.md). The [final validation record](submission/v22-triple-crash-criteria/VALIDATION.md), [source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json) and [CI build](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49291458983) provide the evidence trail. Selected historical results have [Lean proofs](formal/README.md); the final manuscript as a whole is not Lean-formalized.
+The [modular source](submission/v22-triple-crash-criteria/main.tex), [PDF build record](submission/v22-triple-crash-criteria/V22_R7_Final_PDF_BUILD.txt), [validation record](submission/v22-triple-crash-criteria/VALIDATION.md) and [reproduction guide](REPRODUCE.md) identify the exact inputs. The [Lean development](formal/README.md) covers selected historical results. The full paper is not Lean-formalized.
 
-## Historical editions
+## Citation
 
-The [version archive](docs/VERSIONS.md) identifies earlier manuscripts by immutable commits and archived publication identities. The [English manuscript index](submission/README.md) lists earlier files and editions. Historical source, validation records and translations are retained for provenance, separately from the final paper.
+Siyuan Ye (2026). *When Can Markets Crash Without News?* V22-R7 Final, 14 December. [Frozen manuscript](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1).
 
-## Citation and rights
-
-Siyuan Ye (2026). *When Can Markets Crash Without News?* Final English preprint. [Frozen source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1).
-
-Research software is distributed under the [MIT license](LICENSE). The manuscript, figures, data and third-party materials have the separate rights described in [NOTICE.md](NOTICE.md). [Repository map](docs/REPOSITORY_STRUCTURE.md) · [Report a correction](CONTRIBUTING.md).
+[Earlier editions and archive DOIs](docs/VERSIONS.md) · [English manuscript index](submission/README.md) · [Report a correction](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Research and third-party rights](NOTICE.md)

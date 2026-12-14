@@ -1,9 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  Please cite the manuscript for mathematical results and the fixed software
-  archive DOI, version and commit for computations. Later citation and README
-  updates are outside this immutable snapshot. MIT applies to software only;
-  research artifacts and third-party materials retain the terms in NOTICE.md.
+  Cite the final English preprint below for the mathematical results.
+  The software DOI and version identify the earlier archived code only.
+  See docs/VERSIONS.md for earlier paper DOIs and NOTICE.md for rights.
 type: software
 abstract: >-
   Reproducibility software for a theoretical study of endogenous systemic
@@ -31,24 +30,18 @@ commit: d6e2606590f955a6287c6945488a080e5acab004
 doi: 10.5281/zenodo.23428183
 license: MIT
 repository-code: "https://github.com/Siyuan-chat/market-crash-reachability"
-url: "https://zenodo.org/records/23428183"
+url: "https://siyuan-chat.github.io/market-crash-reachability/"
 preferred-citation:
-  type: article
+  type: unpublished
   title: "When Can Markets Crash Without News?"
   authors:
     - family-names: Ye
       given-names: Siyuan
   year: 2026
-  doi: 10.5281/zenodo.23444647
-  url: "https://zenodo.org/records/23444647"
+  month: 12
+  version: "V22-R7 Final"
+  url: "https://github.com/Siyuan-chat/market-crash-reachability/blob/e5c48dfb4454b6c80ed1cd07ec31b1d9c2896036/submission/v22-triple-crash-criteria/V22_R7_Final.pdf"
   notes: >-
-    V13 public preprint (37 pages, 18 October 2026) with supplementary material.
-    SSRN historically carried V13; its live record checked 20 October 2026
-    reports 46 pages, revised 19 October 2026. Exact current PDF/source
-    identity is not established here. SSRN record:
-    https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7622079.
-    The preferred DOI above identifies the fixed Zenodo V13 edition.
-    A newer V14 manuscript deposit was verified on 20 October 2026:
-    https://doi.org/10.5281/zenodo.23478787. Its new code is outside the
-    immutable software snapshot identified by this CFF file.
-    This is a preprint citation, not a claim of journal acceptance.
+    Final English preprint, 14 December 2026.
+    Scientific source commit 9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1.
+    No DOI has been assigned to this edition.

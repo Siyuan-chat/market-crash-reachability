@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When Can Markets Crash Without News? · Siyuan Ye</title>
+  <meta name="description" content="How trade order can move prices even when every dollar ledger closes. Explore the model, watch the research film and read the final paper by Siyuan Ye.">
+  <link rel="canonical" href="https://siyuan-chat.github.io/market-crash-reachability/">
+  <meta name="citation_title" content="When Can Markets Crash Without News?">
+  <meta name="citation_author" content="Siyuan Ye">
+  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_pdf_url" content="https://siyuan-chat.github.io/market-crash-reachability/V22_R7_Final.pdf">
+  <meta property="og:title" content="When Can Markets Crash Without News?">
+  <meta property="og:image" content="https://siyuan-chat.github.io/market-crash-reachability/Cover.png">
+  <meta name="theme-color" content="#080e12">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the paper</a>
+<header class="wrap">
+  <a class="identity" href="./"><img src="mark.svg" width="34" height="34" alt="">Market reachability</a>
+  <nav aria-label="Sections">
+    <a href="#film">Film</a><a href="#results">Results</a><a href="#resources">Resources</a>
+    <a class="git" href="https://github.com/Siyuan-chat/market-crash-reachability">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <div>
+      <p class="eyebrow"><span></span> Mathematical finance &nbsp; / &nbsp; Preprint</p>
+      <h1 id="title">When Can<br>Markets Crash<br><em>Without News?</em></h1>
+      <p class="lede">Fundamentals stay fixed. Each asset has as many dollars bought as sold. Can every price still fall?</p>
+      <p class="author">Siyuan Ye <span>·</span> 14 December 2026</p>
+      <div class="actions"><a class="primary" href="V22_R7_Final.pdf">Read the paper <span>↗</span></a><a href="#film" id="watch"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1L14 8L2 15Z"/></svg> Watch 3:08</a></div>
+    </div>
+    <figure class="experiment" aria-labelledby="experiment-title">
+      <div class="tools">
+        <div><div class="micro">Numerical illustration</div><h2 id="experiment-title">Same trades, reversed order</h2></div>
+        <div class="switch" role="group" aria-label="Choose an asset">
+          <button aria-label="Asset A" data-asset="0" aria-pressed="false">A</button>
+          <button aria-label="Asset B" data-asset="1" aria-pressed="true">B</button>
+          <button aria-label="Asset C" data-asset="2" aria-pressed="false">C</button>
+        </div>
+      </div>
+      <div class="tools amounts"><span id="plotTitle">Price change · Asset B</span>
+        <label>Per trade <select id="size"><option value="20">20¢</option><option value="2">2¢</option></select></label>
+      </div>
+      <div class="plot">
+        <svg id="paths" viewBox="0 0 560 250" role="img" aria-labelledby="plotTitle values"></svg>
+        <output id="tooltip" hidden></output>
+      </div>
+      <div class="legend" id="values" aria-live="polite">
+        <span class="forward">Forward <strong></strong></span>
+        <span class="reverse">Reverse <strong></strong></span>
+      </div>
+      <figcaption>Nine overlapping transfers. In both orders, the selected asset’s dollar balance ends at zero. Earlier price changes decay as trading continues. <a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/flow_curves.py">Model ↗</a></figcaption>
+      <noscript>JavaScript enables the chart. <a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/Derivations.md">Read the price calculations.</a></noscript>
+    </figure>
+  </section>
+  <section id="film" class="film">
+    <div class="wrap">
+      <div class="heading"><h2>Research film</h2><p>03:08 &nbsp; / &nbsp; English &nbsp; / &nbsp; 1080p</p></div>
+      <div class="cinema">
+        <div>
+          <video controls playsinline preload="metadata" poster="Cover.png" width="1920" height="1080" aria-label="When Can Markets Crash Without News?">
+            <source src="When-Can-Markets-Crash-Without-News.mp4" type="video/mp4">
+            <track kind="captions" src="english.vtt" srclang="en" label="English">
+            <a href="When-Can-Markets-Crash-Without-News.mp4">Download the MP4</a>
+          </video>
+          <div class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/Narration.md">Transcript</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/Derivations.md">Derivations ↗</a></div>
+        </div>
+        <div class="chapters" aria-label="Video chapters">
+          <button data-time="0"><time>00:00</time>Paired dollar trades</button>
+          <button data-time="15"><time>00:15</time>Order and signed area</button>
+          <button data-time="28"><time>00:28</time>Critical turnover</button>
+          <button data-time="50"><time>00:50</time>The N-asset bound</button>
+          <button data-time="85"><time>01:25</time>Constructing a loss</button>
+          <button data-time="124"><time>02:04</time>Two lower closes</button>
+          <button data-time="173"><time>02:53</time>Distance to crisis</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="results" class="wrap research">
+    <div class="heading"><h2>What the paper establishes</h2><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/docs/RESULTS_AND_EVIDENCE.md">Results and evidence ↗</a></div>
+    <div class="finding"><div><small>01 &nbsp;/&nbsp; Analysis</small><h3>Why order matters</h3></div>
+      <p>Each sale funds a purchase of equal value. Closing the dollar ledger cancels the direct effect in a transformed price coordinate. Recovery depends on the path. At low turnover, the signed area under the ledger against trading activity gives the leading term in log loss.</p>
+    </div>
+    <div class="finding"><div><small>02 &nbsp;/&nbsp; Bounds and constructions</small><h3>How far prices can fall</h3></div>
+      <div><p>For the power law with <i>p</i> &lt; 2, the log loss shared by all <i>N</i> assets cannot exceed log(<i>N</i>) / (2 − <i>p</i>). In the ten-asset construction with <i>p</i> = 0, all ten prices reach half their initial level. With nine targets, those nine prices can approach zero.</p>
+      <p>A separate interval-verified construction under rolling ±25% bands brings five of ten assets to their lower limits twice in succession. The exact maximum remains open.</p></div>
+    </div>
+    <div class="finding"><div><small>03 &nbsp;/&nbsp; Resource estimates</small><h3>How much trading remains</h3></div>
+      <div><p>For positive graph capacity and nonbinding session constraints, critical turnover scales with the square root of a small loss target. In special two-asset markets, the exponent changes to one third or one quarter.</p>
+      <p>From a given state, a feasible continuation gives an upper bound on the remaining turnover. Ruling out smaller budgets gives a lower bound. These are conditional reachability results, with no estimate of crash probability.</p></div>
+    </div>
+  </section>
+  <footer class="wrap" id="resources">
+    <div><h2>Paper and code</h2><p>Siyuan Ye · V22-R7 Final · 14 December 2026</p></div>
+    <div class="links"><a href="V22_R7_Final.pdf">Paper PDF</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex">LaTeX</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/REPRODUCE.md">Reproduce</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/docs/VERSIONS.md">Cite</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/NOTICE.md">Rights</a></div>
+  </footer>
+</main>
+</body>
+</html>

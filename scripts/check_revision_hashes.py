@@ -34,6 +34,38 @@ V22_R7_FINAL_READER_FILES = {
     "scripts/check_revision_hashes.py",
     "scripts/check_documentation.py",
 }
+V22_SITE = ROOT / "release/SHA256SUMS_V22_R7_SITE"
+V22_SITE_FILES = {
+    ".github/workflows/pages.yml",
+    "CITATION.cff",
+    "README.md",
+    "REPRODUCE.md",
+    "docs/README.md",
+    "docs/REPOSITORY_STRUCTURE.md",
+    "docs/REPRODUCIBILITY.md",
+    "docs/RESEARCH_OVERVIEW.md",
+    "docs/RESULTS_AND_EVIDENCE.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "release/README.md",
+    "research/README.md",
+    "scripts/README.md",
+    "scripts/check_documentation.py",
+    "scripts/check_revision_hashes.py",
+    "site/README.md",
+    "site/app.js",
+    "site/build.py",
+    "site/index.html",
+    "site/mark.svg",
+    "site/screen.css",
+    "submission/README.md",
+    "verification/README.md",
+    "video/Cover.png",
+    "video/English.srt",
+    "video/Equations.pdf",
+    "video/Preview.gif",
+    "video/When-Can-Markets-Crash-Without-News.mp4",
+}
 V22_R7_FINAL_FILES = {
     "README.md",
     "docs/STATUS.md",
@@ -403,7 +435,10 @@ def main() -> None:
     final_reader = read_manifest(V22_R7_FINAL_READER)
     if set(final_reader) != V22_R7_FINAL_READER_FILES:
         raise AssertionError("Final reader overlay must contain exactly the approved navigation paths")
-    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader, **v22_r6, **v22_r7, **v22_r7_final, **final_reader}
+    site = read_manifest(V22_SITE)
+    if set(site) != V22_SITE_FILES:
+        raise AssertionError("Site manifest must contain exactly the listed publication paths")
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader, **v22_r6, **v22_r7, **v22_r7_final, **final_reader, **site}
     mistakes = []
     for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()

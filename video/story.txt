@@ -1,0 +1,60 @@
+# The question
+5  How far can an entire market fall without news?
+
+# Paired trades
+5  Fundamentals stay fixed. Each sale funds an equal purchase.
+5  Earlier impacts decay, so equal trades can leave a loss.
+
+# The local mechanism
+4  Reverse the trades. All dollar balances still close.
+4  The signed area under each curve changes sign.
+5  At low turnover, signed area gives the leading log loss.
+
+# The local bound
+4  Net purchases cannot exceed gross activity.
+4  Closure imposes the same bound from the other end.
+5  At least one asset receives no more than the average.
+5  Quadratic loss implies a square root law for turnover.
+4  In a pair, the leading areas cancel in the mean.
+
+# The aggregate barrier
+5  For large losses, raise each price to the power two minus p.
+5  Summing cancels the trade terms. Only recovery remains.
+5  If the sum reaches one, every price is at most one.
+5  Recovery therefore prevents the sum from crossing below one.
+
+# The common loss bound
+5  Suppose every asset loses at least delta in log terms.
+5  The sum must fit between one and this upper bound.
+5  The common loss cannot exceed log N divided by two minus p.
+
+# Constructing a common loss
+5  Split the price vector into a radius and a direction.
+5  Concentrating the direction on one asset reduces the radius.
+4  Each asset takes the high position once.
+5  Adjust the switching times to equalize cumulative recovery.
+5  With equal final prices, all dollar balances then vanish.
+5  Restoring symmetry at half the radius halves every price.
+
+# Partial coverage
+5  With nine targets, the tenth asset absorbs the remaining weight.
+5  The radius stays bounded as nine prices approach zero.
+
+# Building two lower closes
+5  Now impose daily price limits of 25% in either direction.
+5  Above one, recovery opposes purchases and assists sales.
+5  Each cycle restores the price but adds to net purchases.
+5  Tune the cycle size to offset the final two sales.
+5  Those sales reach both lower limits and close both balances.
+
+# The breadth bound
+4  Each disjoint pair supplies one target.
+5  If all hit the lower limit, the next ceiling falls below one.
+5  Recovery prevents a second decline across all assets.
+5  For ten assets, the maximum lies between five and nine.
+5  A verified path lowers the index by over 16%.
+
+# Distance to crisis
+5  Distance is the least turnover still needed to reach a crisis.
+5  Here, closing the balances requires two cents.
+5  That transfer also meets the loss target, proving optimality.

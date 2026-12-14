@@ -1,6 +1,30 @@
 # Technical reproduction guide
 
-## V20 and the current downloads
+## V22-R7 Final
+
+[Read the paper (PDF)](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [Reproduction steps](../REPRODUCE.md) · [Build instructions](../submission/v22-triple-crash-criteria/README.md) · [Results and evidence](RESULTS_AND_EVIDENCE.md)
+
+Choose the checkout that matches the question. The [scientific text](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1) was frozen before the [final source manifest](../release/SHA256SUMS_V22_R7_FINAL) was merged. Later documentation changes have separate checksums.
+
+### Reproduce the frozen paper
+
+Use the [merged checkout](https://github.com/Siyuan-chat/market-crash-reachability/tree/a9b27af71915f45b50e228c7e10b52062f1444c1) in a separate clone. From its root, with Python 3.11 and assertions enabled, run
+
+```sh
+sha256sum -c release/SHA256SUMS_V22_R7_FINAL
+python scripts/check_v21_analytic.py
+python submission/v22-triple-crash-criteria/check_v22.py
+```
+
+The first command checks file identities. The Python programs test explicit arithmetic, source consistency and selected numerical examples. See the [validation record](../submission/v22-triple-crash-criteria/VALIDATION.md) for the scope of each revision.
+
+To build the PDF, follow the [TeX commands](../REPRODUCE.md) using [main.tex](../submission/v22-triple-crash-criteria/main.tex), the bundled SIAM files, pdfLaTeX and BibTeX. Keep the repository layout intact so shared figures and bibliography files resolve.
+
+### Check the current repository
+
+Run `python scripts/check_documentation.py` and `python scripts/check_revision_hashes.py` from the current repository root. The first checks local links and edition labels. The second combines the historical manifests with later, explicitly listed file changes. Checking only the frozen source manifest here can flag updated documentation.
+
+## Historical V20 downloads
 
 Use the [V20 instructions](../REPRODUCE.md) to check the [review files](../submission/v20-gate4-siam-review/README.md) and rebuild the English PDF. The [research guide](../research/README.md) separates the activity-driven calculations from earlier physical-time results. The [manifest guide](../release/README.md) explains how the repository checks subsequent editorial updates.
 
@@ -74,7 +98,7 @@ the difference ledger and rendered pages. Mathematical Unicode mappings may
 differ across TeX/font versions even when visible mathematics is unchanged.
 The completed local comparison is documented in [PDFLATEX_ACCEPTANCE.md](PDFLATEX_ACCEPTANCE.md).
 
-## Separate reproduction targets
+## Historical reproduction targets
 
 | Target | Command from repository root | Scope and outputs |
 |---|---|---|

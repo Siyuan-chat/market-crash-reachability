@@ -135,7 +135,21 @@ def check():
             errors.append('V14-R1 PDF build metadata reports problems')
     except (OSError, json.JSONDecodeError, TypeError) as exc:
         errors.append('V14-R1 PDF provenance unreadable: ' + str(exc))
-    citation = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
+    current = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
+    software, separator, paper = current.partition('preferred-citation:')
+    if not separator or not all(x in paper for x in (
+            'V22-R7 Final', 'V22_R7_Final.pdf', '9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1',
+            'When Can Markets Crash Without News?')) or re.search(r'(?m)^ +doi:', paper):
+        errors.append('CITATION.cff: final preprint identity mismatch')
+    # Keep the original software / V13 pairing pinned to the frozen record.
+    historical = ROOT / 'release/CITATION-software.cff'
+    if sha256(historical.read_bytes()).hexdigest() != '7e3107bfd6668a6f1d5b124023e3b7713c70452a27063294419b9199b230c99a':
+        errors.append('Historical software citation has changed')
+    citation = historical.read_text(encoding='utf-8')
+    for key in ('version', 'commit', 'doi'):
+        field = re.search(rf'(?m)^{key}: .+$', citation).group(0)
+        if field not in software.splitlines():
+            errors.append('CITATION.cff: archived software identity mismatch for ' + key)
     for identity in ('1.0.0rc1+git.d6e2606', 'd6e2606590f955a6287c6945488a080e5acab004',
                      '10.5281/zenodo.23428183', '10.5281/zenodo.23444647'):
         if identity not in citation:

@@ -2,7 +2,7 @@
 
 **V22-R7 Final · Final theoretical preprint · 14 December 2026**
 
-[Current source](v22-triple-crash-criteria/main.tex) · [Build and scope](v22-triple-crash-criteria/README.md) · [Validation record](v22-triple-crash-criteria/VALIDATION.md)
+[Final PDF · 71 pages](v22-triple-crash-criteria/V22_R7_Final.pdf) · [Build record](v22-triple-crash-criteria/V22_R7_Final_PDF_BUILD.txt) · [Current source](v22-triple-crash-criteria/main.tex) · [Build and scope](v22-triple-crash-criteria/README.md) · [Validation record](v22-triple-crash-criteria/VALIDATION.md)
 
 V22-R7 polishes the R6 dissipative reachability and graph-capacity theory, restores the main proofs and diagnostic figures, and improves the remaining-turnover lower bound in the distance example. [Final complete single-file TeX](v22-triple-crash-criteria/V22_R7_Final_Full.tex) includes the bibliography. The [68-page R5 PDF](v22-triple-crash-criteria/V22_R5_EN_Review.pdf) is historical.
 

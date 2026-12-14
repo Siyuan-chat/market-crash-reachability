@@ -1,6 +1,25 @@
 # Results and evidence
 
-## V21 analytical reachability revision
+## V22-R7 Final
+
+[Read the paper (PDF)](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [Research overview](RESEARCH_OVERVIEW.md) · [Complete TeX](../submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex) · [Reproduce the checks](../REPRODUCE.md)
+
+The final paper studies whether a trading path can reach a terminal loss under specified constraints. Each link below opens the relevant part of the frozen manuscript. The [appendices](../submission/v22-triple-crash-criteria/appendix_r5.tex) give supporting arguments and construction details.
+
+| Question | Where to look | What the result establishes |
+|---|---|---|
+| Does balancing dollars restore share holdings? | [§2 · Dynamics and dissipation](../submission/v22-triple-crash-criteria/main.tex#L35-L130) | Dollar closure can leave share holdings changed. Share round trips from the benchmark have nonnegative execution cost. |
+| Why can trade order reverse the sign of losses? | [§3 · Path geometry](../submission/v22-triple-crash-criteria/main.tex#L131-L234) | The exact history criterion applies to a specified path. At small turnover the signed area gives the leading term, with a uniform cubic error bound. |
+| Can lower closes repeat? | [§4 · Global bounds and constructions](../submission/v22-triple-crash-criteria/main.tex#L235-L346) | Under the stated rolling bands and resources a matching of disjoint pairs produces one such target per pair. The bounds leave the exact maximum open in general. |
+| How much turnover is needed? | [§5 · Graph capacity](../submission/v22-triple-crash-criteria/main.tex#L347-L468) | Positive capacity gives a sharp small-target coefficient under the theorem's resource and session assumptions. Zero capacity can still allow higher-order losses. |
+| Does elapsed time matter? | [§6 · Robustness](../submission/v22-triple-crash-criteria/main.tex#L469-L524) | A common calendar-time recovery rate preserves local full coverage on triangle-covered graphs. Unequal rates can introduce first-order effects. |
+| Can the remaining budget reach the target? | [§7 · Distance to crisis](../submission/v22-triple-crash-criteria/main.tex#L525-L632) | For the activity-driven model, exclusion bounds can rule out a continuation. A feasible continuation gives an upper bound on required turnover. |
+
+### What the checks cover
+
+The [final source audit](../submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json) compares the manuscript with R7. The [regression script](../submission/v22-triple-crash-criteria/check_v22.py) and [validation notes](../submission/v22-triple-crash-criteria/VALIDATION.md) document selected identities and numerical tests. The [Lean proofs](../formal/README.md) and interval certificates below apply only to the named historical results. The complete final manuscript has no Lean formalization.
+
+## Historical V21 analytical reachability revision
 
 | Result | Evidence and scope |
 |---|---|
@@ -11,7 +30,7 @@
 
 The V20 certificates and examples remain separate, including the lower-resource five-target interval-verified example. The V21 source has not been externally peer reviewed, Lean-formalized or typeset into a new verified PDF/Word file.
 
-## V20 English review edition
+## Historical V20 English review edition
 
 Use the [English manuscript](../submission/v20-gate4-siam-review/main.tex) for the statements and the [research timeline](../research/README.md) for the underlying checks. The November [43-item register](../research/v20-gate3/GATE3_43_ITEM_CONTENT_REGISTER.csv) refers to the frozen Gate 3 inputs. [Seven questions](STATUS.md) retain open parts.
 

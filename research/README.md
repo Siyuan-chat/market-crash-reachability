@@ -1,6 +1,8 @@
 # Research records
 
-[Current paper](../submission/v20-gate4-siam-review/README.md) · [Results and evidence](../docs/RESULTS_AND_EVIDENCE.md) · [Commands](../REPRODUCE.md)
+[V22-R7 Final](../submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [Results and evidence](../docs/RESULTS_AND_EVIDENCE.md) · [Commands](../REPRODUCE.md)
+
+The [final manuscript](../submission/v22-triple-crash-criteria/main.tex) and [validation record](../submission/v22-triple-crash-criteria/VALIDATION.md) incorporate later results on trading-path area, turnover and remaining resources. The [version guide](../docs/VERSIONS.md) traces the steps from V20 through V22.
 
 Read the stages below in reverse chronological order to trace the English text to its scientific inputs. Each dated note describes its own stage.
 

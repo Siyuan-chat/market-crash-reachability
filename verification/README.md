@@ -1,5 +1,9 @@
 # Verification programs
 
+For **V22-R7 Final**, start with the [current checker](../submission/v22-triple-crash-criteria/check_v22.py) and [evidence guide](../docs/RESULTS_AND_EVIDENCE.md). The [film checks](../video/verification.json) cover animation data, numerical replays and the separate interval construction.
+
+## Earlier verification programs
+
 Choose the model before choosing a program. Both V16 and V20 include a five-asset example with two consecutive lower-limit closes. The two paths have different recovery laws and rate schedules.
 
 | Target | Evidence | Files |

@@ -15,20 +15,20 @@ python scripts/check_v21_analytic.py
 python submission/v22-triple-crash-criteria/check_v22.py
 ~~~
 
-Install pdfLaTeX, BibTeX, unzip, and TeX Live dependencies (including the mathematics and PGFPlots packages). From the repository root:
+Install pdfLaTeX, BibTeX, unzip, and TeX Live dependencies (including the mathrsfs, RSFS fonts, mathematics and PGFPlots packages). The frozen manuscript uses the script alphabet. Preload mathrsfs on each pass as the [build workflow](.github/workflows/v22-r7-final-pdf.yml) does. From the repository root, run
 
 ~~~sh
 cd submission/v22-triple-crash-criteria
 unzip -jo ../../third_party/siam/siamonline_250211_complete.zip siamonline250211.cls siamplain.bst -d .
-pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error -jobname=main '\RequirePackage{mathrsfs}\input{main.tex}'
 bibtex main
-pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error -jobname=main '\RequirePackage{mathrsfs}\input{main.tex}'
+pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error -jobname=main '\RequirePackage{mathrsfs}\input{main.tex}'
 ~~~
 
-The output is main.pdf. The complete single-file TeX is provided for reading and review; the modular source is the reproducible build entry point and uses the retained figures, bibliography and SIAM class. PDF metadata may differ across builds. See the [final CI build](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49291458983) and [source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json) for build and verification scope. Automated regressions supplement the mathematical proofs; the numerical tests are not a formal certification of every result.
+Repeat the final pass if cross-reference labels change. The output is main.pdf. The complete single-file TeX is provided for reading and review; the modular source is the reproducible build entry point and uses the retained figures, bibliography and SIAM class. PDF metadata may differ across builds. See the [final CI build](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49323398475) and [source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json) for build and verification scope. Automated regressions supplement the mathematical proofs; the numerical tests are not a formal certification of every result.
 
-On an up-to-date main checkout, run the versioned overlay checker (rather than treating the historical final-source manifest as a digest of later reader-navigation changes):
+The [film build](video/README.md) and [website build](site/README.md) use the current main checkout. To check reader-facing updates against their own versioned checksums, run
 
 ~~~sh
 python scripts/check_revision_hashes.py

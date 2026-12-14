@@ -4,7 +4,8 @@ Run commands from the repository root. Use [Reproduce](../REPRODUCE.md) for prer
 
 | Target | Starting command | Coverage |
 |---|---|---|
-| Current manuscript files | `python scripts/check_v20_review.py` | File digests, TeX source package, Word content structure and frozen inputs |
+| V22-R7 Final | `python submission/v22-triple-crash-criteria/check_v22.py` | Source checks, exact identities, area expansion and remaining-budget regressions |
+| V20 review files | `python scripts/check_v20_review.py` | File digests, TeX source package, Word content structure and frozen inputs |
 | Repository navigation | `python scripts/check_documentation.py` | Local Markdown links, version indicators and historical citation identities |
 | Repository integrity | `python scripts/check_revision_hashes.py` | Baseline digests and permitted version-specific changes |
 | V20 scientific baseline | `python research/v20-gate3/check_scientific_coverage.py` | Gate 3 register, proof environments and sources |

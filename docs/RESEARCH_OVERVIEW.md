@@ -1,26 +1,30 @@
 # Research overview
 
-[English paper](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [Source](../submission/v20-gate4-siam-review/main.tex) · [Evidence](RESULTS_AND_EVIDENCE.md) · [Versions](VERSIONS.md)
+[V22-R7 Final (PDF)](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [Project homepage](https://siyuan-chat.github.io/market-crash-reachability/) · [Source](../submission/v22-triple-crash-criteria/main.tex) · [Evidence](RESULTS_AND_EVIDENCE.md) · [Versions](VERSIONS.md)
 
 ## The research question
 
-If each asset finishes with equal dollar purchases and sales, can all prices finish lower? In this model they can. For three assets, a sequence of nine transfers can lower all three prices slightly while closing every dollar ledger. The order of the transfers matters.
+Can every price finish lower when fundamentals stay fixed and purchases equal sales in dollars for each asset? **Yes, under the model's trading rules.** Consider three assets connected in a triangle. One sequence of nine sufficiently small transfers lowers all three prices. Execute the same transfers in reverse order and all three prices rise. Both sequences leave the same zero dollar balances.
 
-A simple distinction explains why the question is meaningful. Buying and later selling the same dollar amount at different prices transfers different numbers of shares. Closing the dollar ledger alone leaves share holdings free to change. Proposition 2.4 examines what happens when both dollars and holdings return to their initial values.
+The [film](../video/README.md) shows the two orders side by side. [Section 3](../submission/v22-triple-crash-criteria/main.tex#L131-L234) explains the sign reversal.
 
-## What drives prices in V20?
+## Why order matters
 
-The benchmark $F$ stays fixed. For asset $i$, $X_i$ records purchases minus sales in dollars, and $A_i$ records purchases plus sales. The transaction price $S_i$ evolves according to equation (2.1),
+Each transfer sells one asset and buys another for the same dollar amount. For asset $i$, the signed ledger $X_i$ records purchases minus sales, and gross activity $A_i$ records purchases plus sales. The benchmark $F$ stays fixed. The baseline price law in [Section 2](../submission/v22-triple-crash-criteria/main.tex#L35-L130) is
 
 $$
 \mathrm{d}S_i=\frac{g(S_i)}{S_i}\,\mathrm{d}X_i-\kappa(S_i-F)\,\mathrm{d}A_i.
 $$
 
-The first term is price impact. The second draws the price toward its benchmark as trading accumulates. With zero trading both increments vanish. Waiting by itself has no effect. Earlier [physical-time editions](VERSIONS.md) use a different recovery law, so their rate bounds and certificates need their own hypotheses.
+The first term moves the price with signed flow. The second pulls it toward the benchmark as trading accumulates. When trading stops, both terms vanish. A purchase early in the sequence leaves more trading activity over which recovery can act.
+
+For a closed ledger, the leading contribution to terminal log loss at small turnover is proportional to the signed area $\int_0^T X_i\,\mathrm{d}A_i$. Reversing the order flips the sign of this area. The terminal balance $X_i(T)$ alone misses that effect.
+
+Buying and selling equal dollar amounts at different prices can change the number of shares held. The model still rules out a profitable round trip that restores share holdings from the benchmark state.
 
 ## The paper's definition of systemic drawdown
 
-Let $L_i(T)=\log(F/S_i(T))$. Write $\bar L(T)$ for the mean of those log losses and $Q_\alpha(T)$ for the $k$th largest, where $k=\lceil\alpha N\rceil$. Definition 2.3 measures a crisis by
+Let $L_i(T)=\log(F/S_i(T))$. Write $\bar L(T)$ for the mean of those log losses and $Q_\alpha(T)$ for the $k$th largest, where $k=\lceil\alpha N\rceil$. The paper measures the severity of a terminal crisis by
 
 $$
 \mathcal C_\alpha(T)=\min\{\bar L(T),Q_\alpha(T)\}.
@@ -28,21 +32,22 @@ $$
 
 With ten assets and 90% coverage, a threshold requires both the average loss and the ninth-largest loss to reach it. A temporary fall that reverses before the terminal date does not suffice.
 
-## Results and qualifications
+## How far can the mechanism go?
 
-- **Two assets.** A small trade may fail to produce a positive mean log loss even when a larger reversal succeeds. Section 4 treats the role of the response exponent and the size of the reversal.
-- **Ten assets.** Section 8 constructs a path ending with every price at half its benchmark. A second family makes nine prices arbitrarily small for each fixed exponent in $[0,1)$. The analytical parameter choices differ from the examples plotted in Figures 3 and 4.
-- **Rolling limits.** The same five assets in a ten-asset example can close at the lower limit twice. Each ends at $0.75^2=0.5625$ of its initial price. Under the specified constraints the largest possible number is still between five and nine.
+- **Large losses and price limits.** [Section 4](../submission/v22-triple-crash-criteria/main.tex#L235-L346) gives both barriers and feasible trades. In the two-session construction, one asset in each disjoint pair closes at 75% of its starting price, then at 56.25%. This requires the stated parameters, trading graph and resources.
+- **Minimum turnover.** [Section 5](../submission/v22-triple-crash-criteria/main.tex#L347-L468) studies how much paired trading a small target requires. With positive path-area capacity and no binding session rules, the leading turnover cost scales with the square root of the target. At full coverage, second-order capacity is positive exactly when every connected component has at least three assets.
+- **Recovery over time.** [Section 6](../submission/v22-triple-crash-criteria/main.tex#L469-L524) adds recovery during elapsed time. Small losses in every asset remain possible under a common finite recovery rate when every asset belongs to a triangle. Unequal rates can change the leading order.
+- **After trading begins.** [Section 7](../submission/v22-triple-crash-criteria/main.tex#L525-L632) asks how much more turnover could bring the current state to crisis while closing all dollar ledgers. Its bounds can rule out a target under a specified remaining budget.
 
 ## Research FAQ
 
 ### Why does a rate cap matter?
 
-With no rate cap the model permits a change of execution speed that preserves terminal prices. Compressing the path can violate a fixed cap. Sections 5–7 bound the inventory, turnover and execution time available to a path.
+Under activity-driven recovery, speeding up the same ordered path preserves terminal prices. A fixed cap on the gross share rate can prevent the trades from fitting into the available time.
 
 ### Which results are formally proved or interval certified?
 
-The [evidence guide](RESULTS_AND_EVIDENCE.md) separates the V20 proofs and internal interval checks from the [Lean formalization](../formal/README.md) of earlier results. The [open questions](STATUS.md) remain unresolved even when a software check passes.
+The final paper gives analytical arguments. The [evidence guide](RESULTS_AND_EVIDENCE.md) lists the scope of the numerical checks, earlier interval certificates and [Lean proofs](../formal/README.md). The [status page](STATUS.md) dates the review records by edition.
 
 ### What does mathematical reachability mean?
 
@@ -52,7 +57,9 @@ It means that at least one path satisfies the stated rules and achieves the targ
 
 Use the [commands for the relevant edition](../REPRODUCE.md) and the [citation guide](VERSIONS.md). For the earlier physical-time framework see the [V14-R1 PDF](../submission/v14-turnover-dissipation/manuscript.pdf) and the [original supplement](../supplementary/supplementary.pdf).
 
-## Other languages
+## Earlier editions and translations
+
+The V20 review [PDF](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) and [source](../submission/v20-gate4-siam-review/main.tex) use earlier section numbers. The [physical-time editions](VERSIONS.md) use a different recovery law.
 
 [中文审阅文本（2026 年 11 月）](../research/v20-gate3/gate4/review_source_2026-11-12/Chinese_Full_Review_Source_SIAM_Aligned_v20.md) · [早期中文译本](../translations/zh-CN/README.md) · [旧版の日本語訳](../translations/ja/README.md)
 

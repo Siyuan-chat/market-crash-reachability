@@ -1,0 +1,6 @@
+# Retain native binary assets and the SRT blank line terminating the final cue.
+*.blend binary
+*.flac binary
+*.mp4 binary
+*.gif binary
+*.srt text eol=lf whitespace=-blank-at-eof
