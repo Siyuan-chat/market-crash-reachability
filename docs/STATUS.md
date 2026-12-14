@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R3 consolidated theoretical preprint**
+**14 December 2026 · V22-R4 conditional crash-distance preprint**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R3 consolidates the R2 mathematical theory and addresses the [critical internal review](../submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R3.md). All 56 proof blocks and 65 statement blocks are retained, with four corrected/clarified graph hypotheses. The main-text source (recursively expanded) is approximately 44% shorter; technical statements, proofs and evidence are retained in the appendices. The financial discussion distinguishes cohort execution cost, market prices and wealth, and the unequal-calendar comparison demonstrates that the local turnover exponent depends on model symmetry. The exact positive graph capacities, global optimal resources, empirical calibration and independent proof review remain open. No journal submission or new verified rendering is claimed.
+R4 extends the R3 theory to the current state: a conditional minimum remaining-turnover distance, dynamic consistency, a signed residual recovery deficit, a computable upper terminal loss envelope and necessary remaining-activity, gross-sales and holdings constraints. All R3 mathematical statement and proof blocks remain verbatim. The R3 source-and-build CI passed; R4's new source and targeted tests are recorded in the validation file. Exact evaluation of the general state-dependent infimum, calibration, and independent proof review remain open. No journal submission or new verified R4 rendering is claimed.
 
 ## Historical V21 status
 
