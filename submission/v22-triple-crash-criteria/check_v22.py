@@ -52,20 +52,23 @@ def check_source():
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
     assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid","cor:v22r2-hybrid-triangles"} <= set(labels)
     assert {"def:r4-distance","prop:r4-distance","thm:r4-budget","prop:r4-resource","eq:r4-gap","eq:r4-bellman","eq:r4-lower-turnover"} <= set(labels)
-    # R5 editorial acceptance: all R4 proof and statement counts are retained.
+    # R6: integrated core theory, complete technical evidence.
     main, appendices = new.split(r"\appendix", 1)
-    assert len(re.findall(r"(?m)^\\section\{", main)) == 7
+    assert len(re.findall(r"(?m)^\\section\{", main)) == 8
     assert len(re.findall(r"(?m)^\\section\{", appendices)) == 8
-    assert len(re.findall(r"\\begin\{proof\}", main)) == 1
-    assert len(re.findall(r"\\begin\{proof\}", new)) == 59
-    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", main)) == 13
-    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", new)) == 69
+    assert len(re.findall(r"\\begin\{proof\}", new)) == 61
+    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", new)) == 71
+    for lab in ("cor:r6-dissipation","cor:r6-degenerate","thm:v22r1-topology",
+                "thm:v22r2-compact","thm:v21-critical","cor:v22r1-holdings",
+                "thm:v21-paired-limits","cor:v21-breadth","thm:v22r2-hybrid",
+                "cor:v22r2-hybrid-triangles","tab:r6-distance","tab:r6-capacity"):
+        assert r"\label{" + lab + "}" in main
     assert {"app:r5-scope","app:r5-resources","app:r5-path","app:r5-variational","app:r5-distance","app:r5-constructions","app:r5-extensions","app:r5-evidence"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
-    # The only paired-limit edit is the prose pointer to its moved appendix.
+    # The paired theorem and breadth corollary now reside in the main text.
     assert {"sec:r3-finance","eq:r3-wealth","sec:r3-hetero-calendar","app:r3-global","app:r3-witness"} <= set(labels)
-    paired = lambda folder: Counter(re.findall(r"\\begin\{(?:theorem|corollary|proof)\}[\s\S]*?\\end\{(?:theorem|corollary|proof)\}",(folder/"paired_limits.tex").read_text(encoding="utf-8")))
-    assert paired(HERE)==paired(OLD)
+    for block in re.findall(r"\\begin\{(?:theorem|corollary|proof)\}[\s\S]*?\\end\{(?:theorem|corollary|proof)\}", (OLD/"paired_limits.tex").read_text(encoding="utf-8")):
+        assert block in new
     print("PASS source labels, citations, title, original theorem statements and proof blocks")
 
 EDGES = [(0,1),(1,2),(2,0),(1,2),(2,0),(0,1),(2,0),(0,1),(1,2)]
@@ -454,6 +457,58 @@ def check_residual_budget():
                     checks+=1
     print(f"PASS {checks} completed-prefix budget-envelope and residual-resource regressions")
 
+
+def check_r6_degeneracy_and_distance():
+    # Closed-form p=1 common-clock reversal; verify the quartic coefficient.
+    # Floating-point regressions complement, but do not prove, the corollary.
+    for K in (.5, 1., 2., 4.):
+        for z in (.01, .001, .0001):
+            y=(-math.expm1(-K*z))**2/K
+            loss=-.5*math.log1p(-y*y)
+            assert y>0 and loss>0
+            assert abs(loss/z**4/(K*K/2)-1)<.09
+    # R6 illustrative table, p=K=F=1, full coverage and delta=0.0002.
+    z=.02; delta=.0002; target=math.exp(-delta)
+    x=[0.]*3; y=[0.]*3
+    states=[(x[:],y[:])]
+    for a,b in EDGES:
+        for i,sig in ((a,-1),(b,1)):
+            x[i]+=sig*z
+            y[i]=math.exp(-z)*y[i]+sig*(-math.expm1(-z))
+        states.append((x[:],y[:]))
+    assert max(map(abs,x))<1e-14
+    actual=min(-math.log1p(w) for w in y)
+    assert actual>delta
+    rows=[]
+    for n in (0,3,5,7,8):
+        xi,yi=states[n]; B=(9-n)*z
+        upper=[]; req=[]; gaps=[]
+        for a,b in zip(xi,yi):
+            j=a-b; gap=1-target-j; gaps.append(gap)
+            lo=min(b,0.)-B; hi=max(b,0.)+B; peak=(a+B)/2
+            assert lo>-1 and abs(a)<=B+1e-14
+            tent=max(peak-j,0.)**2-(max(a-j,0.)**2+max(-j,0.)**2)/2
+            U=min(max(hi,0.)*B,max(0.,tent),max(peak-j,0.)*(-math.expm1(-B)))
+            upper.append(-math.log1p(max(lo,-j-U)))
+            sigma=min(1+b,1.)
+            m=math.log(sigma/target) if sigma>target else 0.
+            rec=max(gap,0.)/hi if gap>0 else 0.
+            req.append(max(abs(a),2*m-a,m+rec))
+        lower=min(B,max(max(map(abs,xi)),sum(req)/2))
+        assert min(upper)>=actual-1e-13
+        assert lower<=B+1e-13
+        rows.append((n,max(gaps),min(upper),lower,B))
+    expected=[(.000199980001,.008132983230,.001966500011,.18),
+              (.000592072540,.003260267467,.002558934502,.12),
+              (.000385635281,.001075128174,.02,.08),
+              (.000215354170,.000385315023,.022790892865,.04),
+              (.000016376434,.000380020550,.02,.02)]
+    for row,ref in zip(rows,expected):
+        assert max(abs(a-b) for a,b in zip(row[1:],ref))<1e-11
+    assert abs(rows[-1][3]-rows[-1][4])<1e-14
+    print("PASS R6: 12 quartic coefficient and five distance table regressions")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -464,3 +519,4 @@ if __name__ == "__main__":
     check_hybrid()
     check_heterogeneous_calendar()
     check_residual_budget()
+    check_r6_degeneracy_and_distance()
