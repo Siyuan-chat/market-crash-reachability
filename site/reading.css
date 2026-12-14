@@ -1,0 +1,39 @@
+main.wrap { max-width:790px; padding:clamp(45px,6vw,80px) 0 }
+article { color:#cbd7dd; font-size:clamp(16px,1.6vw,18px); line-height:1.75 }
+article h1,article h2,article strong,math { color:#f1f5f5 }
+article h1 { font-size:clamp(38px,5.2vw,61px); line-height:1.08; text-wrap:balance }
+article h2 {
+  margin:1.4em 0 .55em; padding-top:1.05em; border-top:1px solid var(--line);
+  font-size:clamp(23px,2.5vw,30px); scroll-margin-top:1em; text-wrap:balance
+}
+article p+p { margin-top:1em }
+article a { color:var(--mint); text-decoration:underline; text-underline-offset:3px }
+article a:hover { color:white }
+article em { color:inherit; font-style:italic }
+.cue {
+  display:flex; width:fit-content; align-items:center; gap:10px; margin-bottom:8px;
+  font:15px/1.7 var(--mono); letter-spacing:0; text-decoration:none
+}
+.cue::before { content:""; border:5px solid transparent; border-left:8px solid; border-right:0 }
+article table {
+  width:100%; margin:1.5em 0; border-collapse:collapse; font-variant-numeric:tabular-nums;
+  font-size:clamp(13px,3.2vw,16px); line-height:1.45; text-align:right
+}
+article :is(th,td) { padding:.75em .55em; border-bottom:1px solid var(--line) }
+article th { color:white; font-weight:600; background:#111d24 }
+article :is(th,td):first-child { text-align:left }
+math { font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math }
+.math.block {
+  display:flex; flex-wrap:wrap; justify-content:safe center; align-items:center;
+  gap:1em 2em; overflow-x:auto; padding:1.15em 0; font-size:1.08em
+}
+.math.block math { flex:none }
+.footnotes-sep { border:0; border-top:1px solid var(--line); margin-top:2em }
+.footnotes { font-size:.9em }
+footer p,footer .links { margin:0 }
+@media(max-width:620px) {
+  header { height:auto; padding:16px 0; flex-direction:column; align-items:start; gap:10px }
+  header nav { flex-wrap:wrap; gap:8px 22px }
+  article :is(th,td) { padding:.75em .25em }
+  .math.block { font-size:1em }
+}

@@ -29,12 +29,18 @@
 }
 \begin{document}
 \frameeq{impact}{\text{Buy impact}=1-e^{-0.20}\approx 0.18}
+\frameeq{still}{\dd A=\dd X=0 \quad\Longrightarrow\quad \dd P=0}
 \frameeq{gap}{\dd P=\dd X-(P-1)\,\dd A}
 \frameeq{retained}{\text{Retained}=e^{-0.20}\approx 82\%}
-\frameeq{terminal}{1+0.15-0.18=0.97}
+\frameeq{terminal}{1+0.15-0.18\approx 0.97}
 \frameeq{ledgerLabel}{\text{B}\enspace\cdot\enspace\text{net purchases }X}
 \frameeq{priceLabel}{\text{B}\enspace\cdot\enspace\text{price }P}
 \frameeq{area}{1-P(T)=\int_0^T(P-1)\,\dd A\quad\Longrightarrow\quad L=\int_0^T X\,\dd A+O(M^3)\qquad p=K=1}
+\frameeq{dollarVsShares}{X_\mathrm{B}=0\qquad\Delta\theta_\mathrm{B}=\int\frac{\dd X_\mathrm{B}}{P_\mathrm{B}}}
+\frameeq{roundCost}{\Delta\theta_i=0\quad\Longrightarrow\quad X_i(T)\ge 0}
+\frameeq{decay}{\dd\mathcal{W}=-\kappa\sum_i\frac{(S_i-F)^2}{g(S_i)}\,\dd A_i\le 0}
+\frameeq{seventy}{Q\le 10(0.30)^2=0.9<1}
+\frameeq{distanceDef}{\mathfrak{D}_{\alpha,\delta}(t,q)=\inf\!\left\{ M_f\,:\,q_T\in\mathcal K_{\alpha,\delta}\right\}}
 \frameeq{activity}{\text{Activity }v}
 \frameeq{halfActivity}{b_i}
 \frameeq{totalActivity}{2b_i}

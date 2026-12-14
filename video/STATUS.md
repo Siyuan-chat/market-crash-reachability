@@ -2,14 +2,16 @@
 
 ## Current release
 
-Completed and verified locally on 15 December 2026 JST. The active film is [the narrated 188-second MP4](When-Can-Markets-Crash-Without-News.mp4). This edit typesets the mathematics throughout the eleven chapters using pdfLaTeX. The black background, sans-serif text, scientific inputs, proof sequence, captions, voice and animation timing are preserved. The English SRT and the encoded AAC packets match the previous cut byte for byte.
+The [188-second narrated film](When-Can-Markets-Crash-Without-News.mp4) and its [research homepage](https://siyuan-chat.github.io/market-crash-reachability/#film) follow the same argument. The opening explains the trading clock, how the sign of the area changes and why dollar closure differs from a share round trip. The aggregate bound and the constructions precede the turnover laws. The closing sequence returns to sequential execution and asks three questions about reachability.
 
-## Evidence and reproduction
+This edit supersedes the earlier cut at [f55ae8c](https://github.com/Siyuan-chat/market-crash-reachability/tree/f55ae8cc05ff1b6a08945fd90cdae1fccb8f572d/video). Both run 3:08. Use the current [transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) and [derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html) for the new chapter times. Each page links to the 13 scene starts. The homepage groups them under nine chapter buttons.
 
-- [Equations.tex](Equations.tex) and [Equations.pdf](Equations.pdf) contain the 113 mathematical elements. Their page numbers, decoded frame positions and comparisons appear in [verification.json](verification.json) under `picture.math_typesetting`.
-- All 4,512 frames decoded at 1920 × 1080 and 24 fps. Across the 21 sampled frames that cover the entire typeset set, the lowest measured luminance correlation to the rendered reference was 0.999305. The [preview](Preview.gif) runs for 9.6 seconds.
-- The first transition test in production exposed overlapping equations. The old expression now clears before the next appears. All 192 samples across 12 transitions passed before the final render.
-- The model, independent interval checks, manuscript regressions, scientific manifest and documentation checks passed. [Derivations](Derivations.md) distinguish proofs, certificates and floating-point replays.
-- [Production instructions](README.md) cover a clean rebuild, including regeneration from the retained equation source.
+## Verification on 15 December 2026 JST
 
-[Watch on the project site](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Read the final paper](../paper/paper.pdf) · [Site build and checks](../site/README.md). The website and film share the same MP4. The repository README uses a separate GitHub attachment with identical bytes.
+- [Production report](verification.json) for the [MP4](https://github.com/user-attachments/assets/a6363537-bde4-400d-98b8-fbb816449eb2) with SHA-256 `6f02914baf86f9b491204ab4890f9da65d1eee49517fd4f1eeaca05dca613b8f`. The website, local export and GitHub README use the same edit.
+- Decoded 4,512 frames at 1920 × 1080 and 24 fps. Compared 39 frames with fresh renders. Matched 44 captions to the narration and checked speech timing, loudness and peaks. The [preview](Preview.gif) contains 94 frames over 9.6 seconds.
+- Checked all 119 [typeset elements](Equations.pdf) across 25 decoded frames. Minimum luminance correlation to the reference was 0.999202. The report maps each element to its PDF page and video coordinates.
+- Reopened the [Blender scene](Ten-assets.blend) and checked all 6,090 column heights. Recomputed share counts, the 70% exclusion and the two execution schedules. The [derivations](Derivations.md) separate proofs, interval certificates and numerical replays.
+- Both interval programs, the manuscript regressions, construction checks and all 24 frozen file hashes passed. The [site build](../site/README.md) checks the film and captions, twelve price paths, links and chapter times before deployment.
+
+[Production instructions](README.md) · [Paper](../paper/paper.pdf) · [Deployment history](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/pages.yml)

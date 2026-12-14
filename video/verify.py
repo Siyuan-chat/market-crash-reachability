@@ -7,7 +7,7 @@ import av
 import numpy as np
 import srt
 from render import FF, B, OUT, ROOT, TIMING, FPS, DURATION, Canvas, draw
-from film import BIG,TRI,LARGE,BOUNDS
+from film import BIG,TRI,LARGE,BOUNDS,share_amounts
 from script import wrap
 import model, global_paths, bounds, flow_curves
 
@@ -92,6 +92,17 @@ def check_math(aux):
     for name,d in [("halving",global_paths.halving()),("severe",global_paths.severe()),("rolling",band)]:
         report[name]={k:d[k] for k in ("p","K","M","T","terminal","ledger_max","max_sales","crisis","G","evidence")}
     report.update(transfer_checks=checks,first_two_trades=dict(z=BIG,retention=r,immediate_impact=jump,buy_left=r*jump,B_prices=prices.tolist(),price_change=prices[-1]-1))
+    from scipy.integrate import quad
+    shares=share_amounts(BIG)
+    reference=(quad(lambda x:1/(2-np.exp(-x)),0,BIG)[0],
+               quad(lambda x:np.exp(x)/prices[1],0,BIG)[0])
+    np.testing.assert_allclose(shares,reference,atol=1e-13,rtol=0)
+    assert shares[0]<shares[1] and LARGE[0]["X"][2*100,1]==0
+    path=flow_curves.overlap(False,model.Z)
+    assert round(path["bp"][-1,1],1)==2.4 and round(TRI[0]["bp"][-1,1],1)==3.8
+    assert 10*(1-.7)**2<1 and np.max(np.abs(TRI[0]["X"][-1]))<1e-14
+    report["explanation"]=dict(bought=shares[0],sold=shares[1],B_log_bp_overlapping=path["bp"][-1,1],
+                               B_log_bp_sequential=TRI[0]["bp"][-1,1],all_down_seventy_Q_max=10*(1-.7)**2)
     return report
 
 
@@ -216,7 +227,7 @@ def visual():
     assert OUT.stat().st_size<100_000_000
     canvas=Canvas()
     samples={}
-    sheets=[Image.new('RGB',(1440,h*270)) for h in (5,6)]
+    sheets=[Image.new('RGB',(1440,h*270)) for h in (5,8)]
     for i,row in enumerate(TIMING):
         for j,r in enumerate([.16,.53,.88]):
             samples[row["start"]+int((row["end"]-row["start"])*r)]=(i,j)
@@ -224,7 +235,9 @@ def visual():
     from latex_layer import catalog
     assert (ROOT/"Equations.tex").read_text(encoding="ascii")==math_source.source()
     plates=catalog()
-    spots=[(1,4.1),(1,7.9),(1,9.62),(2,11.1),(3,12),(3,21.5),(4,8.5),(4,18.3),(5,14.2),(6,12.1),(6,22.4),(6,28.3),(7,9.2),(8,4.57),(8,13.46),(8,24.62),(9,3.73),(9,13.1),(9,17.2),(9,23.3),(10,8.8)]
+    spots=[(1,6.8),(1,9.4),(1,13.47),(1,15.37),(2,18.2),(3,5.92),(4,7.35),(4,15.16),
+           (5,7.2),(5,14.25),(6,12.46),(6,21.13),(6,24.42),(7,8.14),(8,3.62),(8,8.38),(8,15.65),
+           (9,3.08),(9,6.85),(9,8.42),(9,13.61),(10,8.38),(10,16.3),(11,4.27),(11,12.93)]
     math_frames={TIMING[i]["start"]+round(t*FPS):i for i,t in spots}
     seen={}
     # The encoder and verification pass use the same PDF bytes. Decode
@@ -244,7 +257,7 @@ def visual():
         s=f.streams.video[0]
         assert (s.width,s.height,s.average_rate,s.name,s.pix_fmt)==(1920,1080,24,"h264","yuv420p")
         assert f.metadata["title"]=="When Can Markets Crash Without News?"
-        assert len(f.chapters())==len(TIMING)==11
+        assert len(f.chapters())==len(TIMING)==13
         for ch,row in zip(f.chapters(),TIMING):
             assert ch["start"]*ch["time_base"]==Q(row["start"],FPS)
             assert ch["end"]*ch["time_base"]==Q(row["end"],FPS)
@@ -289,7 +302,7 @@ def visual():
                 thumb=Image.fromarray(actual).resize((480,270),Image.Resampling.LANCZOS)
                 sheets[int(i>=5)].paste(thumb,(480*j,270*(i if i<5 else i-5)))
             count+=1
-        assert count==TIMING[-1]["end"]==s.frames and len(errors)==33 and count==4512
+        assert count==TIMING[-1]["end"]==s.frames and len(errors)==3*len(TIMING) and count==4512
     assert set(seen)==logged,logged-set(seen)
     print("PASS pdfLaTeX",len(seen),"elements checked in the decoded film",flush=True)
     math_report=dict(engine=plates["engine"],pdfium=plates["pdfium"],font="Latin Modern Sans with LaTeX math symbols",

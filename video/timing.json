@@ -9,287 +9,330 @@
       ]
     ],
     "lines": [
-      "How far can an entire market fall without news?"
+      "Can every price fall while fundamentals stay fixed?"
     ],
     "end": 120
   },
   {
-    "title": "Paired trades",
+    "title": "Trading activity drives recovery",
     "start": 120,
     "cues": [
       [
         5.167,
-        9.875
+        8.875
       ],
       [
-        10.167,
-        14.875
+        9.167,
+        12.875
+      ],
+      [
+        13.167,
+        16.875
+      ],
+      [
+        17.167,
+        20.875
       ]
     ],
     "lines": [
-      "Fundamentals stay fixed. Each sale funds an equal purchase.",
-      "Earlier impacts decay, so equal trades can leave a loss."
+      "Each sale funds an equal purchase.",
+      "Trading activity drives recovery.",
+      "When trading stops, prices stand still.",
+      "Sell the same amount. B finishes lower."
     ],
-    "end": 360
+    "end": 504
   },
   {
-    "title": "The local mechanism",
-    "start": 360,
+    "title": "Trade order and signed area",
+    "start": 504,
     "cues": [
       [
-        15.167,
-        18.875
+        21.167,
+        25.875
       ],
       [
-        19.167,
-        22.875
+        26.167,
+        29.875
       ],
       [
-        23.167,
-        27.875
-      ]
-    ],
-    "lines": [
-      "Reverse the trades. All dollar balances still close.",
-      "The signed area under each curve changes sign.",
-      "At low turnover, signed area gives the leading log loss."
-    ],
-    "end": 672
-  },
-  {
-    "title": "The local bound",
-    "start": 672,
-    "cues": [
-      [
-        28.167,
-        31.875
-      ],
-      [
-        32.167,
+        30.167,
         35.875
       ],
       [
         36.167,
         40.875
-      ],
-      [
-        41.167,
-        45.875
-      ],
-      [
-        46.167,
-        49.875
       ]
     ],
     "lines": [
-      "Net purchases cannot exceed gross activity.",
-      "Closure imposes the same bound from the other end.",
-      "At least one asset receives no more than the average.",
-      "Quadratic loss implies a square root law for turnover.",
-      "In a pair, the leading areas cancel in the mean."
+      "Reverse these nine trades. All three losses become gains.",
+      "Every dollar balance ends at zero in both orders.",
+      "Trace net purchases against activity. Subtract the gold area from the green.",
+      "At low turnover, this area gives the leading term in log loss."
     ],
-    "end": 1200
+    "end": 984
   },
   {
-    "title": "The aggregate barrier",
-    "start": 1200,
+    "title": "Dollars and shares",
+    "start": 984,
     "cues": [
       [
-        50.167,
-        54.875
+        41.167,
+        43.875
       ],
       [
-        55.167,
+        44.167,
+        47.875
+      ]
+    ],
+    "lines": [
+      "Same dollars, different share counts.",
+      "Share round trips from the benchmark cannot profit."
+    ],
+    "end": 1152
+  },
+  {
+    "title": "The aggregate floor",
+    "start": 1152,
+    "cues": [
+      [
+        48.167,
+        51.875
+      ],
+      [
+        52.167,
+        55.875
+      ],
+      [
+        56.167,
         59.875
       ],
       [
         60.167,
-        64.875
-      ],
-      [
-        65.167,
-        69.875
+        63.875
       ]
     ],
     "lines": [
-      "For large losses, raise each price to the power two minus p.",
-      "Summing cancels the trade terms. Only recovery remains.",
-      "If the sum reaches one, every price is at most one.",
-      "Recovery therefore prevents the sum from crossing below one."
+      "How far can all prices fall together?",
+      "Raise prices to this power. Paired flows cancel.",
+      "When the sum hits one, no price exceeds one.",
+      "Recovery keeps the sum at one or above."
     ],
-    "end": 1680
+    "end": 1536
   },
   {
-    "title": "The common loss bound",
-    "start": 1680,
+    "title": "A limit on the loss shared by every asset",
+    "start": 1536,
     "cues": [
       [
-        70.167,
-        74.875
+        64.167,
+        68.875
       ],
       [
-        75.167,
-        79.875
+        69.167,
+        73.875
       ],
       [
-        80.167,
-        84.875
+        74.167,
+        78.875
       ]
     ],
     "lines": [
       "Suppose every asset loses at least delta in log terms.",
-      "The sum must fit between one and this upper bound.",
-      "The common loss cannot exceed log N divided by two minus p."
+      "This puts a ceiling on the sum, and on the common loss.",
+      "A seventy percent fall in all ten prices is impossible here."
     ],
-    "end": 2040
+    "end": 1896
   },
   {
     "title": "Constructing a common loss",
-    "start": 2040,
+    "start": 1896,
     "cues": [
       [
-        85.167,
-        89.875
+        79.167,
+        83.875
       ],
       [
-        90.167,
-        94.875
+        84.167,
+        87.875
       ],
       [
-        95.167,
-        98.875
+        88.167,
+        91.875
       ],
       [
-        99.167,
+        92.167,
+        96.875
+      ],
+      [
+        97.167,
+        100.875
+      ],
+      [
+        101.167,
         103.875
-      ],
+      ]
+    ],
+    "lines": [
+      "Can all ten prices fall by half? Split radius from direction.",
+      "Concentrate the weight to shrink the radius.",
+      "Rotate the largest weight through all ten assets.",
+      "Adjust the timing to equalize cumulative recovery.",
+      "The equal balances must sum to zero.",
+      "All ten prices halve."
+    ],
+    "end": 2496
+  },
+  {
+    "title": "Nine targets",
+    "start": 2496,
+    "cues": [
       [
         104.167,
-        108.875
+        107.875
       ],
       [
-        109.167,
-        113.875
+        108.167,
+        112.875
       ]
     ],
     "lines": [
-      "Split the price vector into a radius and a direction.",
-      "Concentrating the direction on one asset reduces the radius.",
-      "Each asset takes the high position once.",
-      "Adjust the switching times to equalize cumulative recovery.",
-      "With equal final prices, all dollar balances then vanish.",
-      "Restoring symmetry at half the radius halves every price."
+      "Now let the tenth asset carry the remaining weight.",
+      "The radius stays bounded. Nine prices can approach zero."
     ],
-    "end": 2736
+    "end": 2712
   },
   {
-    "title": "Partial coverage",
-    "start": 2736,
+    "title": "Two consecutive lower closes",
+    "start": 2712,
     "cues": [
       [
-        114.167,
-        118.875
+        113.167,
+        116.875
       ],
       [
-        119.167,
-        123.875
-      ]
-    ],
-    "lines": [
-      "With nine targets, the tenth asset absorbs the remaining weight.",
-      "The radius stays bounded as nine prices approach zero."
-    ],
-    "end": 2976
-  },
-  {
-    "title": "Building two lower closes",
-    "start": 2976,
-    "cues": [
+        117.167,
+        121.875
+      ],
       [
-        124.167,
+        122.167,
+        125.875
+      ],
+      [
+        126.167,
         128.875
-      ],
+      ]
+    ],
+    "lines": [
+      "Set rolling price limits of twenty-five percent.",
+      "Above the benchmark, the return sale brings in less.",
+      "Tune the cycles to cover two final sales.",
+      "Each sale hits the lower limit."
+    ],
+    "end": 3096
+  },
+  {
+    "title": "How many can reach both limits?",
+    "start": 3096,
+    "cues": [
       [
         129.167,
-        133.875
+        132.875
       ],
       [
-        134.167,
-        138.875
+        133.167,
+        137.875
       ],
       [
-        139.167,
-        143.875
-      ],
-      [
-        144.167,
-        148.875
+        138.167,
+        142.875
       ]
     ],
     "lines": [
-      "Now impose daily price limits of 25% in either direction.",
-      "Above one, recovery opposes purchases and assists sales.",
-      "Each cycle restores the price but adds to net purchases.",
-      "Tune the cycle size to offset the final two sales.",
-      "Those sales reach both lower limits and close both balances."
+      "Five pairs bring five assets to both lower limits.",
+      "Recovery prevents all ten from hitting both limits.",
+      "A verified path cuts the index by over sixteen percent."
     ],
-    "end": 3576
+    "end": 3432
   },
   {
-    "title": "The breadth bound",
-    "start": 3576,
+    "title": "How much trading does it take?",
+    "start": 3432,
     "cues": [
       [
-        149.167,
-        152.875
+        143.167,
+        146.875
       ],
       [
-        153.167,
-        157.875
+        147.167,
+        151.875
       ],
       [
-        158.167,
-        162.875
+        152.167,
+        155.875
       ],
       [
-        163.167,
-        167.875
-      ],
-      [
-        168.167,
-        172.875
+        156.167,
+        159.875
       ]
     ],
     "lines": [
-      "Each disjoint pair supplies one target.",
-      "If all hit the lower limit, the next ceiling falls below one.",
-      "Recovery prevents a second decline across all assets.",
-      "For ten assets, the maximum lies between five and nine.",
-      "A verified path lowers the index by over 16%."
+      "Each ledger starts and ends at zero.",
+      "Half the activity, squared, bounds the area.",
+      "Four times the loss takes about twice the turnover.",
+      "For two assets, different powers can emerge."
     ],
-    "end": 4152
+    "end": 3840
   },
   {
     "title": "Distance to crisis",
-    "start": 4152,
+    "start": 3840,
     "cues": [
       [
-        173.167,
-        177.875
+        160.167,
+        164.875
       ],
+      [
+        165.167,
+        169.875
+      ],
+      [
+        170.167,
+        173.875
+      ],
+      [
+        174.167,
+        177.875
+      ]
+    ],
+    "lines": [
+      "How much more trading would reach the target from here?",
+      "Now the orders run one at a time. Eight have cleared.",
+      "Closing the ledgers takes at least two cents.",
+      "Two cents also reach the target."
+    ],
+    "end": 4272
+  },
+  {
+    "title": "Crash reachability",
+    "start": 4272,
+    "cues": [
       [
         178.167,
-        182.875
+        180.875
       ],
       [
-        183.167,
+        181.167,
+        183.875
+      ],
+      [
+        184.167,
         187.875
       ]
     ],
     "lines": [
-      "Distance is the least turnover still needed to reach a crisis.",
-      "Here, closing the balances requires two cents.",
-      "That transfer also meets the loss target, proving optimality."
+      "Can a crash happen without news?",
+      "How much trading does it take?",
+      "How far is the market from that threshold today?"
     ],
     "end": 4512
   }

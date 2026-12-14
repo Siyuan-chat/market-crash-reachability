@@ -1,8 +1,8 @@
 {
   "captions": {
-    "cues": 39,
-    "words": 361,
-    "maximum_characters_per_second": 14.02,
+    "cues": 44,
+    "words": 356,
+    "maximum_characters_per_second": 13.75,
     "soundtracks": 1,
     "srt": "On-screen captions, text, IPA score and cue slots agree",
     "audio": {
@@ -14,21 +14,21 @@
         "bm_lewis": 0.28
       },
       "seconds": 188.0,
-      "integrated_lufs": -18.11,
-      "true_peak_dbtp": -1.92,
-      "loudness_range_lu": 2.3,
-      "min_envelope_correlation": 0.99266,
+      "integrated_lufs": -18.13,
+      "true_peak_dbtp": -1.96,
+      "loudness_range_lu": 2.5,
+      "min_envelope_correlation": 0.99045,
       "rms_dbfs_range": [
-        -17.82,
-        -17.09
+        -17.68,
+        -17.41
       ],
       "max_waveform_lag_ms": 0.0,
-      "slots_with_speech": 39,
+      "slots_with_speech": 44,
       "clean_title_metadata": true
     }
   },
   "blender": {
-    "sha256": "59c520df48cc7915a5e5bd3d7fae227e0d4c36eddbabff8f9fa99e655a183bd4",
+    "sha256": "87ec34056060c3ef8a3a7d22aa46db2ff96c2446cb443cc4194344cd22d7626a",
     "engine": "Blender 4.5.3 LTS",
     "camera": "ORTHO",
     "frames": 609,
@@ -85,24 +85,24 @@
   "picture": {
     "format": "H.264 1920x1080 yuv420p, 24 fps CFR, faststart",
     "frames": 4512,
-    "chapters": 11,
+    "chapters": 13,
     "seconds": 188.0,
-    "decoded_samples": 33,
-    "max_mean_absolute_RGB_difference": 0.597,
+    "decoded_samples": 39,
+    "max_mean_absolute_RGB_difference": 0.645,
     "math_typesetting": {
       "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026)",
       "pdfium": "153.0.7999.0",
       "font": "Latin Modern Sans with LaTeX math symbols",
-      "sampled_frames": 21,
-      "elements": 113,
-      "tex_sha256": "e0e4d9c6af4330476aa77f3501fcd5a249a3c8e8ef9af450f0741d5964c91b6b",
-      "pdf_sha256": "a25d198490e9b14e2df875952fb32ce53c9a1a5d23c4736aaff137f1f4c309c4",
-      "minimum_luminance_correlation": 0.999305,
+      "sampled_frames": 25,
+      "elements": 119,
+      "tex_sha256": "bcc2554d58a8ab550d2ecafe99906129e4ad6c3a741ba07f3e0e2ad4c315a2eb",
+      "pdf_sha256": "3424a38e83667eb5dd8d854c180f260214e6179992107636652d1fef97b723ad",
+      "minimum_luminance_correlation": 0.999202,
       "samples": {
         "impact": {
           "page": 1,
-          "frame": 218,
-          "luminance_correlation": 0.999351,
+          "frame": 283,
+          "luminance_correlation": 0.99934,
           "box": [
             324,
             737,
@@ -112,9 +112,9 @@
           "em": 37.0
         },
         "gap": {
-          "page": 2,
-          "frame": 218,
-          "luminance_correlation": 0.999736,
+          "page": 3,
+          "frame": 283,
+          "luminance_correlation": 0.999727,
           "box": [
             1292,
             818,
@@ -123,10 +123,22 @@
           ],
           "em": 39.0
         },
+        "still": {
+          "page": 2,
+          "frame": 346,
+          "luminance_correlation": 0.999805,
+          "box": [
+            586,
+            508,
+            1027,
+            533
+          ],
+          "em": 35.0
+        },
         "retained": {
-          "page": 3,
-          "frame": 310,
-          "luminance_correlation": 0.999682,
+          "page": 4,
+          "frame": 443,
+          "luminance_correlation": 0.999685,
           "box": [
             1291,
             610,
@@ -136,21 +148,21 @@
           "em": 37.0
         },
         "terminal": {
-          "page": 4,
-          "frame": 351,
-          "luminance_correlation": 0.999819,
+          "page": 5,
+          "frame": 489,
+          "luminance_correlation": 0.999814,
           "box": [
             1228,
             778,
-            1732,
+            1733,
             819
           ],
           "em": 54.0
         },
         "area": {
-          "page": 7,
-          "frame": 626,
-          "luminance_correlation": 0.99993,
+          "page": 8,
+          "frame": 941,
+          "luminance_correlation": 0.999836,
           "box": [
             202,
             40,
@@ -160,9 +172,9 @@
           "em": 48.0
         },
         "ledgerLabel": {
-          "page": 5,
-          "frame": 626,
-          "luminance_correlation": 0.999912,
+          "page": 6,
+          "frame": 941,
+          "luminance_correlation": 0.999816,
           "box": [
             1044,
             281,
@@ -172,9 +184,9 @@
           "em": 31.0
         },
         "priceLabel": {
-          "page": 6,
-          "frame": 626,
-          "luminance_correlation": 0.999905,
+          "page": 7,
+          "frame": 941,
+          "luminance_correlation": 0.999818,
           "box": [
             1044,
             548,
@@ -183,153 +195,45 @@
           ],
           "em": 31.0
         },
-        "activity": {
-          "page": 8,
-          "frame": 960,
-          "luminance_correlation": 0.999863,
-          "box": [
-            827,
-            822,
-            949,
-            850
-          ],
-          "em": 31.0
-        },
-        "halfActivity": {
+        "dollarVsShares": {
           "page": 9,
-          "frame": 960,
-          "luminance_correlation": 0.999573,
+          "frame": 1126,
+          "luminance_correlation": 0.999848,
           "box": [
-            566,
-            235,
-            593,
-            271
+            265,
+            659,
+            729,
+            755
           ],
-          "em": 42.0
+          "em": 43.0
         },
-        "totalActivity": {
+        "roundCost": {
           "page": 10,
-          "frame": 960,
-          "luminance_correlation": 0.999883,
+          "frame": 1126,
+          "luminance_correlation": 0.99953,
           "box": [
-            955,
-            700,
-            1001,
-            733
+            1072,
+            452,
+            1715,
+            508
           ],
-          "em": 39.0
+          "em": 55.0
         },
-        "leftTent": {
+        "decay": {
           "page": 11,
-          "frame": 960,
-          "luminance_correlation": 0.999566,
+          "frame": 1126,
+          "luminance_correlation": 0.999471,
           "box": [
-            1308,
-            310,
-            1505,
-            361
+            1092,
+            652,
+            1694,
+            764
           ],
-          "em": 50.0
-        },
-        "rightTent": {
-          "page": 12,
-          "frame": 960,
-          "luminance_correlation": 0.999837,
-          "box": [
-            1246,
-            408,
-            1567,
-            459
-          ],
-          "em": 50.0
-        },
-        "tentArea": {
-          "page": 13,
-          "frame": 960,
-          "luminance_correlation": 0.999924,
-          "box": [
-            1212,
-            496,
-            1600,
-            604
-          ],
-          "em": 51.0
-        },
-        "meanShare": {
-          "page": 14,
-          "frame": 960,
-          "luminance_correlation": 0.999905,
-          "box": [
-            1168,
-            626,
-            1645,
-            715
-          ],
-          "em": 37.66
-        },
-        "capacity": {
-          "page": 15,
-          "frame": 960,
-          "luminance_correlation": 0.999702,
-          "box": [
-            1309,
-            772,
-            1503,
-            888
-          ],
-          "em": 56.41
-        },
-        "leading": {
-          "page": 16,
-          "frame": 1188,
-          "luminance_correlation": 0.999924,
-          "box": [
-            1143,
-            303,
-            1637,
-            357
-          ],
-          "em": 48.0
-        },
-        "critical": {
-          "page": 17,
-          "frame": 1188,
-          "luminance_correlation": 0.999606,
-          "box": [
-            1245,
-            378,
-            1535,
-            511
-          ],
-          "em": 53.0
-        },
-        "cubic": {
-          "page": 18,
-          "frame": 1188,
-          "luminance_correlation": 0.999801,
-          "box": [
-            1222,
-            640,
-            1557,
-            689
-          ],
-          "em": 44.0
-        },
-        "quartic": {
-          "page": 19,
-          "frame": 1188,
-          "luminance_correlation": 0.999616,
-          "box": [
-            1262,
-            728,
-            1517,
-            777
-          ],
-          "em": 44.0
+          "em": 45.0
         },
         "powerHeader": {
-          "page": 20,
-          "frame": 1404,
+          "page": 26,
+          "frame": 1328,
           "luminance_correlation": 0.99971,
           "box": [
             1319,
@@ -340,8 +244,8 @@
           "em": 29.04
         },
         "dynamics": {
-          "page": 21,
-          "frame": 1404,
+          "page": 27,
+          "frame": 1328,
           "luminance_correlation": 0.999875,
           "box": [
             559,
@@ -352,9 +256,9 @@
           "em": 63.0
         },
         "symbols": {
-          "page": 22,
-          "frame": 1404,
-          "luminance_correlation": 0.999741,
+          "page": 28,
+          "frame": 1328,
+          "luminance_correlation": 0.999736,
           "box": [
             566,
             316,
@@ -364,9 +268,9 @@
           "em": 31.0
         },
         "chain": {
-          "page": 23,
-          "frame": 1404,
-          "luminance_correlation": 0.99949,
+          "page": 29,
+          "frame": 1328,
+          "luminance_correlation": 0.999484,
           "box": [
             528,
             399,
@@ -376,9 +280,9 @@
           "em": 55.0
         },
         "potential": {
-          "page": 24,
-          "frame": 1404,
-          "luminance_correlation": 0.999772,
+          "page": 30,
+          "frame": 1328,
+          "luminance_correlation": 0.999763,
           "box": [
             838,
             502,
@@ -388,9 +292,9 @@
           "em": 57.0
         },
         "change": {
-          "page": 25,
-          "frame": 1404,
-          "luminance_correlation": 0.999834,
+          "page": 31,
+          "frame": 1328,
+          "luminance_correlation": 0.999878,
           "box": [
             294,
             674,
@@ -400,9 +304,9 @@
           "em": 60.0
         },
         "cancel": {
-          "page": 26,
-          "frame": 1404,
-          "luminance_correlation": 0.999623,
+          "page": 32,
+          "frame": 1328,
+          "luminance_correlation": 0.999651,
           "box": [
             510,
             662,
@@ -412,9 +316,9 @@
           "em": 58.0
         },
         "remains": {
-          "page": 27,
-          "frame": 1404,
-          "luminance_correlation": 0.999839,
+          "page": 33,
+          "frame": 1328,
+          "luminance_correlation": 0.999869,
           "box": [
             876,
             660,
@@ -424,8 +328,8 @@
           "em": 57.0
         },
         "geometry": {
-          "page": 28,
-          "frame": 1639,
+          "page": 34,
+          "frame": 1516,
           "luminance_correlation": 0.999895,
           "box": [
             292,
@@ -436,9 +340,9 @@
           "em": 34.0
         },
         "axisOne": {
-          "page": 29,
-          "frame": 1639,
-          "luminance_correlation": 0.999863,
+          "page": 35,
+          "frame": 1516,
+          "luminance_correlation": 0.999874,
           "box": [
             752,
             792,
@@ -448,8 +352,8 @@
           "em": 35.0
         },
         "axisTwo": {
-          "page": 30,
-          "frame": 1639,
+          "page": 36,
+          "frame": 1516,
           "luminance_correlation": 0.999822,
           "box": [
             160,
@@ -460,8 +364,8 @@
           "em": 35.0
         },
         "benchmark": {
-          "page": 31,
-          "frame": 1639,
+          "page": 37,
+          "frame": 1516,
           "luminance_correlation": 0.999767,
           "box": [
             706,
@@ -472,9 +376,9 @@
           "em": 29.0
         },
         "disk": {
-          "page": 32,
-          "frame": 1639,
-          "luminance_correlation": 0.999723,
+          "page": 38,
+          "frame": 1516,
+          "luminance_correlation": 0.99972,
           "box": [
             322,
             594,
@@ -484,8 +388,8 @@
           "em": 46.0
         },
         "initial": {
-          "page": 33,
-          "frame": 1639,
+          "page": 39,
+          "frame": 1516,
           "luminance_correlation": 0.999916,
           "box": [
             1216,
@@ -496,9 +400,9 @@
           "em": 47.0
         },
         "boundary": {
-          "page": 34,
-          "frame": 1639,
-          "luminance_correlation": 0.999507,
+          "page": 40,
+          "frame": 1516,
+          "luminance_correlation": 0.999648,
           "box": [
             1042,
             311,
@@ -508,9 +412,9 @@
           "em": 50.0
         },
         "drift": {
-          "page": 35,
-          "frame": 1639,
-          "luminance_correlation": 0.999828,
+          "page": 41,
+          "frame": 1516,
+          "luminance_correlation": 0.999924,
           "box": [
             1020,
             430,
@@ -520,9 +424,9 @@
           "em": 48.0
         },
         "sign": {
-          "page": 36,
-          "frame": 1639,
-          "luminance_correlation": 0.999712,
+          "page": 42,
+          "frame": 1516,
+          "luminance_correlation": 0.999731,
           "box": [
             1026,
             572,
@@ -532,9 +436,9 @@
           "em": 50.0
         },
         "barrier": {
-          "page": 37,
-          "frame": 1639,
-          "luminance_correlation": 0.999616,
+          "page": 43,
+          "frame": 1516,
+          "luminance_correlation": 0.999642,
           "box": [
             1168,
             704,
@@ -544,9 +448,9 @@
           "em": 79.0
         },
         "fullHeader": {
-          "page": 38,
-          "frame": 2021,
-          "luminance_correlation": 0.999872,
+          "page": 44,
+          "frame": 1709,
+          "luminance_correlation": 0.999748,
           "box": [
             1492,
             92,
@@ -556,9 +460,9 @@
           "em": 31.0
         },
         "ten": {
-          "page": 39,
-          "frame": 2021,
-          "luminance_correlation": 0.999903,
+          "page": 45,
+          "frame": 1709,
+          "luminance_correlation": 0.999799,
           "box": [
             407,
             196,
@@ -568,9 +472,9 @@
           "em": 35.0
         },
         "upper": {
-          "page": 40,
-          "frame": 2021,
-          "luminance_correlation": 0.999818,
+          "page": 46,
+          "frame": 1709,
+          "luminance_correlation": 0.999667,
           "box": [
             582,
             384,
@@ -580,9 +484,9 @@
           "em": 47.0
         },
         "floor": {
-          "page": 41,
-          "frame": 2021,
-          "luminance_correlation": 0.999322,
+          "page": 47,
+          "frame": 1709,
+          "luminance_correlation": 0.999202,
           "box": [
             322,
             649,
@@ -592,9 +496,9 @@
           "em": 30.0
         },
         "lossLabel": {
-          "page": 42,
-          "frame": 2021,
-          "luminance_correlation": 0.999863,
+          "page": 48,
+          "frame": 1709,
+          "luminance_correlation": 0.999692,
           "box": [
             434,
             830,
@@ -604,9 +508,9 @@
           "em": 31.0
         },
         "condition": {
-          "page": 43,
-          "frame": 2021,
-          "luminance_correlation": 0.999925,
+          "page": 49,
+          "frame": 1709,
+          "luminance_correlation": 0.999848,
           "box": [
             1214,
             211,
@@ -616,9 +520,9 @@
           "em": 50.0
         },
         "powers": {
-          "page": 44,
-          "frame": 2021,
-          "luminance_correlation": 0.999914,
+          "page": 50,
+          "frame": 1709,
+          "luminance_correlation": 0.999772,
           "box": [
             1112,
             321,
@@ -628,9 +532,9 @@
           "em": 47.0
         },
         "squeeze": {
-          "page": 45,
-          "frame": 2021,
-          "luminance_correlation": 0.999669,
+          "page": 51,
+          "frame": 1709,
+          "luminance_correlation": 0.999491,
           "box": [
             1198,
             433,
@@ -639,10 +543,22 @@
           ],
           "em": 60.0
         },
+        "seventy": {
+          "page": 12,
+          "frame": 1878,
+          "luminance_correlation": 0.999456,
+          "box": [
+            487,
+            463,
+            925,
+            512
+          ],
+          "em": 43.0
+        },
         "takeLog": {
-          "page": 46,
-          "frame": 2021,
-          "luminance_correlation": 0.999909,
+          "page": 52,
+          "frame": 1878,
+          "luminance_correlation": 0.999908,
           "box": [
             1241,
             549,
@@ -652,8 +568,8 @@
           "em": 47.0
         },
         "ceiling": {
-          "page": 47,
-          "frame": 2021,
+          "page": 53,
+          "frame": 1878,
           "luminance_correlation": 0.999837,
           "box": [
             1261,
@@ -664,9 +580,9 @@
           "em": 60.47
         },
         "remainingPrice": {
-          "page": 48,
-          "frame": 2021,
-          "luminance_correlation": 0.999766,
+          "page": 54,
+          "frame": 1878,
+          "luminance_correlation": 0.999767,
           "box": [
             1206,
             791,
@@ -676,8 +592,8 @@
           "em": 37.0
         },
         "radiusHeader": {
-          "page": 49,
-          "frame": 2330,
+          "page": 55,
+          "frame": 2195,
           "luminance_correlation": 0.999877,
           "box": [
             1319,
@@ -688,8 +604,8 @@
           "em": 28.65
         },
         "norm": {
-          "page": 50,
-          "frame": 2330,
+          "page": 56,
+          "frame": 2195,
           "luminance_correlation": 0.999646,
           "box": [
             1310,
@@ -700,8 +616,8 @@
           "em": 54.6
         },
         "radial": {
-          "page": 51,
-          "frame": 2330,
+          "page": 57,
+          "frame": 2195,
           "luminance_correlation": 0.999934,
           "box": [
             1179,
@@ -712,8 +628,8 @@
           "em": 48.0
         },
         "direction": {
-          "page": 52,
-          "frame": 2330,
+          "page": 58,
+          "frame": 2195,
           "luminance_correlation": 0.999919,
           "box": [
             1240,
@@ -724,9 +640,9 @@
           "em": 47.0
         },
         "radiusLaw": {
-          "page": 53,
-          "frame": 2330,
-          "luminance_correlation": 0.999839,
+          "page": 59,
+          "frame": 2195,
+          "luminance_correlation": 0.99984,
           "box": [
             1275,
             592,
@@ -736,9 +652,9 @@
           "em": 49.0
         },
         "gross": {
-          "page": 54,
-          "frame": 2330,
-          "luminance_correlation": 0.999866,
+          "page": 60,
+          "frame": 2195,
+          "luminance_correlation": 0.999868,
           "box": [
             1222,
             739,
@@ -748,9 +664,9 @@
           "em": 31.0
         },
         "permutation": {
-          "page": 55,
-          "frame": 2330,
-          "luminance_correlation": 0.999757,
+          "page": 61,
+          "frame": 2195,
+          "luminance_correlation": 0.999896,
           "box": [
             1272,
             810,
@@ -760,9 +676,9 @@
           "em": 32.0
         },
         "weight": {
-          "page": 56,
-          "frame": 2578,
-          "luminance_correlation": 0.999513,
+          "page": 62,
+          "frame": 2403,
+          "luminance_correlation": 0.999511,
           "box": [
             332,
             795,
@@ -772,8 +688,8 @@
           "em": 42.0
         },
         "psi": {
-          "page": 57,
-          "frame": 2578,
+          "page": 63,
+          "frame": 2403,
           "luminance_correlation": 0.999919,
           "box": [
             1260,
@@ -784,9 +700,9 @@
           "em": 47.0
         },
         "equalCut": {
-          "page": 58,
-          "frame": 2578,
-          "luminance_correlation": 0.999612,
+          "page": 64,
+          "frame": 2403,
+          "luminance_correlation": 0.999611,
           "box": [
             1122,
             308,
@@ -796,9 +712,9 @@
           "em": 42.0
         },
         "radialLedger": {
-          "page": 59,
-          "frame": 2578,
-          "luminance_correlation": 0.999913,
+          "page": 65,
+          "frame": 2403,
+          "luminance_correlation": 0.999912,
           "box": [
             1074,
             508,
@@ -808,9 +724,9 @@
           "em": 42.0
         },
         "sumZero": {
-          "page": 60,
-          "frame": 2578,
-          "luminance_correlation": 0.999931,
+          "page": 66,
+          "frame": 2403,
+          "luminance_correlation": 0.999932,
           "box": [
             1114,
             646,
@@ -820,9 +736,9 @@
           "em": 44.0
         },
         "allZero": {
-          "page": 61,
-          "frame": 2578,
-          "luminance_correlation": 0.999713,
+          "page": 67,
+          "frame": 2403,
+          "luminance_correlation": 0.999845,
           "box": [
             1210,
             784,
@@ -832,9 +748,9 @@
           "em": 51.0
         },
         "replayHalf": {
-          "page": 62,
-          "frame": 2719,
-          "luminance_correlation": 0.999763,
+          "page": 68,
+          "frame": 2482,
+          "luminance_correlation": 0.999771,
           "box": [
             322,
             194,
@@ -844,9 +760,9 @@
           "em": 34.0
         },
         "priceHalf": {
-          "page": 63,
-          "frame": 2719,
-          "luminance_correlation": 0.999398,
+          "page": 69,
+          "frame": 2482,
+          "luminance_correlation": 0.999426,
           "box": [
             280,
             762,
@@ -856,9 +772,9 @@
           "em": 44.0
         },
         "halfRadius": {
-          "page": 64,
-          "frame": 2719,
-          "luminance_correlation": 0.999843,
+          "page": 70,
+          "frame": 2482,
+          "luminance_correlation": 0.999835,
           "box": [
             1294,
             302,
@@ -868,9 +784,9 @@
           "em": 45.89
         },
         "symmetric": {
-          "page": 65,
-          "frame": 2719,
-          "luminance_correlation": 0.999413,
+          "page": 71,
+          "frame": 2482,
+          "luminance_correlation": 0.999422,
           "box": [
             1136,
             434,
@@ -880,9 +796,9 @@
           "em": 43.0
         },
         "resource": {
-          "page": 66,
-          "frame": 2719,
-          "luminance_correlation": 0.999739,
+          "page": 72,
+          "frame": 2482,
+          "luminance_correlation": 0.999742,
           "box": [
             1160,
             570,
@@ -892,9 +808,9 @@
           "em": 38.0
         },
         "bracket": {
-          "page": 67,
-          "frame": 2719,
-          "luminance_correlation": 0.999697,
+          "page": 73,
+          "frame": 2482,
+          "luminance_correlation": 0.999687,
           "box": [
             1205,
             758,
@@ -904,9 +820,9 @@
           "em": 50.0
         },
         "nineHeader": {
-          "page": 68,
-          "frame": 2957,
-          "luminance_correlation": 0.999694,
+          "page": 74,
+          "frame": 2691,
+          "luminance_correlation": 0.999697,
           "box": [
             1319,
             92,
@@ -916,9 +832,9 @@
           "em": 30.24
         },
         "replayNine": {
-          "page": 69,
-          "frame": 2957,
-          "luminance_correlation": 0.999752,
+          "page": 75,
+          "frame": 2691,
+          "luminance_correlation": 0.999764,
           "box": [
             350,
             224,
@@ -928,9 +844,9 @@
           "em": 34.0
         },
         "tinyPrice": {
-          "page": 70,
-          "frame": 2957,
-          "luminance_correlation": 0.999781,
+          "page": 76,
+          "frame": 2691,
+          "luminance_correlation": 0.999779,
           "box": [
             393,
             828,
@@ -940,9 +856,9 @@
           "em": 30.0
         },
         "targets": {
-          "page": 71,
-          "frame": 2957,
-          "luminance_correlation": 0.999305,
+          "page": 77,
+          "frame": 2691,
+          "luminance_correlation": 0.999319,
           "box": [
             1220,
             309,
@@ -952,9 +868,9 @@
           "em": 45.0
         },
         "lastWeight": {
-          "page": 72,
-          "frame": 2957,
-          "luminance_correlation": 0.999716,
+          "page": 78,
+          "frame": 2691,
+          "luminance_correlation": 0.99972,
           "box": [
             1289,
             426,
@@ -964,9 +880,9 @@
           "em": 50.0
         },
         "normLimits": {
-          "page": 73,
-          "frame": 2957,
-          "luminance_correlation": 0.999828,
+          "page": 79,
+          "frame": 2691,
+          "luminance_correlation": 0.999843,
           "box": [
             1298,
             634,
@@ -976,9 +892,9 @@
           "em": 47.0
         },
         "limit": {
-          "page": 74,
-          "frame": 2957,
-          "luminance_correlation": 0.999497,
+          "page": 80,
+          "frame": 2691,
+          "luminance_correlation": 0.999509,
           "box": [
             1179,
             732,
@@ -988,8 +904,8 @@
           "em": 54.0
         },
         "pairHeader": {
-          "page": 81,
-          "frame": 3086,
+          "page": 87,
+          "frame": 2799,
           "luminance_correlation": 0.999743,
           "box": [
             1380,
@@ -1000,9 +916,9 @@
           "em": 31.0
         },
         "comp": {
-          "page": 82,
-          "frame": 3086,
-          "luminance_correlation": 0.999767,
+          "page": 88,
+          "frame": 2799,
+          "luminance_correlation": 0.99978,
           "box": [
             1200,
             407,
@@ -1012,9 +928,9 @@
           "em": 73.16
         },
         "target": {
-          "page": 83,
-          "frame": 3086,
-          "luminance_correlation": 0.999609,
+          "page": 89,
+          "frame": 2799,
+          "luminance_correlation": 0.999612,
           "box": [
             1650,
             414,
@@ -1024,8 +940,8 @@
           "em": 73.16
         },
         "band": {
-          "page": 84,
-          "frame": 3086,
+          "page": 90,
+          "frame": 2799,
           "luminance_correlation": 0.999843,
           "box": [
             1268,
@@ -1036,9 +952,9 @@
           "em": 40.0
         },
         "initialMove": {
-          "page": 85,
-          "frame": 3086,
-          "luminance_correlation": 0.999541,
+          "page": 91,
+          "frame": 2799,
+          "luminance_correlation": 0.99953,
           "box": [
             1313,
             673,
@@ -1048,8 +964,8 @@
           "em": 48.0
         },
         "firstBuy": {
-          "page": 86,
-          "frame": 3086,
+          "page": 92,
+          "frame": 2799,
           "luminance_correlation": 0.999773,
           "box": [
             1344,
@@ -1060,9 +976,9 @@
           "em": 47.0
         },
         "targetLabel": {
-          "page": 75,
-          "frame": 3299,
-          "luminance_correlation": 0.999875,
+          "page": 81,
+          "frame": 2913,
+          "luminance_correlation": 0.99974,
           "box": [
             502,
             762,
@@ -1072,9 +988,9 @@
           "em": 29.0
         },
         "excursion": {
-          "page": 76,
-          "frame": 3299,
-          "luminance_correlation": 0.99992,
+          "page": 82,
+          "frame": 2913,
+          "luminance_correlation": 0.999819,
           "box": [
             347,
             832,
@@ -1084,9 +1000,9 @@
           "em": 40.0
         },
         "flow": {
-          "page": 77,
-          "frame": 3299,
-          "luminance_correlation": 0.999934,
+          "page": 83,
+          "frame": 2913,
+          "luminance_correlation": 0.999851,
           "box": [
             1221,
             178,
@@ -1096,9 +1012,9 @@
           "em": 48.0
         },
         "buyDensity": {
-          "page": 78,
-          "frame": 3299,
-          "luminance_correlation": 0.999602,
+          "page": 84,
+          "frame": 2913,
+          "luminance_correlation": 0.999472,
           "box": [
             1342,
             376,
@@ -1108,9 +1024,9 @@
           "em": 38.16
         },
         "sellDensity": {
-          "page": 79,
-          "frame": 3299,
-          "luminance_correlation": 0.999827,
+          "page": 85,
+          "frame": 2913,
+          "luminance_correlation": 0.999731,
           "box": [
             1343,
             528,
@@ -1120,9 +1036,9 @@
           "em": 38.16
         },
         "surplus": {
-          "page": 80,
-          "frame": 3299,
-          "luminance_correlation": 0.999407,
+          "page": 86,
+          "frame": 2913,
+          "luminance_correlation": 0.999425,
           "box": [
             1220,
             765,
@@ -1132,8 +1048,8 @@
           "em": 45.0
         },
         "threeQuarters": {
-          "page": 87,
-          "frame": 3567,
+          "page": 93,
+          "frame": 3088,
           "luminance_correlation": 0.999867,
           "box": [
             151,
@@ -1144,8 +1060,8 @@
           "em": 24.8
         },
         "ninths": {
-          "page": 88,
-          "frame": 3567,
+          "page": 94,
+          "frame": 3088,
           "luminance_correlation": 0.99983,
           "box": [
             145,
@@ -1156,9 +1072,9 @@
           "em": 24.55
         },
         "net": {
-          "page": 89,
-          "frame": 3567,
-          "luminance_correlation": 0.999919,
+          "page": 95,
+          "frame": 3088,
+          "luminance_correlation": 0.999922,
           "box": [
             1312,
             320,
@@ -1168,9 +1084,9 @@
           "em": 41.0
         },
         "balance": {
-          "page": 90,
-          "frame": 3567,
-          "luminance_correlation": 0.999818,
+          "page": 96,
+          "frame": 3088,
+          "luminance_correlation": 0.999817,
           "box": [
             1264,
             421,
@@ -1180,9 +1096,9 @@
           "em": 47.0
         },
         "amplitude": {
-          "page": 91,
-          "frame": 3567,
-          "luminance_correlation": 0.999868,
+          "page": 97,
+          "frame": 3088,
+          "luminance_correlation": 0.999684,
           "box": [
             1286,
             523,
@@ -1192,9 +1108,9 @@
           "em": 34.0
         },
         "firstClose": {
-          "page": 92,
-          "frame": 3567,
-          "luminance_correlation": 0.999788,
+          "page": 98,
+          "frame": 3088,
+          "luminance_correlation": 0.999803,
           "box": [
             1296,
             596,
@@ -1204,9 +1120,9 @@
           "em": 35.5
         },
         "secondClose": {
-          "page": 93,
-          "frame": 3567,
-          "luminance_correlation": 0.999781,
+          "page": 99,
+          "frame": 3088,
+          "luminance_correlation": 0.999772,
           "box": [
             1298,
             682,
@@ -1216,9 +1132,9 @@
           "em": 35.14
         },
         "pairCost": {
-          "page": 94,
-          "frame": 3567,
-          "luminance_correlation": 0.999412,
+          "page": 100,
+          "frame": 3088,
+          "luminance_correlation": 0.999401,
           "box": [
             1289,
             812,
@@ -1228,9 +1144,9 @@
           "em": 41.0
         },
         "breadthHeader": {
-          "page": 95,
-          "frame": 3666,
-          "luminance_correlation": 0.999716,
+          "page": 101,
+          "frame": 3170,
+          "luminance_correlation": 0.999709,
           "box": [
             1346,
             92,
@@ -1240,9 +1156,9 @@
           "em": 31.0
         },
         "breadthLabel": {
-          "page": 96,
-          "frame": 3666,
-          "luminance_correlation": 0.999824,
+          "page": 102,
+          "frame": 3170,
+          "luminance_correlation": 0.999827,
           "box": [
             1159,
             240,
@@ -1252,8 +1168,8 @@
           "em": 36.0
         },
         "matching": {
-          "page": 97,
-          "frame": 3666,
+          "page": 103,
+          "frame": 3170,
           "luminance_correlation": 0.999597,
           "box": [
             1319,
@@ -1264,9 +1180,9 @@
           "em": 47.82
         },
         "cost": {
-          "page": 98,
-          "frame": 3666,
-          "luminance_correlation": 0.999795,
+          "page": 104,
+          "frame": 3170,
+          "luminance_correlation": 0.999794,
           "box": [
             1332,
             487,
@@ -1276,9 +1192,9 @@
           "em": 46.0
         },
         "premise": {
-          "page": 101,
-          "frame": 3890,
-          "luminance_correlation": 0.999911,
+          "page": 107,
+          "frame": 3260,
+          "luminance_correlation": 0.999802,
           "box": [
             362,
             178,
@@ -1288,9 +1204,9 @@
           "em": 33.56
         },
         "next": {
-          "page": 102,
-          "frame": 3890,
-          "luminance_correlation": 0.999842,
+          "page": 108,
+          "frame": 3260,
+          "luminance_correlation": 0.999721,
           "box": [
             1160,
             352,
@@ -1300,9 +1216,9 @@
           "em": 47.0
         },
         "secondBand": {
-          "page": 103,
-          "frame": 3890,
-          "luminance_correlation": 0.999927,
+          "page": 109,
+          "frame": 3260,
+          "luminance_correlation": 0.999845,
           "box": [
             1284,
             452,
@@ -1312,9 +1228,9 @@
           "em": 47.0
         },
         "positive": {
-          "page": 104,
-          "frame": 3890,
-          "luminance_correlation": 0.999536,
+          "page": 110,
+          "frame": 3260,
+          "luminance_correlation": 0.999369,
           "box": [
             1144,
             604,
@@ -1324,9 +1240,9 @@
           "em": 43.0
         },
         "reduce": {
-          "page": 105,
-          "frame": 3890,
-          "luminance_correlation": 0.999736,
+          "page": 111,
+          "frame": 3260,
+          "luminance_correlation": 0.999733,
           "box": [
             1168,
             722,
@@ -1336,9 +1252,9 @@
           "em": 32.0
         },
         "exclusion": {
-          "page": 106,
-          "frame": 3890,
-          "luminance_correlation": 0.999682,
+          "page": 112,
+          "frame": 3260,
+          "luminance_correlation": 0.999693,
           "box": [
             1308,
             817,
@@ -1348,9 +1264,9 @@
           "em": 50.0
         },
         "general": {
-          "page": 99,
-          "frame": 3989,
-          "luminance_correlation": 0.999832,
+          "page": 105,
+          "frame": 3298,
+          "luminance_correlation": 0.999856,
           "box": [
             1225,
             607,
@@ -1360,9 +1276,9 @@
           "em": 55.0
         },
         "count": {
-          "page": 100,
-          "frame": 3989,
-          "luminance_correlation": 0.999738,
+          "page": 106,
+          "frame": 3298,
+          "luminance_correlation": 0.999745,
           "box": [
             1262,
             724,
@@ -1372,9 +1288,9 @@
           "em": 66.0
         },
         "index": {
-          "page": 107,
-          "frame": 4135,
-          "luminance_correlation": 0.999812,
+          "page": 113,
+          "frame": 3423,
+          "luminance_correlation": 0.999821,
           "box": [
             1245,
             330,
@@ -1384,9 +1300,9 @@
           "em": 50.0
         },
         "squareIndex": {
-          "page": 108,
-          "frame": 4135,
-          "luminance_correlation": 0.999458,
+          "page": 114,
+          "frame": 3423,
+          "luminance_correlation": 0.999455,
           "box": [
             1288,
             422,
@@ -1396,9 +1312,9 @@
           "em": 46.0
         },
         "indexBound": {
-          "page": 109,
-          "frame": 4135,
-          "luminance_correlation": 0.999709,
+          "page": 115,
+          "frame": 3423,
+          "luminance_correlation": 0.999737,
           "box": [
             1332,
             564,
@@ -1408,9 +1324,9 @@
           "em": 57.0
         },
         "decline": {
-          "page": 110,
-          "frame": 4135,
-          "luminance_correlation": 0.9998,
+          "page": 116,
+          "frame": 3423,
+          "luminance_correlation": 0.999811,
           "box": [
             1259,
             686,
@@ -1420,9 +1336,9 @@
           "em": 43.0
         },
         "computedG": {
-          "page": 111,
-          "frame": 4135,
-          "luminance_correlation": 0.999675,
+          "page": 117,
+          "frame": 3423,
+          "luminance_correlation": 0.999712,
           "box": [
             1210,
             807,
@@ -1431,10 +1347,166 @@
           ],
           "em": 33.0
         },
+        "activity": {
+          "page": 14,
+          "frame": 3633,
+          "luminance_correlation": 0.999699,
+          "box": [
+            827,
+            822,
+            949,
+            850
+          ],
+          "em": 31.0
+        },
+        "halfActivity": {
+          "page": 15,
+          "frame": 3633,
+          "luminance_correlation": 0.999259,
+          "box": [
+            566,
+            235,
+            593,
+            271
+          ],
+          "em": 42.0
+        },
+        "totalActivity": {
+          "page": 16,
+          "frame": 3633,
+          "luminance_correlation": 0.9998,
+          "box": [
+            955,
+            700,
+            1001,
+            733
+          ],
+          "em": 39.0
+        },
+        "leftTent": {
+          "page": 17,
+          "frame": 3633,
+          "luminance_correlation": 0.999391,
+          "box": [
+            1308,
+            310,
+            1505,
+            361
+          ],
+          "em": 50.0
+        },
+        "rightTent": {
+          "page": 18,
+          "frame": 3633,
+          "luminance_correlation": 0.999716,
+          "box": [
+            1246,
+            408,
+            1567,
+            459
+          ],
+          "em": 50.0
+        },
+        "tentArea": {
+          "page": 19,
+          "frame": 3633,
+          "luminance_correlation": 0.999847,
+          "box": [
+            1212,
+            496,
+            1600,
+            604
+          ],
+          "em": 51.0
+        },
+        "meanShare": {
+          "page": 20,
+          "frame": 3633,
+          "luminance_correlation": 0.99981,
+          "box": [
+            1168,
+            626,
+            1645,
+            715
+          ],
+          "em": 37.66
+        },
+        "capacity": {
+          "page": 21,
+          "frame": 3633,
+          "luminance_correlation": 0.999576,
+          "box": [
+            1309,
+            772,
+            1503,
+            888
+          ],
+          "em": 56.41
+        },
+        "leading": {
+          "page": 22,
+          "frame": 3823,
+          "luminance_correlation": 0.999923,
+          "box": [
+            1143,
+            303,
+            1637,
+            357
+          ],
+          "em": 48.0
+        },
+        "critical": {
+          "page": 23,
+          "frame": 3823,
+          "luminance_correlation": 0.999605,
+          "box": [
+            1245,
+            378,
+            1535,
+            511
+          ],
+          "em": 53.0
+        },
+        "cubic": {
+          "page": 24,
+          "frame": 3823,
+          "luminance_correlation": 0.999681,
+          "box": [
+            1222,
+            640,
+            1557,
+            689
+          ],
+          "em": 44.0
+        },
+        "quartic": {
+          "page": 25,
+          "frame": 3823,
+          "luminance_correlation": 0.999475,
+          "box": [
+            1262,
+            728,
+            1517,
+            777
+          ],
+          "em": 44.0
+        },
+        "distanceDef": {
+          "page": 13,
+          "frame": 3942,
+          "luminance_correlation": 0.999821,
+          "box": [
+            633,
+            188,
+            1287,
+            237
+          ],
+          "em": 47.0
+        },
         "distance": {
-          "page": 112,
-          "frame": 4363,
-          "luminance_correlation": 0.999841,
+          "page": 118,
+          "frame": 4150,
+          "luminance_correlation": 0.999931,
           "box": [
             502,
             636,
@@ -1444,9 +1516,9 @@
           "em": 49.94
         },
         "exact": {
-          "page": 113,
-          "frame": 4363,
-          "luminance_correlation": 0.999435,
+          "page": 119,
+          "frame": 4150,
+          "luminance_correlation": 0.999421,
           "box": [
             738,
             804,
@@ -1459,7 +1531,7 @@
     },
     "cover": "1920 x 1080 PNG",
     "preview": {
-      "frames": 89,
+      "frames": 94,
       "duration_ms": 9600,
       "width": 832,
       "height": 468,
@@ -1477,20 +1549,20 @@
   },
   "assets": {
     "When-Can-Markets-Crash-Without-News.mp4": {
-      "sha256": "be82b4a3f6a61f61847672df7da2f41e4af9b869f158fe13799b9d00273b0db7",
-      "bytes": 9277296
+      "sha256": "6f02914baf86f9b491204ab4890f9da65d1eee49517fd4f1eeaca05dca613b8f",
+      "bytes": 9634455
     },
     "Equations.tex": {
-      "sha256": "e0e4d9c6af4330476aa77f3501fcd5a249a3c8e8ef9af450f0741d5964c91b6b",
-      "bytes": 7153
+      "sha256": "bcc2554d58a8ab550d2ecafe99906129e4ad6c3a741ba07f3e0e2ad4c315a2eb",
+      "bytes": 7657
     },
     "Equations.pdf": {
-      "sha256": "a25d198490e9b14e2df875952fb32ce53c9a1a5d23c4736aaff137f1f4c309c4",
-      "bytes": 146314
+      "sha256": "3424a38e83667eb5dd8d854c180f260214e6179992107636652d1fef97b723ad",
+      "bytes": 154121
     },
     "math_source.py": {
-      "sha256": "b2e8a547bf112836d39c5926e4e9d8ad768a6d6f94dd8f872f0dc368765d914c",
-      "bytes": 7657
+      "sha256": "53602b3f05a3efcce661dc48cd0ab927bf9b33d1bd77f41dab5d620cc14a44c4",
+      "bytes": 8257
     },
     "compile_math.py": {
       "sha256": "df0acbd46738df2c94bc79982e39c5b30bdc8e307c1a0f2b95b3d27ab23478d7",
@@ -1501,44 +1573,44 @@
       "bytes": 2364
     },
     "English.srt": {
-      "sha256": "2798807c9346db196fb6fc8ba7666fde7d1d40dfeda99f65296978a6cfbb7005",
-      "bytes": 3454
+      "sha256": "b9e998e3d6892b2ef54f1eac989dcc1ec2f64b4b10561d0352073c3e5209e11c",
+      "bytes": 3562
     },
     "Narration.md": {
-      "sha256": "1cd527ed01c8aedb5584ac48e5aa5716cbd44bf9837d9960306c2f36024a0a3a",
-      "bytes": 2541
+      "sha256": "71f78c14535f4ee94ff748e6633a7823c8e0aaa05641538587ceb83fbc776c9f",
+      "bytes": 2614
     },
     "Cover.png": {
       "sha256": "8bae665246bb4ce8a3a1894af6d5a011a87557afb5dfe6d9e626c1d9730d5953",
       "bytes": 134185
     },
     "Preview.gif": {
-      "sha256": "e86ef95f2ab0e2e864557b6fbbbd9b357956716676dd99f072828e095ac4832c",
-      "bytes": 462103
+      "sha256": "08744bc6bb41b4edf7b1fde30ba320e00e1cf84602660aa52226f32908060936",
+      "bytes": 487985
     },
     "Ten-assets.blend": {
-      "sha256": "59c520df48cc7915a5e5bd3d7fae227e0d4c36eddbabff8f9fa99e655a183bd4",
-      "bytes": 126276
+      "sha256": "87ec34056060c3ef8a3a7d22aa46db2ff96c2446cb443cc4194344cd22d7626a",
+      "bytes": 126018
     },
     "voice.flac": {
-      "sha256": "00124d5028c0204b21901aa90fcdca532d0d5815f594d9c0fb7fad8408ae4aa4",
-      "bytes": 7630740
+      "sha256": "ca2691914830926d8871f010668cc87c9d509bb11a9e37e3688437ebbf12c619",
+      "bytes": 7226788
     },
     "speech.json": {
-      "sha256": "bb63c6e8eebe7d12ffade622d1cefe4e8bcddb34d1b1e3e90f699ba10565a1a9",
-      "bytes": 6778
+      "sha256": "aee04babf25d8a1face285497b7a81db75ee9c1faf914fb0fd18bf7afb0b122c",
+      "bytes": 7585
     },
     "pronunciation.json": {
-      "sha256": "49ba640409b876141c7dd437f5754952435f3c9360611fbf60cd36da1b273c49",
-      "bytes": 9946
+      "sha256": "2d68c75c18e606047171453d7439ed6f1e03c825ce10adff62f7fa8bd70726c2",
+      "bytes": 9891
     },
     "timing.json": {
-      "sha256": "b3ce211be27f52744d142910f54d617b63e6cc4f67bc114ef97527a96a22411c",
-      "bytes": 5710
+      "sha256": "d1a6025f1a044d3599fb52f0cec26a9c0a3d0757fed1759d49780974b0cebb12",
+      "bytes": 6253
     },
     "story.txt": {
-      "sha256": "41c9c82bd0478b568cd1dd3f9aff4e4ef01787102c56c9ebe76d0308f58ec111",
-      "bytes": 2500
+      "sha256": "6fbc1e50e4ad75c21cf1025be415b9103aa110aa3daedad9a4787a1dee882894",
+      "bytes": 2570
     }
   },
   "math": {
@@ -1804,11 +1876,12 @@
     },
     "checker_1": {
       "commit": "c6776fc05221fdb3e591ecf4dff841d0bc303966",
+      "sha256": "08f9673ba643328970a7a0221e232211af385882b7c79f3c6950ec56c801b959",
       "result": [
+        "PASS independent C1 interval certificate",
         "ROOT c in ['0.76065368494358', '0.76065368494359']",
         "M < 11.261627 gross share rate < 0.133"
-      ],
-      "production_sha256": "c4e7a39e2802c6e9f5e93ea727428221ec7fb23e33d8d026d775f974609eeb04"
+      ]
     },
     "checker_2": {
       "parameters": {
@@ -2194,11 +2267,37 @@
         0.9671414601203244
       ],
       "price_change": -0.032858539879675575
+    },
+    "explanation": {
+      "bought": 0.18329474669183607,
+      "sold": 0.18742785248754198,
+      "B_log_bp_overlapping": 2.400894263211693,
+      "B_log_bp_sequential": 3.7739240378089063,
+      "all_down_seventy_Q_max": 0.9000000000000002
     }
   },
   "repository": {
-    "scientific_source_sha256": "549458c532e9626904b199b48603169d42aa48526b6743d9370243a3eefaefb4",
-    "production_source_sha256": "94e366553cc9f6ac9d6ef13172bc49b24c7e6fd60fd22481fb9312e06f2e6d7d",
-    "original_report": "https://github.com/Siyuan-chat/market-crash-reachability/blob/4ca15ad838299b583c24afc17fd9d5148b7c82d9/video/verification.json"
+    "checks/freeze.py": [
+      "PASS 24 frozen files"
+    ],
+    "checks/manuscript.py": [
+      "PASS final source, cross-references, citations, 71 statement blocks and 61 proofs",
+      "PASS: exact rational comparisons for pair construction, resource bounds, Appendix C error constants",
+      "PASS exact area, chronological reversal and scalar double-root identities",
+      "PASS 216 finite-activity certificate regressions, including sparse paths",
+      "PASS numerical kernel identity, area expansion, reversal signs, resource integrals",
+      "PASS 49 exact grid-reordering checks, component scaling and sparse witness identities",
+      "PASS 324 hybrid recovery regressions; largest observed error/bound 0.0115765",
+      "PASS 9 finite-duration heterogeneous recovery regressions",
+      "PASS 75 exact residual tent-integral checks",
+      "PASS 342 completed-prefix budget-envelope and residual-resource regressions",
+      "PASS quartic, prefix, and improved exclusion-budget regressions"
+    ],
+    "checks/construction.py": [
+      "PASS: exact-rational sharp endpoints, stage gaps,",
+      "       fixed-h contraction bounds and uniform C0 resource envelopes",
+      "Scope: analytic alternative witnesses, NOT cached numerical roots"
+    ],
+    "scientific_source_sha256": "549458c532e9626904b199b48603169d42aa48526b6743d9370243a3eefaefb4"
   }
 }

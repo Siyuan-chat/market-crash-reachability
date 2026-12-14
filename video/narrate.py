@@ -43,6 +43,7 @@ def main(home,trial):
     assert len(rows)==len(score)
     mix=np.zeros(round(RATE*timeline[-1]["end"]/24),dtype=np.float32)
     report=[]
+    too_long=[]
     for n,((line,a,b),pron) in enumerate(zip(rows,score,strict=True),1):
         if trial and n not in (4,12,18,28,33,36):continue
         assert line==pron["caption"],(n,line)
@@ -68,7 +69,9 @@ def main(home,trial):
             x=speak(speed)
         dur=len(x)/RATE
         print(n,"%.3f s in %.3f, %.3fx"%(dur,slot,speed),flush=True)
-        if dur>slot-.045:raise ValueError(f"Shorten cue {n} by {dur-slot+.14:.2f}s")
+        if dur>slot-.045:
+            too_long.append(f"Shorten cue {n} by {dur-slot+.14:.2f}s")
+            continue
         # Match speech levels per line. Leave headroom for AAC encoding.
         rms=float(np.sqrt(np.mean(x**2)))
         gain=min(0.85/float(np.max(np.abs(x))),.089/rms)
@@ -80,6 +83,7 @@ def main(home,trial):
         report.append(dict(cue=n,start_sample=pos,end_sample=end,seconds=round(dur,4),
                            speed=speed,gain_db=round(20*np.log10(gain),3)))
         if trial:sf.write(CACHE/f"test{n}.wav",x,RATE)
+    if too_long:raise ValueError(", ".join(too_long))
     if trial:return
     master=ROOT/"voice.flac"
     sf.write(master,mix,RATE,subtype="PCM_24")

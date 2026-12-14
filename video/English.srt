@@ -1,167 +1,180 @@
 1
 00:00:00,167 --> 00:00:04,875
-How far can an entire market fall without news?
+Can every price fall while fundamentals stay fixed?
 
 2
-00:00:05,167 --> 00:00:09,875
-Fundamentals stay fixed.
+00:00:05,167 --> 00:00:08,875
 Each sale funds an equal purchase.
 
 3
-00:00:10,167 --> 00:00:14,875
-Earlier impacts decay, so equal trades can leave a loss.
+00:00:09,167 --> 00:00:12,875
+Trading activity drives recovery.
 
 4
-00:00:15,167 --> 00:00:18,875
-Reverse the trades. All dollar balances still close.
+00:00:13,167 --> 00:00:16,875
+When trading stops, prices stand still.
 
 5
-00:00:19,167 --> 00:00:22,875
-The signed area under each curve changes sign.
+00:00:17,167 --> 00:00:20,875
+Sell the same amount. B finishes lower.
 
 6
-00:00:23,167 --> 00:00:27,875
-At low turnover, signed area gives the leading log loss.
+00:00:21,167 --> 00:00:25,875
+Reverse these nine trades. All three losses become gains.
 
 7
-00:00:28,167 --> 00:00:31,875
-Net purchases cannot exceed gross activity.
+00:00:26,167 --> 00:00:29,875
+Every dollar balance ends at zero in both orders.
 
 8
-00:00:32,167 --> 00:00:35,875
-Closure imposes the same bound from the other end.
+00:00:30,167 --> 00:00:35,875
+Trace net purchases against activity.
+Subtract the gold area from the green.
 
 9
 00:00:36,167 --> 00:00:40,875
-At least one asset receives no more than the average.
+At low turnover, this area gives
+the leading term in log loss.
 
 10
-00:00:41,167 --> 00:00:45,875
-Quadratic loss implies a square root law for turnover.
+00:00:41,167 --> 00:00:43,875
+Same dollars, different share counts.
 
 11
-00:00:46,167 --> 00:00:49,875
-In a pair, the leading areas cancel in the mean.
+00:00:44,167 --> 00:00:47,875
+Share round trips from the benchmark cannot profit.
 
 12
-00:00:50,167 --> 00:00:54,875
-For large losses,
-raise each price to the power two minus p.
+00:00:48,167 --> 00:00:51,875
+How far can all prices fall together?
 
 13
-00:00:55,167 --> 00:00:59,875
-Summing cancels the trade terms. Only recovery remains.
+00:00:52,167 --> 00:00:55,875
+Raise prices to this power. Paired flows cancel.
 
 14
-00:01:00,167 --> 00:01:04,875
-If the sum reaches one, every price is at most one.
+00:00:56,167 --> 00:00:59,875
+When the sum hits one, no price exceeds one.
 
 15
-00:01:05,167 --> 00:01:09,875
-Recovery therefore prevents
-the sum from crossing below one.
+00:01:00,167 --> 00:01:03,875
+Recovery keeps the sum at one or above.
 
 16
-00:01:10,167 --> 00:01:14,875
+00:01:04,167 --> 00:01:08,875
 Suppose every asset loses at least delta in log terms.
 
 17
-00:01:15,167 --> 00:01:19,875
-The sum must fit between one and this upper bound.
+00:01:09,167 --> 00:01:13,875
+This puts a ceiling on the sum, and on the common loss.
 
 18
-00:01:20,167 --> 00:01:24,875
-The common loss cannot exceed
-log N divided by two minus p.
+00:01:14,167 --> 00:01:18,875
+A seventy percent fall in all
+ten prices is impossible here.
 
 19
-00:01:25,167 --> 00:01:29,875
-Split the price vector into a radius and a direction.
+00:01:19,167 --> 00:01:23,875
+Can all ten prices fall by half?
+Split radius from direction.
 
 20
-00:01:30,167 --> 00:01:34,875
-Concentrating the direction
-on one asset reduces the radius.
+00:01:24,167 --> 00:01:27,875
+Concentrate the weight to shrink the radius.
 
 21
-00:01:35,167 --> 00:01:38,875
-Each asset takes the high position once.
+00:01:28,167 --> 00:01:31,875
+Rotate the largest weight through all ten assets.
 
 22
-00:01:39,167 --> 00:01:43,875
-Adjust the switching times
-to equalize cumulative recovery.
+00:01:32,167 --> 00:01:36,875
+Adjust the timing to equalize cumulative recovery.
 
 23
-00:01:44,167 --> 00:01:48,875
-With equal final prices, all dollar balances then vanish.
+00:01:37,167 --> 00:01:40,875
+The equal balances must sum to zero.
 
 24
-00:01:49,167 --> 00:01:53,875
-Restoring symmetry at half the radius halves every price.
+00:01:41,167 --> 00:01:43,875
+All ten prices halve.
 
 25
-00:01:54,167 --> 00:01:58,875
-With nine targets, the tenth asset
-absorbs the remaining weight.
+00:01:44,167 --> 00:01:47,875
+Now let the tenth asset carry the remaining weight.
 
 26
-00:01:59,167 --> 00:02:03,875
-The radius stays bounded as nine prices approach zero.
+00:01:48,167 --> 00:01:52,875
+The radius stays bounded. Nine prices can approach zero.
 
 27
-00:02:04,167 --> 00:02:08,875
-Now impose daily price limits of 25% in either direction.
+00:01:53,167 --> 00:01:56,875
+Set rolling price limits of twenty-five percent.
 
 28
-00:02:09,167 --> 00:02:13,875
-Above one, recovery opposes purchases and assists sales.
+00:01:57,167 --> 00:02:01,875
+Above the benchmark, the return sale brings in less.
 
 29
-00:02:14,167 --> 00:02:18,875
-Each cycle restores the price but adds to net purchases.
+00:02:02,167 --> 00:02:05,875
+Tune the cycles to cover two final sales.
 
 30
-00:02:19,167 --> 00:02:23,875
-Tune the cycle size to offset the final two sales.
+00:02:06,167 --> 00:02:08,875
+Each sale hits the lower limit.
 
 31
-00:02:24,167 --> 00:02:28,875
-Those sales reach both lower
-limits and close both balances.
+00:02:09,167 --> 00:02:12,875
+Five pairs bring five assets to both lower limits.
 
 32
-00:02:29,167 --> 00:02:32,875
-Each disjoint pair supplies one target.
+00:02:13,167 --> 00:02:17,875
+Recovery prevents all ten from hitting both limits.
 
 33
-00:02:33,167 --> 00:02:37,875
-If all hit the lower limit,
-the next ceiling falls below one.
+00:02:18,167 --> 00:02:22,875
+A verified path cuts the index by over sixteen percent.
 
 34
-00:02:38,167 --> 00:02:42,875
-Recovery prevents a second decline across all assets.
+00:02:23,167 --> 00:02:26,875
+Each ledger starts and ends at zero.
 
 35
-00:02:43,167 --> 00:02:47,875
-For ten assets, the maximum lies between five and nine.
+00:02:27,167 --> 00:02:31,875
+Half the activity, squared, bounds the area.
 
 36
-00:02:48,167 --> 00:02:52,875
-A verified path lowers the index by over 16%.
+00:02:32,167 --> 00:02:35,875
+Four times the loss takes about twice the turnover.
 
 37
-00:02:53,167 --> 00:02:57,875
-Distance is the least turnover
-still needed to reach a crisis.
+00:02:36,167 --> 00:02:39,875
+For two assets, different powers can emerge.
 
 38
-00:02:58,167 --> 00:03:02,875
-Here, closing the balances requires two cents.
+00:02:40,167 --> 00:02:44,875
+How much more trading would reach the target from here?
 
 39
-00:03:03,167 --> 00:03:07,875
-That transfer also meets the loss target,
-proving optimality.
+00:02:45,167 --> 00:02:49,875
+Now the orders run one at a time. Eight have cleared.
+
+40
+00:02:50,167 --> 00:02:53,875
+Closing the ledgers takes at least two cents.
+
+41
+00:02:54,167 --> 00:02:57,875
+Two cents also reach the target.
+
+42
+00:02:58,167 --> 00:03:00,875
+Can a crash happen without news?
+
+43
+00:03:01,167 --> 00:03:03,875
+How much trading does it take?
+
+44
+00:03:04,167 --> 00:03:07,875
+How far is the market from that threshold today?
 

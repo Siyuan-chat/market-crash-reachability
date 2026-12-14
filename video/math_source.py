@@ -36,12 +36,18 @@ PREAMBLE=r"""\documentclass[12pt]{article}
 # A line holds one slide element. @tokens come from the model.
 ROWS=r"""
 impact \text{Buy impact}=1-e^{-0.20}\approx @jump
+still \dd A=\dd X=0 \quad\Longrightarrow\quad \dd P=0
 gap \dd P=\dd X-(P-1)\,\dd A
 retained \text{Retained}=e^{-0.20}\approx @keep\%
-terminal 1+@left-@jump=@final
+terminal 1+@left-@jump\approx @final
 ledgerLabel \text{B}\enspace\cdot\enspace\text{net purchases }X
 priceLabel \text{B}\enspace\cdot\enspace\text{price }P
 area 1-P(T)=\int_0^T(P-1)\,\dd A\quad\Longrightarrow\quad L=\int_0^T X\,\dd A+O(M^3)\qquad p=K=1
+dollarVsShares X_\mathrm{B}=0\qquad\Delta\theta_\mathrm{B}=\int\frac{\dd X_\mathrm{B}}{P_\mathrm{B}}
+roundCost \Delta\theta_i=0\quad\Longrightarrow\quad X_i(T)\ge 0
+decay \dd\mathcal{W}=-\kappa\sum_i\frac{(S_i-F)^2}{g(S_i)}\,\dd A_i\le 0
+seventy Q\le 10(0.30)^2=@reject<1
+distanceDef \mathfrak{D}_{\alpha,\delta}(t,q)=\inf\!\left\{ M_f\,:\,q_T\in\mathcal K_{\alpha,\delta}\right\}
 activity \text{Activity }v
 halfActivity b_i
 totalActivity 2b_i
@@ -159,7 +165,10 @@ def values():
     distance=model.distance()[8]
     r=math.exp(-a["z"])
     q=-math.expm1(-a["z"])
-    return dict(jump=f"{q:.2f}",keep=f"{100*r:.0f}",left=f"{q*r:.2f}",final=f"{a['price'][200,1]:.2f}",
+    from bounds import budget_curve
+    reject=float(budget_curve(-math.log(.30)))
+    assert abs(reject-10*.30**2)<1e-13 and reject<1
+    return dict(reject=f"{reject:.1f}",jump=f"{q:.2f}",keep=f"{100*r:.0f}",left=f"{q*r:.2f}",final=f"{a['price'][200,1]:.2f}",
         remaining=f"{100/math.sqrt(10):.1f}",half=f"{H['terminal'][0]:.2f}",severe=f"{N['q']:.2f}",
         tiny=f"{100*N['terminal'][0]:.1f}",surplus=f"{100*d['J']:.2f}",first=f"{100*d['B0']:.1f}",
         cycles=str(d["L"]),eps=f"{d['eps']:.3f}",sales=f"{100*d['Dstar']:.1f}",

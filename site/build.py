@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from reading import build_reading
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 VIDEO = ROOT / "video"
@@ -75,12 +77,23 @@ def main():
         shutil.copyfile(path, DIST / path.name)
     (DIST / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (DIST / "english.vtt").write_text(vtt, encoding="utf-8", newline="\n")
-    assert {f.name for f in DIST.iterdir()} == {f.name for f in pinned} | {"index.html", "english.vtt"}
+    build_reading(ROOT, DIST)
+    expected = [t["start"] // 24 for t in timings]
+    for name in ("transcript.html", "derivations.html"):
+        html = (DIST / name).read_text("utf-8")
+        assert [int(t) for t in re.findall(r'href="\./\?t=(\d+)#film"', html)] == expected, name
+        if name == "derivations.html":
+            assert "<math " in html and "<merror" not in html
+    generated = {"index.html", "english.vtt", "transcript.html", "derivations.html", "reading.css"}
+    assert {f.name for f in DIST.iterdir()} == {f.name for f in pinned} | generated
     for url in re.findall(r'(?:href|poster|src)="([^"]+)"', page):
         if not url.startswith(("https://", "#", "./")):
-            assert (DIST / url).is_file(), url
+            local, _, anchor = url.partition("#")
+            assert (DIST / local).is_file(), url
+            if anchor:
+                assert f'id="{anchor}"' in (DIST / local).read_text("utf-8"), url
     assert digest(DIST / FILM) == digest(VIDEO / FILM) and digest(DIST / PDF) == paper_hash
-    print("PASS 8 files, 12 model price paths, %s chapters, captions and checksums" % len(times))
+    print("PASS 11 files, 12 model price paths, %s chapter buttons, two reading pages, captions and checksums" % len(times))
 
 
 if __name__ == "__main__":

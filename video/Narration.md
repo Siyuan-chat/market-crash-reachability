@@ -4,44 +4,52 @@ English narration
 
 ## 00:00  The question
 
-How far can an entire market fall without news?
+Can every price fall while fundamentals stay fixed?
 
-## 00:05  Paired trades
+## 00:05  Trading activity drives recovery
 
-Fundamentals stay fixed. Each sale funds an equal purchase. Earlier impacts decay, so equal trades can leave a loss.
+Each sale funds an equal purchase. Trading activity drives recovery. When trading stops, prices stand still. Sell the same amount. B finishes lower.
 
-## 00:15  The local mechanism
+## 00:21  Trade order and signed area
 
-Reverse the trades. All dollar balances still close. The signed area under each curve changes sign. At low turnover, signed area gives the leading log loss.
+Reverse these nine trades. All three losses become gains. Every dollar balance ends at zero in both orders. Trace net purchases against activity. Subtract the gold area from the green. At low turnover, this area gives the leading term in log loss.
 
-## 00:28  The local bound
+## 00:41  Dollars and shares
 
-Net purchases cannot exceed gross activity. Closure imposes the same bound from the other end. At least one asset receives no more than the average. Quadratic loss implies a square root law for turnover. In a pair, the leading areas cancel in the mean.
+Same dollars, different share counts. Share round trips from the benchmark cannot profit.
 
-## 00:50  The aggregate barrier
+## 00:48  The aggregate floor
 
-For large losses, raise each price to the power two minus p. Summing cancels the trade terms. Only recovery remains. If the sum reaches one, every price is at most one. Recovery therefore prevents the sum from crossing below one.
+How far can all prices fall together? Raise prices to this power. Paired flows cancel. When the sum hits one, no price exceeds one. Recovery keeps the sum at one or above.
 
-## 01:10  The common loss bound
+## 01:04  A limit on the loss shared by every asset
 
-Suppose every asset loses at least delta in log terms. The sum must fit between one and this upper bound. The common loss cannot exceed log N divided by two minus p.
+Suppose every asset loses at least delta in log terms. This puts a ceiling on the sum, and on the common loss. A seventy percent fall in all ten prices is impossible here.
 
-## 01:25  Constructing a common loss
+## 01:19  Constructing a common loss
 
-Split the price vector into a radius and a direction. Concentrating the direction on one asset reduces the radius. Each asset takes the high position once. Adjust the switching times to equalize cumulative recovery. With equal final prices, all dollar balances then vanish. Restoring symmetry at half the radius halves every price.
+Can all ten prices fall by half? Split radius from direction. Concentrate the weight to shrink the radius. Rotate the largest weight through all ten assets. Adjust the timing to equalize cumulative recovery. The equal balances must sum to zero. All ten prices halve.
 
-## 01:54  Partial coverage
+## 01:44  Nine targets
 
-With nine targets, the tenth asset absorbs the remaining weight. The radius stays bounded as nine prices approach zero.
+Now let the tenth asset carry the remaining weight. The radius stays bounded. Nine prices can approach zero.
 
-## 02:04  Building two lower closes
+## 01:53  Two consecutive lower closes
 
-Now impose daily price limits of 25% in either direction. Above one, recovery opposes purchases and assists sales. Each cycle restores the price but adds to net purchases. Tune the cycle size to offset the final two sales. Those sales reach both lower limits and close both balances.
+Set rolling price limits of twenty-five percent. Above the benchmark, the return sale brings in less. Tune the cycles to cover two final sales. Each sale hits the lower limit.
 
-## 02:29  The breadth bound
+## 02:09  How many can reach both limits?
 
-Each disjoint pair supplies one target. If all hit the lower limit, the next ceiling falls below one. Recovery prevents a second decline across all assets. For ten assets, the maximum lies between five and nine. A verified path lowers the index by over 16%.
+Five pairs bring five assets to both lower limits. Recovery prevents all ten from hitting both limits. A verified path cuts the index by over sixteen percent.
 
-## 02:53  Distance to crisis
+## 02:23  How much trading does it take?
 
-Distance is the least turnover still needed to reach a crisis. Here, closing the balances requires two cents. That transfer also meets the loss target, proving optimality.
+Each ledger starts and ends at zero. Half the activity, squared, bounds the area. Four times the loss takes about twice the turnover. For two assets, different powers can emerge.
+
+## 02:40  Distance to crisis
+
+How much more trading would reach the target from here? Now the orders run one at a time. Eight have cleared. Closing the ledgers takes at least two cents. Two cents also reach the target.
+
+## 02:58  Crash reachability
+
+Can a crash happen without news? How much trading does it take? How far is the market from that threshold today?

@@ -4,17 +4,19 @@
 
 [**Read the paper · PDF, 71 pages**](paper/paper.pdf) · [**Interactive project page**](https://siyuan-chat.github.io/market-crash-reachability/) · [Complete LaTeX](paper/paper.tex) · [Reproduce](REPRODUCE.md) · [Lean checks](formal/README.md) · [Cite](#citation) · [**Earlier editions**](docs/VERSIONS.md)
 
-Can every asset finish lower when fundamentals stay fixed and each asset has exactly as many dollars bought as sold? **Yes, under the trading rules studied here.** Each sale funds an equal purchase. Subsequent trades also let earlier price changes decay. Reversing the same nine transfers can turn a loss on all three assets into a gain on all three.
+Can every price fall when fundamentals stay fixed and each asset has as many dollars bought as sold? **Yes.** Each sale funds an equal purchase. Trading activity lets earlier price changes fade. When trading stops, prices stand still. Reversing the same nine transfers turns three losses into three gains while every dollar balance still ends at zero.
 
-The paper asks which losses are reachable, how much turnover they require and which targets are impossible. The conclusions are conditional on the impact law and execution constraints. They give no estimate of crash probability.
+The paper treats a crash as a **reachability problem**. Given the price dynamics and trading rules, which losses are possible? How much turnover do they require? From the current state, how much more trading would it take?
 
 ## Watch the film
 
 **3:08 · 1080p · English narration and captions** &nbsp; [Open the chapter player](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Download MP4](video/When-Can-Markets-Crash-Without-News.mp4?raw=1)
 
-https://github.com/user-attachments/assets/dd9e5f40-3455-4f05-9e71-8155fc0d1b1a
+https://github.com/user-attachments/assets/a6363537-bde4-400d-98b8-fbb816449eb2
 
-[00:15 · Trade order](https://siyuan-chat.github.io/market-crash-reachability/?t=15#film) · [00:50 · N-asset bound](https://siyuan-chat.github.io/market-crash-reachability/?t=50#film) · [01:25 · Ten-asset construction](https://siyuan-chat.github.io/market-crash-reachability/?t=85#film) · [02:04 · Rolling limits](https://siyuan-chat.github.io/market-crash-reachability/?t=124#film) · [02:53 · Distance to crisis](https://siyuan-chat.github.io/market-crash-reachability/?t=173#film)
+[00:21 · Signed area](https://siyuan-chat.github.io/market-crash-reachability/?t=21#film) · [00:48 · N-asset bound](https://siyuan-chat.github.io/market-crash-reachability/?t=48#film) · [01:19 · Ten assets](https://siyuan-chat.github.io/market-crash-reachability/?t=79#film) · [01:53 · Rolling limits](https://siyuan-chat.github.io/market-crash-reachability/?t=113#film) · [02:23 · Turnover](https://siyuan-chat.github.io/market-crash-reachability/?t=143#film) · [02:40 · Distance](https://siyuan-chat.github.io/market-crash-reachability/?t=160#film)
+
+[Read the transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) · [Follow the derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html) · [English subtitles](video/English.srt)
 
 <details>
 <summary>Film cover, animated preview and production files</summary>
@@ -35,7 +37,7 @@ $$
 L_i(T)=\frac{\kappa}{D_F}\int_0^T X_i\,dA_i+O(M^3).
 $$
 
-Here $\kappa$ sets recovery strength and $D_F$ is the benchmark depth scale. Positive graph capacity gives a sharp square-root law for the minimum turnover needed to reach a small target. In degenerate two-asset cases the exponent can change to one third or one quarter.
+Here $\kappa$ sets recovery strength and $D_F$ is the benchmark depth scale. Reversing the order flips the sign of the area. The direct effects of purchases and sales cancel to first order, while the amount of recovery depends on when each trade occurs.
 
 For the power law with $p<2$, write $x_i=S_i/F$. Paired transfers cancel in the aggregate $Q=\sum_i x_i^{2-p}$. Recovery prevents $Q$ from crossing below one. If all $N$ assets lose at least $\delta$ in log terms, then
 
@@ -45,13 +47,14 @@ $$
 \delta\le\frac{\log N}{2-p}.
 $$
 
-The bound limits the loss **shared by all assets**. A construction at $p=0$ brings all ten normalized prices to one half under the paper's stated resources. A different construction sends nine prices arbitrarily close to zero.
+**All ten prices can halve, yet they cannot all drop by 70%.** In the paper's ten-asset case with $p=0$, a 70% decline across all ten would imply $Q\le 10(0.30)^2=0.9$, below the floor. A separate construction lets nine prices approach zero while the tenth carries the remaining weight.
 
 | Question | Result and evidence |
 |---|---|
-| Can a closed dollar ledger generate a profit on a share round trip? | The [dissipation identity](paper/paper.tex#L481-L518) rules out profitable share round trips from the benchmark. Balancing dollars need not restore share holdings. |
-| How many prices can close at the lower limit twice? | Under the specified rolling ±25% bands, [analytical bounds](paper/paper.tex#L717-L735) put the ten-asset maximum between five and nine. A [separate interval-verified path](video/global_notes.md) attains five. |
-| How far is the current state from crisis? | A [feasible completion](paper/paper.tex#L914-L1021) bounds the required additional turnover from above. Excluding insufficient budgets bounds it from below. |
+| Does balancing dollars restore the original shares? | Equal dollar amounts buy and sell different quantities when prices differ. The [dissipation identity](paper/paper.tex#L481-L518) rules out profitable share round trips from the benchmark. |
+| How many prices can close at the lower limit twice? | Five of ten assets can do so under rolling ±25% bands. The [bounds](paper/paper.tex#L717-L735) put the maximum between five and nine. A [separate interval-verified path](video/global_notes.md) achieves five and lowers the geometric price index by over 16%. |
+| How much trading does a small loss require? | Quadrupling the target roughly doubles the turnover when area capacity is positive and session constraints stay slack. The [two-asset laws](paper/paper.tex#L839-L848) at half coverage have exponents of one third or one quarter. |
+| How far is the current state from crisis? | After eight sequential transfers in the [worked example](paper/paper.tex#L914-L1021), exactly 2¢ of additional turnover closes all three ledgers and puts every loss above two log basis points. |
 
 [Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Project status](docs/STATUS.md)
 

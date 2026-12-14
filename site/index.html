@@ -55,8 +55,8 @@
         <span class="forward">Forward <strong></strong></span>
         <span class="reverse">Reverse <strong></strong></span>
       </div>
-      <figcaption>Nine overlapping transfers. In both orders, the selected asset’s dollar balance ends at zero. Earlier price changes decay as trading continues. <a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/flow_curves.py">Model ↗</a></figcaption>
-      <noscript>JavaScript enables the chart. <a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/Derivations.md">Read the price calculations.</a></noscript>
+      <figcaption>Nine overlapping transfers leave all three dollar balances at zero in both orders. All three prices fall in one order and rise in reverse. <a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/flow_curves.py">Model ↗</a></figcaption>
+      <noscript>JavaScript enables the chart. <a href="derivations.html">Read the price calculations.</a></noscript>
     </figure>
   </section>
   <section id="film" class="film">
@@ -69,32 +69,37 @@
             <track kind="captions" src="english.vtt" srclang="en" label="English">
             <a href="When-Can-Markets-Crash-Without-News.mp4">Download the MP4</a>
           </video>
-          <div class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/Narration.md">Transcript</a><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/video/Derivations.md">Derivations ↗</a></div>
+          <div class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="transcript.html">Transcript</a><a href="derivations.html">Derivations</a></div>
         </div>
         <div class="chapters" aria-label="Video chapters">
-          <button data-time="0"><time>00:00</time>Paired dollar trades</button>
-          <button data-time="15"><time>00:15</time>Order and signed area</button>
-          <button data-time="28"><time>00:28</time>Critical turnover</button>
-          <button data-time="50"><time>00:50</time>The N-asset bound</button>
-          <button data-time="85"><time>01:25</time>Constructing a loss</button>
-          <button data-time="124"><time>02:04</time>Two lower closes</button>
-          <button data-time="173"><time>02:53</time>Distance to crisis</button>
+          <button data-time="0"><time>00:00</time>Paired trades and recovery</button>
+          <button data-time="21"><time>00:21</time>Order and signed area</button>
+          <button data-time="41"><time>00:41</time>Dollars and shares</button>
+          <button data-time="48"><time>00:48</time>The N-asset bound</button>
+          <button data-time="79"><time>01:19</time>Halving ten prices</button>
+          <button data-time="113"><time>01:53</time>Two lower closes</button>
+          <button data-time="143"><time>02:23</time>Critical turnover</button>
+          <button data-time="160"><time>02:40</time>Distance to crisis</button>
+          <button data-time="178"><time>02:58</time>Three questions</button>
         </div>
       </div>
     </div>
   </section>
   <section id="results" class="wrap research">
     <div class="heading"><h2>What the paper establishes</h2><a href="https://github.com/Siyuan-chat/market-crash-reachability/blob/main/docs/RESULTS_AND_EVIDENCE.md">Results and evidence ↗</a></div>
-    <div class="finding"><div><small>01 &nbsp;/&nbsp; Analysis</small><h3>Why order matters</h3></div>
-      <p>Each sale funds a purchase of equal value. Closing the dollar ledger cancels the direct effect in a transformed price coordinate. Recovery depends on the path. At low turnover, the signed area under the ledger against trading activity gives the leading term in log loss.</p>
+    <div class="finding"><div><small>01 &nbsp;/&nbsp; Mechanism</small><h3>Why order matters</h3></div>
+      <div><p>Buy first and sell the same dollar amount later. The initial price rise fades as trading continues, so the sale can leave the price below its starting point. If trading stops, prices stand still.</p>
+      <p>At low turnover, the signed area under net purchases plotted against trading activity gives the leading term in log loss. Reversing the trades flips the sign of that area.</p>
+      <p>Equal dollars can buy and sell different numbers of shares. Starting at the benchmark, a trader who restores the original share holdings cannot earn a profit in this model.</p></div>
     </div>
     <div class="finding"><div><small>02 &nbsp;/&nbsp; Bounds and constructions</small><h3>How far prices can fall</h3></div>
-      <div><p>For the power law with <i>p</i> &lt; 2, the log loss shared by all <i>N</i> assets cannot exceed log(<i>N</i>) / (2 − <i>p</i>). In the ten-asset construction with <i>p</i> = 0, all ten prices reach half their initial level. With nine targets, those nine prices can approach zero.</p>
-      <p>A separate interval-verified construction under rolling ±25% bands brings five of ten assets to their lower limits twice in succession. The exact maximum remains open.</p></div>
+      <div><p><strong>All ten prices can halve. They cannot all fall by 70%.</strong> Yet nine prices can come arbitrarily close to zero. The <a href="derivations.html#t79">constructions</a> use a ten-asset market with <i>p</i> = 0 and no price bands.</p>
+      <p>The <a href="derivations.html#t48">sum of squared price ratios</a> must stay at or above one in this case. Ten prices at 30% of their initial levels would give just 0.9. In general, the common log loss is at most log(<i>N</i>) / (2 − <i>p</i>) under power-law impact with <i>p</i> &lt; 2.</p>
+      <p>Even with rolling ±25% price bands, <strong>five of ten assets can close at their lower limits two days in a row.</strong> A separate <a href="derivations.html#t129">path verified by interval arithmetic</a> brings five to both limits and cuts the geometric price index by more than 16%.</p></div>
     </div>
-    <div class="finding"><div><small>03 &nbsp;/&nbsp; Resource estimates</small><h3>How much trading remains</h3></div>
-      <div><p>For positive graph capacity and nonbinding session constraints, critical turnover scales with the square root of a small loss target. In special two-asset markets, the exponent changes to one third or one quarter.</p>
-      <p>From a given state, a feasible continuation gives an upper bound on the remaining turnover. Ruling out smaller budgets gives a lower bound. These are conditional reachability results, with no estimate of crash probability.</p></div>
+    <div class="finding"><div><small>03 &nbsp;/&nbsp; Critical turnover</small><h3>How far away is a crisis?</h3></div>
+      <div><p>Quadrupling a small loss target roughly doubles the turnover required. This square-root law holds when the trading network can generate positive signed area for the target and session limits stay slack. With two assets and half coverage, the <a href="derivations.html#t143">exponent</a> can fall to one third or one quarter.</p>
+      <p>Distance to crisis measures the least additional trading needed to reach a given loss under the market’s rules. In the <a href="derivations.html#t160">three-asset example</a>, after eight sequential transfers, exactly <strong>two more cents</strong> close every ledger and bring all three losses past the target.</p></div>
     </div>
   </section>
   <footer class="wrap" id="resources">

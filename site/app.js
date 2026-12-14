@@ -27,7 +27,7 @@ $("#watch").addEventListener("click", () => {
   startAt(0);
 });
 const t = Number(new URLSearchParams(location.search).get("t"));
-if (t > 0 && chapters.includes(t)) {
+if (Number.isFinite(t) && t > 0 && t < 188) {
   const cue = () => { video.currentTime = t; markChapter(); };
   if (video.readyState) cue();
   else video.addEventListener("loadedmetadata", cue, {once:true});

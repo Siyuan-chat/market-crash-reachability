@@ -71,7 +71,7 @@ def first_trade(c,b):
     start,high,last=d["price"][[0,N,2*N],1]
     assert abs(last-(1+kept-q))<1e-14
     t=b.t
-    c.header("Price impact and recovery","Model example   ·   20¢ per trade")
+    c.header("Price impact and recovery","Fixed fundamentals   ·   20¢ per trade")
     # The same two transfers drive the moving arrows, the balance and the price.
     f=b.ramp(.8,4.68,True)
     g=b.ramp(10.14,14.6,True)
@@ -97,7 +97,10 @@ def first_trade(c,b):
         c.text(cx,y(high)-51,fmt(high),48,CYAN,"center",HEAVY,a=b.on(4.5))
         c.line(cx,y(high)+19,cx,y(1),GRID,1.6,.75,(6,7))
     if 4.8<b.t<10.3:
-        a=b.span(4.8,9.86,.4)
+        hold=getattr(b,"stopped",0)
+        a=b.span(4.8,9.86,.4)*(1-hold)
+        mid(c,810,425,"Trading paused",40,CYAN,hold)
+        eq(c,806,520,"still",35,WHITE,hold,444)
         c.arrow(cx+102,y(high)+37,cx+102,y(1)-42,GOLD,4,a,21)
         c.text(cx+126,y(1.09),"Pull toward 1",33,GOLD,a=a)
         eq(c,cx-32,757,"impact",37,CYAN,a,795)
@@ -219,8 +222,12 @@ def title(c,b,cover=False):
 
 def paired(c,b):
     # Hold the key terms of the exact price law as the two transfers finish.
-    t=stage(b,[(0,0),(2.6,4.85),(4.75,10),(6.5,15.2),(8.2,21.1),(9,23.1),(10,24)])
-    first_trade(c,Beat(1,t))
+    # On the pause, both activity and the computed price stay fixed.
+    t=stage(b,[(0,0),(3.9,4.85),(7.6,9.55),(10.77,9.55),(12.43,15.2),
+               (13.85,21.1),(14.53,23.1),(16,24)])
+    q=Beat(b.i,t)
+    q.stopped=b.span(7.62,10.38,.34)
+    first_trade(c,q)
 
 
 def flow_map(c,x,y,r,d,t,col):
@@ -282,6 +289,9 @@ def ribbons(c,b,d,x,frac,minor):
         c.bead(now,base-scale*np.interp(now,xx,array),col,8)
 
 def local(c,b):
+    # The preview also calls this scene with a 20-second clock.
+    b=Beat(b.i,stage(b,[(0,0),(4.23,3.4),(8.56,3.58),(9.19,4.12),
+                        (13.75,7.39),(14.83,8.6),(15.46,9.1),(20,13)]))
     swap=b.on(3.6,.51)
     tiny=b.on(8.61,.48)
     if tiny<1:
@@ -302,13 +312,24 @@ def local(c,b):
                 for i,color in enumerate([MUTE,BLUE,GOLD]):
                     c.line(x-358,763,x+358,763,GRID,1.1) if i==0 else None
                     c.trace(("prices",i,j),x-358+times*716,763-342*d["y"][:,i],color,4.8 if i==1 else 2.8,1,u)
-                mid(c,x,860,"Model prices   ·   A, B, C",29,MUTE)
+                if u<1:
+                    mid(c,x,860,"Model prices   ·   A, B, C",29,MUTE)
+                else:
+                    k=b.on(3.390,.088)
+                    with c.fade(k):
+                        c.rect(x-385,680,770,225,BG)
+                        mid(c,x,708,"Asset                   Dollars                 Price change",28,MUTE)
+                        for i in range(3):
+                            y=751+50*i
+                            mid(c,x-251,y,LET[i],33,BLUE if i==1 else LIGHT)
+                            mid(c,x-24,y,fmt(100*d["X"][-1,i],0)+"¢",34,WHITE)
+                            mid(c,x+220,y,fmt(100*d["y"][-1,i],2,True)+"%",33,col)
         if swap:
             for minor,alpha in [(0,1-tiny),(1,tiny)]:
                 if alpha<=0:continue
                 v=flow_curves.overlap(bool(j),Z if minor else BIG)
                 with c.fade(alpha*swap):
-                    mid(c,x,209,name+("   ·   2¢ per order" if minor else "   ·   20¢ per order"),39,col)
+                    mid(c,x,209,name+("   ·   overlapping 2¢ orders" if minor else "   ·   20¢ per order"),39,col)
                     ribbons(c,b,v,x-366,b.ramp(3.85,7.32),minor)
                     if not minor:
                         amt=(v["price"][-1,1]-1)*100
@@ -317,8 +338,34 @@ def local(c,b):
                         mid(c,x,842,"Area estimate    "+fmt(v["area"][-1,1]*BP,1,True)+" bp     ·     Log loss    "+fmt(v["bp"][-1,1],1,True)+" bp",32,LIGHT)
     c.line(960,206,960,864,GRID,2)
 
+def share_amounts(z):
+    """Integrate dX/P on the two legs of the initial trade in B."""
+    return math.log(2*math.exp(z)-1)/2, math.expm1(z)/(2-math.exp(-z))
+
+def holdings(c,b):
+    c.header("Equal dollars, different share counts","Asset B   ·   from the benchmark")
+    buy,sell=share_amounts(BIG)
+    mid(c,501,237,"B’s dollar balance returns to zero",40,LIGHT)
+    mid(c,1398,237,"A round trip in shares",42,LIGHT)
+    c.line(941,200,941,854,GRID,2)
+    for i,(amount,col,name) in enumerate([(buy,CYAN,"Bought"),(sell,GOLD,"Sold")]):
+        y=365+161*i
+        f=b.ramp(.14+1.05*i,1.08+1.05*i,True)
+        c.text(175,y,name+" for "+fmt(BIG*100,0)+"¢",35,col)
+        c.text(832,y,fmt(amount,4)+" shares",35,WHITE,"right",HEAVY,a=f)
+        c.line(176,y+57,830,y+57,GRID,12)
+        c.line(176,y+57,176+654*f*amount/BIG,y+57,col,12)
+    eq(c,497,707,"dollarVsShares",43,WHITE,b.on(1.85),786,height=116)
+    mid(c,497,822,"Net shares    "+fmt(buy-sell,4,True),42,GOLD,b.on(2.18))
+    mid(c,1393,366,"Restore the initial holdings",36,WHITE,b.on(2.7))
+    eq(c,1393,480,"roundCost",55,CYAN,b.on(3),795)
+    mid(c,1393,585,"Net execution cost is nonnegative.",35,LIGHT,b.on(3.75))
+    eq(c,1393,708,"decay",45,GOLD,b.on(4.1),780,height=133)
+    mid(c,1393,822,"Dissipation   ·   no external cash flows",31,MUTE,b.on(4.29))
+
 def tent(c,b):
-    c.header("The local N-asset bound","Proof   ·   unit paired turnover" if b.t<13 else "Proof   ·   small targets")
+    b=Beat(b.i,stage(b,[(0,0),(2.2,4.1),(5,8),(8.95,13),(13,18),(16,21.65),(17,22)]))
+    c.header("From signed area to critical turnover","Proof   ·   unit paired turnover" if b.t<13 else "Proof   ·   small targets")
     switch=b.on(12.78,.39)
     if switch<1:
         with c.fade(1-switch):
@@ -372,6 +419,7 @@ def tent(c,b):
         mid(c,1390,843,"Small targets   ·   no bands   ·   powers only",28,MUTE)
 
 def aggregate(c,b):
+    b=Beat(b.i,stage(b,[(0,0),(4,4.2),(8,10.25),(12,14.38),(16,20)]))
     math_header(c,"Why an aggregate floor exists","powerHeader")
     s=b.on(9.72,.52)
     if s<1:
@@ -431,17 +479,22 @@ def common(c,b):
     eq(c,568,211,"ten",35,LIGHT)
     delta=bounds.ceiling(10,0)
     data=np.linspace(0,1.56,280)
-    end=stage(b,[(0,0),(1.35,0),(8.13,delta),(10.34,1.56),(15,1.56)])
+    test=-math.log(.30)
+    end=stage(b,[(0,0),(1.35,0),(8.13,delta),(10.34,test),(15,test)])
     c.rect(px(delta),py(1),px(1.56)-px(delta),py(0)-py(1),PINK,.23*b.on(8.54))
     c.line(px(0),py(1),px(1.56),py(1),CYAN,3,b.on(5.04))
     c.trace("necessary",px(data),py(bounds.budget_curve(data)),GOLD,6,1,end/1.56)
     c.bead(px(end),py(bounds.budget_curve(end)),GOLD,9)
-    eq(c,638,405,"upper",47,GOLD,b.on(3))
+    eq(c,638,405,"upper",47,GOLD,b.on(3)*(1-b.on(9.42)))
     eq(c,405,py(1)-36,"floor",30,CYAN,b.on(5.15))
     c.line(px(delta),py(0),px(delta),py(1),WHITE,2.5,b.on(8.12))
     c.bead(px(delta),py(1),WHITE,10,b.on(8.12))
     mid(c,px(delta),790,fmt(delta,2),33,WHITE,b.on(8.17))
     eq(c,553,844,"lossLabel",31,MUTE)
+    f=b.on(10.05)
+    c.line(px(test),py(.9)-13,px(test),py(.9)-152,PINK,3,f)
+    mid(c,px(test)-55,py(.9)-303,"All ten down 70%?",37,PINK,f)
+    eq(c,px(test)-55,py(.9)-214,"seventy",43,PINK,f,526)
     eq(c,1386,234,"condition",50,WHITE)
     eq(c,1386,348,"powers",47,LIGHT,b.on(2.08))
     eq(c,1386,464,"squeeze",60,CYAN,b.on(5.15))
@@ -454,6 +507,7 @@ def partition():
     return bounds.weight_partition()
 
 def radial(c,b):
+    b=Beat(b.i,stage(b,[(0,0),(5,5.3),(9,9.9),(13,14.25),(18,19.2),(21.6,23.7),(23.5,27.1),(25,29)]))
     math_header(c,"Constructing a common loss","radiusHeader")
     s=b.on(13.73,.45)
     finish=b.on(23.68,.47)
@@ -509,6 +563,7 @@ def radial(c,b):
             eq(c,1418,810,"bracket",50,GOLD,b.on(25.54),817,height=107)
 
 def partial(c,b):
+    b=Beat(b.i,b.t*10/9)
     math_header(c,"Losses on nine assets","nineHeader")
     k=round(b.ramp(.46,6.94)*106)
     eq(c,570,239,"replayNine",34,MUTE)
@@ -574,6 +629,7 @@ def cycle_detail(c,b,d):
     eq(c,1436,785,"surplus",45,CYAN,f)
 
 def cycles(c,b):
+    b=Beat(b.i,stage(b,[(0,0),(4,4.95),(7.24,11.92),(9,15.15),(12.6,19.89),(14.8,23.98),(16,25)]))
     math_header(c,"Constructing two lower closes","pairHeader")
     d=pair()
     ends=d["ends"]
@@ -642,12 +698,13 @@ def cycles(c,b):
         eq(c,1492,834,"pairCost",41,CYAN,b.on(23.64,.21))
 
 def breadth(c,b):
+    b=Beat(b.i,stage(b,[(0,0),(3.24,3.8),(4,5.1),(6.9,13.25),(7.45,14.44),(8.95,18.69),(9.5,19.14),(14,24)]))
     d=pair()
     s=b.on(3.84,.38)
     w=b.on(13.65,.42)
     v=b.on(18.69,.41)
     if v<.5:math_header(c,"How many can close at both limits?","breadthHeader")
-    else:c.header("A separate, verified path","Internal interval verification")
+    else:c.header("Five double lower closes","Separate path   ·   interval verification")
     if s<1 or (w and v<1):
         with c.fade(max(1-s,w*(1-v))):
             for j in range(5):
@@ -670,7 +727,7 @@ def breadth(c,b):
             else:
                 eq(c,1411,631,"general",55,WHITE,b.on(13.91))
                 eq(c,1411,753,"count",66,GOLD,b.on(14.41))
-                mid(c,1411,845,"The exact maximum remains open.",31,MUTE,b.on(15.32))
+                mid(c,1411,845,"Six through nine remain open.",31,MUTE,b.on(15.32))
     if s and w<1:
         with c.fade(s*(1-w)):
             py=lambda p:772-(p-.5)*624
@@ -708,11 +765,13 @@ def breadth(c,b):
             eq(c,1436,822,"computedG",33,MUTE,b.on(22.23))
 
 def final(c,b):
-    c.header("Distance to the crisis set","Three assets   ·   2 log bp each")
+    c.header("Distance to the crisis set","Sequential orders   ·   2¢ per trade")
+    b=Beat(b.i,stage(b,[(0,0),(6.37,4.7),(10,6.5),(13.5,9.7),(15.2,12.1),(18,15)]))
     s=b.on(4.75,.41)
     if s<1:
         with c.fade(1-s):
-            mid(c,960,225,"Remaining paired turnover    ·    2¢ trades",35,LIGHT)
+            eq(c,960,212,"distanceDef",47,WHITE,limit=1050,height=100)
+            mid(c,960,284,"Target   ·   at least 2 log bp per asset, with all ledgers closed",29,LIGHT)
             mid(c,268,335,"Trades done",32,MUTE)
             mid(c,1520,335,"Feasible upper bound",30,CYAN)
             mid(c,666,335,"Lower bound",30,GOLD)
@@ -733,7 +792,7 @@ def final(c,b):
         d=TRI[0]
         f=b.ramp(9.69,12.03,True)
         n=8*N+round(N*f)
-        mid(c,960,228,"After eight transfers" if f<1 else "All balances closed",38,LIGHT)
+        mid(c,960,228,"Eight transfers   ·   one order at a time" if f<1 else "All balances closed   ·   target met",38,LIGHT)
         for i,x in [(1,508),(2,1412)]:
             node(c,x,406,68,LET[i],CYAN if i==1 else GOLD)
             amount=100*d["X"][n,i]
@@ -745,4 +804,21 @@ def final(c,b):
             eq(c,960,825,"exact",49,CYAN,b.on(6.64))
         else:
             mid(c,960,690,"Terminal losses    "+ "      ".join(LET[j]+"   "+fmt(d["bp"][-1,j],1)+" bp" for j in range(3)),39,LIGHT)
-            mid(c,960,806,"Remaining distance    0¢",56,CYAN,b.on(12.11))
+            over=flow_curves.overlap(False,Z)["bp"][-1,1]
+            mid(c,960,778,"B with overlapping orders    "+fmt(over,1)+" bp",30,MUTE)
+            mid(c,960,853,"Distance after eight trades    2¢     →     0¢",44,CYAN,b.on(12.11))
+
+def outlook(c,b):
+    """Three questions and their answers, with no extrapolation beyond the model."""
+    mid(c,960,145,"A theory of crash reachability",78,WHITE)
+    mid(c,960,251,"Given the price dynamics and trading rules",37,MUTE)
+    for i,(question,answer,col) in enumerate([
+        ("Can a crash happen?", "Reachable loss", CYAN),
+        ("How much trading does it take?", "Critical turnover", GOLD),
+        ("How far is the market from it today?", "Remaining distance", BLUE)]):
+        a=b.on(.08+3*i,.48)
+        y=420+164*i
+        c.line(176,y+80,1744,y+80,GRID,2,a)
+        c.bead(201,y,col,10,a)
+        c.text(251,y,question,53,WHITE,"left",HEAVY,a=a,limit=964)
+        c.text(1732,y,answer,41,col,"right",HEAVY,a=b.on(.8+3*i,.5),limit=482)

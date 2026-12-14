@@ -62,7 +62,7 @@ figcaption a { color:#e2edee; white-space:nowrap }
 video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:black; border:1px solid var(--line); border-radius:10px }
 .links { flex-wrap:wrap; gap:11px 24px; margin-top:19px; font-size:15px }
 .chapters { display:grid; align-self:start }
-.chapters button { text-align:left; display:flex; align-items:center; width:100%; border-top:1px solid var(--line); color:#c4ced3; padding:clamp(14px,1.35vw,20px) 7px; font-size:clamp(15px,1.31vw,18px); line-height:1.45 }
+.chapters button { text-align:left; display:flex; align-items:center; width:100%; border-top:1px solid var(--line); color:#c4ced3; padding:clamp(9px,.86vw,13px) 7px; font-size:clamp(15px,1.31vw,18px); line-height:1.45 }
 .chapters button:last-child { border-bottom:1px solid var(--line) }
 .chapters button:is(:hover,[aria-current]) { color:var(--mint); background:#0f1c1d }
 time { font:14px var(--mono); color:var(--soft); margin-right:1.6em }
@@ -70,6 +70,8 @@ time { font:14px var(--mono); color:var(--soft); margin-right:1.6em }
 .finding { display:grid; grid-template-columns: .92fr 1.65fr; gap:6%; border-top:1px solid var(--line); padding:34px 0 }
 h3 { font-size:clamp(21px,1.95vw,27px); font-weight:540; line-height:1.25; margin-top:8px; letter-spacing:-.025em }
 .finding p { color:#c3cfd6; font-size:17px; max-width:68ch; line-height:1.67 }
+.finding strong { color:#f1f5f5; font-weight:600 }
+.finding a { color:var(--mint); text-decoration:underline; text-underline-offset:3px }
 .finding p+p { margin-top:.7em }
 footer { border-top:1px solid var(--line); padding:37px 0 56px; flex-wrap:wrap; gap:10px }
 footer h2 { font-size:22px }
@@ -80,7 +82,7 @@ footer p { color:var(--soft); margin-top:10px; font-size:15px }
  .switch button { padding:5px 8px }
  .legend strong { font-size:15px; display:block; margin:3px 0 0 24px }
  .cinema { grid-template-columns:1.8fr 1fr }
- .chapters button { padding:11px 4px }
+ .chapters button { padding:8px 4px }
 }
 @media(max-width:890px) {
  .wrap { width:min(90%,700px) }

@@ -3,11 +3,11 @@ from PIL import Image, ImageSequence
 from film import *
 
 def mini(c,n):
-    t=float(np.interp(n,[0,32,39,44,79,88,97,100],[0,3.45,3.52,4.1,7.55,8.3,10.2,12.6]))
+    t=float(np.interp(n,[0,32,39,44,79,88,97,100],[0,4.3,7.54,9.2,13.8,14.6,16.5,19.5]))
     c.begin()
     local(c,Beat(2,t))
-    if n<40: line="Nine orders. Reverse their timing."
-    elif n<90: line="Shaded area measures net purchases. Blue tracks price."
+    if n<40: line="Nine orders. All three dollar balances close."
+    elif n<90: line="Green minus gold is signed area. Blue tracks price."
     else: line="Small trades   ·   signed area estimates log loss."
     c.text(960,975,line,47,WHITE,"center",HEAVY)
     assert not c.overflow

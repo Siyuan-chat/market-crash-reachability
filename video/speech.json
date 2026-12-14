@@ -9,323 +9,363 @@
     "kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
     "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
   },
-  "master_sha256": "00124d5028c0204b21901aa90fcdca532d0d5815f594d9c0fb7fad8408ae4aa4",
-  "pronunciation_sha256": "49ba640409b876141c7dd437f5754952435f3c9360611fbf60cd36da1b273c49",
-  "timing_sha256": "b3ce211be27f52744d142910f54d617b63e6cc4f67bc114ef97527a96a22411c",
+  "master_sha256": "ca2691914830926d8871f010668cc87c9d509bb11a9e37e3688437ebbf12c619",
+  "pronunciation_sha256": "2d68c75c18e606047171453d7439ed6f1e03c825ce10adff62f7fa8bd70726c2",
+  "timing_sha256": "d1a6025f1a044d3599fb52f0cec26a9c0a3d0757fed1759d49780974b0cebb12",
   "sample_rate": 24000,
   "samples": 4512000,
   "cues": [
     {
       "cue": 1,
       "start_sample": 9768,
-      "end_sample": 91394,
-      "seconds": 3.4011,
+      "end_sample": 92332,
+      "seconds": 3.4402,
       "speed": 1.0,
-      "gain_db": 0.792
+      "gain_db": 0.399
     },
     {
       "cue": 2,
-      "start_sample": 128311,
-      "end_sample": 227857,
-      "seconds": 4.1478,
-      "speed": 1.0,
-      "gain_db": 0.297
+      "start_sample": 129768,
+      "end_sample": 191636,
+      "seconds": 2.5778,
+      "speed": 0.945,
+      "gain_db": 0.048
     },
     {
       "cue": 3,
-      "start_sample": 249768,
-      "end_sample": 343279,
-      "seconds": 3.8963,
+      "start_sample": 225768,
+      "end_sample": 289071,
+      "seconds": 2.6376,
       "speed": 1.0,
-      "gain_db": 0.571
+      "gain_db": 0.399
     },
     {
       "cue": 4,
-      "start_sample": 366156,
-      "end_sample": 448434,
-      "seconds": 3.4282,
+      "start_sample": 321768,
+      "end_sample": 386792,
+      "seconds": 2.7093,
       "speed": 1.0,
-      "gain_db": 0.446
+      "gain_db": 0.171
     },
     {
       "cue": 5,
-      "start_sample": 462692,
-      "end_sample": 543298,
-      "seconds": 3.3586,
+      "start_sample": 417768,
+      "end_sample": 483650,
+      "seconds": 2.7451,
       "speed": 1.0,
-      "gain_db": 0.641
+      "gain_db": 0.521
     },
     {
       "cue": 6,
-      "start_sample": 561706,
-      "end_sample": 656891,
-      "seconds": 3.966,
+      "start_sample": 513768,
+      "end_sample": 608204,
+      "seconds": 3.9348,
       "speed": 1.0,
-      "gain_db": 1.026
+      "gain_db": 0.592
     },
     {
       "cue": 7,
-      "start_sample": 679183,
-      "end_sample": 758254,
-      "seconds": 3.2946,
-      "speed": 1.0,
-      "gain_db": 0.538
+      "start_sample": 629677,
+      "end_sample": 713452,
+      "seconds": 3.4906,
+      "speed": 1.035,
+      "gain_db": 0.87
     },
     {
       "cue": 8,
-      "start_sample": 773905,
-      "end_sample": 856970,
-      "seconds": 3.461,
-      "speed": 1.0,
-      "gain_db": 0.903
+      "start_sample": 725219,
+      "end_sample": 858428,
+      "seconds": 5.5504,
+      "speed": 1.022,
+      "gain_db": 0.854
     },
     {
       "cue": 9,
-      "start_sample": 873768,
-      "end_sample": 957098,
-      "seconds": 3.4721,
+      "start_sample": 870957,
+      "end_sample": 974734,
+      "seconds": 4.324,
       "speed": 1.0,
-      "gain_db": 0.686
+      "gain_db": 0.975
     },
     {
       "cue": 10,
-      "start_sample": 993768,
-      "end_sample": 1085595,
-      "seconds": 3.8261,
+      "start_sample": 991231,
+      "end_sample": 1046150,
+      "seconds": 2.2883,
       "speed": 1.0,
-      "gain_db": 0.601
+      "gain_db": 0.182
     },
     {
       "cue": 11,
-      "start_sample": 1112371,
-      "end_sample": 1187730,
-      "seconds": 3.14,
+      "start_sample": 1063145,
+      "end_sample": 1142333,
+      "seconds": 3.2995,
       "speed": 1.0,
-      "gain_db": 0.724
+      "gain_db": 0.246
     },
     {
       "cue": 12,
-      "start_sample": 1209431,
-      "end_sample": 1305477,
-      "seconds": 4.0019,
-      "speed": 1.0,
-      "gain_db": 0.701
+      "start_sample": 1161768,
+      "end_sample": 1225154,
+      "seconds": 2.6411,
+      "speed": 0.945,
+      "gain_db": 0.64
     },
     {
       "cue": 13,
-      "start_sample": 1329079,
-      "end_sample": 1426225,
-      "seconds": 4.0477,
+      "start_sample": 1255022,
+      "end_sample": 1334596,
+      "seconds": 3.3156,
       "speed": 1.0,
-      "gain_db": 0.903
+      "gain_db": 0.562
     },
     {
       "cue": 14,
-      "start_sample": 1449768,
-      "end_sample": 1534417,
-      "seconds": 3.527,
+      "start_sample": 1353768,
+      "end_sample": 1424403,
+      "seconds": 2.9431,
       "speed": 1.0,
-      "gain_db": 0.773
+      "gain_db": 0.365
     },
     {
       "cue": 15,
-      "start_sample": 1567501,
-      "end_sample": 1669578,
-      "seconds": 4.2532,
+      "start_sample": 1449768,
+      "end_sample": 1520532,
+      "seconds": 2.9485,
       "speed": 1.0,
-      "gain_db": 0.778
+      "gain_db": 0.55
     },
     {
       "cue": 16,
-      "start_sample": 1687912,
-      "end_sample": 1788704,
+      "start_sample": 1543912,
+      "end_sample": 1644704,
       "seconds": 4.1997,
       "speed": 1.0,
       "gain_db": 0.873
     },
     {
       "cue": 17,
-      "start_sample": 1809768,
-      "end_sample": 1893884,
-      "seconds": 3.5048,
+      "start_sample": 1665768,
+      "end_sample": 1745409,
+      "seconds": 3.3184,
       "speed": 1.0,
-      "gain_db": 0.506
+      "gain_db": 0.494
     },
     {
       "cue": 18,
-      "start_sample": 1925529,
-      "end_sample": 2033769,
-      "seconds": 4.51,
-      "speed": 1.062,
-      "gain_db": 1.136
+      "start_sample": 1782651,
+      "end_sample": 1887384,
+      "seconds": 4.3639,
+      "speed": 1.0,
+      "gain_db": 0.995
     },
     {
       "cue": 19,
-      "start_sample": 2049768,
-      "end_sample": 2141168,
-      "seconds": 3.8083,
+      "start_sample": 1901316,
+      "end_sample": 2010220,
+      "seconds": 4.5377,
       "speed": 1.0,
-      "gain_db": 0.648
+      "gain_db": 0.882
     },
     {
       "cue": 20,
-      "start_sample": 2165278,
-      "end_sample": 2274300,
-      "seconds": 4.5426,
-      "speed": 1.029,
-      "gain_db": 1.054
+      "start_sample": 2025768,
+      "end_sample": 2093940,
+      "seconds": 2.8405,
+      "speed": 1.0,
+      "gain_db": 0.327
     },
     {
       "cue": 21,
-      "start_sample": 2289768,
-      "end_sample": 2356565,
-      "seconds": 2.7832,
+      "start_sample": 2119866,
+      "end_sample": 2196803,
+      "seconds": 3.2057,
       "speed": 1.0,
-      "gain_db": 0.557
+      "gain_db": 0.454
     },
     {
       "cue": 22,
-      "start_sample": 2384705,
-      "end_sample": 2483020,
-      "seconds": 4.0965,
+      "start_sample": 2217768,
+      "end_sample": 2301835,
+      "seconds": 3.5028,
       "speed": 1.0,
-      "gain_db": 0.655
+      "gain_db": 0.707
     },
     {
       "cue": 23,
-      "start_sample": 2505403,
-      "end_sample": 2601536,
-      "seconds": 4.0055,
+      "start_sample": 2337768,
+      "end_sample": 2406267,
+      "seconds": 2.8541,
       "speed": 1.0,
-      "gain_db": 0.863
+      "gain_db": 0.54
     },
     {
       "cue": 24,
-      "start_sample": 2623379,
-      "end_sample": 2725837,
-      "seconds": 4.2691,
-      "speed": 1.0,
-      "gain_db": 0.755
+      "start_sample": 2433768,
+      "end_sample": 2480014,
+      "seconds": 1.9269,
+      "speed": 0.945,
+      "gain_db": 0.201
     },
     {
       "cue": 25,
-      "start_sample": 2744231,
-      "end_sample": 2844027,
-      "seconds": 4.1582,
+      "start_sample": 2503433,
+      "end_sample": 2581722,
+      "seconds": 3.262,
       "speed": 1.0,
-      "gain_db": 0.717
+      "gain_db": 0.944
     },
     {
       "cue": 26,
-      "start_sample": 2864941,
-      "end_sample": 2962517,
-      "seconds": 4.0657,
+      "start_sample": 2600774,
+      "end_sample": 2698871,
+      "seconds": 4.0874,
       "speed": 1.0,
-      "gain_db": 0.72
+      "gain_db": 0.658
     },
     {
       "cue": 27,
-      "start_sample": 2980785,
-      "end_sample": 3091348,
-      "seconds": 4.6068,
-      "speed": 1.19,
-      "gain_db": 1.128
+      "start_sample": 2718835,
+      "end_sample": 2798992,
+      "seconds": 3.3399,
+      "speed": 1.0,
+      "gain_db": 0.527
     },
     {
       "cue": 28,
-      "start_sample": 3104119,
-      "end_sample": 3204265,
-      "seconds": 4.1727,
+      "start_sample": 2817768,
+      "end_sample": 2897713,
+      "seconds": 3.331,
       "speed": 1.0,
-      "gain_db": 0.795
+      "gain_db": 0.706
     },
     {
       "cue": 29,
-      "start_sample": 3225768,
-      "end_sample": 3316084,
-      "seconds": 3.7632,
+      "start_sample": 2936546,
+      "end_sample": 3011357,
+      "seconds": 3.1171,
       "speed": 1.0,
-      "gain_db": 0.604
+      "gain_db": 0.271
     },
     {
       "cue": 30,
-      "start_sample": 3345768,
-      "end_sample": 3435348,
-      "seconds": 3.7325,
+      "start_sample": 3033372,
+      "end_sample": 3081600,
+      "seconds": 2.0095,
       "speed": 1.0,
-      "gain_db": 0.531
+      "gain_db": 0.079
     },
     {
       "cue": 31,
-      "start_sample": 3463077,
-      "end_sample": 3566477,
-      "seconds": 4.3083,
+      "start_sample": 3101995,
+      "end_sample": 3184778,
+      "seconds": 3.4493,
       "speed": 1.0,
-      "gain_db": 0.667
+      "gain_db": 0.853
     },
     {
       "cue": 32,
-      "start_sample": 3585630,
-      "end_sample": 3657053,
-      "seconds": 2.976,
+      "start_sample": 3201768,
+      "end_sample": 3286783,
+      "seconds": 3.5423,
       "speed": 1.0,
-      "gain_db": 0.448
+      "gain_db": 0.695
     },
     {
       "cue": 33,
-      "start_sample": 3681768,
-      "end_sample": 3768515,
-      "seconds": 3.6145,
+      "start_sample": 3321768,
+      "end_sample": 3416701,
+      "seconds": 3.9555,
       "speed": 1.0,
-      "gain_db": 0.697
+      "gain_db": 0.677
     },
     {
       "cue": 34,
-      "start_sample": 3801768,
-      "end_sample": 3895479,
-      "seconds": 3.9046,
+      "start_sample": 3441768,
+      "end_sample": 3509458,
+      "seconds": 2.8204,
       "speed": 1.0,
-      "gain_db": 0.762
+      "gain_db": 0.43
     },
     {
       "cue": 35,
-      "start_sample": 3921768,
-      "end_sample": 4016135,
-      "seconds": 3.932,
-      "speed": 1.0,
-      "gain_db": 0.856
+      "start_sample": 3537768,
+      "end_sample": 3611799,
+      "seconds": 3.0846,
+      "speed": 0.945,
+      "gain_db": 0.397
     },
     {
       "cue": 36,
-      "start_sample": 4040633,
-      "end_sample": 4139171,
-      "seconds": 4.1057,
+      "start_sample": 3653332,
+      "end_sample": 3738187,
+      "seconds": 3.5356,
       "speed": 1.0,
-      "gain_db": 0.684
+      "gain_db": 0.538
     },
     {
       "cue": 37,
-      "start_sample": 4161369,
-      "end_sample": 4257609,
-      "seconds": 4.01,
+      "start_sample": 3753768,
+      "end_sample": 3818616,
+      "seconds": 2.702,
       "speed": 1.0,
-      "gain_db": 0.34
+      "gain_db": 0.215
     },
     {
       "cue": 38,
-      "start_sample": 4281768,
-      "end_sample": 4362216,
-      "seconds": 3.352,
+      "start_sample": 3849768,
+      "end_sample": 3929565,
+      "seconds": 3.3249,
       "speed": 0.945,
-      "gain_db": 0.405
+      "gain_db": 0.487
     },
     {
       "cue": 39,
-      "start_sample": 4399668,
-      "end_sample": 4501224,
-      "seconds": 4.2315,
+      "start_sample": 3969768,
+      "end_sample": 4056916,
+      "seconds": 3.6312,
       "speed": 1.0,
-      "gain_db": 0.621
+      "gain_db": 0.91
+    },
+    {
+      "cue": 40,
+      "start_sample": 4089768,
+      "end_sample": 4157348,
+      "seconds": 2.8158,
+      "speed": 1.0,
+      "gain_db": 0.372
+    },
+    {
+      "cue": 41,
+      "start_sample": 4185768,
+      "end_sample": 4247792,
+      "seconds": 2.5843,
+      "speed": 0.945,
+      "gain_db": -0.042
+    },
+    {
+      "cue": 42,
+      "start_sample": 4278639,
+      "end_sample": 4335408,
+      "seconds": 2.3654,
+      "speed": 1.0,
+      "gain_db": 0.412
+    },
+    {
+      "cue": 43,
+      "start_sample": 4353713,
+      "end_sample": 4400877,
+      "seconds": 1.9652,
+      "speed": 0.945,
+      "gain_db": -0.104
+    },
+    {
+      "cue": 44,
+      "start_sample": 4424579,
+      "end_sample": 4499287,
+      "seconds": 3.1128,
+      "speed": 1.0,
+      "gain_db": 0.798
     }
   ]
 }

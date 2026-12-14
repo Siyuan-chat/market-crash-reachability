@@ -12,7 +12,7 @@ B=ROOT/"build"/"short"
 B.mkdir(exist_ok=True)
 OUT=ROOT/"When-Can-Markets-Crash-Without-News.mp4"
 FF=get_ffmpeg_exe()
-SCENES="title paired local tent aggregate common radial partial cycles breadth final".split()
+SCENES="title paired local holdings aggregate common radial partial cycles breadth tent final outlook".split()
 DURATION=TIMING[-1]["end"]/FPS
 
 
@@ -29,7 +29,7 @@ def draw(c,i,t,sub=True,transition=True):
     # Cross the same dark field between chapters. A full first frame makes
     # browser-generated thumbnails legible even before the animation starts.
     if transition:
-        opacity=min(ease(t/.17) if i else 1,ease((b.duration-t)/(.42 if i==9 else .18)))
+        opacity=min(ease(t/.17) if i else 1,ease((b.duration-t)/(.42 if i==11 else .18)))
         if opacity<1: c.rect(0,0,W,H,BG,1-opacity)
     if c.overflow: raise ValueError((i,t,c.overflow))
     return c.frame()

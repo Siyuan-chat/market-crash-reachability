@@ -6,7 +6,7 @@ A paired trade moves two prices. Which combination of price changes cancels its 
 
 [Derivations and timestamps](Derivations.md) · [LaTeX source](Equations.tex) · [Typeset equations](Equations.pdf) · [Original three-asset checks](model_notes.md) · [Ten-asset trial and interval evidence](global_notes.md)
 
-The film runs 3 minutes 8 seconds, including English narration and captions. It uses a black field, Segoe UI text and pdfLaTeX equations set with Latin Modern Sans and mathematical symbols. Graphic labels round only after numerical evaluation. The curves illustrate possible paths in the model. No crash probability is estimated.
+The film runs 3 minutes 8 seconds, including English narration and captions. It uses a black field, Segoe UI text and pdfLaTeX equations set with Latin Modern Sans and mathematical symbols. Graphic labels round only after numerical evaluation. The curves show how trade order, the execution schedule and the price limits determine which losses a path can reach.
 
 ## Scientific source and reading guide
 
@@ -14,16 +14,21 @@ The only scientific input is the [frozen English manuscript](../paper/paper.tex)
 
 | Time | Argument | Evidence |
 | --- | --- | --- |
-| 00:05 | Closing a dollar ledger leaves a price gap. | Exact normalized update with 20¢ transfers. |
-| 00:15 | Trade order, signed area and price. | [New numerical replay](flow_curves.py) with overlapping orders in the simultaneous class. The filled curves are net purchases, the blue curves are computed prices. The last panel uses 2¢ with a rescaled vertical axis. |
-| 00:28 | The maximum minimum area is at most 1/N². | Closure and the slope restriction imply the triangular envelope. The dashed segments are upper bounds. The curves for critical turnover compare asymptotic powers. |
-| 00:50 | The aggregate cannot cross one from above. | [Power-law proof](../paper/paper.tex#L1123-L1133) for p below two. |
-| 01:10 | Full coverage limits the common log loss. | [Analytical ceiling and intersection](bounds.py). The bound is necessary. Equality remains open for the stated ten-asset case. |
-| 01:25 | Rotate the high component and equalize the integrated recovery weights. | [Analytical construction](../paper/paper.tex#L1949-L1967) and [separate numerical replay](global_paths.py) with different parameters. |
-| 01:54 | Nine target prices can approach zero. | The unbounded-loss proof holds for the analytical family. The displayed replay uses a positive terminal direction of 0.01. |
-| 02:04 | A price cycle accumulates a positive dollar balance. | [Analytical pair schedule](paired_cycles.py) with a floating-point replay. The cycle amplitude solves the closure equation. |
-| 02:29 | At least half rounded down, at most N−1 double lower closes. | Proof under the stated complete-graph parameters. At 02:48 the film switches to the separate interval-checked schedule. |
-| 02:53 | The distance is exactly 2¢ after eight trades. | [Original sequential path](model.py) with two log basis points required per asset. |
+| 00:00 | Can every price fall under fixed fundamentals? | Each sale funds an equal purchase. Every asset must finish with a closed dollar ledger. |
+| 00:05 | Trading activity drives recovery. | A pause freezes the price. Buying and selling B for 20¢ each produces a 3.3% decline from the exact price equation. |
+| 00:21 | Reversing the order reverses the signed area. | [Overlapping-order replay](flow_curves.py) for A, B and C. At 2¢ per trade the forward loss for B is 2.4 log basis points. |
+| 00:41 | Equal dollars can correspond to unequal share counts. | [Dissipation and the share round trip](../paper/paper.tex#L481-L518) from the benchmark. |
+| 00:48 | The aggregate cannot cross one from above. | [Power-law proof](../paper/paper.tex#L1123-L1133) for p below two. |
+| 01:04 | The common log loss is bounded. | [Analytical ceiling](bounds.py). Ten prices at 30% of their initial levels give a sum of squares below one. |
+| 01:19 | Halve all ten prices by rotating the high component and equalizing cumulative recovery. | [Analytical construction](../paper/paper.tex#L1949-L1967) and [numerical replay](global_paths.py) with different parameters. |
+| 01:44 | Nine prices can approach zero. | The analytical family sends the terminal direction of each target toward zero. The replay uses 0.01. |
+| 01:53 | Price cycles fund two final sales. | [Paired construction](paired_cycles.py) with a floating-point replay. The amplitude solves the closure equation. |
+| 02:09 | Five of ten assets can close at both lower limits. All ten cannot. | Analytical bounds and a [separate interval certificate](global_notes.md) for five targets and a geometric index decline above 16%. |
+| 02:23 | Turnover scales with the square root of a small target when area capacity is positive and session constraints stay slack. | The triangular envelope bounds ledger area by squared half-activity. Two-asset exceptions are shown separately. |
+| 02:40 | Exactly 2¢ remain after eight transfers. | [Sequential orders](model.py) with a target of two log basis points per asset. B loses 3.8 log basis points at completion. |
+| 02:58 | Three questions about reachability. | Which losses are possible, how much trading do they require and how much remains? |
+
+[Read the transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) · [Follow the derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html)
 
 ## Reproduce the edit
 
@@ -52,7 +57,7 @@ $blender = 'build/blender-env/Scripts/python.exe'
 & $film -B verify.py
 ~~~
 
-[story.txt](story.txt) gives the seconds per line. [script.py](script.py) produces the [timing](timing.json), SRT and narration manuscript. [canvas.py](canvas.py) uses the Manim camera, partial vector paths, MoveAlongPath and Cairo labels. [film.py](film.py) draws the explanatory layers. [render.py](render.py) exports H.264, 1920 × 1080, 24 fps, CRF 15, BT.709, yuv420p with eleven chapters and a front-loaded index. [preview.py](preview.py) condenses the overlapping-order comparison into a 9.6-second loop. Fonts, operating systems and render builds may affect pixels and file hashes.
+[story.txt](story.txt) gives the seconds per line. [script.py](script.py) produces the [timing](timing.json), SRT and narration manuscript. [canvas.py](canvas.py) uses the Manim camera, partial vector paths, MoveAlongPath and Cairo labels. [film.py](film.py) draws the explanatory layers. [render.py](render.py) exports H.264, 1920 × 1080, 24 fps, CRF 15, BT.709, yuv420p with thirteen chapters and a front-loaded index. [preview.py](preview.py) condenses the overlapping-order comparison into a 9.6-second loop. Fonts, operating systems and render builds may affect pixels and file hashes.
 
 [market3d.py](market3d.py) constructs the editable Blender meshes, fixed orthographic camera and keyframes. The 609-frame source includes halving on frames 1–191, nine targets on 192–298 and rolling bands on 299–609. Column height measures the price ratio linearly. The camera stays fixed. The two global simulations slow down rapid model changes for readability. The interval witness follows the two session clocks. The analytical pair replay is generated by Python from all 179 legs and expands the final two sales for visibility. The final film retimes the clips and adds labels. The Blender file contains the ten-asset sequences. The entire edit is in Python.
 
@@ -89,7 +94,7 @@ Synthesis preserves the cue windows by adjusting the speech rate before generati
 
 ## Evidence
 
-[verify.py](verify.py) checks all video timestamps, speech in each caption window, waveform alignment to the voice master, true peaks, loudness, background luma, typography, the caption manuscript and each asset. It compares 33 decoded frames with fresh model renders, tests three transfer sizes against the paper’s [independent integrator](../checks/manuscript.py), and reruns the manuscript and integrity checks. See the [results and hashes](verification.json).
+[verify.py](verify.py) checks all video timestamps, speech in each caption window, waveform alignment to the voice master, true peaks, loudness, background luma, typography, the caption manuscript and each asset. It compares 39 decoded frames with fresh model renders, tests three transfer sizes against the paper’s [independent integrator](../checks/manuscript.py), and reruns the manuscript and integrity checks. See the [results and hashes](verification.json).
 
 The paper’s [first interval program](support/certify_five_targets.py) differs only in its description and console banner from the [historical source cited on line 2367](https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py). [witness.py](witness.py) verifies its digest and runs a copy under build. The [rational-grid checker](../checks/rolling.py) runs with its output held in memory. These two checks cover the specified rolling construction. Their agreement is internal evidence. The general mathematical claims rely on the proofs in the manuscript.
 
