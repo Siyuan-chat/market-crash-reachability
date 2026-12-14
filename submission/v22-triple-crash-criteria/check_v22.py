@@ -27,6 +27,7 @@ def check_source():
     cites = lambda s: {k for group in re.findall(r"\\cite\{([^}]+)\}",s) for k in group.split(",")}
     assert cites(old) <= cites(new) <= keys
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
+    assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
     assert (HERE/"paired_limits.tex").read_bytes() == (OLD/"paired_limits.tex").read_bytes()
     print("PASS source labels, citations, title, original theorem statements and proof blocks")
@@ -153,9 +154,135 @@ def check_numerics():
             assert abs(m-exact)<2e-7, (s,K,m,exact)
     print("PASS numerical kernel identity, area expansion, reversal signs, resource integrals")
 
+
+def mixed_stats(segments, n):
+    """Exact second-order data for constant-rate mixed legs."""
+    x=[Q(0)]*n; a=[Q(0)]*n; p=[Q(0)]*n; q=[Q(0)]*n
+    total=Q(0)
+    for seg in segments:
+        dt=sum(seg.values(),Q(0))
+        dx=[Q(0)]*n; da=[Q(0)]*n
+        for (i,j),m in seg.items():
+            dx[i]-=m; dx[j]+=m; da[i]+=m; da[j]+=m
+        for i in range(n):
+            p[i]+=(x[i]+dx[i]/2)*da[i]
+            q[i]+=(x[i]+dx[i]/2)*dt
+            x[i]+=dx[i]; a[i]+=da[i]
+        total+=dt
+    assert x==[0]*n and total==1
+    return a,p,q
+
+def unit_segments(edges):
+    return [{e:Q(1,len(edges))} for e in edges]
+
+def grid_replace(segments,ncell):
+    """Exact cell totals; replace by sorted sequential edge amounts."""
+    cells=[{} for _ in range(ncell)]
+    t=Q(0)
+    for seg in segments:
+        duration=sum(seg.values(),Q(0))
+        if not duration:
+            continue
+        end=t+duration
+        while t<end:
+            j=int(t*ncell)
+            stop=min(end,Q(j+1,ncell)); frac=(stop-t)/duration
+            for e,m in seg.items():
+                cells[j][e]=cells[j].get(e,Q(0))+frac*m
+            t=stop
+    assert t==1 and all(sum(c.values(),Q(0))==Q(1,ncell) for c in cells)
+    return [{e:m} for c in cells for e,m in sorted(c.items()) if m]
+
+def check_variational_geometry():
+    # Verify the path-graph unequal six-leg witness in exact squares.
+    d=Q(3,2); ell=Q(1); u2=Q(13,4)
+    pa=ell**2; pc=u2-d**2; pb=2*ell*d-pa-pc
+    assert (pa,pb,pc)==(1,1,1)
+    t=Q(1,16)
+    assert 2*t*t/(t+Q(1,4))==Q(1,40)
+    # Test exact grid reordering on pure and simultaneous mixed histories,
+    # including disconnected graphs and multiple closure cycles.
+    schedules=[(unit_segments(EDGES),3),(unit_segments(TREE_EDGES),3)]
+    for m in (2,3,5):
+        segs=[{(i+3*k,j+3*k):Q(1,len(TREE_EDGES)*m)}
+              for k in range(m) for i,j in TREE_EDGES]
+        a,p,q=mixed_stats(segs,3*m)
+        _,p1,_=mixed_stats(unit_segments(TREE_EDGES),3)
+        assert p==[u/m**2 for _ in range(m) for u in p1]
+        schedules.append((segs,3*m))
+    # Superimpose a scaled triangle and a closed two-node component.
+    # Each original step lasts 1/9; graph components trade simultaneously.
+    segs=[]
+    for t,e in enumerate(EDGES):
+        f=(3,4) if t<4 else (4,3) if t<8 else None
+        segs.append({e:Q(1,18),f:Q(1,18)} if f else {e:Q(1,18),(3,4):Q(1,36),(4,3):Q(1,36)})
+    schedules.append((segs,5))
+    _,p,_=mixed_stats(segs,5)
+    assert sum(p)>0 and sum(u>0 for u in p)==4
+    # Disjoint edges alone have zero mean area; a pair may have one positive.
+    paired=[{(0,1):Q(1,4),(2,3):Q(1,4)},
+            {(1,0):Q(1,4),(3,2):Q(1,4)}]
+    _,p,_=mixed_stats(paired,4)
+    assert sum(p)==0 and sum(u>0 for u in p)==2
+    schedules.append((paired,4))
+    checks=0
+    for segs,n in schedules:
+        a,p,_=mixed_stats(segs,n)
+        assert sum(a)==2
+        for m in (1,2,3,7,11,25,101):
+            a1,p1,_=mixed_stats(grid_replace(segs,m),n)
+            assert a1==a
+            assert max(abs(u-v) for u,v in zip(p,p1))<=Q(1,m)
+            checks+=1
+    print(f"PASS {checks} exact grid-reordering checks, component scaling and sparse witness identities")
+
+def run_hybrid(segments, M, p, K, lam, n=3):
+    x=[1.]*n
+    for seg in segments:
+        assert len(seg)==1
+        ((seller,buyer),amount),=seg.items()
+        def f(values):
+            out=[]
+            for i,xx in enumerate(values):
+                sig=-1 if i==seller else 1 if i==buyer else 0
+                out.append(M*(sig*xx**(p-1)-(K*abs(sig)+lam)*(xx-1)))
+            return out
+        x=rk4(f,x,float(amount)/80,80)
+    return [-math.log(xx) for xx in x]
+
+def check_hybrid():
+    count=0; maxratio=0.
+    for edges in (EDGES,TREE_EDGES):
+        segs=unit_segments(edges)
+        _,area,moments=mixed_stats(segs,3)
+        a=[float(v) for v in area]; q=[float(v) for v in moments]
+        qmax=max(map(abs,q))
+        for p in (0.,.5,1.,1.5,2.,2.5):
+            c=max(abs(2-p-(1-p)/x) for x in (.5,1.5))
+            c1=.5*max(abs((1-p)*x**(p-3)) for x in (.5,1.5))
+            cl=.5*max(abs((2-p)*x**(2*p-4)) for x in (.5,1.5))
+            for K in (.5,2.,4.):
+                safe=K*min(a)/(2*qmax) if qmax else K
+                for lam in (0.,safe,2*K):
+                    for M in (.01,.003,.0005):
+                        assert M<min(-phi(.5,p),phi(1.5,p))
+                        loss=run_hybrid(segs,M,p,K,lam)
+                        center=[M*M*(K*u+lam*v) for u,v in zip(a,q)]
+                        B=(c1+c*(K+lam))*(K+lam)*M**3+cl*c*c*(K+lam)**2*M**4
+                        err=max(abs(l-u) for l,u in zip(loss,center))
+                        assert err<=B+2e-10
+                        maxratio=max(maxratio,err/B)
+                        if lam<=safe and M==.0005:
+                            assert min(loss)>0
+                        count+=1
+    print(f"PASS {count} hybrid recovery regressions; largest observed error/bound {maxratio:.6g}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     check_source()
     check_exact()
     check_numerics()
+    check_variational_geometry()
+    check_hybrid()
