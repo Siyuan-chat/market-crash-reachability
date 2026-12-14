@@ -19,3 +19,5 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
 TeX Live needs the SIAM dependencies and texlive-pictures for PGFPlots. Source checks are not a compiled-PDF or page-render acceptance. Compilation and visual inspection must be reported separately. Open reachability intervals and exact resource optima remain open.
+
+See [VALIDATION.md](VALIDATION.md) for checks actually performed and outstanding acceptance gates.

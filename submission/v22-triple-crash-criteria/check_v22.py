@@ -85,16 +85,24 @@ def run(edges,z,p,K):
 
 def check_numerics():
     for p in (0.,.5,1.,1.5,2.,2.5):
+        # On x in [1/2, 3/2], r'(w)=2-p-(1-p)/x and
+        # r''(w)=(1-p)x**(p-3). Both absolute maxima are at endpoints.
+        c=max(abs(2-p-(1-p)/x) for x in (.5,1.5))
+        c1=.5*max(abs((1-p)*x**(p-3)) for x in (.5,1.5))
         for K in (.5,2.,4.):
-            errs=[]
             for z in (.02,.01,.005):
+                A=6*z
+                assert A<min(-phi(.5,p),phi(1.5,p))
+                # From |w(a)| <= a, |w-X| <= K*c*a**2/2,
+                # and |r(w)-w| <= c1*w**2, a proved upper bound
+                # on the closed-ledger remainder is:
+                bound=K*(c1+K*c/2)*A**3/3
                 loss,J=run(EDGES,z,p,K)
                 revloss,revJ=run(EDGES[::-1],z,p,K)
                 assert min(loss)>0 and max(revloss)<0
-                err=max(abs(x-K*z*z) for x in J)
-                errs.append(err/z**3)
-            assert max(errs)<100, (p,K,errs)
-            assert max(errs) < 3*max(min(errs),1e-8), (p,K,errs)
+                err=max(max(abs(x-K*z*z) for x in J),
+                        max(abs(x+K*z*z) for x in revJ))
+                assert err<bound+2e-10, (p,K,z,err,bound)
     # Exact primitive for p=0: compare midpoint quadrature to
     # analytical formulas away from the K=4 price barrier.
     for s in (.9,.75,.6):
