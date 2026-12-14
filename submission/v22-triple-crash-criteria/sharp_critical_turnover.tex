@@ -1,40 +1,7 @@
 
 \subsection{A sharp variational law for the critical turnover}\label{sec:v22r2-variational}
 
-The preceding square-root estimate leaves its leading coefficient undetermined. We now identify it by a problem involving only the trading graph and the geometry of unit-turnover closed histories. The statement concerns the activity-only law \eqref{eq:model}; no parameter perturbation is made in this subsection.
-
-The definition is given in Definition~\ref{def:v22r2-capacity} in the main text.
-
-\begin{theorem}[Compact variational problem and certified approximation]\label{thm:v22r2-compact}
-The supremum in \eqref{eq:v22r2-unit-area} is attained in $\mathcal Z_G$ and is nonnegative. Its value is unchanged if the supremum is restricted to finite ordered one-edge-at-a-time histories. For any integer $n\geq1$, partition the unit turnover clock into $n$ equal intervals. In interval $j$, give each edge an amount $\mu_{je}\geq0$, with $\sum_e\mu_{je}=1/n$, and execute those edges in any fixed prescribed order. Impose $\sum_j B\mu_j=0$. Let $\Gamma_{\alpha,n}(G)$ be the maximum area criterion over these finite-dimensional amount arrays. Then
-\begin{equation}\label{eq:v22r2-discretization}
- 0\leq\Gamma_\alpha(G)-\Gamma_{\alpha,n}(G)\leq 1/n .
-\end{equation}
-The maximization in $\Gamma_{\alpha,n}$ is a compact finite-dimensional problem with quadratic node areas and linear amount constraints. No nonlinear price equation is needed. The error bound concerns its global optimum, not the result of an arbitrary local numerical optimizer.
-\end{theorem}
-\begin{proof}
-Each $Z_e$ is 1-Lipschitz, since the components are nondecreasing and sum to $s$. The defining constraints are closed under uniform convergence; thus $\mathcal Z_G$ is compact by Arzel\`a--Ascoli. It is nonempty, since one undirected edge can be used with both directions at equal rates. This latter history has $U=0$ and zero areas. Each $U_i,V_i$ is 1-Lipschitz, with total variation of $U_i$ at most $V_i(1)\leq1$. If $Z^{(m)}\to Z$ uniformly, the corresponding $U^{(m)},V^{(m)}$ converge uniformly. For the area, split its difference into an integral of $U^{(m)}-U$ against $dV^{(m)}$ and an integral of $U$ against $d(V^{(m)}-V)$. The former is bounded by $\|U^{(m)}-U\|_\infty$ and the latter, by integration by parts and the closed endpoint ledgers, by $\|V^{(m)}-V\|_\infty$. Thus all areas, and hence their crisis functional, are continuous.
-
-For an arbitrary history, choose $\mu_{je}$ to be its actual edge increments on interval $j$. The ordered replacement has exactly the original edge totals and all node ledger and activity values at grid endpoints. In either history on an interval starting at $s_j$, the node's area contribution differs from $U_i(s_j)\Delta V_{ij}$ by at most $(\Delta V_{ij})^2/2$: use $|U_i(s)-U_i(s_j)|\leq V_i(s)-V_i(s_j)$ and integrate against $dV_i$. Therefore the difference of the two areas is bounded by
-\[
- \sum_j(\Delta V_{ij})^2\leq n^{-1}\sum_j\Delta V_{ij}\leq n^{-1}.
-\]
-The vector criterion is 1-Lipschitz in the sup norm. Applying the replacement to a maximizer gives the lower estimate for the ordered maximum, and the upper estimate follows from inclusion in $\mathcal Z_G$. A single ordered edge of amount $\mu$ contributes $U_{i,\rm in}\mu+B_{ie}\mu^2/2$ at an incident node and zero elsewhere, so the full node areas are quadratic in the amounts. Continuity on the compact amount polytope gives the asserted finite-dimensional maximum.
-\end{proof}
-
-\paragraph{Theorem~\ref{thm:v22r2-exact-critical}.}
-\begin{proof}
-Every finite nonzero paired history of turnover $M$ induces a normalized $Z\in\mathcal Z_G$: use cumulative total paired dollars divided by $M$ as clock, collapsing idle intervals and completing ordered transfers. Edge ledgers are functions of that clock because each edge increment is bounded by the total increment. The absence of an independent calendar-time term preserves the node areas. Conversely, a unit history can be scaled by $M$ and executed at constant total dollar rate $M/T$ on the fixed horizon. For all sufficiently small $M$, Theorem~\ref{thm:v22r1-finite-area} keeps prices in a fixed compact positive neighborhood of $F$, for every such history. Hence gross sales are bounded by $M/S_{\min}$ and gross rates by $M/(TS_{\min})$, where $S_{\min}>0$ is the common lower endpoint. All the fixed positive resource caps are then satisfied, including no short sales when initial holdings cover gross sales. Ordered replacements have the same uniform estimates.
-
-The explicit area approximation \eqref{eq:v22r1-uniform-crisis} gives, for every history at such turnover,
-\[
- \left|\mathcal C_\alpha(T)-\frac{\kappa M^2}{D_F}
-            \mathcal C_\alpha(\mathbf p[Z])\right|\leq C_L M^3.
-\]
-Positive homogeneity of the vector criterion is used here. Taking suprema and using Theorem~\ref{thm:v22r2-compact} yields \eqref{eq:v22r2-value-expansion}, including the sequential class even if its supremum is not attained.
-
-Put $a=\kappa\Gamma_\alpha/D_F>0$ and $x=\sqrt{\delta/a}$. Choose a fixed $b>C_L/a+1$. For sufficiently small $x$, the bound $aM^2+C_L M^3$ is strictly below $\delta$ for $0\leq M<x-bx^2$, whereas $aM^2-C_L M^3>\delta$ at $M=x+bx^2$. The latter strict inequality implies existence of an admissible history reaching the target, regardless of attainment of the supremum. No path with a turnover exceeding the local domain can have turnover smaller than $x-bx^2$ when $x$ is sufficiently small. This brackets the critical infimum and proves \eqref{eq:v22r2-exact-critical}. When $\Gamma_\alpha=0$, the necessary small-turnover inequality $\delta\leq C_L M^3$ (enlarge $C_L$ to a positive constant if needed), together with the positive threshold for paths outside the local domain, gives the stated lower bound.
-\end{proof}
+We give the remaining geometry and graph-specific estimates for Section~\ref{sec:v22-unified}.
 
 \paragraph{Corollary~\ref{cor:v22r2-topology-capacity}.}
 \begin{proof}
@@ -50,7 +17,7 @@ In particular $m$ disjoint copies of the same graph of positive capacity have $m
 \begin{equation}\label{eq:v22r2-P3}
  \frac{1}{(5+\sqrt{13})^2}\leq\Gamma_1(P_3)\leq\frac1{40}.
 \end{equation}
-For the triangle graph the same lower bound holds by inclusion, and the general upper bound is $1/9$. These explicit brackets do not assert the exact positive value on either connected graph.
+For the triangle graph the same lower bound holds by inclusion, and the general upper bound is $1/9$.
 \end{proposition}
 \begin{proof}
 For any unit history let $w_j$ be the total turnover allocated to component $G_j$, so $\sum_jw_j=1$. Its smallest area on that component is at most $\gamma_jw_j^2$ by reparameterization and scaling (and zero if $w_j=0$). To achieve minimum area $q>0$ requires $w_j\geq\sqrt{q/\gamma_j}$ for every component. Summing proves the upper bound in \eqref{eq:v22r2-component}. Conversely concatenate optimal component histories from Theorem~\ref{thm:v22r2-compact}, each scaled by $w_j=\gamma_j^{-1/2}/\sum_l\gamma_l^{-1/2}$. The minimum areas equal the upper bound. For the general bound write $b_i=V_i(1)/2$. Closure and the slope bound give $|U_i(v)|\leq\min(v,2b_i-v)$ in the node activity clock, so $p_i\leq b_i^2$. Since $\sum_i b_i=1$, $\min_i p_i\leq1/N^2$.
@@ -73,7 +40,7 @@ For the upper bound let $b_a=V_a(1)/2$, $b_c=V_c(1)/2$. Then $b_a+b_c=1/2$, $U_b
 It follows that $q(3+b_c/b_a+b_a/b_c)\leq2b_ab_c$. With $t=b_ab_c\leq1/16$ and $b_a+b_c=1/2$, the right bound for $q$ is $2t^2/(t+1/4)$, an increasing function of $t\geq0$. At $t=1/16$ this is $1/40$. Taking the maximum proves \eqref{eq:v22r2-P3}.
 \end{proof}
 
-The leading coefficient \eqref{eq:v22r2-exact-critical} separates the response scale $\sqrt{D_F/\kappa}$ from the geometric factor $\Gamma_\alpha(G)^{-1/2}$. This is an exact local asymptotic law even when the graph-only optimization has not been solved in closed form. The finite-dimensional brackets in \eqref{eq:v22r2-discretization} permit controlled approximation of the latter, but computing sharp positive capacities and optimal orderings on individual graphs is a separate optimization problem.
+The leading coefficient \eqref{eq:v22r2-exact-critical} separates the response scale $\sqrt{D_F/\kappa}$ from the geometric factor $\Gamma_\alpha(G)^{-1/2}$. The finite-dimensional brackets in \eqref{eq:v22r2-discretization} permit controlled approximation of the capacity.
 
 \paragraph{Computational scope.}
-The discretization guarantee \eqref{eq:v22r2-discretization} is absolute. For a relative tolerance $\varepsilon$ on a positive capacity, this particular guarantee alone requires $n\geq1/(\varepsilon\Gamma_\alpha(G))$; a known positive lower bound can be substituted for a sufficient choice of $n$. Since $\Gamma_1(G)\leq1/N^2$, a one-percent guarantee from this estimate can require at least $100N^2$ cells. The ordered problem has $n|E^\to|$ amount variables, or $nN(N-1)$ on a complete graph, before introducing any variables for its objective. Thus the convergence result is not a claim of an efficient large-market algorithm. A local optimizer by itself does not supply the certified global maximum.
+The discretization guarantee \eqref{eq:v22r2-discretization} is absolute. For a relative tolerance $\varepsilon$ on a positive capacity, this particular guarantee alone requires $n\geq1/(\varepsilon\Gamma_\alpha(G))$; a known positive lower bound can be substituted for a sufficient choice of $n$. Since $\Gamma_1(G)\leq1/N^2$, a one-percent guarantee from this estimate can require at least $100N^2$ cells. The ordered problem has $n|E^\to|$ amount variables, or $nN(N-1)$ on a complete graph, before introducing any variables for its objective. Certified relative accuracy therefore requires a global optimization with a potentially large number of amount variables.

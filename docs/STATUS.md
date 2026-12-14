@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R5 concise theoretical preprint**
+**14 December 2026 · V22-R7 Final — frozen scientific text**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R5 is a purely editorial consolidation of R4. It reduces the expanded main text from 116,697 to 34,199 characters (70.7%), with seven main sections, 13 formal statements and one short formal proof. Eight thematic appendices contain the remaining proofs and all supporting evidence. All 69 R4 mathematical statements and 59 proofs are retained verbatim, with no changes to model, admissibility, assumptions or conclusions. The new source audit and CI layout checks document this structure. Exact graph capacities, global optimal resources, numerical state-dependent distance and calibration remain open. No journal submission or newly verified R5 rendering is claimed.
+The author has accepted R7 Final as the final scientific manuscript. The last micro-polish removes obsolete prose, one unused label and redundant appendix placeholders. The 71 mathematical statement blocks and 61 proof blocks match R7 verbatim. The final source is [fixed at 9d23b3b](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1); the complete TeX and source audit identify that snapshot. Final build CI and PDF visual inspection are separate release checks. The existing 68-page R5 PDF is historical. No journal submission is intended.
 
 ## Historical V21 status
 

@@ -1,10 +1,10 @@
 # English manuscripts
 
-**V22-R5 · Concise theoretical preprint · 14 December 2026**
+**V22-R7 Final · Final theoretical preprint · 14 December 2026**
 
 [Current source](v22-triple-crash-criteria/main.tex) · [Build and scope](v22-triple-crash-criteria/README.md) · [Validation record](v22-triple-crash-criteria/VALIDATION.md)
 
-V22-R5 preserves every R4 mathematical statement and proof while concentrating the main argument in seven sections. Detailed proofs and numerical evidence are in [eight thematic appendices](v22-triple-crash-criteria/appendix_r5.tex). The state-dependent distance remains a conditional infimum, not a probability or a globally solved numerical warning index. This is a preprint source revision, not a journal submission or a verified new rendering.
+V22-R7 polishes the R6 dissipative reachability and graph-capacity theory, restores the main proofs and diagnostic figures, and improves the remaining-turnover lower bound in the distance example. [Final complete single-file TeX](v22-triple-crash-criteria/V22_R7_Final_Full.tex) includes the bibliography. The [68-page R5 PDF](v22-triple-crash-criteria/V22_R5_EN_Review.pdf) is historical.
 
 ## Historical V21
 
@@ -26,7 +26,7 @@ The paper examines which terminal losses are reachable when recovery depends on 
 
 | Edition | Read or build | Purpose |
 |---|---|---|
-| V22-R5 | [Source](v22-triple-crash-criteria/main.tex) · [Scope and build](v22-triple-crash-criteria/README.md) | Current mathematical working source |
+| V22-R7 Final | [Source](v22-triple-crash-criteria/main.tex) · [Scope and build](v22-triple-crash-criteria/README.md) | Author-frozen final mathematical source |
 | V21 | [Source](v21-analytical-reachability/main.tex) · [Scope and build](v21-analytical-reachability/README.md) | Historical mathematical source; rendering not yet verified |
 | V20 Gate 4 | [Source](v20-gate4-siam-review/main.tex) · [Checksums](v20-gate4-siam-review/SHA256SUMS) | English review manuscript with editable Word and a self-contained TeX bundle |
 | V20 Gate 3 | [Source](v20-gate3-activity-recovery/main.tex) · [Scientific review](../research/v20-gate3/GATE3_SCIENTIFIC_CONTENT_ACCEPTANCE_2026-11-10.md) | Frozen input to the bilingual review. Its directory note records an earlier stage. |

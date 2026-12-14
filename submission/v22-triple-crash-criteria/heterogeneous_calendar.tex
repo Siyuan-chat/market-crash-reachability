@@ -1,17 +1,2 @@
-
-\subsection{A boundary of the robustness result: unequal calendar-time recovery}\label{sec:r3-hetero-calendar}
-
-The common calendar-time coefficient is a substantive assumption in Section~\ref{sec:v22r2-hybrid}, not merely a normalization. The following example shows why the square-root law must not be extrapolated to arbitrary heterogeneous recovery, even for nearby parameters.
-
-Take two assets, $F=1$, $g(S)=S$ and $\kappa>0$. Write $y_i=S_i-1$, $dX_1=dX$, $dX_2=-dX$, and $dA=|dX|$ for sequential execution. Allow distinct fixed calendar-time coefficients $0<\rho_2<\rho_1$ in \eqref{eq:v22r2-hybrid}. Then
-\[
- dy_i=(-1)^{i+1}dX-y_i(\rho_i\,dt+\kappa\,dA).
-\]
-Choose three equal-length, disjoint intervals of positive width, separated by equal start-time spacing $\tau$ and contained in the fixed horizon $[0,T]$. On these intervals let $dX$ have constant rates with integrated signed amounts $\epsilon(-1,1+b,-b)$, respectively, where $\epsilon>0$. Put $r_i=e^{-\rho_i\tau}$ and choose $r_1<b<r_2$. This is an absolutely continuous paired history in $\mathsf C_1$ with exactly closed dollar ledgers and paired turnover $M=2(1+b)\epsilon$. For each node the integrating factor gives $|y_i(t)|\leq M$. The difference from the calendar-only linear solution at $T$ is bounded by $\kappa M^2$, since the omitted term is $-\kappa y_i\,dA$. Integrating the calendar kernel on the three shifted intervals yields
-\[
- y_1(T)=\epsilon c_1(1-r_1)(r_1-b)+O(\epsilon^2),\qquad
- y_2(T)=-\epsilon c_2(1-r_2)(r_2-b)+O(\epsilon^2),
-\]
-where $c_i$ is the positive average of $e^{-\rho_i(T-t)}$ on the last interval. Both leading coefficients are strictly negative. For sufficiently small $\epsilon$, prices stay positive and any fixed strictly positive share-sales, initial-holdings and gross-rate caps hold, since the interval widths do not shrink with $\epsilon$. Both terminal log losses are bounded below by a positive constant times $\epsilon$.
-
-Conversely, in this fixed two-asset heterogeneous model every small-turnover history has $|y_i(T)|\leq M$, and hence $|L_i(T)|\leq2M$ when $M\leq1/2$. Thus the infimal turnover for small full-coverage loss targets is of order $\delta$, not $\sqrt{\delta}$. The constants can deteriorate as $\rho_1-\rho_2$ tends to zero. This comparison neither contradicts the activity-only graph-capacity theorem nor the homogeneous hybrid theorem. It identifies a singular change of leading order when the equality of the calendar clocks is relaxed. No broader heterogeneous classification is asserted.
+% The heterogeneous-calendar example is now in the main text.
+The heterogeneous-calendar example is given in Section~\ref{sec:r3-hetero-calendar}.

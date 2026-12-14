@@ -22,6 +22,74 @@ V22_R4_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R4"
 V22_R5_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R5"
 V22_R5_READER = ROOT / "release/SHA256SUMS_V22_R5_READER_R1"
 V22_R5_READER_FILES = {"README.md", "release/README.md", "scripts/check_revision_hashes.py"}
+V22_R6_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R6"
+V22_R7_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R7"
+V22_R7_FINAL_REVISION = ROOT / "release/SHA256SUMS_V22_R7_FINAL"
+V22_R7_FINAL_FILES = {
+    "README.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "release/README.md",
+    "submission/README.md",
+    "submission/v22-triple-crash-criteria/README.md",
+    "submission/v22-triple-crash-criteria/VALIDATION.md",
+    "scripts/check_revision_hashes.py",
+    "submission/v22-triple-crash-criteria/main.tex",
+    "submission/v22-triple-crash-criteria/appendix_r5.tex",
+    "submission/v22-triple-crash-criteria/resource_extensions.tex",
+    "submission/v22-triple-crash-criteria/paired_limits.tex",
+    "submission/v22-triple-crash-criteria/hybrid_recovery.tex",
+    "submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex",
+    "submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json",
+}
+V22_R7_FILES = {
+    "README.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "release/README.md",
+    "submission/README.md",
+    "submission/v22-triple-crash-criteria/README.md",
+    "submission/v22-triple-crash-criteria/VALIDATION.md",
+    "scripts/check_revision_hashes.py",
+    "scripts/check_documentation.py",
+    "submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R7.md",
+    "submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7.json",
+    "submission/v22-triple-crash-criteria/V22_R7_Full.tex",
+    "submission/v22-triple-crash-criteria/appendix_r5.tex",
+    "submission/v22-triple-crash-criteria/check_v22.py",
+    "submission/v22-triple-crash-criteria/crash_distance.tex",
+    "submission/v22-triple-crash-criteria/economic_scope.tex",
+    "submission/v22-triple-crash-criteria/hybrid_recovery.tex",
+    "submission/v22-triple-crash-criteria/main.tex",
+    "submission/v22-triple-crash-criteria/path_criterion.tex",
+    "submission/v22-triple-crash-criteria/sharp_critical_turnover.tex",
+    "submission/v22-triple-crash-criteria/unified_criteria.tex",
+}
+V22_R6_FILES = {
+    "README.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "release/README.md",
+    "submission/README.md",
+    "submission/v22-triple-crash-criteria/README.md",
+    "submission/v22-triple-crash-criteria/VALIDATION.md",
+    "scripts/check_revision_hashes.py",
+    "scripts/check_documentation.py",
+    "submission/v22-triple-crash-criteria/SOURCE_AUDIT_R6.json",
+    "submission/v22-triple-crash-criteria/V22_R6_Full.tex",
+    "submission/v22-triple-crash-criteria/appendix_r5.tex",
+    "submission/v22-triple-crash-criteria/check_v22.py",
+    "submission/v22-triple-crash-criteria/heterogeneous_calendar.tex",
+    "submission/v22-triple-crash-criteria/hybrid_recovery.tex",
+    "submission/v22-triple-crash-criteria/main.tex",
+    "submission/v22-triple-crash-criteria/paired_limits.tex",
+    "submission/v22-triple-crash-criteria/path_criterion.tex",
+    "submission/v22-triple-crash-criteria/resource_criterion.tex",
+    "submission/v22-triple-crash-criteria/resource_extensions.tex",
+    "submission/v22-triple-crash-criteria/sharp_critical_turnover.tex",
+    "submission/v22-triple-crash-criteria/unified_criteria.tex",
+    "submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R6.md",
+}
 V22_R5_FILES = {
     "README.md",
     "docs/STATUS.md",
@@ -314,7 +382,16 @@ def main() -> None:
     r5_reader = read_manifest(V22_R5_READER)
     if set(r5_reader) != V22_R5_READER_FILES:
         raise AssertionError("V22 R5 reader manifest may contain only the approved documentation/checker paths")
-    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader}
+    v22_r6 = read_manifest(V22_R6_REVISION)
+    if set(v22_r6) != V22_R6_FILES:
+        raise AssertionError("V22 R6 source manifest must contain exactly the approved paths")
+    v22_r7 = read_manifest(V22_R7_REVISION)
+    if set(v22_r7) != V22_R7_FILES:
+        raise AssertionError("V22 R7 source manifest must contain exactly the approved paths")
+    v22_r7_final = read_manifest(V22_R7_FINAL_REVISION)
+    if set(v22_r7_final) != V22_R7_FINAL_FILES:
+        raise AssertionError("R7 Final manifest must contain exactly the approved paths")
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader, **v22_r6, **v22_r7, **v22_r7_final}
     mistakes = []
     for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()
@@ -330,7 +407,7 @@ def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts/check_v21_analytic.py")],
                    cwd=ROOT, check=True)
     print(f"PASS: {len(expected_files)} distinct paths checked across all manifests")
-    print(f"V21 source R1: {len(v21)} paths. V22 source R1: {len(v22)} paths. R2: {len(v22_r2)} paths. R3: {len(v22_r3)} paths. R4: {len(v22_r4)} paths. R5: {len(v22_r5)} paths.")
+    print(f"V21 source R1: {len(v21)} paths. V22 source R1: {len(v22)} paths. R2: {len(v22_r2)} paths. R3: {len(v22_r3)} paths. R4: {len(v22_r4)} paths. R5: {len(v22_r5)} paths. R6: {len(v22_r6)} paths.")
     print(f"Baseline: {len(frozen)} paths. V14-R1: {len(overlay)} paths.")
     print(f"V20 editorial R1: {len(editorial)} paths. R2: {len(reviewed)} paths.")
     print(f"Lean import records: {len(lean_import_prune)}. Lean workflow: {len(lean_ci)}.")

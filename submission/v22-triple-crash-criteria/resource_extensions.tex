@@ -42,45 +42,8 @@ satisfies $B(T)=\sum_i(H_i^++H_i^-)\leq2NH_0$. The idle case $B(T)=0$ is immedia
 almost everywhere. Both time changes preserve null sets (the forward map is absolutely continuous and the inverse Lipschitz). The dynamics have no independent calendar-time term; substitution preserves the edge order, signs, all cumulative quantities and the admissible class. This argument does not preserve prescribed intermediate calendar-time endpoints or session boundaries without a separate sessionwise construction.
 \end{proof}
 
-\begin{theorem}[Sharp uniform-resource exponent classification]\label{thm:v21-critical}
-In the complete ten-asset homogeneous market with normalized power response $p\geq0$, the following are equivalent:
-\begin{enumerate}[label=(\roman*)]
-\item $0\leq p<1$;
-\item there exist fixed positive $K,T,M_0,H_0,v_0$ (allowed to depend on $p$) such that for every $\delta>0$ there is an absolutely continuous $\mathsf C_1$ execution with closed dollar ledgers, positive prices, $\mathcal C_{0.9}(T)>\delta$, paired turnover at most $M_0$, gross sales $H_i^-\leq H_0$, and $\dot A_i/S_i\leq v_0$ almost everywhere.
-\end{enumerate}
-There are no rolling bands or prescribed exact intermediate or terminal price equalities in this statement. The result is an existential classification over $K$, not a classification for every fixed $K$. For $p<1$ sufficiently strong recovery still gives the floor in Theorem~\ref{thm:floor}.
-\end{theorem}
-
-\begin{proof}
-For each fixed $p<1$, Theorem~\ref{thm:nine-general} supplies a common $K,T,M_0,H_*$ and a $\mathsf C_0$ path for every severity. For any desired $\delta$, use a path with severity strictly larger than $\delta$ and apply Theorem~\ref{thm:v21-sequential}. A sufficiently fine sequential approximation retains severity $>\delta$, preserves turnover and dollar closure, and has $H_i^-\leq H_*+1$. The mesh may depend on $\delta$; no uniform switch-count bound is needed or claimed. Proposition~\ref{prop:v21-shareclock} then gives a common gross share rate bound $v_0=4N(H_*+1)/T$ on the same horizon. This proves sufficiency with $H_0=H_*+1$.
-
-Conversely, any target with $x_i(T)\leq e^{-\delta}$ requires, by Theorem~\ref{thm:lower} in normalized units,
-\[
- H_i^-\geq\int_{e^{-\delta}}^1 s^{-p}\,ds
- =\begin{cases}
- (1-e^{-(1-p)\delta})/(1-p),&p<1,\\
- \delta,&p=1,\\
- (e^{(p-1)\delta}-1)/(p-1),&p>1.
- \end{cases}
-\]
-For $p\geq1$ the right side diverges as $\delta\to\infty$, excluding any uniform inventory budget in either class. This proves necessity. In fact for $p>1$ Theorem~\ref{thm:floor} already gives a positive individual price floor for every fixed $K>0$.
-\end{proof}
 
 \begin{remark}
 Sequential approximation also gives arbitrarily close realizations of the exact halving example of Theorem~\ref{thm:tenhalf}, with the same turnover and arbitrarily small inventory slack, but does not establish exact halving in $\mathsf C_1$. The rolling-band construction of Theorem~\ref{thm:v21-paired-limits} is independent of the approximation theorem and directly respects both boundary equalities.
 \end{remark}
 
-\begin{corollary}[Sharp exponent under genuine initial-holdings constraints]\label{cor:v22r1-holdings}
-In the complete ten-asset model of Theorem~\ref{thm:v21-critical}, replace the uniform gross-sales budget $H_i^-\leq H_0$ in condition (ii) by the existence of a common finite initial holding $H_0$ at each asset with nonnegative holdings throughout every execution. Keep the fixed finite turnover and gross-rate budgets and the other hypotheses of that theorem, including existential choice of $K$. The equivalence with $0\leq p<1$ still holds. Necessity of $p<1$ for a uniform initial-holdings budget in fact does not require a uniform gross-rate or turnover cap.
-\end{corollary}
-\begin{proof}
-If $p<1$, Theorem~\ref{thm:v21-critical} supplies uniformly bounded gross sales, which a sufficiently large common initial holding covers even without counting replenishing purchases. Conversely, let the actual holdings be $\theta_i(t)$ and let $\theta_i(0)=H_i^{\rm init}$. The no-short condition requires $H_i^{\rm init}\geq\sup_{0\leq t\leq T}[\theta_i(0)-\theta_i(t)]_+$, in particular $H_i^{\rm init}\geq-\Delta\theta_i$. Under dollar closure, \eqref{eq:cost} implies
-\[
- H_i^{\rm init}\geq E(S_i(T))/F.
-\]
-For the power law with $x_i=S_i/F$ and a target $x_i(T)\leq e^{-\delta}$ this is
-\begin{equation}\label{eq:v22r1-holdings-bound}
- H_i^{\rm init}\geq\frac{D_F}{F}\int_{e^{-\delta}}^1(1-u)u^{-p}\,du.
-\end{equation}
-For $p\geq1$, the integral diverges as $\delta\to\infty$: on $(0,1/2]$ its integrand is at least $u^{-p}/2$. This contradicts a uniform finite initial holding, independently of how often shares are replenished or how fast trades occur. For $p<1$ sufficiency was already established with the stronger gross-sales constraint. This is a classification of the exponent for the specified family, not a minimum-initial-holdings formula or a classification for every $K$.
-\end{proof}

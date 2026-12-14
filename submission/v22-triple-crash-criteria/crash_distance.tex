@@ -1,18 +1,14 @@
 
 \subsection{Proofs and additional current-state resource bounds}\label{app:r5-distance-proof}
 
-The preceding results start at the benchmark and zero dollar ledgers. A monitoring question instead starts at an already executed prefix. We retain the activity-only law \eqref{eq:model} and its completed-path convention; this section does not extend its certificates to the hybrid calendar-time law. We seek a conditional distance to a set of terminal crisis states, not a probability of reaching that set, a calendar-time countdown, or a distinguished absorbing crash point.
-
-The definition is given in Definition~\ref{def:r4-distance} in the main text.
+The following proofs and resource bounds concern admissible prefixes under the activity-only law \eqref{eq:model}.
 
 \paragraph{Proposition~\ref{prop:r4-distance}.}
 \begin{proof}
 At $t=0$ the admissible sets and objective are identical. The budget claims follow from the infimum property. If the distance is zero, there are reaching continuations with $M_f\to0$. Since $|\Delta X_i|\leq M_f$ and $X_i(T)=0$, the initial ledgers of these continuations must already be zero. On a compact positive price neighborhood of the fixed current state, the vector fields per unit executed dollar are bounded. A first-exit estimate gives $|S_i(T)-S_i(t)|=O(M_f)$ uniformly on sufficiently small-turnover continuations. Continuity of the terminal crisis functional implies that the current prices meet the target. Conversely an allowed idle continuation of a closed-ledger target state has zero cost and, under the activity-only law, unchanged prices. For the dynamic identity, every reaching continuation restricts to a prefix and a feasible suffix, so its cost is no smaller than the right-hand infimum. Conversely any prefix with finite suffix infimum can be concatenated with a suffix having cost arbitrarily close to that infimum. Additivity of paired turnover and the complete state description imply the reverse inequality. The same argument handles empty reachable sets.
 \end{proof}
 
-The distance is directional, constraint dependent and extended valued. It is not a metric on price vectors. Along an arbitrary realized prefix it need not decrease; the dynamic identity only yields $\mathfrak D(t,q)\leq M_{t:u}+\mathfrak D(u,q_u)$ for each feasible prefix. Zero distance is not equivalent to low prices when ledgers remain open, and this zero-distance characterization relies on the absence of calendar-time recovery. Without knowledge of the controlled cohort's ledgers, positions and constraints, price observations alone cannot identify this distance.
-
-The residual realization condition is stated in Section~\ref{sec:r4-path-gap}.
+For each feasible prefix the dynamic identity yields $\mathfrak D(t,q)\leq M_{t:u}+\mathfrak D(u,q_u)$. A state with open ledgers requires at least its closure cost.
 
 \paragraph{Theorem~\ref{thm:r4-budget}.}
 \begin{proof}
@@ -32,7 +28,7 @@ This follows by splitting the tent at $(a-\xi_i)/2$. No solution of a future non
 \begin{equation}\label{eq:r4-budget-domain}
  [\,\min(y_i,0)-B,\ \max(y_i,0)+B\,]
 \end{equation}
-lies inside the image of the positive price domain under $\Phi$, take its inverse endpoints as $l_i,u_i$. Indeed the integrating factor for $dy_i=dX_i-y_i\,d\lambda_i$, begun at $y_i$, gives $y_i(s)=e^{-\lambda_i(s)}y_i+\int_t^s e^{-(\lambda_i(s)-\lambda_i(r))}\,dX_i(r)$, with the relative clock initialized at zero. The first term lies between $\min(y_i,0)$ and $\max(y_i,0)$ and the second has magnitude at most the incident activity used, at most $B$. If this compact coordinate envelope cannot be inverted, the proposed test requires another justified price envelope; its failure is not evidence of a crash.
+lies inside the image of the positive price domain under $\Phi$, take its inverse endpoints as $l_i,u_i$. Indeed the integrating factor for $dy_i=dX_i-y_i\,d\lambda_i$, begun at $y_i$, gives $y_i(s)=e^{-\lambda_i(s)}y_i+\int_t^s e^{-(\lambda_i(s)-\lambda_i(r))}\,dX_i(r)$, with the relative clock initialized at zero. The first term lies between $\min(y_i,0)$ and $\max(y_i,0)$ and the second has magnitude at most the incident activity used, at most $B$. If this compact coordinate envelope cannot be inverted, the proposed test requires another justified price envelope.
 
 \subsubsection{Residual resource lower bounds and distance brackets}\label{sec:r4-resource-bracket}
 
@@ -78,5 +74,5 @@ For future dollar sales $B_i^f$ and purchases $P_i^f$, $\Delta X_i=-\xi_i$ yield
 Integrating \eqref{eq:cost} from $t$ to $T$ replaces its left side by $-\xi_i$ and its endpoint potential by $E(S_i(T))-E(S_i(t))$. The dissipative integral is nonnegative and $\theta_i(T)\geq0$. Since $E(S_i(T))\geq E(s_\delta)$ when $S_i(T)\leq s_\delta<F$, rearrangement yields \eqref{eq:r4-holdings}. A gross share rate allowance bounds actual sales from above. Finally $\sum_i\Delta A_i=2M_f$, and every node has $\Delta A_i\leq M_f$. Summing closure requirements plus at least $k$ eligible target increments gives \eqref{eq:r4-lower-turnover}; using the $k$ smallest increments only weakens the necessary bound.
 \end{proof}
 
-A known, admissible reaching continuation of cost $M_w$ gives $\mathfrak D(t,q)\leq M_w$. If the budget tests exclude all reaching continuations of cost at most $B$, then $\mathfrak D(t,q)\geq B$. If \eqref{eq:r4-lower-turnover} applies to all reaching continuations within $B$, then $\mathfrak D(t,q)\geq\min\{B,\mathcal L(B)\}$, since all continuations outside that budget cost more than $B$. When an envelope and the same bounds hold independently of a turnover cap, the corresponding necessary resource bound is a direct lower bound on the distance. In this way structural barriers, residual recovery, closure and execution resources provide certified exclusions and lower bounds; feasible continuations provide upper bounds. The interval between these bounds is unresolved in general. It must not be reported as a measured probability or an exact state-dependent numerical warning signal.
+A known, admissible reaching continuation of cost $M_w$ gives $\mathfrak D(t,q)\leq M_w$. If the budget tests exclude all reaching continuations of cost at most $B$, then $\mathfrak D(t,q)\geq B$. If \eqref{eq:r4-lower-turnover} applies to all reaching continuations within $B$, then $\mathfrak D(t,q)\geq\min\{B,\mathcal L(B)\}$, since all continuations outside that budget cost more than $B$. When an envelope and the same bounds hold independently of a turnover cap, the corresponding necessary resource bound is a direct lower bound on the distance. In this way structural barriers, residual recovery, closure and execution resources provide certified exclusions and lower bounds; feasible continuations provide upper bounds. 
 
