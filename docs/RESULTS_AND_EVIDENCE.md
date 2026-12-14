@@ -1,6 +1,19 @@
 # Results and evidence
 
-Stable LaTeX labels identify results across editions; printed numbering changes in V14. The current manuscript is [V14](../submission/v14-turnover-dissipation/main.tex); V12 in `paper/main.tex` is the original computational/formal baseline. [Version reference](VERSIONS.md).
+## V20 English review edition
+
+Use the [English manuscript](../submission/v20-gate4-siam-review/main.tex) for the statements and the [research timeline](../research/README.md) for the underlying checks. The November [43-item register](../research/v20-gate3/GATE3_43_ITEM_CONTENT_REGISTER.csv) refers to the frozen Gate 3 inputs. [Seven questions](STATUS.md) retain open parts.
+
+| V20 result | Evidence and limits |
+|---|---|
+| Ledger closure and three-asset declines, Sections 2–3 | Analytical arguments. A closed dollar ledger need not restore share holdings. |
+| Two-asset reversal, Section 4 | The finite example has a [rational check](../research/v20-gate3/audit_two_asset_finite_witness.py). The global parameter boundary remains open. |
+| Floors and execution constraints, Sections 5–7 | Necessary bounds depend on the model and rate cap. See the [rolling-rate bracket](../research/v20-gate3/audit_rolling_rate_bracket.py). |
+| Constructions I and II, Sections 8–9 | Analytical proofs and [checks on explicit constants](../research/v19-activity-recovery/certify_gate2_explicit.py). The low-budget paths in Figures 3 and 4 are floating-point trials. |
+| Construction III, Section 8.3 and Appendix E | Two [internal interval methods](../verification/README.md) support a five-target path. The maximum lies between five and nine. |
+| Perturbations and heterogeneous responses, Section 10 | Estimates require the stated price bounds and closure conditions. A global robustness result remains open. |
+
+The original and V14 results below concern earlier dynamics. Match the theorem label and hypotheses within the named edition. The [V14 source](../submission/v14-turnover-dissipation/main.tex) and the [original baseline](../paper/main.tex) retain their historical numbering.
 
 ## Evidence classes
 

@@ -1,8 +1,39 @@
-# Reproduce *When Can Markets Crash Without News?*
+# Reproduce the paper and its checks
 
-These commands are for the **current GitHub V14-R1 working manuscript**. Run them from the repository root. The [full technical guide](docs/REPRODUCIBILITY.md) covers the original V12 baseline, exact-rational certificates, figure regeneration, pinned Lean environment and source/PDF comparisons. [Version boundaries](docs/VERSIONS.md) · [Evidence types](docs/RESULTS_AND_EVIDENCE.md).
+Choose the [edition](docs/VERSIONS.md) first. Run the commands from a Git checkout at the repository root. Use Python 3.11 with assertions enabled.
 
-## 1. Python environment and basic regression
+## V20 Gate 4 English manuscript
+
+[PDF](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [Word](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1) · [TeX bundle](submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1)
+
+1. Run `python scripts/check_v20_review.py` to check the manuscript digests, embedded assets, SIAM distribution, baseline labels and Word equation numbering. This uses the Python standard library.
+2. Follow the [source bundle instructions](submission/v20-gate4-siam-review/README.md) in a clean directory. Use pdfLaTeX, BibTeX, then pdfLaTeX twice. The supplied PDF has 35 pages. Rebuilds can differ in metadata.
+3. For an integrity check across versions, run `python scripts/check_revision_hashes.py`. Run `python scripts/check_documentation.py` to validate the reading paths and local Markdown links.
+
+## V20 mathematics and frozen source
+
+Use a clean checkout. The rational-grid script writes `research/v19-activity-recovery/independent_c1_certificate.json`. These scripts leave the English review files unchanged.
+
+```sh
+python research/v20-gate3/check_gate3_draft.py
+python research/v20-gate3/check_scientific_coverage.py
+python research/v20-gate3/audit_bibliography.py --strict-original
+python research/v20-gate3/audit_two_asset_finite_witness.py
+python research/v20-gate3/audit_rolling_rate_bracket.py
+python research/v19-activity-recovery/certify_gate2_explicit.py
+python research/v19-activity-recovery/verify_c1_independent_rational.py
+python research/v20-gate4/package_frozen_sources.py
+```
+
+The first three scripts check the frozen Gate 3 inputs, coverage and bibliography. The next two check specific inequalities. The V19 scripts verify explicit bounds for Constructions I and II and perform the rational-grid check of III. The [first interval implementation](https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py) remains at its archived commit. The final command creates a separate input snapshot in `build/v20-gate4-source-freeze/`.
+
+See the [research guide](research/README.md) and [evidence matrix](docs/RESULTS_AND_EVIDENCE.md) for the limits of these checks.
+
+## Earlier models and software
+
+The sections below concern historical editions. Use a separate checkout for generated data and build output. The [technical guide](docs/REPRODUCIBILITY.md) records the original software environment and comparison procedures.
+
+### 1. Python environment and original regression
 
 Use **Python 3.11** for the CI acceptance environment and create a virtual environment:
 
@@ -16,7 +47,17 @@ python scripts/run_checks.py quick
 
 `check_revision_hashes.py` verifies the frozen original SHA-256 manifest plus the explicitly versioned **working-file overlay**. The original baseline manifest must never be rewritten to disguise a revision.
 
-## 2. Verify the working V14-R1 manuscript and benchmarks
+### 2. Verify the V16 construction
+
+```sh
+python scripts/check_v16_three_constructions.py
+python verification/two_day_25pct_five_assets.py
+python verification/audit_two_day_25pct.py
+```
+
+See the [V16 certificate](docs/TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md) for the schedule used by that model.
+
+### 3. Verify the V14-R1 manuscript and benchmarks
 
 ```bash
 python scripts/check_v14_resource_bound.py
@@ -34,7 +75,7 @@ python scripts/check_documentation.py
 
 An optional independent SciPy/NumPy consistency check is `python verification/loss_breadth/verify_all.py --audit`. It is a floating-point cross-check, not a second rigorous interval proof.
 
-## 3. Rebuild the English PDF
+### 4. Rebuild the historical V14-R1 PDF
 
 Install pdfLaTeX, BibTeX, the packages requested by the source, and the preserved SIAM class distribution. Then run:
 
@@ -44,7 +85,7 @@ python scripts/build_v14_resource_bound.py
 
 Generated output: `build/v14-turnover-dissipation/main.pdf` with build logs and summary. The published repository [`manuscript.pdf`](submission/v14-turnover-dissipation/manuscript.pdf) is maintained by a validated GitHub Actions workflow and includes a sibling [`manuscript-build.json`](submission/v14-turnover-dissipation/manuscript-build.json) linking PDF SHA-256 to the exact source commit. A local compile does **not** automatically rewrite the published GitHub file.
 
-## 4. Original full certificate and Lean formalization
+### 5. Original full certificate and Lean formalization
 
 The original large interval certificate (80,000 steps, outward rounding) is separate from the newer B-series control package:
 
@@ -63,4 +104,3 @@ python formal/check_proof_integrity.py
 ```
 
 [Original-result scope](formal/README.md) · [Full reproduction instructions](docs/REPRODUCIBILITY.md) · [Current repository layout](docs/REPOSITORY_STRUCTURE.md). A completed command verifies only its declared evidence scope, not independent external review or journal acceptance.
-

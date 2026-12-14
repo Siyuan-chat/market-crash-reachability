@@ -1,14 +1,23 @@
 # Versions, source identities and citations
 
-**Current GitHub working manuscript: V16** · [LaTeX source](../submission/v16-three-certified-constructions/main.tex) · [successfully built PDF artifact ZIP](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/39739415539/artifacts/12409050841) · [third construction certificate](TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md). The paper remains a working edition, without a new fixed archival DOI or external peer review.
+Use the author, title, edition and Git commit to identify a working manuscript. For an archive, use the DOI corresponding to that specific snapshot.
 
-The historical V14-R1 PDF committed in this repository is updated by its own manuscript workflow; V16 PDF builds currently live as CI artifacts rather than as a committed PDF. To identify the **exact paper edition**, use the `source_commit` and `pdf_sha256` in `manuscript-build.json`; the tip of `main` may instead be a subsequent PDF-only or documentation commit. At the 22 October 2026 audit, the tracked PDF was built from source commit `970bf26193dfa988f041a905e3ba8dd16d1e197f` by [this successful build](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/39691071017). The build record, not this dated statement, is authoritative as the working file evolves.
+## How to cite or reproduce the current working edition
+
+Siyuan Ye. *When Can Markets Crash Without News? Activity-Driven Recovery and Systemic Reachability*. V20, Gate 4, English review edition, 14 December 2026. [Manuscript commit e04a6381affe8c73731b14be7659fff9ddb2a861](https://github.com/Siyuan-chat/market-crash-reachability/commit/e04a6381affe8c73731b14be7659fff9ddb2a861).
+
+[Permanent PDF link](https://github.com/Siyuan-chat/market-crash-reachability/blob/e04a6381affe8c73731b14be7659fff9ddb2a861/submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [File digests](../submission/v20-gate4-siam-review/SHA256SUMS) · [Build instructions](../submission/v20-gate4-siam-review/README.md)
+
+This edition is a working manuscript. No separate V20 DOI, journal acceptance or external verification is claimed. The software archive retains its original preferred citation in [CITATION.cff](../CITATION.cff).
 
 ## Edition index
 
 | Edition | Source and PDF | Scope | Publication identity |
 |---|---|---|---|
-| **V16 · latest working source** | [LaTeX](../submission/v16-three-certified-constructions/main.tex) · [CI-built PDF ZIP](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/39739415539/artifacts/12409050841) · [outward-rounded certificate](TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md) | Three principal ten-asset constructions, including five targets each closing at the −25% limit on two successive sessions, and a separate k≤7 necessary bound | **No fixed archival DOI**; cite source commit and verification run |
+| **V20 Gate 4** | [PDF](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf) · [Word](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1) · [LaTeX](../submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1) | English review edition with activity-driven recovery | Cite the manuscript commit above |
+| **V20 Gate 3** | [Frozen TeX](../submission/v20-gate3-activity-recovery/main.tex) · [Scope assessment](../research/v20-gate3/GATE3_SCIENTIFIC_CONTENT_ACCEPTANCE_2026-11-10.md) | Scientific input to the November reviews | [Baseline commit](https://github.com/Siyuan-chat/market-crash-reachability/tree/cc9a5507e742c9db440441288249b9ad57ea85ca) |
+| **V19** | [Proofs and checks](../research/README.md) | Activity-driven model development | Research records |
+| **V16** | [Source](../submission/v16-three-certified-constructions/main.tex) · [Build script](../scripts/build_v16_three_constructions.py) · [Certificate](TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md) | Earlier physical-time model with a two-session example | Cite its own source commit and verification run |
 | **V15 · focused intermediate working draft** | [LaTeX](../submission/v15-three-constructions/main.tex) · [scope](V15_THREE_CONSTRUCTIONS_WORKING_DRAFT.md) | Stronger mathematical presentation and three-construction structure, before the 25% consecutive-close certificate | No archival DOI |
 | **GitHub V14-R1 · earlier working edition** | [Source](../submission/v14-turnover-dissipation/main.tex) · [PDF](../submission/v14-turnover-dissipation/manuscript.pdf) · [build metadata](../submission/v14-turnover-dissipation/manuscript-build.json) | The V14 results plus conservation/ten-asset A1/A2 narrative and reconstructions, B1/B2 comparison, subsequent analytical BV lemma and proof-completeness/editorial revisions | **No new fixed archival DOI** assigned to V14-R1. Cite an exact Git commit |
 | **Frozen V14 · 20 Oct 2026** | [Zenodo V14 PDF and record](https://doi.org/10.5281/zenodo.23478787) | Five V14 result additions and loss–breadth comparisons **before** the later V14-R1 figure, numerical reconstructions and BV supplement | **10.5281/zenodo.23478787**, deposited snapshot; 46 pages |
@@ -16,28 +25,21 @@ The historical V14-R1 PDF committed in this repository is updated by its own man
 | **Earlier English SIAM-language edition** | [Source](../submission/siam-language-revision/main.tex) · [PDF](../submission/siam-language-revision/manuscript.pdf) | Historical 33-page English edition | [Zenodo 23438609](https://doi.org/10.5281/zenodo.23438609) |
 | **Original V12 computational baseline** | [Source](../paper/main.tex) · [PDF](../paper/manuscript.pdf) · [supplement](../supplementary/supplementary.pdf) | Historical analytic, numerical and formalization baseline | Original research assets remain at fixed repository paths |
 
-The older [`submission/siam/`](../submission/siam/main.tex) edition and baseline [Japanese/Chinese translations](../translations/README.md) remain available separately. The translations do **not** purport to include every revision in the current English V16 source.
-
-The V16 third construction is internally certified by an 80,000-step outward-rounded fixed-point enclosure and independently crosschecked numerically. The two earlier main constructions have analytic proofs and reconstruction checks. External auditing of the new certificate implementation and external peer review are not claimed. Five-target reachability is demonstrated; attainability for six or seven targets remains open under the fixed parameters.
+The older [SIAM edition](../submission/siam/main.tex) and [Japanese and Chinese translations](../translations/README.md) retain their original scope. For the November bilingual sources, use the [research timeline](../research/README.md).
 
 ## Distinct evidence generations
 
-The original **16 substantive result families** have recorded partial Lean 4 acceptance, subject to the exact hypotheses and the documented boundary amendment in [formal/README.md](../formal/README.md). The **five later V14 additions** are not Lean-formalized. V14-R1 subsequently adds an analytical **one-sided finite-variation (BV) lemma** and proof exposition. This new lemma is also **not Lean-formalized** merely because historical Lean workflows pass.
+Both V16 and V20 show that five assets can close at the lower limit twice. V16 uses physical time for recovery. V20 uses gross trading activity instead. The upper bound of seven in the V16 analysis does not carry over. The V20 maximum remains between **five and nine**.
 
-The working A1/A2 examples combine analytical paths with **double-precision numerical regression**. The constrained B1/B2 cases reuse **internally checked outward-rounded interval certificates** for particular rational schedules; their execution budgets differ. The earlier original 80,000-step certificate has its own archived identity. See [result/evidence boundaries](RESULTS_AND_EVIDENCE.md), [twin-benchmark note](TWIN_TEN_ASSET_REVISION_V1.md), and [reproduction](../REPRODUCE.md).
+The [formal proofs](../formal/README.md) address sixteen original result families under recorded qualifications. The five V14 additions, the later V14-R1 bounded-variation argument and the new V20 results are not Lean-formalized. The [evidence matrix](RESULTS_AND_EVIDENCE.md) distinguishes analytical arguments, floating-point checks and internally verified interval calculations.
+
+The [V14-R1 build record](../submission/v14-turnover-dissipation/manuscript-build.json) associates that PDF with its exact source. On 22 October the [recorded workflow](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/39691071017) used source commit `970bf26193dfa988f041a905e3ba8dd16d1e197f`. The sibling build record identifies the checked-in file.
 
 ## Fixed archive and citation records
 
 - **Frozen manuscript V14:** [10.5281/zenodo.23478787](https://doi.org/10.5281/zenodo.23478787). The 20 October record identified GitHub PDF commit `d548d287e221097b82b46cb7affbfd366a96875b`, source commit `3b6dc06bcdba4ec18764ace6adf1c0211be14006` and displayed MD5 `1a0e333e8f528c7b2f47e359e85dddc1`. Those checks refer to the frozen source/PDF only.
 - **V13:** [10.5281/zenodo.23444647](https://doi.org/10.5281/zenodo.23444647). The manuscript concept DOI [10.5281/zenodo.23427879](https://doi.org/10.5281/zenodo.23427879) and earlier record [23427880](https://doi.org/10.5281/zenodo.23427880) retain their archival meanings.
-- **Immutable research software:** [10.5281/zenodo.23428183](https://doi.org/10.5281/zenodo.23428183), `1.0.0rc1+git.d6e2606` at commit `d6e2606590f955a6287c6945488a080e5acab004`. The software-specific [CITATION.cff](../CITATION.cff) intentionally retains this fixed version, DOI, and its earlier V13 preferred paper citation. That metadata is **not** a claim that current V14-R1 code or PDF is included in the old software archive.
-- **SSRN:** [abstract ID 7622079](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7622079) (DOI `10.2139/ssrn.7622079`) is a **mutable preprint record**. Its page report was 46 pages and 19 October revision when checked on 20 October 2026. Its PDF has not been checked against the current V14-R1 GitHub hash.
+- **Immutable research software:** [10.5281/zenodo.23428183](https://doi.org/10.5281/zenodo.23428183), `1.0.0rc1+git.d6e2606` at commit `d6e2606590f955a6287c6945488a080e5acab004`. The software-specific [CITATION.cff](../CITATION.cff) intentionally retains this fixed version, DOI, and its earlier V13 preferred paper citation. The software archive predates the later manuscripts.
+- **SSRN:** [abstract ID 7622079](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7622079) (DOI `10.2139/ssrn.7622079`) is a **mutable preprint record**. Its page report was 46 pages and 19 October revision when checked on 20 October 2026. Its PDF has not been checked against the V20 files.
 
-A GitHub revision, a Zenodo record, an SSRN entry and journal acceptance are different states. **No journal acceptance or V14-R1 Zenodo DOI is asserted.**
-
-## How to cite or reproduce the current working edition
-
-For the latest manuscript, specify the title, author, **V16**, the [repository](https://github.com/Siyuan-chat/market-crash-reachability), the [V16 author-source path](../submission/v16-three-certified-constructions/main.tex), the source Git commit, and the access date. The V16 PDF has been produced in a successful GitHub Actions run; a permanent PDF archive and fixed archival DOI have not been assigned. The preceding [V14-R1 PDF metadata](../submission/v14-turnover-dissipation/manuscript-build.json) describes **V14-R1 only** and must not be used as the provenance of V16. Cite the frozen V14 DOI only for results actually contained in its snapshot.
-
-The original [`release/SHA256SUMS`](../release/SHA256SUMS) is unchanged. The explicitly permitted working-file edits use the separate [`release/SHA256SUMS_V14_R1`](../release/SHA256SUMS_V14_R1) and [two-layer checker](../scripts/check_revision_hashes.py). See the [directory map](REPOSITORY_STRUCTURE.md).
-
+See the [manifest guide](../release/README.md) for checkout verification and [Reproduce](../REPRODUCE.md) for build commands.

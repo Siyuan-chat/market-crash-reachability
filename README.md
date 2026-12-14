@@ -1,99 +1,54 @@
 # When Can Markets Crash Without News?
 
-**Siyuan Ye** · Mathematical finance · Deterministic systemic-drawdown reachability
+**Activity-Driven Recovery and Systemic Reachability**
 
-[![V16 manuscript CI](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/v16.yml/badge.svg)](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/v16.yml)
-[![V14 historical CI](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/v14.yml/badge.svg)](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/v14.yml)
-[![Reproducibility](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/tests.yml/badge.svg)](https://github.com/Siyuan-chat/market-crash-reachability/actions/workflows/tests.yml)
+Siyuan Ye · V20 · Gate 4 · English working manuscript · 14 December 2026
 
-**Latest English working manuscript: V16 — three constructive ten-asset results (22 October 2026).**
+**[Read the PDF](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf)** · **[Download Word](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1)** · **[Download LaTeX](submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1)**
 
-**[Read V16 PDF (successful CI build artifact; ZIP download)](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/39739415539/artifacts/12409050841)** · [V16 LaTeX source](submission/v16-three-certified-constructions/main.tex) · [V16 numerical proof and independent audit](docs/TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md) · [V16 build workflow](.github/workflows/v16.yml) · [Older V14-R1 PDF](submission/v14-turnover-dissipation/manuscript.pdf)
-
-V16 contains a new internally interval-certified two-session witness under uniform ±25% rolling price bands, with five assets closing at both lower limits. The V16 PDF is distributed as a CI artifact rather than a separately committed PDF file; its mathematical/computational results have not undergone external peer review or an external certificate-code audit. The earlier V14-R1 and [frozen V14 Zenodo deposit](https://doi.org/10.5281/zenodo.23478787) retain their original provenance and must not be cited as containing the newer V16 construction. [Version and citation details](docs/VERSIONS.md).
+[Browse the source](submission/v20-gate4-siam-review/main.tex) · [Build instructions](submission/v20-gate4-siam-review/README.md) · [Checksums](submission/v20-gate4-siam-review/SHA256SUMS) · [Version history](docs/VERSIONS.md)
 
 ## Research question
 
-Equal-dollar purchases and sales need not leave prices unchanged, even when every asset's cumulative executed-dollar ledger returns to zero. We study which **terminal systemic drawdowns** can be reached in a multi-asset market with fixed fundamental benchmarks, state-dependent price impact, and price-level resilience.
+Suppose every sale finances an equal purchase of another asset. At the end of trading, each asset has the same dollar value of purchases and sales. Can all prices still finish below their initial levels?
 
-For positive response $g(S)$, the trade-adapted price coordinate is
+In V20, net dollar flow moves the price and **gross trading activity** drives recovery toward a fixed benchmark. When trading stops, prices stand still. The order of trades matters even if every dollar ledger closes. A round trip in dollars can change the number of shares held.
 
-$$
-\Phi(S)=\int_F^S\frac{u}{g(u)}\,du.
-$$
+## Three ten-asset results
 
-The terminal systemic-drawdown statistic is
-
-$$
-A(T)=\frac{1}{N}\sum_{i=1}^{N}\log\frac{F}{S_i(T)},
-\qquad
-\mathcal{C}_{\alpha}(T)=\min(A(T),Q_{\alpha}(T)).
-$$
-
-Here $Q_{\alpha}(T)$ is the $k$-th largest log loss, where $k=\lceil\alpha N\rceil$. Paired-dollar trades preserve $\sum_i\Phi(S_i)$, while resilience can move prices between its level sets. The research concerns **deterministic reachability**, not an estimated probability of a crash, an equilibrium strategy, or a historical-event attribution.
-
-## Main results
-
-- **Structural barriers:** under the stated common-impact and price-level-recovery assumptions, elasticity `e(S)\ge1` prevents all assets falling together; `e(S)\ge2` excludes positive losses under the systemic crisis criterion.
-- **Partial versus full coverage:** for each fixed power exponent `0\le p<1`, sufficiently severe **partial-coverage** log losses admit a constructive path with bounded turnover and initial share inventory; **full coverage** has a sharp, unattained horizon-dependent ceiling under constant impact.
-- **Execution resources:** necessary turnover/inventory inequalities, a constant-impact turnover–dissipation bound, and small-rate bounds distinguish mathematical reachability from bounded-rate or rolling-band feasibility.
-- **Constrained paths:** prescribed ten-asset schedules meet positive-price, paired-dollar, terminal assetwise closure, and finite execution constraints, with specified internally interval-checked certificates.
-
-### Three core ten-asset constructions
-
-| Construction | Certified or analytically proved terminal outcome | Execution and evidence |
+| Question | What the paper establishes | Where to look |
 |---|---|---|
-| **I · all ten decline** | All ten prices end at **50%** of the initial fundamental benchmark | Constant impact; idealized flow-completed pulses; explicit analytical path and numerical reconstruction, paired turnover approximately 34.37 |
-| **II · nine severe losses** | Nine targets can incur arbitrarily severe terminal log losses while one asset compensates | Analytic uniform finite resource bound independent of target severity, with reconstruction checks |
-| **III · two consecutive lower-limit closes** | Five of ten assets close at **−25%** on both sessions (cumulative individual loss **−43.75%**); equal-weight geometric price index falls **more than 16%** | Uniform ±25% rolling bands for all ten; absolutely continuous paired-dollar controls; internally outward-rounded interval certificate, sales <2 per asset, gross rate <0.285 and turnover M<14 |
+| Can all ten prices fall by half? | A construction achieves this under constant impact with a suitable recovery parameter. | Theorem 8.3 and Appendix C |
+| Can nine prices approach zero? | For each fixed power exponent $0 \le p < 1$, one set of finite turnover and inventory bounds works across target severities. The bounds may depend on $p$. | Theorems 8.4–8.5 and Appendices C–D |
+| Can the same five assets close at the lower limit twice? | With rolling ±25% bands, a rate-constrained path reaches both closes. The equal-weight geometric index loses more than 16%. The maximum number of such assets remains between five and nine. | Theorem 8.7 and Appendix E |
 
-The third construction **proves reachability for five assets**, not that five is optimal. A separate necessary bound establishes that eight or more assets cannot meet both consecutive lower closes under the specified parameters; attainability of six or seven remains open. Historical V14 A1/A2/B1/B2 numerical research assets are preserved but are not presented as extra main-paper examples. See the [third proof and evidence note](docs/TWO_DAY_25PCT_FIVE_TARGET_CERTIFICATE.md).
+These are deterministic feasibility results. They do not estimate crash probabilities. The first two constructions have analytical proofs. Separate low-budget reconstructions are numerical examples. The third construction has two internal interval checks. The [evidence guide](docs/RESULTS_AND_EVIDENCE.md) explains the limits of each check.
+
+## Explore the repository
+
+| Goal | Start here |
+|---|---|
+| Understand the model and its open questions | [Research overview](docs/RESEARCH_OVERVIEW.md) · [Current status](docs/STATUS.md) |
+| Trace a proof or a numerical result | [Research records](research/README.md) · [Verification guide](verification/README.md) |
+| Rebuild the paper or run checks | [Reproduction guide](REPRODUCE.md) · [Technical notes](docs/REPRODUCIBILITY.md) |
+| Compare editions or choose a citation | [English editions](submission/README.md) · [Archive identities](docs/VERSIONS.md) |
+| Read earlier translations | [中文](translations/zh-CN/README.md) · [日本語](translations/ja/README.md) · [Translation scope](translations/README.md) |
+| Locate data, proofs, software and archived material | [Directory map](docs/REPOSITORY_STRUCTURE.md) · [Documentation index](docs/README.md) |
 
 ## Reproduce
 
-For the latest V16 construction and manuscript, use `python verification/two_day_25pct_five_assets.py`, `python verification/audit_two_day_25pct.py`, `python scripts/check_v16_three_constructions.py`, and (with LaTeX/BibTeX available) `python scripts/build_v16_three_constructions.py`. The checked V16 PDF build also validates reference numbering by first citation order.
+From the root of a Git checkout, run these Python 3.11 checks. They use the standard library and require no network access.
 
-The following commands reproduce the preserved V14-R1 and broader historical verification suite:
-
-Python **3.11** is the acceptance environment; the primary dependencies are pinned in [`pyproject.toml`](pyproject.toml). From the repository root:
-
-```bash
-python -m venv .venv
-# Activate .venv for your shell, then:
-python -m pip install .
+```sh
+python scripts/check_documentation.py
 python scripts/check_revision_hashes.py
-python scripts/check_v14_resource_bound.py
-python verification/twin_ten_asset_benchmarks.py --check
-python verification/loss_breadth/verify_all.py
-python scripts/run_checks.py quick
+python scripts/check_v20_review.py
 ```
 
-The checks serve different purposes: manuscript consistency; analytical-primitives numerical regression; internally outward-rounded rational controls; and baseline numerical checks. To **build the preserved V14-R1 PDF**, install the pdfLaTeX/BibTeX dependencies and run `python scripts/build_v14_resource_bound.py`. Outputs go under the ignored `build/` directory. For the original 80,000-step certificate, Lean build and exact command scopes, use [REPRODUCE.md](REPRODUCE.md) and [the technical guide](docs/REPRODUCIBILITY.md).
+The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and the [English Gate 4 revision](submission/v20-gate4-siam-review/README.md) serve different purposes. Use the latter for the current paper and the former to reproduce the November audits. The [Lean proofs](formal/README.md) cover selected earlier results under their recorded hypotheses. The V20 manuscript is **not Lean-formalized**.
 
-## Repository guide
+## Citation and rights
 
-| Location | Role |
-|---|---|
-| [`submission/v14-turnover-dissipation/`](submission/v14-turnover-dissipation/README.md) | Preserved earlier English working manuscript: source, PDF, build metadata, bibliography and TikZ figure |
-| [`submission/`](submission/README.md), [`paper/`](paper/main.tex), [`supplementary/`](supplementary/supplementary.tex) | Preserved English editions, original research baseline and supplement |
-| [`verification/`](verification/loss_breadth/README.md) and [`data/`](data/twin_ten_asset_benchmarks.json) | Numerical checks, exact rational controls, interval certificates and fixtures |
-| [`formal/`](formal/README.md) | Lean 4 formalization of the **original sixteen result families**, with recorded scope qualifications |
-| [`scripts/`](scripts/run_checks.py) and [`.github/workflows/`](.github/workflows/v14.yml) | Reproducibility, manuscript build, integrity checks and CI |
-| [`docs/`](docs/REPOSITORY_STRUCTURE.md), [`release/`](release/SHA256SUMS) | Reader guides, provenance, preserved SHA-256 manifests and historical validation |
-| [`translations/`](translations/README.md), [`third_party/`](third_party/siam/README.md) | Baseline translations and third-party SIAM templates |
+For this working paper, cite Siyuan Ye, the full title, V20 Gate 4, the date and [manuscript commit](https://github.com/Siyuan-chat/market-crash-reachability/commit/e04a6381affe8c73731b14be7659fff9ddb2a861). The [V14-R1 PDF](submission/v14-turnover-dissipation/manuscript.pdf) has its own [manuscript-build.json](submission/v14-turnover-dissipation/manuscript-build.json). The [V14 deposit](https://doi.org/10.5281/zenodo.23478787) and [software citation](CITATION.cff) identify historical snapshots. V20 has no separate DOI in this repository.
 
-**[Full repository structure and file policy →](docs/REPOSITORY_STRUCTURE.md)**
-
-The original frozen release and its input certificates are **not reorganized or overwritten**. The preserved V14-R1 revision has a separate allowed-file checksum overlay, [`release/SHA256SUMS_V14_R1`](release/SHA256SUMS_V14_R1).
-
-## Evidence, citation and license
-
-The manuscript contains analytic proofs; a later one-sided bounded-variation (BV) lemma completes a step in the current working proof exposition. Historical Lean acceptance covers the **original sixteen result families**; the five added V14 results and the later analytical BV lemma are **not Lean-formalized**. The constrained witness verifiers are internal reproducibility evidence, not external peer review.
-
-- **Preserved V14-R1:** cite the specific Git source revision recorded in [`manuscript-build.json`](submission/v14-turnover-dissipation/manuscript-build.json); there is **no separately assigned archival DOI** for this revision.
-- **Frozen manuscript V14:** [Zenodo 10.5281/zenodo.23478787](https://doi.org/10.5281/zenodo.23478787), deposited 20 October 2026; **does not contain V14-R1**.
-- **Earlier V13:** [Zenodo 10.5281/zenodo.23444647](https://doi.org/10.5281/zenodo.23444647). **Fixed original software:** [10.5281/zenodo.23428183](https://doi.org/10.5281/zenodo.23428183). The software-specific [CITATION.cff](CITATION.cff) intentionally retains those frozen identities.
-- **SSRN:** [record](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7622079), whose PDF has **not** been established as identical to the current GitHub revision.
-
-Source-code licensing is [MIT](LICENSE); the manuscript, figures, research data and other artifacts have **separate rights** under [NOTICE.md](NOTICE.md). [Contribution and issue guidance](CONTRIBUTING.md).
-
+The [MIT license](LICENSE) covers the software. See [NOTICE.md](NOTICE.md) for manuscripts, figures, data and third-party materials. [Report a correction](CONTRIBUTING.md).
