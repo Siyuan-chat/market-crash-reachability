@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R4 conditional crash-distance preprint**
+**14 December 2026 · V22-R5 concise theoretical preprint**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R4 extends the R3 theory to the current state: a conditional minimum remaining-turnover distance, dynamic consistency, a signed residual recovery deficit, a computable upper terminal loss envelope and necessary remaining-activity, gross-sales and holdings constraints. All R3 mathematical statement and proof blocks remain verbatim. The R3 source-and-build CI passed; R4's new source and targeted tests are recorded in the validation file. Exact evaluation of the general state-dependent infimum, calibration, and independent proof review remain open. No journal submission or new verified R4 rendering is claimed.
+R5 is a purely editorial consolidation of R4. It reduces the expanded main text from 116,697 to 34,199 characters (70.7%), with seven main sections, 13 formal statements and one short formal proof. Eight thematic appendices contain the remaining proofs and all supporting evidence. All 69 R4 mathematical statements and 59 proofs are retained verbatim, with no changes to model, admissibility, assumptions or conclusions. The new source audit and CI layout checks document this structure. Exact graph capacities, global optimal resources, numerical state-dependent distance and calibration remain open. No journal submission or newly verified R5 rendering is claimed.
 
 ## Historical V21 status
 
