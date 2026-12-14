@@ -1,71 +1,65 @@
 # When Can Markets Crash Without News?
 
-**Siyuan Ye · V22-R7 Final · English theoretical preprint · 14 December 2026**
+**Siyuan Ye · Independent Researcher · 14 December 2026**
 
-## Read the final paper — V22-R7 Final
+*Final English preprint — V22-R7 Final*
 
-**[Final single-file LaTeX](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex)** · [Modular manuscript](submission/v22-triple-crash-criteria/main.tex) · [Technical appendices](submission/v22-triple-crash-criteria/appendix_r5.tex) · [Validation](submission/v22-triple-crash-criteria/VALIDATION.md) · [Final source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json)
+**[Read the paper (PDF; published on successful build)](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/submission/v22-triple-crash-criteria/V22_R7_Final.pdf)** · [PDF build and verification](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49291458983) · **[Complete LaTeX source](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex)**
 
-The author has frozen the final scientific text after the last editorial review. The full TeX contains all twelve included manuscript modules and both bibliography databases. [Fixed final source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1) · [Final build and checks (PR #86)](https://github.com/Siyuan-chat/market-crash-reachability/pull/86/checks). The existing R5 PDF is historical; the final PDF must be generated from the fixed final source.
+[Modular source](submission/v22-triple-crash-criteria/main.tex) · [Reproduction guide](REPRODUCE.md) · [Previous versions](docs/VERSIONS.md)
+
+## Research question
+
+Can a market experience broad price losses even when fundamental values are unchanged and every asset's executed-dollar purchases and sales balance?
+
+This work studies deterministic reachability under an effective price-impact and resilience law. Each paired trade reallocates dollars between two assets. Signed dollar flow moves prices; gross trading activity drives recovery toward a fixed benchmark. Although the dollar ledger closes, the price path can remain displaced because the recovery experienced by each asset depends on the sequence of trades.
+
+In the response-adapted price coordinate, this mechanism is expressed by the signed trading-path area:
+
+$$
+\mathcal P_i=\int_0^T X_i\,dA_i,\qquad
+L_i(T)=\frac{\kappa}{D_F}\mathcal P_i+O(M^3).
+$$
+
+Here $X_i$ is the signed dollar ledger, $A_i$ is gross dollar activity, $L_i$ is terminal log loss, and $M$ is total paired turnover.
 
 ## Scientific contribution
 
-The paper studies conditional reachability of systemic price losses under fixed fundamentals and closed executed-dollar ledgers. Nonnegative share-round-trip costs from the benchmark state coexist with order-dependent price losses. Signed path-area geometry gives a graph-only variational capacity and a sharp small-target turnover law. Degenerate homogeneous two-asset markets exhibit cubic or quartic loss orders. Global analytical constructions, structural barriers, hybrid-recovery comparisons and remaining-budget certificates delimit the mechanism.
+- **Dissipative market dynamics.** Nonnegative share-round-trip execution costs from the benchmark state coexist with reachable systemic price losses under closed dollar ledgers.
+- **Geometry of market stress.** A graph-only path-area capacity characterizes positive second-order reachability and gives the sharp critical-turnover coefficient. Degenerate homogeneous two-asset cases exhibit cubic and quartic loss orders.
+- **Global reachability and limits.** Analytical constructions establish severe full or partial coverage under specified resources, together with structural barriers, uniform-resource thresholds and successive lower closes under rolling price bands.
+- **Robustness and distance to crisis.** Calendar-time recovery tests the mechanism's dependence on symmetry. A state-dependent minimum remaining-turnover distance and budget-exclusion certificates quantify proximity to a specified terminal crisis set.
 
-R7 consolidates the second adversarial review with concise affirmative academic prose, the complete central proofs and analytic diagnostics in the main text, and an improved remaining-budget exclusion bound. Eight main sections and eight supporting appendices retain all 71 mathematical statements and 61 proof blocks.
+The central small-target resource law, for positive graph capacity, is
 
-[Version history](docs/VERSIONS.md) · [R7 review response](submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R7.md)
+$$
+M_{\mathrm{crit}}(\alpha,\delta)
+=\sqrt{\frac{D_F}{\kappa\Gamma_\alpha(G)}}\,\sqrt{\delta}+O(\delta).
+$$
 
-## Historical editions
-
-The following are earlier versions, not the current V22-R7 source.
-
-### V22-R5 rendered edition
-
-[Read R5 PDF](submission/v22-triple-crash-criteria/V22_R5_EN_Review.pdf) · [Build provenance](submission/v22-triple-crash-criteria/V22_R5_PDF_BUILD.txt) · [Fixed R5 source](https://github.com/Siyuan-chat/market-crash-reachability/commit/85df7f0effafc44f0b78b60ce6a8269bb2fe1e24). The 68-page R5 rendering is a historical review PDF, not the final rendering.
-
-### V21 analytical reachability source
-
-**Siyuan Ye · V21 · Analytical reachability revision · 14 December 2026**
-
-**V21 mathematical manuscript:** [V21 LaTeX source](submission/v21-analytical-reachability/main.tex) · [Build and theorem scope](submission/v21-analytical-reachability/README.md) · [Analytical construction](submission/v21-analytical-reachability/paired_limits.tex) · [Resource classification](submission/v21-analytical-reachability/resource_extensions.tex)
-
-V21 proves a scalable two-session lower-limit construction for floor(N/2) assets in any complete N-asset market, with exact dollar closure and per-asset gross sales and rate bounds independent of N. It also proves sequential approximation, a share-clock rate bound, and the sharp uniform-inventory exponent threshold p<1 for ten assets and 90% coverage at suitable recovery parameters. The source is retained; a new V21 PDF and Word file have not yet been built and verified. 
-
-### V20 rendered edition
-
-Siyuan Ye · V20 · Gate 4 · English working manuscript · 14 December 2026
-
-**[Read historical V20 PDF](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf)** · **[Download Word](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1)** · **[Download LaTeX](submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1)**
-
-[Browse the source](submission/v20-gate4-siam-review/main.tex) · [Build instructions](submission/v20-gate4-siam-review/README.md) · [Checksums](submission/v20-gate4-siam-review/SHA256SUMS) · [Version history](docs/VERSIONS.md)
-
-## Explore the repository
-
-| Goal | Start here |
-|---|---|
-| Understand the model and its open questions | [Research overview](docs/RESEARCH_OVERVIEW.md) · [Current status](docs/STATUS.md) |
-| Trace a proof or a numerical result | [Research records](research/README.md) · [Verification guide](verification/README.md) |
-| Rebuild the paper or run checks | [Reproduction guide](REPRODUCE.md) · [Technical notes](docs/REPRODUCIBILITY.md) |
-| Compare editions or choose a citation | [English editions](submission/README.md) · [Archive identities](docs/VERSIONS.md) |
-| Read earlier translations | [中文](translations/zh-CN/README.md) · [日本語](translations/ja/README.md) · [Translation scope](translations/README.md) |
-| Locate data, proofs, software and archived material | [Directory map](docs/REPOSITORY_STRUCTURE.md) · [Documentation index](docs/README.md) |
+The theory concerns conditional stress reachability in the stated model and execution constraints. Empirical calibration and endogenous trading incentives are separate research questions.
 
 ## Reproduce
 
-From the root of a Git checkout, run these Python 3.11 checks. They use the standard library and require no network access.
+The final scientific text is fixed at [9d23b3b](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1). For a complete, reproducible checkout including the final integrity manifest, use the merged source commit:
 
-```sh
-python scripts/check_documentation.py
-python scripts/check_revision_hashes.py
-python scripts/check_v20_review.py
+~~~sh
+git clone https://github.com/Siyuan-chat/market-crash-reachability.git
+cd market-crash-reachability
+git checkout a9b27af71915f45b50e228c7e10b52062f1444c1
+sha256sum -c release/SHA256SUMS_V22_R7_FINAL
+python scripts/check_v21_analytic.py
 python submission/v22-triple-crash-criteria/check_v22.py
-```
+~~~
 
-The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and the [English Gate 4 revision](submission/v20-gate4-siam-review/README.md) serve different purposes. Use the latter for the historical V20 paper and the former to reproduce the November audits. Use the current V22-R7 source for the latest manuscript. The [Lean proofs](formal/README.md) cover selected earlier results under their recorded hypotheses. The current V22-R7 manuscript is **not Lean-formalized** as a whole.
+Use Python 3.11 with assertions enabled. To compile the paper, install pdfLaTeX, BibTeX, the TeX Live mathematical and PGFPlots packages, and unzip the pinned SIAM distribution as described in the [build instructions](submission/v22-triple-crash-criteria/README.md). The [final validation record](submission/v22-triple-crash-criteria/VALIDATION.md), [source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json) and [CI build](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49291458983) provide the evidence trail. Selected historical results have [Lean proofs](formal/README.md); the final manuscript as a whole is not Lean-formalized.
+
+## Historical editions
+
+The [version archive](docs/VERSIONS.md) identifies earlier manuscripts by immutable commits and archived publication identities. The [English manuscript index](submission/README.md) lists earlier files and editions. Historical source, validation records and translations are retained for provenance, separately from the final paper.
 
 ## Citation and rights
 
-Cite Siyuan Ye, *When Can Markets Crash Without News?*, V22-R7 Final, 14 December 2026, [fixed final source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1). See [version identities](docs/VERSIONS.md) for historical citations. The [V14-R1 PDF](submission/v14-turnover-dissipation/manuscript.pdf) has its own [manuscript-build.json](submission/v14-turnover-dissipation/manuscript-build.json). The [V14 deposit](https://doi.org/10.5281/zenodo.23478787) and [software citation](CITATION.cff) identify historical snapshots. R7 has no separate archival DOI or journal acceptance.
+Siyuan Ye (2026). *When Can Markets Crash Without News?* Final English preprint. [Frozen source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1).
 
-The [MIT license](LICENSE) covers the software. See [NOTICE.md](NOTICE.md) for manuscripts, figures, data and third-party materials. [Report a correction](CONTRIBUTING.md).
+Research software is distributed under the [MIT license](LICENSE). The manuscript, figures, data and third-party materials have the separate rights described in [NOTICE.md](NOTICE.md). [Repository map](docs/REPOSITORY_STRUCTURE.md) · [Report a correction](CONTRIBUTING.md).

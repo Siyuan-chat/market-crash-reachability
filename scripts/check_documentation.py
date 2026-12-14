@@ -85,7 +85,8 @@ def check():
             if not (ROOT / command_path).is_file():
                 errors.append(f'{name}: missing reproduction program {command_path}')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    for page in ('README.md', 'submission/README.md', 'docs/STATUS.md', 'docs/VERSIONS.md'):
+    # Historical edition downloads belong in the archive pages, not the homepage.
+    for page in ('submission/README.md', 'docs/STATUS.md', 'docs/VERSIONS.md'):
         source = (ROOT / page).read_text(encoding='utf-8')
         if 'V20' not in source or 'Gate 4' not in source:
             errors.append(f'{page}: missing historical V20 English edition')
@@ -100,11 +101,21 @@ def check():
         for filename in REVIEW_FILES:
             if (ROOT / REVIEW / filename) not in links:
                 errors.append(f'{page}: missing direct link to {filename}')
-    for required in ('V20 · Gate 4 · English working manuscript', 'not Lean-formalized',
-                     'submission/v14-turnover-dissipation/manuscript.pdf',
-                     'docs/REPOSITORY_STRUCTURE.md', 'manuscript-build.json'):
+    # The public homepage identifies a single current paper and routes older
+    # editions to the archive. The PDF is published by the pinned build.
+    for required in ('V22-R7 Final',
+                     'submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex',
+                     'submission/v22-triple-crash-criteria/main.tex',
+                     'submission/v22-triple-crash-criteria/V22_R7_Final.pdf',
+                     'docs/VERSIONS.md', 'REPRODUCE.md',
+                     'docs/REPOSITORY_STRUCTURE.md', 'not Lean-formalized'):
         if required not in readme:
-            errors.append('README.md: missing required scope marker ' + required)
+            errors.append('README.md: missing required final-paper marker ' + required)
+    for forbidden in ('translations/zh-CN/', 'translations/ja/',
+                      'V20_EN_SIAM_Review.pdf', 'V20_EN_SIAM_Review.docx',
+                      'V20_EN_SIAM_Review_Source.zip'):
+        if forbidden in readme:
+            errors.append('README.md: historical edition should be linked from the archive: ' + forbidden)
     # The tracked manuscript PDF and its build provenance must agree even
     # when a documentation-only commit follows the scientific source commit.
     record_path = ROOT / 'submission/v14-turnover-dissipation/manuscript-build.json'

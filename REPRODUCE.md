@@ -1,8 +1,47 @@
 # Reproduce the paper and its checks
 
+## Final English preprint (V22-R7 Final)
+
+[Final complete TeX](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex) · [Modular manuscript](submission/v22-triple-crash-criteria/main.tex) · [Build details](submission/v22-triple-crash-criteria/README.md) · [Final validation record](submission/v22-triple-crash-criteria/VALIDATION.md)
+
+Use Python 3.11 with assertions enabled. Reproduce the exact frozen checkout before compiling or running the current mathematical checks:
+
+~~~sh
+git clone https://github.com/Siyuan-chat/market-crash-reachability.git
+cd market-crash-reachability
+git checkout a9b27af71915f45b50e228c7e10b52062f1444c1
+sha256sum -c release/SHA256SUMS_V22_R7_FINAL
+python scripts/check_v21_analytic.py
+python submission/v22-triple-crash-criteria/check_v22.py
+~~~
+
+Install pdfLaTeX, BibTeX, unzip, and TeX Live dependencies (including the mathematics and PGFPlots packages). From the repository root:
+
+~~~sh
+cd submission/v22-triple-crash-criteria
+unzip -jo ../../third_party/siam/siamonline_250211_complete.zip siamonline250211.cls siamplain.bst -d .
+pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+~~~
+
+The output is main.pdf. The complete single-file TeX is provided for reading and review; the modular source is the reproducible build entry point and uses the retained figures, bibliography and SIAM class. PDF metadata may differ across builds. See the [final CI build](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49291458983) and [source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json) for build and verification scope. Automated regressions supplement the mathematical proofs; the numerical tests are not a formal certification of every result.
+
+On an up-to-date main checkout, run the versioned overlay checker (rather than treating the historical final-source manifest as a digest of later reader-navigation changes):
+
+~~~sh
+python scripts/check_revision_hashes.py
+python scripts/check_documentation.py
+~~~
+
+## Historical editions
+
+The remainder of this guide concerns previous manuscripts. Select the corresponding immutable source in the [version archive](docs/VERSIONS.md) before reproducing older results.
+
 ## V21 analytical reachability revision
 
-Use the [current source and build instructions](submission/v21-analytical-reachability/README.md). From the repository root run:
+Use the [historical source and build instructions](submission/v21-analytical-reachability/README.md). From the repository root run:
 
 ```sh
 python scripts/check_v21_analytic.py

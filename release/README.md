@@ -1,6 +1,6 @@
 # Checksums and archived evidence
 
-For the final source edition use [V22 R7 Final](SHA256SUMS_V22_R7_FINAL), over [V22 source R7](SHA256SUMS_V22_SOURCE_R7), over [V22 source R6](SHA256SUMS_V22_SOURCE_R6) over the prior [V22 source R5](SHA256SUMS_V22_SOURCE_R5) and [R5 reader-navigation overlay](SHA256SUMS_V22_R5_READER_R1). Historical manifests remain unchanged. [V22 source R4](SHA256SUMS_V22_SOURCE_R4) remains an unchanged historical manifest. [V22 source R3](SHA256SUMS_V22_SOURCE_R3) remains an unchanged historical manifest. [V22 source R2](SHA256SUMS_V22_SOURCE_R2) remains an unchanged historical manifest. [V22 source R1](SHA256SUMS_V22_SOURCE_R1) remains an unchanged historical manifest. [V21 source R1](SHA256SUMS_V21_SOURCE_R1) remains an unchanged historical manifest. The historical V20 rendering has its own [V20 file digests](../submission/v20-gate4-siam-review/SHA256SUMS). The [download folder](../submission/v20-gate4-siam-review/README.md) explains which source files reproduce its PDF.
+For the final source edition use [V22 R7 Final](SHA256SUMS_V22_R7_FINAL), followed by the [final reader-navigation overlay](SHA256SUMS_V22_R7_FINAL_READER), over [V22 source R7](SHA256SUMS_V22_SOURCE_R7), over [V22 source R6](SHA256SUMS_V22_SOURCE_R6) over the prior [V22 source R5](SHA256SUMS_V22_SOURCE_R5) and [R5 reader-navigation overlay](SHA256SUMS_V22_R5_READER_R1). Historical manifests remain unchanged. [V22 source R4](SHA256SUMS_V22_SOURCE_R4) remains an unchanged historical manifest. [V22 source R3](SHA256SUMS_V22_SOURCE_R3) remains an unchanged historical manifest. [V22 source R2](SHA256SUMS_V22_SOURCE_R2) remains an unchanged historical manifest. [V22 source R1](SHA256SUMS_V22_SOURCE_R1) remains an unchanged historical manifest. [V21 source R1](SHA256SUMS_V21_SOURCE_R1) remains an unchanged historical manifest. The historical V20 rendering has its own [V20 file digests](../submission/v20-gate4-siam-review/SHA256SUMS). The [download folder](../submission/v20-gate4-siam-review/README.md) explains which source files reproduce its PDF.
 
 ## Verifying a checkout
 
@@ -24,6 +24,7 @@ Run `python scripts/check_revision_hashes.py` from the repository root. The chec
 | [V22 source R6](SHA256SUMS_V22_SOURCE_R6) | Integrated scientific review revision, full TeX export, tests and verification records |
 | [V22 source R7](SHA256SUMS_V22_SOURCE_R7) | Review polish, sharper distance illustration, source audit and full TeX |
 | [V22 R7 Final](SHA256SUMS_V22_R7_FINAL) | Author-frozen manuscript, final full TeX, audit and final navigation |
+| [V22 R7 Final reader](SHA256SUMS_V22_R7_FINAL_READER) | Public homepage, version archive, reproduction guide and navigation/integrity checks; scientific source unchanged |
 
 The [validation directory](validation) stores evidence for earlier runs. For example, the [PDF build summary](validation/pdf_build_summary.json) describes an earlier build. Use [version-specific reproduction instructions](../REPRODUCE.md) before comparing it to a fresh run.
 

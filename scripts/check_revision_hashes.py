@@ -25,6 +25,15 @@ V22_R5_READER_FILES = {"README.md", "release/README.md", "scripts/check_revision
 V22_R6_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R6"
 V22_R7_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R7"
 V22_R7_FINAL_REVISION = ROOT / "release/SHA256SUMS_V22_R7_FINAL"
+V22_R7_FINAL_READER = ROOT / "release/SHA256SUMS_V22_R7_FINAL_READER"
+V22_R7_FINAL_READER_FILES = {
+    "README.md",
+    "docs/VERSIONS.md",
+    "REPRODUCE.md",
+    "release/README.md",
+    "scripts/check_revision_hashes.py",
+    "scripts/check_documentation.py",
+}
 V22_R7_FINAL_FILES = {
     "README.md",
     "docs/STATUS.md",
@@ -391,7 +400,10 @@ def main() -> None:
     v22_r7_final = read_manifest(V22_R7_FINAL_REVISION)
     if set(v22_r7_final) != V22_R7_FINAL_FILES:
         raise AssertionError("R7 Final manifest must contain exactly the approved paths")
-    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader, **v22_r6, **v22_r7, **v22_r7_final}
+    final_reader = read_manifest(V22_R7_FINAL_READER)
+    if set(final_reader) != V22_R7_FINAL_READER_FILES:
+        raise AssertionError("Final reader overlay must contain exactly the approved navigation paths")
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader, **v22_r6, **v22_r7, **v22_r7_final, **final_reader}
     mistakes = []
     for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()
