@@ -20,6 +20,8 @@ V22_R2_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R2"
 V22_R3_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R3"
 V22_R4_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R4"
 V22_R5_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R5"
+V22_R5_READER = ROOT / "release/SHA256SUMS_V22_R5_READER_R1"
+V22_R5_READER_FILES = {"README.md", "release/README.md", "scripts/check_revision_hashes.py"}
 V22_R5_FILES = {
     "README.md",
     "docs/STATUS.md",
@@ -309,7 +311,10 @@ def main() -> None:
     v22_r5 = read_manifest(V22_R5_REVISION)
     if set(v22_r5) != V22_R5_FILES:
         raise AssertionError("V22 R5 source manifest must contain exactly the approved paths")
-    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5}
+    r5_reader = read_manifest(V22_R5_READER)
+    if set(r5_reader) != V22_R5_READER_FILES:
+        raise AssertionError("V22 R5 reader manifest may contain only the approved documentation/checker paths")
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3, **v22_r4, **v22_r5, **r5_reader}
     mistakes = []
     for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()
