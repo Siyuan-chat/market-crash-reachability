@@ -1,4 +1,4 @@
-# V22 internal validation record (original revision, R1, R2 and R3)
+# V22 internal validation record (original revision, R1, R2, R3 and R4)
 
 Baseline: V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822. V22 is a source-level working revision, not a final typeset release.
 
@@ -41,3 +41,10 @@ Baseline: R2 commit c9b06c29a620eccf329d4e8238ff790e213cd81f. The recursively ex
 - Publisher records for the specific cited literature on order-book resilience, execution scheduling, liquidity contagion and forced-sale stress testing were checked. This was a targeted bibliography/context check, not an exhaustive novelty search.
 
 The mathematical block comparison and targeted computations do not establish all historical interval certificates or the correctness of every argument. The full R3 checkout CI and authentic SIAM-class compilation, final PDF page inspection and independent human proof review remain separate acceptance gates. R3 is a preprint source revision, not a journal submission.
+
+
+## V22-R4 conditional crash-distance revision
+
+Baseline: [R3 commit 63dc578d](https://github.com/Siyuan-chat/market-crash-reachability/commit/63dc578d0a95fcc197fd4e37df1328c74412d524). Its [GitHub source-and-build job](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49253035480) completed successfully, including mathematical regressions and the pinned SIAM-class compilation. R4 is a distinct revision; no R4 build success is inferred from R3. The [recursive R4 audit](SOURCE_AUDIT_R4.json) records all 223 prior labels, 242 revised labels, all 65 prior statement blocks and 56 proof blocks verbatim (now 69 and 59), no duplicate or unresolved references, no unknown bibliography keys, and balanced environments.
+
+Targeted tests executed separately in Python: 75 exact rational checks of the positive-part tent integral (including degenerate segments); 342 completed-prefix tests using closed-form price propagation in the normalized p=1 model and the existing triangular and sparse patterns and their reversals, including 234 open-ledger prefixes. The actual terminal crisis did not exceed the calculated budget envelope at any tested coverage. Across 513 positive-target coverage cases, the residual resource lower bounds also held. The maximum numerical violations of the node recovery bound and target resource bound were both zero; the largest actual-minus-envelope crisis difference was approximately -8.65e-9. These checks exercise the proposed formulas but do not certify all paths, arbitrary responses, or exact global distance evaluation. The regression script includes the 75 and 342 checks. Final checkout CI and PDF visual inspection remain separate gates.
