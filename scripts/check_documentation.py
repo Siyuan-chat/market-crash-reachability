@@ -95,8 +95,8 @@ def check():
                  for link in paths if not urlsplit(link).scheme}
         if 'V21' not in source or V21_SOURCE not in links:
             errors.append(f'{page}: missing historical V21 source link')
-        if 'V22-R5' not in source or V22_SOURCE not in links:
-            errors.append(f'{page}: missing current V22-R5 source link')
+        if 'V22-R6' not in source or V22_SOURCE not in links:
+            errors.append(f'{page}: missing current V22-R6 source link')
         for filename in REVIEW_FILES:
             if (ROOT / REVIEW / filename) not in links:
                 errors.append(f'{page}: missing direct link to {filename}')
