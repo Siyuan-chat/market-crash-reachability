@@ -1,0 +1,18 @@
+{
+  "base": "45334b6135edd574699fb80f8f6df18ed8eaae47",
+  "originalLabels": 195,
+  "revisedLabels": 214,
+  "oldProofs": 50,
+  "revisedProofs": 55,
+  "oldStatements": 58,
+  "revisedStatements": 64,
+  "missing": [],
+  "duplicates": [],
+  "unresolved": [],
+  "lostProofs": 0,
+  "lostStatements": 0,
+  "lostCites": [],
+  "addedCites": [],
+  "abstractWords": 195,
+  "environmentErrors": []
+}
