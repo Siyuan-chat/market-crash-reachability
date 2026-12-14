@@ -1,10 +1,10 @@
 # English manuscripts
 
-**V22-R1 · Three crash criteria, review revision · 14 December 2026**
+**V22-R2 · Three crash criteria, final mathematical strengthening · 14 December 2026**
 
 [Current source](v22-triple-crash-criteria/main.tex) · [Build and scope](v22-triple-crash-criteria/README.md) · [Validation record](v22-triple-crash-criteria/VALIDATION.md)
 
-V22-R1 adds finite-activity path certificates, sparse-graph reachability, small-target turnover scaling, floor asymptotics and initial-holdings classification. No newly tracked PDF or Word rendering is asserted.
+V22-R2 gives the sharp variational characterization of small-target critical turnover, graph-only capacity and hybrid recovery persistence, retaining R1's finite-activity, graph, floor and holdings results. No newly tracked PDF or Word rendering is asserted.
 
 ## Historical V21
 
@@ -26,7 +26,7 @@ The paper examines which terminal losses are reachable when recovery depends on 
 
 | Edition | Read or build | Purpose |
 |---|---|---|
-| V22-R1 | [Source](v22-triple-crash-criteria/main.tex) · [Scope and build](v22-triple-crash-criteria/README.md) | Current mathematical working source |
+| V22-R2 | [Source](v22-triple-crash-criteria/main.tex) · [Scope and build](v22-triple-crash-criteria/README.md) | Current mathematical working source |
 | V21 | [Source](v21-analytical-reachability/main.tex) · [Scope and build](v21-analytical-reachability/README.md) | Historical mathematical source; rendering not yet verified |
 | V20 Gate 4 | [Source](v20-gate4-siam-review/main.tex) · [Checksums](v20-gate4-siam-review/SHA256SUMS) | English review manuscript with editable Word and a self-contained TeX bundle |
 | V20 Gate 3 | [Source](v20-gate3-activity-recovery/main.tex) · [Scientific review](../research/v20-gate3/GATE3_SCIENTIFIC_CONTENT_ACCEPTANCE_2026-11-10.md) | Frozen input to the bilingual review. Its directory note records an earlier stage. |
