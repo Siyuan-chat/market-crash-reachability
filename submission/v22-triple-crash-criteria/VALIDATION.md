@@ -1,4 +1,4 @@
-# V22 internal validation record (original revision, R1 and R2)
+# V22 internal validation record (original revision, R1, R2 and R3)
 
 Baseline: V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822. V22 is a source-level working revision, not a final typeset release.
 
@@ -30,3 +30,14 @@ Baseline: R1 commit 45334b6135edd574699fb80f8f6df18ed8eaae47. The independently 
 - The six-leg path witness's equal areas and the three-node upper bound are established analytically. The optimal positive capacities of individual connected graphs remain unresolved. No additional global parameter-region or optimal-ordering assertion is made.
 
 The R2 full repository Python suite and authentic SIAM build require CI confirmation at the final commit. No complete page-render inspection, new PDF/Word delivery, new interval recertification, external peer review or Lean formalization is claimed. The mathematical text is ready for independent proof review; the proposed freeze is after that review and the build check, not a declaration of final acceptance.
+
+
+## V22-R3 consolidation and targeted validation
+
+Baseline: R2 commit c9b06c29a620eccf329d4e8238ff790e213cd81f. The recursively expanded source comparison in [SOURCE_AUDIT_R3.json](SOURCE_AUDIT_R3.json) retains all 215 prior labels, with 223 unique labels after revision, all 56 proof blocks verbatim, and 65 statement blocks. Exactly four statements add explicit complete-graph scope: prop:two-day-rate-lower, lem:completion, lem:embed, prop:rate-local-match. The independent comparison to V21 also found all 38 proof blocks and 43 statement blocks after precisely these approved modifications. No missing, duplicate or unresolved labels, unmatched TeX environments, or unknown citation keys were found. The expanded main text before the appendices changes from 174,556 to 98,243 characters (43.7% shorter), while the full expanded source increases from 207,442 to 215,085 characters to preserve proofs and include new explanatory material. These are source counts, not PDF page counts.
+
+- Nine finite-duration heterogeneous-calendar tests were actually evaluated using piecewise exact linear-flow formulas in double precision, for three recovery pairs and three amount scales. All checked bounds passed; maximum absolute error divided by the conservative quadratic remainder bound was 0.00545. All tested sufficiently small histories had both terminal prices below the benchmark. The new check is included in check_v22.py.
+- Twelve separate 60-digit mpmath quadrature checks of the benchmark-valued cost identity were actually executed for the triangular history and its reversal, three amounts and two recovery parameters at p=1. Both orders reduce benchmark-valued holdings; the maximum observed per-node identity residual was approximately 1.23e-62. These are numerical checks, not certified interval arithmetic. The proof uses the existing exact identity, not this numerical evidence.
+- Publisher records for the specific cited literature on order-book resilience, execution scheduling, liquidity contagion and forced-sale stress testing were checked. This was a targeted bibliography/context check, not an exhaustive novelty search.
+
+The mathematical block comparison and targeted computations do not establish all historical interval certificates or the correctness of every argument. The full R3 checkout CI and authentic SIAM-class compilation, final PDF page inspection and independent human proof review remain separate acceptance gates. R3 is a preprint source revision, not a journal submission.
