@@ -69,3 +69,18 @@ For $p\geq1$ the right side diverges as $\delta\to\infty$, excluding any uniform
 \begin{remark}
 Sequential approximation also gives arbitrarily close realizations of the exact halving example of Theorem~\ref{thm:tenhalf}, with the same turnover and arbitrarily small inventory slack, but does not establish exact halving in $\mathsf C_1$. The rolling-band construction of Theorem~\ref{thm:v21-paired-limits} is independent of the approximation theorem and directly respects both boundary equalities.
 \end{remark}
+
+\begin{corollary}[Sharp exponent under genuine initial-holdings constraints]\label{cor:v22r1-holdings}
+In the complete ten-asset model of Theorem~\ref{thm:v21-critical}, replace the uniform gross-sales budget $H_i^-\leq H_0$ in condition (ii) by the existence of a common finite initial holding $H_0$ at each asset with nonnegative holdings throughout every execution. Keep the fixed finite turnover and gross-rate budgets and the other hypotheses of that theorem, including existential choice of $K$. The equivalence with $0\leq p<1$ still holds. Necessity of $p<1$ for a uniform initial-holdings budget in fact does not require a uniform gross-rate or turnover cap.
+\end{corollary}
+\begin{proof}
+If $p<1$, Theorem~\ref{thm:v21-critical} supplies uniformly bounded gross sales, which a sufficiently large common initial holding covers even without counting replenishing purchases. Conversely, let the actual holdings be $\theta_i(t)$ and let $\theta_i(0)=H_i^{\rm init}$. The no-short condition requires $H_i^{\rm init}\geq\sup_{0\leq t\leq T}[\theta_i(0)-\theta_i(t)]_+$, in particular $H_i^{\rm init}\geq-\Delta\theta_i$. Under dollar closure, \eqref{eq:cost} implies
+\[
+ H_i^{\rm init}\geq E(S_i(T))/F.
+\]
+For the power law with $x_i=S_i/F$ and a target $x_i(T)\leq e^{-\delta}$ this is
+\begin{equation}\label{eq:v22r1-holdings-bound}
+ H_i^{\rm init}\geq\frac{D_F}{F}\int_{e^{-\delta}}^1(1-u)u^{-p}\,du.
+\end{equation}
+For $p\geq1$, the integral diverges as $\delta\to\infty$: on $(0,1/2]$ its integrand is at least $u^{-p}/2$. This contradicts a uniform finite initial holding, independently of how often shares are replenished or how fast trades occur. For $p<1$ sufficiency was already established with the stronger gross-sales constraint. This is a classification of the exponent for the specified family, not a minimum-initial-holdings formula or a classification for every $K$.
+\end{proof}
