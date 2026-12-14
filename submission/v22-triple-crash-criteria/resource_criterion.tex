@@ -50,3 +50,26 @@ The exact kernel identity in Theorem~\ref{thm:v22-path} below applies to each co
 \end{proof}
 
 These conditional estimates can be combined by taking the maximum of applicable lower bounds, rather than summing overlapping estimates. The compact-envelope hypothesis is essential to a uniform $c_I$ estimate; one must not silently replace it with an arbitrary unbounded positive price range.
+
+\subsection{Resource singularity near a structural barrier}\label{sec:v22r1-barrier-asymptotics}
+
+\begin{proposition}[Resource divergence at a positive scalar floor]\label{prop:v22r1-barrier-divergence}
+Suppose the largest positive scalar barrier is $r<F$, $D_-(S)>0$ on $(r,F]$, and
+\[
+ D_-(S)\sim c_r(S-r)^\beta\quad(S\downarrow r),\qquad c_r>0,\quad\beta\geq1 .
+\]
+Writing $m(s)=\int_s^F dS/D_-(S)$ and $h(s)=\int_s^F dS/[S D_-(S)]$ for $r<s<F$, one has
+\begin{equation}\label{eq:v22r1-barrier-divergence}
+ m(s)\sim\begin{cases}
+ c_r^{-1}\log\!\big((F-r)/(s-r)\big),&\beta=1,\\[2pt]
+ (s-r)^{1-\beta}/[c_r(\beta-1)],&\beta>1,
+ \end{cases}
+ \qquad h(s)\sim m(s)/r .
+\end{equation}
+In particular these rates are necessary per-target resource divergences for the paired market, not sufficient budgets for closing its ledgers. Under a gross share rate cap $v>0$ the horizon must satisfy $vT\geq h(s)$.
+\end{proposition}
+\begin{proof}
+Fix any relative error $\epsilon\in(0,1)$. Sufficiently close to the barrier, $D_-(S)$ is between $(1-\epsilon)c_r(S-r)^\beta$ and $(1+\epsilon)c_r(S-r)^\beta$. Integrate their reciprocal bounds from $s$ to a fixed interior cutoff. The remaining integral to $F$ is finite and negligible relative to the diverging integral. Evaluate the power integral, including its logarithmic case, and let $\epsilon\downarrow0$ to obtain the asymptotics for $m$. Since $1/S\to1/r$, the same comparison gives $h/m\to1/r$. The resource theorem makes these lower bounds for actual gross sales. The rate constraint implies $H_i^-\leq\int_0^T\dot A_i/S_i\,dt\leq vT$ for a target.
+\end{proof}
+
+For normalized power responses write $d_-(x)=x^{p-1}-K(1-x)$. At the critical $K=K_c(p)$ for $p<1$, the root $r_x=(1-p)/(2-p)$ has $d_-'(r_x)=0$ and $d_-''(r_x)=(p-1)(p-2)r_x^{p-3}>0$. Hence $\beta=2$ with normalized coefficient $c_r=d_-''(r_x)/2$; for $K>K_c(p)$ the largest root is simple and $\beta=1$. The positive floors for $p=1,K>1$ and $p>1,K>0$ are also simple. In the example $p=0,K=4$, $d_-(x)=(2x-1)^2/x\sim8(x-1/2)^2$. In normalized units, $m(s)\sim[8(s-1/2)]^{-1}$ and $h(s)\sim[4(s-1/2)]^{-1}$. Thus the structural floor at critical recovery has a stronger resource singularity than a simple floor. These are scalar necessary asymptotics; the actual critical turnover of a constrained paired market can be larger or infinite.
