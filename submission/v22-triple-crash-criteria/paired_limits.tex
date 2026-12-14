@@ -1,11 +1,5 @@
 
-\begin{theorem}[Scalable analytical two-session lower closes]\label{thm:v21-paired-limits}
-Let $N\geq2$, $F=\eta=1$, $p=0$, $K=2$, and suppose the bidirectional graph contains a matching of $m=\lfloor N/2\rfloor$ disjoint pairs. For two sessions of length 20 with rolling bands $[3s/4,5s/4]$ about the preceding close $s$, there exists an absolutely continuous control in $\mathsf C_1$ such that one target in every pair closes at $3/4$ and then $9/16$. Every asset stays in its bands, and every terminal dollar ledger vanishes. The paired turnover satisfies $M<4m$, each asset's gross share sales satisfy $H_i^-<4$, and a common gross share rate cap $4/15$ suffices. Moreover,
-\begin{equation}\label{eq:v21-pair-loss}
-\mathcal C_{m/N}(40)>\frac{m}{N}\log\frac{128}{99}>0.
-\end{equation}
-A complete graph satisfies the matching condition. The construction is analytical and requires neither numerical root finding nor a computer-assisted certificate.
-\end{theorem}
+\paragraph{Theorem~\ref{thm:v21-paired-limits}.}
 
 \begin{proof}
 It suffices to construct one pair, with target $x$ and compensator $y$, both initially 1. In the amount clock, pure buying and selling satisfy $x'=1/x-2(x-1)$ and $x'=-1/x-2(x-1)$, respectively. For $a<b$ in the relevant positive price range below the buying equilibrium $\beta=(1+\sqrt3)/2$, define
@@ -54,12 +48,7 @@ The pair's turnover $M_{\rm pair}=B_0+D_*+L(b+d)$ is therefore at most $B_0+D_*+
 Run the same path in all disjoint pairs simultaneously, leaving any unmatched asset idle. Resources add across pairs without increasing the per-asset bounds. Each pair's terminal product is less than $(9/16)(11/8)=99/128$. Hence $\bar L>(m/N)\log(128/99)$. At least $m$ targets have log loss $\log(16/9)$, which is larger than the displayed lower bound, proving \eqref{eq:v21-pair-loss}.
 \end{proof}
 
-\begin{corollary}[General breadth bracket]\label{cor:v21-breadth}
-For the complete $N$-asset market of Theorem~\ref{thm:v21-paired-limits}, let $k_N^*$ be the maximum number of assets that can close twice at the lower limit under finite turnover, inventories and gross share rates in $\mathsf C_1$, without an additional fixed resource cap. Then $\lfloor N/2\rfloor\leq k_N^*\leq N-1$. Consequently $\liminf_{N\to\infty} k_N^*/N\geq1/2$.
-\end{corollary}
-\begin{proof}
-Apply Theorem~\ref{thm:v21-paired-limits} and Corollary~\ref{cor:at-most-n-minus-one}. Divide by $N$ and take the lower limit.
-\end{proof}
+The statement and proof of Corollary~\ref{cor:v21-breadth} are given in the main text.
 
 \paragraph{A lower-resource ten-asset example.}
 Appendix~\ref{app:r3-witness} retains the earlier interval-certified witness (Theorem~\ref{thm:two}), with tighter numerical resource and loss bounds at $N=10$. It is not needed for the analytical breadth result.
