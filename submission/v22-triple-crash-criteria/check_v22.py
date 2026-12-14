@@ -52,6 +52,15 @@ def check_source():
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
     assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid","cor:v22r2-hybrid-triangles"} <= set(labels)
     assert {"def:r4-distance","prop:r4-distance","thm:r4-budget","prop:r4-resource","eq:r4-gap","eq:r4-bellman","eq:r4-lower-turnover"} <= set(labels)
+    # R5 editorial acceptance: all R4 proof and statement counts are retained.
+    main, appendices = new.split(r"\appendix", 1)
+    assert len(re.findall(r"(?m)^\\section\{", main)) == 7
+    assert len(re.findall(r"(?m)^\\section\{", appendices)) == 8
+    assert len(re.findall(r"\\begin\{proof\}", main)) == 1
+    assert len(re.findall(r"\\begin\{proof\}", new)) == 59
+    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", main)) == 13
+    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", new)) == 69
+    assert {"app:r5-scope","app:r5-resources","app:r5-path","app:r5-variational","app:r5-distance","app:r5-constructions","app:r5-extensions","app:r5-evidence"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
     # The only paired-limit edit is the prose pointer to its moved appendix.
     assert {"sec:r3-finance","eq:r3-wealth","sec:r3-hetero-calendar","app:r3-global","app:r3-witness"} <= set(labels)
