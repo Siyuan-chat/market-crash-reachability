@@ -64,3 +64,55 @@ At closure $y_i(T)=-\kappa\int\widetilde R(y_i)dA_i$; integrate the last inequal
 
 For two homogeneous assets, the incident clocks coincide and the ledgers are opposite at every point. Thus $\mathcal P_1+\mathcal P_2=0$ and the leading mean log loss cancels. The higher-order results in Section~\ref{sec:twoasset} are therefore necessary for its classification. For heterogeneous parameters with the same benchmark the proof applies nodewise with the corresponding $\kappa_i,D_i=F^2/g_i(F)$, yielding mean leading coefficient $N^{-1}\sum_i(\kappa_i/D_i)\mathcal P_i$. This explains the heterogeneous quadratic example in Section~\ref{sec:robustness} without extending homogeneous common-clock barriers to unequal parameters.
 
+
+\subsection{Certified finite-activity area test}\label{sec:v22r1-finite-area}
+
+The exact kernel in Theorem~\ref{thm:v22-path} is not a closed-form functional of the order flow alone, because its clock is state dependent. The next result gives a computable finite-activity enclosure from the specified edge-dollar history and the response law, without integrating the nonlinear price equation.
+
+\begin{theorem}[Explicit area error and a two-sided terminal certificate]\label{thm:v22r1-finite-area}
+Choose $a_*>0$ such that $[-a_*,a_*]$ lies inside the image under $\Phi$ of a positive neighborhood of $F$ on which $g$ is positive and $C^2$. Define
+\[
+ c=\max_{|y|\leq a_*}|\widetilde R'(y)|,\qquad
+ c_1=\frac12\max_{|y|\leq a_*}|\widetilde R''(y)|,\qquad
+ \ell(y)=\log\frac{F}{\Phi^{-1}(y)},\qquad
+ c_\ell=\frac12\max_{|y|\leq a_*}|\ell''(y)|.
+\]
+For a prescribed paired-dollar history starting at the benchmark with closed ledgers and $A_i(T)<a_*$ for every node, put $a_i^*=A_i(T)$ and
+\begin{align}
+ E_i^{\rm area}&=\frac{\kappa}{3}\left(c_1+\frac{\kappa c}{2}\right)(a_i^*)^3,\label{eq:v22r1-area-error}\\
+ \varepsilon_i&=\frac{E_i^{\rm area}}{D_F}
+       +c_\ell\left(\frac{\kappa c}{2}(a_i^*)^2\right)^2,
+ &\widehat L_i&=\frac{\kappa}{D_F}\mathcal P_i.\label{eq:v22r1-loss-error}
+\end{align}
+For absolutely continuous edge flows or finitely many ordered completed transfers of finite total amount, the positive price solution stays in the stated coordinate interval and satisfies
+\begin{equation}\label{eq:v22r1-certificate}
+ |J_i(T)-\kappa\mathcal P_i|\leq E_i^{\rm area},\qquad
+ |L_i(T)-\widehat L_i|\leq\varepsilon_i.
+\end{equation}
+Let $\mathcal C_\alpha(\mathbf l)$ denote the minimum of the mean and the $\lceil\alpha N\rceil$th largest entry of a loss vector $\mathbf l$. Then
+\begin{equation}\label{eq:v22r1-crisis-enclosure}
+ \mathcal C_\alpha(\widehat{\mathbf L}-\boldsymbol\varepsilon)
+ \leq \mathcal C_\alpha(T)
+ \leq \mathcal C_\alpha(\widehat{\mathbf L}+\boldsymbol\varepsilon).
+\end{equation}
+If the lower bound is at least $\delta$, the history realizes the terminal loss target; if the upper bound is strictly below $\delta$, it does not. The remaining case is undecided by these bounds. The test certifies terminal price losses only; any additional inventory, rate and session-band constraints must be verified separately before inferring admissible market reachability.
+\end{theorem}
+\begin{proof}
+In a node's activity clock $a$, on any segment before exit from the coordinate interval, Theorem~\ref{thm:v22-path}'s integrating factor gives $|y_i(a)|\leq a$. Indeed, the effective clock is nondecreasing and $|dX_i|\leq da$. Since the prescribed total incident activity is strictly less than $a_*$, a first exit is impossible. Local existence and continuation for the scalar equation in the activity clock, with measurable signed rate in $[-1,1]$, thus yield a positive price path for the entire history. The same argument applies along completed ordered events. This establishes the price-domain hypothesis from the prescribed amounts rather than from an unknown solution.
+
+As $\widetilde R(0)=0$ and $\widetilde R'(0)=1$, the derivative bounds yield $|\widetilde R(y)|\leq c|y|$ and $|\widetilde R(y)-y|\leq c_1 y^2$. Integration of the transformed equation on the activity prefix gives
+\[
+ |y_i(a)-X_i(a)|\leq\kappa c\int_0^a b\,db
+ =\frac{\kappa c}{2}a^2.
+\]
+Consequently $|\widetilde R(y_i(a))-X_i(a)|\leq (c_1+\kappa c/2)a^2$. Integrating this bound against $\kappa\,da$ gives \eqref{eq:v22r1-area-error} and the first inequality of \eqref{eq:v22r1-certificate}. At closure $y_i(T)=-J_i(T)$ and $|y_i(T)|\leq\kappa c(a_i^*)^2/2$. Taylor's inequality for $\ell$ uses $\ell(0)=0$, $\ell'(0)=-1/D_F$ and $|\ell(y)+y/D_F|\leq c_\ell y^2$. This gives the second inequality in \eqref{eq:v22r1-certificate}. For practical evaluation, $\ell'(y)=-g(S)/S^2$ and $\ell''(y)=-(g'(S)/S^2-2g(S)/S^3)g(S)/S$, with $S=\Phi^{-1}(y)$. All constants therefore depend only on the fixed law and coordinate interval. The mean and the indicated order statistic are both nondecreasing in every coordinate, hence so is their minimum. Applying this monotonicity to the componentwise enclosures proves \eqref{eq:v22r1-crisis-enclosure}.
+\end{proof}
+
+As a simpler symmetric certificate, if $M<a_*$ then every $a_i^*\leq M$ and
+\begin{equation}\label{eq:v22r1-uniform-crisis}
+ |\mathcal C_\alpha(T)-\mathcal C_\alpha(\widehat{\mathbf L})|
+ \leq C_LM^3,\qquad
+ C_L=\frac{\kappa(c_1+\kappa c/2)}{3D_F}
+       +\frac{c_\ell\kappa^2c^2a_*}{4}.
+\end{equation}
+Indeed, the loss errors are at most $C_L M^3$ and the mean and order statistic are 1-Lipschitz in the sup norm. This is a sufficient realization test and a sufficient exclusion test for a specified finite history within its small-activity domain; it does not decide all paths of a given turnover, and requires no assumption about a future order-selection law.
