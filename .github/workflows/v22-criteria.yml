@@ -1,0 +1,57 @@
+name: V22 criteria source and manuscript
+on:
+  push:
+    branches: [v22-triple-crash-criteria]
+    paths:
+      - 'submission/v22-triple-crash-criteria/**'
+      - '.github/workflows/v22-criteria.yml'
+  pull_request:
+    paths:
+      - 'submission/v22-triple-crash-criteria/**'
+      - '.github/workflows/v22-criteria.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preserve V21 and verify V22 source and mathematical regressions
+        run: |
+          python scripts/check_v21_analytic.py
+          python submission/v22-triple-crash-criteria/check_v22.py
+      - name: Install authentic SIAM build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-science texlive-bibtex-extra texlive-pictures poppler-utils
+      - name: Build V22 with pinned SIAM class and bibliography
+        working-directory: submission/v22-triple-crash-criteria
+        run: |
+          unzip -j ../../third_party/siam/siamonline_250211_complete.zip siamonline250211.cls siamplain.bst -d .
+          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          bibtex main
+          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -no-shell-escape -halt-on-error main.tex
+          if grep -Ei 'There were undefined references|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed|multiply defined' main.log; then
+            exit 1
+          fi
+          pdfinfo main.pdf | tee pdfinfo.txt
+          python -c 'from pathlib import Path; p=Path("pdfinfo.txt").read_text(); title=next(l.split(":",1)[1].strip() for l in p.splitlines() if l.startswith("Title:")); assert title=="When Can Markets Crash Without News?",title'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v22-criteria-manuscript
+          path: |
+            submission/v22-triple-crash-criteria/main.pdf
+            submission/v22-triple-crash-criteria/main.log
+            submission/v22-triple-crash-criteria/main.blg
+            submission/v22-triple-crash-criteria/main.bbl
+            submission/v22-triple-crash-criteria/pdfinfo.txt
+            submission/v22-triple-crash-criteria/SOURCE_AUDIT.json
+            submission/v22-triple-crash-criteria/VALIDATION.md
+          if-no-files-found: warn
