@@ -3,18 +3,7 @@
 
 The preceding square-root estimate leaves its leading coefficient undetermined. We now identify it by a problem involving only the trading graph and the geometry of unit-turnover closed histories. The statement concerns the activity-only law \eqref{eq:model}; no parameter perturbation is made in this subsection.
 
-\begin{definition}[Unit-turnover path-area capacity]\label{def:v22r2-capacity}
-Let $G$ be a finite undirected graph with at least one edge and let $E^\to$ contain both orientations of each edge. Write $B$ for its directed incidence matrix and $|B|$ for its entrywise absolute value. Define $\mathcal Z_G$ as the set of nonnegative, nondecreasing absolutely continuous edge ledgers $Z_e:[0,1]\to\mathbb R$ with
-\[
- Z_e(0)=0,\qquad \sum_{e\in E^\to}Z_e(s)=s,\qquad BZ(1)=0.
-\]
-Here $s$ is normalized cumulative paired dollar turnover, not calendar time. For $Z\in\mathcal Z_G$, set $U=BZ$, $V=|B|Z$, and
-\begin{equation}\label{eq:v22r2-unit-area}
- p_i[Z]=\int_0^1 U_i(s)\,dV_i(s),\qquad
- \Gamma_\alpha(G)=\sup_{Z\in\mathcal Z_G}\mathcal C_\alpha(\mathbf p[Z]).
-\end{equation}
-The functional $\mathcal C_\alpha$ on a vector is the minimum of its mean and its $\lceil\alpha N\rceil$th largest entry, as in Theorem~\ref{thm:v22r1-finite-area}. The capacity is dimensionless and depends on the graph and coverage alone. Its normalization uses one paired dollar unit, so a history scaled to turnover $M$ has $\mathcal P_i=M^2p_i[Z]$.
-\end{definition}
+The definition is given in Definition~\ref{def:v22r2-capacity} in the main text.
 
 \begin{theorem}[Compact variational problem and certified approximation]\label{thm:v22r2-compact}
 The supremum in \eqref{eq:v22r2-unit-area} is attained in $\mathcal Z_G$ and is nonnegative. Its value is unchanged if the supremum is restricted to finite ordered one-edge-at-a-time histories. For any integer $n\geq1$, partition the unit turnover clock into $n$ equal intervals. In interval $j$, give each edge an amount $\mu_{je}\geq0$, with $\sum_e\mu_{je}=1/n$, and execute those edges in any fixed prescribed order. Impose $\sum_j B\mu_j=0$. Let $\Gamma_{\alpha,n}(G)$ be the maximum area criterion over these finite-dimensional amount arrays. Then
@@ -33,19 +22,7 @@ For an arbitrary history, choose $\mu_{je}$ to be its actual edge increments on 
 The vector criterion is 1-Lipschitz in the sup norm. Applying the replacement to a maximizer gives the lower estimate for the ordered maximum, and the upper estimate follows from inclusion in $\mathcal Z_G$. A single ordered edge of amount $\mu$ contributes $U_{i,\rm in}\mu+B_{ie}\mu^2/2$ at an incident node and zero elsewhere, so the full node areas are quadratic in the amounts. Continuity on the compact amount polytope gives the asserted finite-dimensional maximum.
 \end{proof}
 
-\begin{theorem}[Exact small-target critical-turnover coefficient]\label{thm:v22r2-exact-critical}
-Assume the homogeneous activity-driven law, $F,\kappa>0$, and positive $C^2$ response near $F$. Fix a finite bidirectional graph with at least one edge, a positive horizon, and a coverage $\alpha\in(0,1]$. There are no binding intermediate price equalities or session rules. Allow either execution class and either no additional resource constraints or fixed strictly positive caps on gross sales, initial holdings with no short sales, and gross share rates. The initial holdings, if specified, may be taken at their positive allowed values. Write $V_\alpha(M)$ for the supremal terminal crisis among the admissible histories with exactly $M$ paired turnover. For sufficiently small $M>0$,
-\begin{equation}\label{eq:v22r2-value-expansion}
- V_\alpha(M)=\frac{\kappa}{D_F}\Gamma_\alpha(G) M^2+O(M^3),
-\end{equation}
-with a uniform error, in both classes. In particular, if $\Gamma_\alpha(G)>0$,
-\begin{equation}\label{eq:v22r2-exact-critical}
- M_{\rm crit}(\alpha,\delta;\mathcal A)=
- \sqrt{\frac{D_F}{\kappa\Gamma_\alpha(G)}}\,\sqrt{\delta}+O(\delta)
- \qquad(\delta\downarrow0).
-\end{equation}
-The leading coefficient is independent of the fixed positive caps and horizon and is identical for $\mathsf C_0$ and $\mathsf C_1$. If $\Gamma_\alpha(G)=0$, the critical turnover, when finite for small $\delta$, is bounded below by a positive constant times $\delta^{1/3}$; in the extended sense $M_{\rm crit}/\sqrt{\delta}\to+\infty$. This latter assertion does not exclude higher-order reachability.
-\end{theorem}
+\paragraph{Theorem~\ref{thm:v22r2-exact-critical}.}
 \begin{proof}
 Every finite nonzero paired history of turnover $M$ induces a normalized $Z\in\mathcal Z_G$: use cumulative total paired dollars divided by $M$ as clock, collapsing idle intervals and completing ordered transfers. Edge ledgers are functions of that clock because each edge increment is bounded by the total increment. The absence of an independent calendar-time term preserves the node areas. Conversely, a unit history can be scaled by $M$ and executed at constant total dollar rate $M/T$ on the fixed horizon. For all sufficiently small $M$, Theorem~\ref{thm:v22r1-finite-area} keeps prices in a fixed compact positive neighborhood of $F$, for every such history. Hence gross sales are bounded by $M/S_{\min}$ and gross rates by $M/(TS_{\min})$, where $S_{\min}>0$ is the common lower endpoint. All the fixed positive resource caps are then satisfied, including no short sales when initial holdings cover gross sales. Ordered replacements have the same uniform estimates.
 
@@ -59,15 +36,7 @@ Positive homogeneity of the vector criterion is used here. Taking suprema and us
 Put $a=\kappa\Gamma_\alpha/D_F>0$ and $x=\sqrt{\delta/a}$. Choose a fixed $b>C_L/a+1$. For sufficiently small $x$, the bound $aM^2+C_L M^3$ is strictly below $\delta$ for $0\leq M<x-bx^2$, whereas $aM^2-C_L M^3>\delta$ at $M=x+bx^2$. The latter strict inequality implies existence of an admissible history reaching the target, regardless of attainment of the supremum. No path with a turnover exceeding the local domain can have turnover smaller than $x-bx^2$ when $x$ is sufficiently small. This brackets the critical infimum and proves \eqref{eq:v22r2-exact-critical}. When $\Gamma_\alpha=0$, the necessary small-turnover inequality $\delta\leq C_L M^3$ (enlarge $C_L$ to a positive constant if needed), together with the positive threshold for paths outside the local domain, gives the stated lower bound.
 \end{proof}
 
-\begin{corollary}[Topology of the second-order capacity]\label{cor:v22r2-topology-capacity}
-Let $N_{\geq3}$ be the number of vertices in connected components of size at least three, and $n_2$ the number of two-vertex components. With $k=\lceil\alpha N\rceil$,
-\begin{equation}\label{eq:v22r2-topology-capacity}
- \Gamma_\alpha(G)>0
- \quad\Longleftrightarrow\quad
- N_{\geq3}>0\ \text{and}\ k\leq N_{\geq3}+n_2.
-\end{equation}
-For full coverage, positivity is equivalent to every component having at least three vertices. This classifies only the second-order capacity; a zero capacity need not exclude finite or higher-order losses. If the graph has no edges there is no nonzero unit history and every positive loss target is unreachable.
-\end{corollary}
+\paragraph{Corollary~\ref{cor:v22r2-topology-capacity}.}
 \begin{proof}
 An isolated vertex has zero area. On each two-vertex component both node clocks coincide and the signed ledgers are opposite, hence its two areas sum to zero and at most one is strictly positive. If no larger component exists, the mean area vanishes for every history. These observations give both necessary conditions. For sufficiency, concatenate within each larger component the closed two-edge-path patterns of Theorem~\ref{thm:v22r1-topology}; they give strictly positive area at every vertex of that component. On each two-vertex component use a nonzero equal-dollar reversal, producing one positive and one equally negative area. Isolated vertices remain idle. Across components the mean is strictly positive and at least $N_{\geq3}+n_2$ nodes have strictly positive area. Scaling the combined finite pattern to unit turnover preserves the strict signs and yields positive capacity.
 \end{proof}
@@ -105,3 +74,6 @@ It follows that $q(3+b_c/b_a+b_a/b_c)\leq2b_ab_c$. With $t=b_ab_c\leq1/16$ and $
 \end{proof}
 
 The leading coefficient \eqref{eq:v22r2-exact-critical} separates the response scale $\sqrt{D_F/\kappa}$ from the geometric factor $\Gamma_\alpha(G)^{-1/2}$. This is an exact local asymptotic law even when the graph-only optimization has not been solved in closed form. The finite-dimensional brackets in \eqref{eq:v22r2-discretization} permit controlled approximation of the latter, but computing sharp positive capacities and optimal orderings on individual graphs is a separate optimization problem.
+
+\paragraph{Computational scope.}
+The discretization guarantee \eqref{eq:v22r2-discretization} is absolute. For a relative tolerance $\varepsilon$ on a positive capacity, this particular guarantee alone requires $n\geq1/(\varepsilon\Gamma_\alpha(G))$; a known positive lower bound can be substituted for a sufficient choice of $n$. Since $\Gamma_1(G)\leq1/N^2$, a one-percent guarantee from this estimate can require at least $100N^2$ cells. The ordered problem has $n|E^\to|$ amount variables, or $nN(N-1)$ on a complete graph, before introducing any variables for its objective. Thus the convergence result is not a claim of an efficient large-market algorithm. A local optimizer by itself does not supply the certified global maximum.

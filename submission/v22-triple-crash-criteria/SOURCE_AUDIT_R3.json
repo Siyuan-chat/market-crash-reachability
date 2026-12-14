@@ -1,0 +1,48 @@
+{
+  "baseline": "c9b06c29a620eccf329d4e8238ff790e213cd81f",
+  "oldLabels": 215,
+  "newLabels": 223,
+  "oldProofs": 56,
+  "newProofs": 56,
+  "oldStatements": 65,
+  "newStatements": 65,
+  "missing": [],
+  "duplicates": [],
+  "unresolved": [],
+  "changedProofs": [],
+  "changedStatements": [
+    "prop:two-day-rate-lower",
+    "lem:completion",
+    "lem:embed",
+    "prop:rate-local-match"
+  ],
+  "missingCites": [],
+  "newCites": [
+    "ContSchaanning2017",
+    "Large2007Resiliency"
+  ],
+  "unknownBibliographyKeys": [],
+  "citationKeys": 24,
+  "environmentErrors": [],
+  "oldExpandedMainChars": 174556,
+  "newExpandedMainChars": 98243,
+  "oldExpandedChars": 207442,
+  "newExpandedChars": 215085,
+  "oldMainProofs": 51,
+  "newMainProofs": 24,
+  "abstractWords": 183,
+  "unexpandedInputs": [],
+  "v21Preservation": {
+    "baseline": "389f282a46bef2b1e03bb787b65bc92e29b7a822",
+    "proofBlocks": 38,
+    "statementBlocks": 43,
+    "missingProofs": 0,
+    "missingStatements": [],
+    "approvedChanges": [
+      "prop:two-day-rate-lower",
+      "lem:completion",
+      "lem:embed",
+      "prop:rate-local-match"
+    ]
+  }
+}

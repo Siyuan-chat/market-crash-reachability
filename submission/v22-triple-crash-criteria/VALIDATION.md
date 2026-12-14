@@ -1,4 +1,4 @@
-# V22 internal validation record (original revision, R1 and R2)
+# V22 internal validation record (original revision, R1, R2, R3, R4 and R5)
 
 Baseline: V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822. V22 is a source-level working revision, not a final typeset release.
 
@@ -30,3 +30,28 @@ Baseline: R1 commit 45334b6135edd574699fb80f8f6df18ed8eaae47. The independently 
 - The six-leg path witness's equal areas and the three-node upper bound are established analytically. The optimal positive capacities of individual connected graphs remain unresolved. No additional global parameter-region or optimal-ordering assertion is made.
 
 The R2 full repository Python suite and authentic SIAM build require CI confirmation at the final commit. No complete page-render inspection, new PDF/Word delivery, new interval recertification, external peer review or Lean formalization is claimed. The mathematical text is ready for independent proof review; the proposed freeze is after that review and the build check, not a declaration of final acceptance.
+
+
+## V22-R3 consolidation and targeted validation
+
+Baseline: R2 commit c9b06c29a620eccf329d4e8238ff790e213cd81f. The recursively expanded source comparison in [SOURCE_AUDIT_R3.json](SOURCE_AUDIT_R3.json) retains all 215 prior labels, with 223 unique labels after revision, all 56 proof blocks verbatim, and 65 statement blocks. Exactly four statements add explicit complete-graph scope: prop:two-day-rate-lower, lem:completion, lem:embed, prop:rate-local-match. The independent comparison to V21 also found all 38 proof blocks and 43 statement blocks after precisely these approved modifications. No missing, duplicate or unresolved labels, unmatched TeX environments, or unknown citation keys were found. The expanded main text before the appendices changes from 174,556 to 98,243 characters (43.7% shorter), while the full expanded source increases from 207,442 to 215,085 characters to preserve proofs and include new explanatory material. These are source counts, not PDF page counts.
+
+- Nine finite-duration heterogeneous-calendar tests were actually evaluated using piecewise exact linear-flow formulas in double precision, for three recovery pairs and three amount scales. All checked bounds passed; maximum absolute error divided by the conservative quadratic remainder bound was 0.00545. All tested sufficiently small histories had both terminal prices below the benchmark. The new check is included in check_v22.py.
+- Twelve separate 60-digit mpmath quadrature checks of the benchmark-valued cost identity were actually executed for the triangular history and its reversal, three amounts and two recovery parameters at p=1. Both orders reduce benchmark-valued holdings; the maximum observed per-node identity residual was approximately 1.23e-62. These are numerical checks, not certified interval arithmetic. The proof uses the existing exact identity, not this numerical evidence.
+- Publisher records for the specific cited literature on order-book resilience, execution scheduling, liquidity contagion and forced-sale stress testing were checked. This was a targeted bibliography/context check, not an exhaustive novelty search.
+
+The mathematical block comparison and targeted computations do not establish all historical interval certificates or the correctness of every argument. The full R3 checkout CI and authentic SIAM-class compilation, final PDF page inspection and independent human proof review remain separate acceptance gates. R3 is a preprint source revision, not a journal submission.
+
+
+## V22-R4 conditional crash-distance revision
+
+Baseline: [R3 commit 63dc578d](https://github.com/Siyuan-chat/market-crash-reachability/commit/63dc578d0a95fcc197fd4e37df1328c74412d524). Its [GitHub source-and-build job](https://github.com/Siyuan-chat/market-crash-reachability/actions/runs/49253035480) completed successfully, including mathematical regressions and the pinned SIAM-class compilation. R4 is a distinct revision; no R4 build success is inferred from R3. The [recursive R4 audit](SOURCE_AUDIT_R4.json) records all 223 prior labels, 242 revised labels, all 65 prior statement blocks and 56 proof blocks verbatim (now 69 and 59), no duplicate or unresolved references, no unknown bibliography keys, and balanced environments.
+
+Targeted tests executed separately in Python: 75 exact rational checks of the positive-part tent integral (including degenerate segments); 342 completed-prefix tests using closed-form price propagation in the normalized p=1 model and the existing triangular and sparse patterns and their reversals, including 234 open-ledger prefixes. The actual terminal crisis did not exceed the calculated budget envelope at any tested coverage. Across 513 positive-target coverage cases, the residual resource lower bounds also held. The maximum numerical violations of the node recovery bound and target resource bound were both zero; the largest actual-minus-envelope crisis difference was approximately -8.65e-9. These checks exercise the proposed formulas but do not certify all paths, arbitrary responses, or exact global distance evaluation. The regression script includes the 75 and 342 checks. Final checkout CI and PDF visual inspection remain separate gates.
+
+
+## V22-R5 editorial consolidation
+
+Baseline: [R4 commit 737cbb2a](https://github.com/Siyuan-chat/market-crash-reachability/commit/737cbb2af60ef148100d3179675d28fbaee8381a). The [R5 source audit](SOURCE_AUDIT_R5.json) records the actual comparison of the changed/moved source files to the fixed R4 baseline. All 60 statements and 51 proofs in the changed/moved source set compare verbatim as multisets; nine statements and eight proofs are in unchanged included modules. The recursively expanded R5 source contains all 69 statements and 59 proofs, all 242 prior labels, 252 labels in total, 24 bibliography keys, no duplicate or unresolved labels, no unknown citation keys and balanced environments. No new theorem, proof, hypothesis, numerical result or model claim is asserted. The introductory and explanatory prose and heading levels have been edited.
+
+The expanded main text is 34,199 characters versus 116,697 in R4 (70.7% shorter), with 7 rather than 12 sections, 13 rather than 35 formal statement blocks and 1 rather than 27 formal proof blocks. The complete source still contains the mathematical content, now arranged in eight thematic appendices. These are source measurements, not PDF page counts. The pre-existing numerical regression functions were not changed; they are scheduled by the existing checkout CI together with new layout assertions. We do not claim a new execution of those regression suites or a verified R5 typeset rendering in this source-editing environment. Full build and page-level inspection remain separate acceptance gates.

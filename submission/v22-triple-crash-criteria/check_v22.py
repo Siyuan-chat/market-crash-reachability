@@ -9,11 +9,34 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "v21-analytical-reachability"
 
 def source(folder):
-    s = (folder / "main.tex").read_text(encoding="utf-8")
-    return re.sub(r"\\input\{([^}]+)\}", lambda m: (folder/m[1]).read_text(encoding="utf-8"), s)
+    def expand(name, stack=()):
+        if name in stack:
+            raise AssertionError("Recursive TeX input: " + name)
+        s = (folder / name).read_text(encoding="utf-8")
+        return re.sub(r"\\input\{([^}]+)\}", lambda m: expand(m[1], stack+(name,)), s)
+    return expand("main.tex")
+
+def approved_graph_clarifications(s):
+    # These are the only approved modifications to V21 mathematical statements.
+    # Check the old full blocks after applying explicit, narrowly scoped edits.
+    changes = (
+        (r"\label{prop:two-day-rate-lower}", "over ten-asset executions", "over complete-graph ten-asset executions"),
+        (r"\label{lem:completion}", r"Let $N \geq 2$ and $a_{0} > 0$.", r"On a complete bidirectional graph, let $N \geq 2$ and $a_{0} > 0$."),
+        (r"\label{lem:embed}", r"Let $x_{i}(t) > 0$ be absolutely continuous with", r"On a complete bidirectional graph, let $x_{i}(t) > 0$ be absolutely continuous with"),
+        (r"\label{prop:rate-local-match}", r"Fix $N \geq 3$, a common positive $C^{2}$ response $g$, and $\kappa > 0$.", r"On a complete bidirectional graph, fix $N \geq 3$, a common positive $C^{2}$ response $g$, and $\kappa > 0$."),
+    )
+    for label, before, after in changes:
+        i=s.index(label)
+        j=s.index(r"\end{", i)
+        # A statement can contain equations before the affected phrase.
+        j=s.index(r"\end{lemma}" if label.startswith(r"\label{lem:") else r"\end{proposition}",i)
+        block=s[i:j]
+        assert block.count(before)==1, (label,before)
+        s=s[:i]+block.replace(before,after,1)+s[j:]
+    return s
 
 def check_source():
-    old, new = source(OLD), source(HERE)
+    old, new = approved_graph_clarifications(source(OLD)), source(HERE)
     labels = re.findall(r"\\label\{([^}]+)\}", new)
     assert len(labels) == len(set(labels))
     assert set(re.findall(r"\\label\{([^}]+)\}", old)) <= set(labels)
@@ -28,8 +51,21 @@ def check_source():
     assert cites(old) <= cites(new) <= keys
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
     assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid","cor:v22r2-hybrid-triangles"} <= set(labels)
+    assert {"def:r4-distance","prop:r4-distance","thm:r4-budget","prop:r4-resource","eq:r4-gap","eq:r4-bellman","eq:r4-lower-turnover"} <= set(labels)
+    # R5 editorial acceptance: all R4 proof and statement counts are retained.
+    main, appendices = new.split(r"\appendix", 1)
+    assert len(re.findall(r"(?m)^\\section\{", main)) == 7
+    assert len(re.findall(r"(?m)^\\section\{", appendices)) == 8
+    assert len(re.findall(r"\\begin\{proof\}", main)) == 1
+    assert len(re.findall(r"\\begin\{proof\}", new)) == 59
+    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", main)) == 13
+    assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", new)) == 69
+    assert {"app:r5-scope","app:r5-resources","app:r5-path","app:r5-variational","app:r5-distance","app:r5-constructions","app:r5-extensions","app:r5-evidence"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
-    assert (HERE/"paired_limits.tex").read_bytes() == (OLD/"paired_limits.tex").read_bytes()
+    # The only paired-limit edit is the prose pointer to its moved appendix.
+    assert {"sec:r3-finance","eq:r3-wealth","sec:r3-hetero-calendar","app:r3-global","app:r3-witness"} <= set(labels)
+    paired = lambda folder: Counter(re.findall(r"\\begin\{(?:theorem|corollary|proof)\}[\s\S]*?\\end\{(?:theorem|corollary|proof)\}",(folder/"paired_limits.tex").read_text(encoding="utf-8")))
+    assert paired(HERE)==paired(OLD)
     print("PASS source labels, citations, title, original theorem statements and proof blocks")
 
 EDGES = [(0,1),(1,2),(2,0),(1,2),(2,0),(0,1),(2,0),(0,1),(1,2)]
@@ -280,6 +316,144 @@ def check_hybrid():
     print(f"PASS {count} hybrid recovery regressions; largest observed error/bound {maxratio:.6g}")
 
 
+
+def check_heterogeneous_calendar():
+    # Closed-form propagation for the p=1 comparison model on fixed-width legs.
+    # This is a floating-point regression, not a substitute for the proof.
+    count=0
+    for rho1,rho2 in ((2.,.5),(1.2,.8),(1.001,1.)):
+        tau=1.; width=.25; T=3.5; kappa=.7
+        r1,r2=math.exp(-rho1*tau),math.exp(-rho2*tau)
+        b=(r1+r2)/2
+        lead=[]
+        for i,rho in enumerate((rho1,rho2)):
+            r=math.exp(-rho*tau)
+            c=math.exp(-rho*(T-(2*tau+width)))*(-math.expm1(-rho*width))/(rho*width)
+            lead.append((1 if i==0 else -1)*c*(1-r)*(r-b))
+        assert max(lead)<0
+        for eps in (1e-5,1e-6,1e-7):
+            y=[0.,0.]
+            t=0.
+            for j,m in enumerate((-eps,(1+b)*eps,-b*eps)):
+                start=j*tau
+                for i,rho in enumerate((rho1,rho2)):
+                    y[i]*=math.exp(-rho*(start-t))
+                    sig=(1 if i==0 else -1)*m/width
+                    lam=rho+kappa*abs(m)/width
+                    y[i]=y[i]*math.exp(-lam*width)+sig*(-math.expm1(-lam*width))/lam
+                t=start+width
+            for i,rho in enumerate((rho1,rho2)):
+                y[i]*=math.exp(-rho*(T-t))
+            M=2*(1+b)*eps
+            assert all(1+u>0 for u in y)
+            assert max(abs(u-eps*l) for u,l in zip(y,lead))<=kappa*M*M+1e-14
+            if eps<=1e-6:
+                assert max(y)<0
+            count+=1
+    print(f"PASS {count} finite-duration heterogeneous recovery regressions")
+
+
+
+def check_residual_budget():
+    # Exact piecewise-linear tent integrals: independent trapezoid splitting.
+    def positive(z):
+        return max(z,Q(0))
+    checks=0
+    for x in map(Q,(-3,-1,0,1,3)):
+        for a in (abs(x),abs(x)+1,abs(x)+4):
+            for j in map(Q,(-4,-1,0,2,5)):
+                h=(a+x)/2
+                analytical=positive(h-j)**2-(positive(x-j)**2+positive(-j)**2)/2
+                knots={Q(0),a,(a-x)/2}
+                for b in (j-x,a-j):
+                    if 0<=b<=a:
+                        knots.add(b)
+                knots=sorted(knots)
+                direct=sum((right-left)*(positive(min(x+left,a-left)-j)
+                         +positive(min(x+right,a-right)-j))/2
+                         for left,right in zip(knots,knots[1:]))
+                assert direct==analytical>=0
+                checks+=1
+    print(f"PASS {checks} exact residual tent-integral checks")
+
+    # Independent closed-form propagation under g(S)=S, F=1, kappa>0.
+    # Use only the previously established closed toy histories and their reversals;
+    # no optimization over new paths. Split them at open- and closed-ledger prefixes.
+    def propagate(y, sig, a, K):
+        return y*math.exp(-K*a)+sig*(-math.expm1(-K*a))/K
+
+    def criterion(loss,k):
+        return min(sum(loss)/len(loss),sorted(loss,reverse=True)[k-1])
+
+    checks=0
+    for edges in (EDGES,EDGES[::-1],TREE_EDGES,TREE_EDGES[::-1]):
+        for z in (.002,.01,.03):
+            for K in (.5,2.,4.):
+                y=[0.]*3; x=[0.]*3
+                states=[(x[:],y[:])]
+                for u,v in edges:
+                    for i,sig in ((u,-1),(v,1)):
+                        y[i]=propagate(y[i],sig,z,K)
+                        x[i]+=sig*z
+                    states.append((x[:],y[:]))
+                assert max(map(abs,x))<1e-12
+                final_y=y[:]; losses=[-math.log1p(w) for w in final_y]
+                for cut,(x0,y0) in enumerate(states):
+                    future=edges[cut:]
+                    B=z*len(future)
+                    if B==0:
+                        continue
+                    activity=[z*sum(i in e for e in future) for i in range(3)]
+                    upper=[]
+                    for i in range(3):
+                        a=activity[i]; xi=x0[i]; ji=xi-y0[i]
+                        assert abs(xi)<=a+1e-12 and a<=B+1e-12
+                        lo=min(y0[i],0.)-B; hi=max(y0[i],0.)+B
+                        assert lo>-1 and lo<=final_y[i]+1e-12 and final_y[i]<=hi+1e-12
+                        I=-final_y[i]-ji
+                        h=(xi+a)/2
+                        tent=max(0.,h-ji)**2-(max(0.,xi-ji)**2+max(0.,-ji)**2)/2
+                        bound=min(K*max(hi,0.)*a,K*max(0.,tent),max(0.,h-ji)*(-math.expm1(-K*a)))
+                        assert I<=bound+2e-12
+                        hB=(xi+B)/2
+                        tentB=max(0.,hB-ji)**2-(max(0.,xi-ji)**2+max(0.,-ji)**2)/2
+                        boundB=min(K*max(hi,0.)*B,K*max(0.,tentB),max(0.,hB-ji)*(-math.expm1(-K*B)))
+                        Y=max(lo,-ji-boundB)
+                        assert Y<=final_y[i]+2e-12 and Y<=hi+2e-12
+                        upper.append(-math.log1p(Y))
+                    for k in (1,2,3):
+                        assert criterion(losses,k)<=criterion(upper,k)+2e-12
+                    # Test lower-resource inequalities when the realized terminal
+                    # criterion is positive. For p=1 the primitives are elementary.
+                    for k in (1,2,3):
+                        C=criterion(losses,k)
+                        if C<=1e-12:
+                            continue
+                        delta=C/2
+                        s=math.exp(-delta); req=[]
+                        for i in range(3):
+                            xi=x0[i]; ji=xi-y0[i]; S0=1+y0[i]
+                            hi=max(y0[i],0.)+B
+                            target=1+final_y[i]<=s+1e-13
+                            if not target:
+                                continue
+                            gap=max(0.,1-s-ji)
+                            rec=gap/(K*max(hi,0.)) if gap else 0.
+                            sigma=min(S0,1.)
+                            m=0.
+                            if sigma>s:
+                                d0=1+K*(s-1); d1=1+K*(sigma-1)
+                                assert d0>0 and d1>0
+                                m=math.log(d1/d0)/K
+                            r=max(abs(xi),2*m-xi,m+rec)
+                            assert activity[i]+2e-12>=r
+                            req.append(r-abs(xi))
+                        assert len(req)>=k
+                        lower=max(max(map(abs,x0)),(sum(map(abs,x0))+sum(sorted(req)[:k]))/2)
+                        assert lower<=B+2e-12
+                    checks+=1
+    print(f"PASS {checks} completed-prefix budget-envelope and residual-resource regressions")
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -288,3 +462,5 @@ if __name__ == "__main__":
     check_numerics()
     check_variational_geometry()
     check_hybrid()
+    check_heterogeneous_calendar()
+    check_residual_budget()

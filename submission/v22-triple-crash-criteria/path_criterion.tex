@@ -1,29 +1,9 @@
 
-\section{Path criterion: the history of paired execution}\label{sec:path}
+\subsection{Proofs of the history and area results}\label{app:r5-path-proof}
 
 The scalar barriers and resource tests exclude some crashes without specifying the order of trades. They do not determine the outcome of an admissible execution. To answer that question, we use the response-adapted coordinate of Section~\ref{sec:2.1} and derive an exact path functional.
 
-\begin{theorem}[Exact nonlinear history criterion]\label{thm:v22-path}
-Let $y_i(t)=\Phi(S_i(t))$ and define $\widetilde R(y)=R(\Phi^{-1}(y))$ on the coordinate range. On a positive, finite-turnover completed path put
-\begin{equation}\label{eq:v22-Lambda}
-\Lambda_i(t)=\kappa\int_0^t
-\frac{R(S_i(s))}{\Phi(S_i(s))}\,dA_i(s),
-\end{equation}
-where the ratio at $F$ is $1$. For a finite ordered event the integral uses the completed dollar path within the event. Then $\Lambda_i$ is nondecreasing and finite on a finite positive completed path, and
-\begin{equation}\label{eq:v22-J}
-J_i(t)=\int_0^t e^{-(\Lambda_i(t)-\Lambda_i(s))}
-X_i(s)\,d\Lambda_i(s)=\kappa\int_0^t R(S_i(s))\,dA_i(s),
-\qquad y_i(t)=X_i(t)-J_i(t).
-\end{equation}
-At a terminal time with $X_i(T)=0$ for all $i$, the specified execution produces a crisis $\mathcal C_\alpha(T)\geq\delta$ if and only if
-\begin{equation}\label{eq:v22-exact-criterion}
-\begin{gathered}
-\#\{i:J_i(T)\geq-\Phi(s_\delta)\}\geq\lceil\alpha N\rceil,\\
-\frac1N\sum_{i=1}^N\log\frac{\Phi^{-1}(-J_i(T))}{F}\leq-\delta .
-\end{gathered}
-\end{equation}
-Both conditions are required.
-\end{theorem}
+\paragraph{Theorem~\ref{thm:v22-path}.}
 \begin{proof}
 The signs of $R(S)$ and $\Phi(S)$ agree away from $F$. Moreover, $R'(F)=\Phi'(F)=F/g(F)$, so their ratio extends continuously to $1$. A positive completed path has compact price range in $(0,\infty)$; bounded activity and the continuous ratio give finite $\Lambda_i$. By \eqref{eq:phi}, the transformed equation becomes $dy_i=dX_i-y_i\,d\Lambda_i$. Use a continuous parameter on the completed path (or the node's activity clock); the integrating factor and chain rule yield
 \[
@@ -34,25 +14,9 @@ Because $y_i(0)=X_i(0)=0$, integration by parts gives the first expression for $
 
 The kernel depends on the evolving price through $\Lambda_i$, not merely on the signed-flow history. Formula \eqref{eq:v22-J} is exact for a given execution, including a nonclosed prefix if the remaining ledger $X_i(t)$ is retained. It is not a claim that an observed prefix determines an unknown future path. In particular, a large positive $J_i(t)$ during an open ledger is not by itself a terminal loss.
 
-\begin{definition}[Signed trading-path area]\label{def:v22-area}
-For an execution with finite turnover, define the area at node $i$ by
-\begin{equation}\label{eq:v22-area}
-\mathcal P_i=\int_0^T X_i(t)\,dA_i(t).
-\end{equation}
-This is the signed area under its cumulative dollar ledger plotted against its own cumulative gross activity. It is invariant under order-preserving time reparameterizations. Its unit is dollar squared. A closed ledger can have a nonzero area.
-\end{definition}
+The definition is given in Definition~\ref{def:v22-area} in the main text.
 
-\begin{theorem}[Uniform small-turnover path expansion]\label{thm:v22-area}
-Fix the model parameters and a positive locally $C^2$ response near $F$. There are constants $M_*>0$ and $C<\infty$ depending only on these fixed parameters such that every admissible completed path with closed ledgers and $M\leq M_*$ satisfies, for every node,
-\begin{equation}\label{eq:v22-area-expansion}
-\left|\Phi(S_i(T))+\kappa\mathcal P_i\right|\leq CM^3.
-\end{equation}
-Writing $D_F=F^2/g(F)$, its log loss is
-\begin{equation}\label{eq:v22-log-area}
-L_i(T)=\frac{\kappa}{D_F}\mathcal P_i+O(M^3),
-\end{equation}
-with the remainder uniform over all such paths, including both execution classes. For a fixed finite trading sequence scaled by a small positive factor, a strictly positive leading area at every node implies local full-coverage loss; a strictly positive mean leading area and $k$ strictly positive leading areas imply a local positive systemic loss.
-\end{theorem}
+\paragraph{Theorem~\ref{thm:v22-area}.}
 \begin{proof}
 By the kernel representation for $y_i(t)$, $|y_i(t)|\leq\int_0^t|dX_i|\leq A_i(t)\leq M$; each edge is incident to a given node at most once. Choose $M_*$ so the coordinate interval $[-M_*,M_*]$ lies in the image of a positive neighborhood of $F$. Taylor's formula there gives $\widetilde R(y)=y+O(y^2)$ and $|\widetilde R(y)|\leq c|y|$, with constants independent of the path. Integrating the transformed equation gives $|y_i(t)-X_i(t)|\leq\kappa c M^2$. Thus
 \[
@@ -65,7 +29,7 @@ At closure $y_i(T)=-\kappa\int\widetilde R(y_i)dA_i$; integrate the last inequal
 For two homogeneous assets, the incident clocks coincide and the ledgers are opposite at every point. Thus $\mathcal P_1+\mathcal P_2=0$ and the leading mean log loss cancels. The higher-order results in Section~\ref{sec:twoasset} are therefore necessary for its classification. For heterogeneous parameters with the same benchmark the proof applies nodewise with the corresponding $\kappa_i,D_i=F^2/g_i(F)$, yielding mean leading coefficient $N^{-1}\sum_i(\kappa_i/D_i)\mathcal P_i$. This explains the heterogeneous quadratic example in Section~\ref{sec:robustness} without extending homogeneous common-clock barriers to unequal parameters.
 
 
-\subsection{Certified finite-activity area test}\label{sec:v22r1-finite-area}
+\subsubsection{Certified finite-activity area test}\label{sec:v22r1-finite-area}
 
 The exact kernel in Theorem~\ref{thm:v22-path} is not a closed-form functional of the order flow alone, because its clock is state dependent. The next result gives a computable finite-activity enclosure from the specified edge-dollar history and the response law, without integrating the nonlinear price equation.
 
