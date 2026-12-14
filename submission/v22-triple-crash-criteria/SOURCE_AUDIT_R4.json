@@ -1,0 +1,22 @@
+{
+  "baseline": "63dc578d0a95fcc197fd4e37df1328c74412d524",
+  "oldLabels": 223,
+  "newLabels": 242,
+  "oldProofs": 56,
+  "newProofs": 59,
+  "oldStatements": 65,
+  "newStatements": 69,
+  "missingLabels": [],
+  "duplicateLabels": [],
+  "unresolved": [],
+  "lostProofs": 0,
+  "lostStatements": [],
+  "lostCites": [],
+  "unknownCites": [],
+  "environmentErrors": [],
+  "abstractWords": 191,
+  "oldExpandedMainChars": 98243,
+  "newExpandedMainChars": 116697,
+  "oldExpandedChars": 215085,
+  "newExpandedChars": 233539
+}
