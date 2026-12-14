@@ -2,6 +2,14 @@
 
 **Activity-Driven Recovery and Systemic Reachability**
 
+**Siyuan Ye · V21 · Analytical reachability revision · 14 December 2026**
+
+**Current mathematical manuscript:** [V21 LaTeX source](submission/v21-analytical-reachability/main.tex) · [Build and theorem scope](submission/v21-analytical-reachability/README.md) · [Analytical construction](submission/v21-analytical-reachability/paired_limits.tex) · [Resource classification](submission/v21-analytical-reachability/resource_extensions.tex)
+
+V21 proves a scalable two-session lower-limit construction for floor(N/2) assets in any complete N-asset market, with exact dollar closure and per-asset gross sales and rate bounds independent of N. It also proves sequential approximation, a share-clock rate bound, and the sharp uniform-inventory exponent threshold p<1 for ten assets and 90% coverage at suitable recovery parameters. The source is current; a new V21 PDF and Word file have not yet been built and verified. 
+
+## Historical V20 rendered edition
+
 Siyuan Ye · V20 · Gate 4 · English working manuscript · 14 December 2026
 
 **[Read the PDF](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.pdf)** · **[Download Word](submission/v20-gate4-siam-review/V20_EN_SIAM_Review.docx?raw=1)** · **[Download LaTeX](submission/v20-gate4-siam-review/V20_EN_SIAM_Review_Source.zip?raw=1)**
@@ -14,7 +22,7 @@ Suppose every sale finances an equal purchase of another asset. At the end of tr
 
 In V20, net dollar flow moves the price and **gross trading activity** drives recovery toward a fixed benchmark. When trading stops, prices stand still. The order of trades matters even if every dollar ledger closes. A round trip in dollars can change the number of shares held.
 
-## Three ten-asset results
+## V20 ten-asset examples and historical evidence
 
 | Question | What the paper establishes | Where to look |
 |---|---|---|
