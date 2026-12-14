@@ -608,17 +608,17 @@ At a completed prefix, the remaining part of this witness has cost $M_w$. For ea
  \max\{B_{\rm ex},\,\min(M_w,\mathcal L(M_w))\}
  \ \leq\ \mathfrak D_{1,\delta}(t,q)\ \leq\ M_w.
 \end{equation}
-At the initial state $\xi_i=j_i=0$ and $c_i=1$. The tent integral gives $\mathcal U_1(B)=-\log(1-B^2/4)$ near the exclusion threshold, hence $B_{\rm ex}=2\sqrt{1-e^{-\delta}}$. At the other prefixes, the nested envelopes and increasing recovery bounds give a monotone upper-loss test in $B$ after the closure threshold; scalar bisection evaluates the exclusion bound. Table~\ref{tab:r6-distance} reports rounded numerical evaluations; the displayed improved lower bounds are rounded down, with the final two bounds following exactly from closure. The supremum defines a necessary lower bound, independently of whether the boundary budget attains the target.
+At the initial state $\xi_i=j_i=0$ and $c_i=1$. The tent integral gives $\mathcal U_1(B)=-\log(1-B^2/4)$ near the exclusion threshold, hence $B_{\rm ex}=2\sqrt{1-e^{-\delta}}$. At the other prefixes, the nested envelopes and increasing recovery bounds give a monotone upper-loss test in $B$ after the closure threshold; scalar bisection evaluates the exclusion bound. Table~\ref{tab:r6-distance} reports rounded numerical evaluations; the displayed improved lower bounds are rounded down, with the penultimate bound following exactly from closure and the final value from the terminal target. The supremum defines a necessary lower bound, independently of whether the boundary budget attains the target.
 
 \begin{table}[htbp]
 \centering
-\caption{Residual path and resource diagnostics at completed prefixes, including the envelope-improved lower distance bound. Dollar quantities are normalized.}\label{tab:r6-distance}
+\caption{Residual path and resource diagnostics at completed prefixes, with resource bound $\min(M_w,\mathcal L(M_w))$ and combined lower bound from \eqref{eq:r7-distance-bracket}. Dollar quantities are normalized.}\label{tab:r6-distance}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{rrrrrr}
 \toprule
 Legs & $\max_i d_i^\delta$ & $\mathcal U_1(M_w)$ &
-$\min(M_w,\mathcal L(M_w))$ & Improved lower bound & $M_w$\\
+Resource bound & Combined lower & $M_w$\\
 \midrule
 0 & $2.000\cdot10^{-4}$ & $0.008133$ & $0.001967$ & $0.028282$ & $0.180$\\
 3 & $5.921\cdot10^{-4}$ & $0.003260$ & $0.002559$ & $0.047887$ & $0.120$\\
