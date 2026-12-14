@@ -1,0 +1,22 @@
+
+\section{Structural criterion: price barriers and market topology}\label{sec:structural}
+
+Fix a target depth $\delta>0$, coverage $\alpha\in(0,1]$ and $s_\delta=Fe^{-\delta}$. We first ask whether the price law, trading graph and execution rules exclude the target independently of the available trading budget. In this section and the next, all baseline assumptions of Definition~\ref{def:controls} remain in force.
+
+\begin{definition}[Impact--recovery ratio]\label{def:v22-ratio}
+For $0<S<F$, define
+\begin{equation}\label{eq:v22-ratio}
+\mathcal R(S)=\frac{g(S)}{\kappa S(F-S)},\qquad
+D_-(S)=\frac{g(S)}{S}-\kappa(F-S).
+\end{equation}
+Here $D_-$ is the maximum downward price displacement per dollar of incident activity. The ratio is dimensionless; $D_-$ has units of price per dollar.
+\end{definition}
+
+\begin{theorem}[Structural exclusion by a scalar barrier]\label{thm:v22-structural}
+Let $g$ be positive and locally $C^1$ on $(0,\infty)$ and $\kappa>0$. If there is a price $b\in[s_\delta,F)$ for which $\mathcal R(b)\leq1$, no asset starting at $F$ can reach $s_\delta$ in any finite amount of gross activity. More generally, if $D_-$ has a root in $(0,F)$, its largest root $r$ satisfies $S_i(t)>r$ along every positive path of finite turnover from $F$. Thus no terminal systemic crisis with $\delta\geq\log(F/r)$ is reachable in the homogeneous market. If no such barrier exists on $[s_\delta,F]$, pure selling in the isolated scalar equation reaches $s_\delta$ in finite activity; this alone does not establish a paired, dollar-closed market path.
+\end{theorem}
+\begin{proof}
+Use the node's gross activity as clock. The signed rate relative to this clock is in $[-1,1]$, so $S'(a)\geq-D_-(S(a))$ wherever the clock advances. This applies to absolutely continuous execution and to each completed edge event. Since $D_-(F)=g(F)/F>0$, any point with $D_-(b)\leq0$ implies a root $r\in[b,F)$. The largest root exists by continuity and positivity in a neighborhood of $F$. On a compact neighborhood of $r$, local Lipschitz continuity and comparison with the pure-seller equation $S'=-D_-(S)$ exclude reaching $r$ from above in finite activity: its scalar solution cannot meet the equilibrium at a finite time by uniqueness. The comparison holds regardless of earlier excursions above $F$, by starting at the last crossing of $F$ before a candidate lower level. The strict bound implies every log loss is less than $\log(F/r)$. Conversely, if $D_->0$ on $[s_\delta,F]$, it has a positive minimum there, and the isolated pure-seller trajectory reaches $s_\delta$ in the finite amount $\int_{s_\delta}^{F}dS/D_-(S)$. Pairing, inventory and ledger closure are not imposed on this scalar trajectory.
+\end{proof}
+
+The pure-seller test is an exclusion test for the market, not a complete market-level characterization. In particular, the absence of a scalar floor does not rule out a collective invariant. The result extends asset by asset if parameters differ, but the homogeneous collective results below require their stated hypotheses.

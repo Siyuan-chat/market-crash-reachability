@@ -1,0 +1,70 @@
+
+\section{Unified criteria: exclusion, reachability and realization}\label{sec:v22-unified}
+
+Fix $N$, the price law, the trading graph, execution class, $\alpha,\delta$ and any required rolling session rules. Define $\mathscr A$ to be the set of positive, finite-turnover, dollar-closed executions on the specified horizon, with any prescribed inventory or gross-sales and gross-rate constraints, but without an upper cap on paired dollar turnover. When a rate cap is imposed, use absolutely continuous execution. When budgets are relaxed for a structural test, the graph, price law, class, closure and required session rules remain fixed. The loss functional is exactly that of Definition~\ref{def:crisis}.
+
+\begin{definition}[Critical paired turnover]\label{def:v22-critical}
+The infimal resource requirement for the specified target is
+\begin{equation}\label{eq:v22-critical}
+M_{\rm crit}(\alpha,\delta;\mathscr A)=
+\inf\{M[z]:z\in\mathscr A,\ \mathcal C_\alpha(T;z)\geq\delta\},
+\end{equation}
+where $\inf\varnothing=+\infty$. It is a constrained reachability quantity, not an observed turnover statistic or a crash probability. A budget on $M$ can be imposed in addition to the other constraints.
+\end{definition}
+
+\begin{theorem}[Three levels of a deterministic crash test]\label{thm:v22-unified}
+For the specified market and target:
+\begin{enumerate}[label=(\roman*)]
+\item A valid structural obstruction (for example Theorem~\ref{thm:v22-structural}, Theorem~\ref{thm:aggregate} or Proposition~\ref{prop:two-node-barriers}, under their respective hypotheses) excludes the target even before imposing the finite resource budgets.
+\item Each applicable resource inequality gives a lower bound on $M_{\rm crit}$ or excludes feasibility through another resource. For a finite turnover cap $B_M<M_{\rm crit}$, no crash path exists in the budgeted class. If $M_{\rm crit}<B_M<\infty$, there exists a crash path in that class. At equality, existence requires attainment of the infimum.
+\item For a specified admissible execution in the budgeted class, the two inequalities of \eqref{eq:v22-exact-criterion} characterize realization of the target exactly. One feasible path satisfying them is a certificate of reachability and supplies the upper bound $M_{\rm crit}\leq M[z]$.
+\end{enumerate}
+Passing an available structural or resource exclusion test is not in general sufficient for reachability.
+\end{theorem}
+\begin{proof}
+Part (i) follows from the named obstructions, which hold independently of the fixed resource budget. Every crash in the set in \eqref{eq:v22-critical} obeys the applicable resource inequalities, proving the lower bounds in (ii). The infimum property gives exclusion below the infimum and an element with turnover strictly below any larger finite budget when the infimum is finite. Equality may fail if no minimizer exists. Part (iii) is Theorem~\ref{thm:v22-path} together with admissibility and the definition of the infimum.
+\end{proof}
+
+If $L_M$ is the maximum of the applicable turnover lower bounds and $U_M$ is the turnover of any proven admissible witness of the target (or $+\infty$ when none has been established), then
+\begin{equation}\label{eq:v22-bracket}
+L_M\leq M_{\rm crit}\leq U_M .
+\end{equation}
+A budget strictly below $L_M$ excludes the target; a finite certified witness with $U_M\leq B_M$ proves reachability. The gap between the bounds is generally unresolved. When all resource budgets are relaxed, absence of any path defines structural infeasibility; if there is a path in that relaxed class but none in the constrained class, the obstruction is resource infeasibility. These are properties of sets of paths. Realization, by contrast, is a property of one specified path and can be assessed only once its history is supplied.
+
+\begin{table}[htbp]
+\centering
+\caption{How to interpret the three criteria. Failure to exclude is not evidence that a crash must occur.}\label{tab:v22-criteria}
+\small
+\begin{tabularx}{\linewidth}{p{.20\linewidth}XX}
+\toprule
+Criterion & Mathematical evidence & Conclusion \\
+\midrule
+Structural & A barrier, invariant, or graph restriction & Exclusion independent of a fixed resource budget \\
+Resource & A necessary bound, or a witness satisfying all resource caps & Exclusion below a bound, or certified reachability \\
+Path & A specified admissible history satisfying both parts of \eqref{eq:v22-exact-criterion} & Exact terminal realization for that execution \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected rigorous regimes. These are not a complete phase diagram. Each row has its own hypotheses.}\label{tab:v22-regimes}
+\small
+\begin{tabularx}{\linewidth}{p{.29\linewidth}XX}
+\toprule
+Regime & Established conclusion & Scope \\
+\midrule
+Homogeneous power law, $p<1$, $K\geq K_c(p)$ & Positive price floor; arbitrarily deep losses excluded & Any $N$, finite activity \\
+$p=1$, $K>1$; or $p>1$, $K>0$ & Positive individual price floor & Any $N$, homogeneous law \\
+Homogeneous $N=2$, $p\geq2$ & Positive systemic loss excluded & All turnover; common clock \\
+Homogeneous $N=2$, $1<p<2$ & Sufficiently small closed turnover excluded & Positive mean log loss \\
+$N=2$, $1<p\leq3/2$ and a neighborhood above $3/2$ for fixed $K$ & A finite reversal realizes positive half-coverage loss & Remaining high-exponent range open \\
+Complete $N\geq3$, positive smooth response, $\kappa>0$ & Arbitrarily small positive all-asset terminal losses are reachable & No binding bands or fixed insufficient budget \\
+Ten assets, $0\leq p<1$ & Arbitrary severity at 90\% coverage with common finite turnover, gross-sales and rate budgets & Suitable fixed $K$; existential over $K$, not every $K$ \\
+Rolling 25\% bands, $p=0$, $K=2$ & At least $\lfloor N/2\rfloor$ twice-lower closes and at most $N-1$ & Two sessions; complete graph; maximum unresolved \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The question in the title is answered at these distinct levels: some parameter and resource combinations exclude a specified crash, some admit a demonstrated execution, and some histories realize it. No law for the selection of future trades has been assumed. In particular, the zero-trade path remains admissible in the unconstrained baseline and leaves all prices at the benchmark; even a certified reachable crash is not an unconditional prediction.
+\FloatBarrier
