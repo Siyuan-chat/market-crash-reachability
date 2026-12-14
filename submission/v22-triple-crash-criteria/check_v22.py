@@ -27,7 +27,7 @@ def check_source():
     cites = lambda s: {k for group in re.findall(r"\\cite\{([^}]+)\}",s) for k in group.split(",")}
     assert cites(old) <= cites(new) <= keys
     assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
-    assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid"} <= set(labels)
+    assert {"def:v22r2-capacity","thm:v22r2-compact","thm:v22r2-exact-critical","cor:v22r2-topology-capacity","prop:v22r2-component","thm:v22r2-hybrid","cor:v22r2-hybrid-triangles"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
     assert (HERE/"paired_limits.tex").read_bytes() == (OLD/"paired_limits.tex").read_bytes()
     print("PASS source labels, citations, title, original theorem statements and proof blocks")
@@ -257,6 +257,8 @@ def check_hybrid():
         _,area,moments=mixed_stats(segs,3)
         a=[float(v) for v in area]; q=[float(v) for v in moments]
         qmax=max(map(abs,q))
+        if edges==EDGES:
+            assert moments==[0,0,0]
         for p in (0.,.5,1.,1.5,2.,2.5):
             c=max(abs(2-p-(1-p)/x) for x in (.5,1.5))
             c1=.5*max(abs((1-p)*x**(p-3)) for x in (.5,1.5))
@@ -272,7 +274,7 @@ def check_hybrid():
                         err=max(abs(l-u) for l,u in zip(loss,center))
                         assert err<=B+2e-10
                         maxratio=max(maxratio,err/B)
-                        if lam<=safe and M==.0005:
+                        if (lam<=safe or qmax==0) and M==.0005:
                             assert min(loss)>0
                         count+=1
     print(f"PASS {count} hybrid recovery regressions; largest observed error/bound {maxratio:.6g}")
