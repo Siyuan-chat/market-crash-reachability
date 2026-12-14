@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R2 final mathematical strengthening**
+**14 December 2026 · V22-R3 consolidated theoretical preprint**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R2 identifies the exact leading coefficient of local critical turnover as a graph-only variational capacity times the response scale. It proves compactness, sequential approximation with an explicit discretization bound, the positivity classification for all coverage levels, component factorization, explicit small-graph bounds and hybrid recovery persistence. The positive capacity's exact numerical value on general connected graphs, global turnover optimum and unresolved collective regimes remain open. Source-level and numerical regression evidence is not formal certification or an empirical probability forecast.
+R3 consolidates the R2 mathematical theory and addresses the [critical internal review](../submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R3.md). All 56 proof blocks and 65 statement blocks are retained, with four corrected/clarified graph hypotheses. The main-text source (recursively expanded) is approximately 44% shorter; technical statements, proofs and evidence are retained in the appendices. The financial discussion distinguishes cohort execution cost, market prices and wealth, and the unequal-calendar comparison demonstrates that the local turnover exponent depends on model symmetry. The exact positive graph capacities, global optimal resources, empirical calibration and independent proof review remain open. No journal submission or new verified rendering is claimed.
 
 ## Historical V21 status
 
