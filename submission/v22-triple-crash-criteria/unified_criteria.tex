@@ -1,17 +1,3 @@
-
-\section{Unified criteria: exclusion, reachability and realization}\label{sec:v22-unified}
-
-Fix $N$, the price law, the trading graph, execution class, $\alpha,\delta$ and any required rolling session rules. Define $\mathcal A$ to be the set of positive, finite-turnover, dollar-closed executions on the specified horizon, with any prescribed inventory or gross-sales and gross-rate constraints, but without an upper cap on paired dollar turnover. When a rate cap is imposed, use absolutely continuous execution. When budgets are relaxed for a structural test, the graph, price law, class, closure and required session rules remain fixed. The loss functional is exactly that of Definition~\ref{def:crisis}.
-
-\begin{definition}[Critical paired turnover]\label{def:v22-critical}
-The infimal resource requirement for the specified target is
-\begin{equation}\label{eq:v22-critical}
-M_{\rm crit}(\alpha,\delta;\mathcal A)=
-\inf\{M[z]:z\in\mathcal A,\ \mathcal C_\alpha(T;z)\geq\delta\},
-\end{equation}
-where $\inf\varnothing=+\infty$. It is a constrained reachability quantity, not an observed turnover statistic or a crash probability. A budget on $M$ can be imposed in addition to the other constraints.
-\end{definition}
-
 \begin{theorem}[Three levels of a deterministic crash test]\label{thm:v22-unified}
 For the specified market and target:
 \begin{enumerate}[label=(\roman*)]
