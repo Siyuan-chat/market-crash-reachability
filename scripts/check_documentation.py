@@ -17,6 +17,7 @@ PRIMARY = ['README.md', 'REPRODUCE.md', 'CONTRIBUTING.md',
            'release/README.md']
 REVIEW = 'submission/v20-gate4-siam-review'
 V21_SOURCE = ROOT / 'submission/v21-analytical-reachability/main.tex'
+V22_SOURCE = ROOT / 'submission/v22-triple-crash-criteria/main.tex'
 REVIEW_FILES = ('V20_EN_SIAM_Review.pdf', 'V20_EN_SIAM_Review.docx',
                 'V20_EN_SIAM_Review_Source.zip')
 # Historical technical records and manuscript disclosures are checked for links,
@@ -93,7 +94,9 @@ def check():
         links = {((ROOT / page).parent / unquote(urlsplit(link).path)).resolve()
                  for link in paths if not urlsplit(link).scheme}
         if 'V21' not in source or V21_SOURCE not in links:
-            errors.append(f'{page}: missing current V21 source link')
+            errors.append(f'{page}: missing historical V21 source link')
+        if 'V22-R1' not in source or V22_SOURCE not in links:
+            errors.append(f'{page}: missing current V22-R1 source link')
         for filename in REVIEW_FILES:
             if (ROOT / REVIEW / filename) not in links:
                 errors.append(f'{page}: missing direct link to {filename}')
