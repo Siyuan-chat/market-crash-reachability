@@ -22,31 +22,40 @@ def check_source():
                     r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}[\s\S]*?\\end\{(?:theorem|proposition|lemma|corollary|definition|remark)\}"):
         get = lambda s: Counter(m.group(0) for m in re.finditer(pattern, s))
         assert not (get(old) - get(new)), "Original statement or proof changed"
-    bib = (HERE.parent/"v20-gate4-siam-review/references.bib").read_text(encoding="utf-8")
+    bib = (HERE.parent/"v20-gate4-siam-review/references.bib").read_text(encoding="utf-8") + "\n" + (HERE/"references_r1.bib").read_text(encoding="utf-8")
     keys = set(re.findall(r"^@\w+\{([^,]+),", bib, re.M))
     cites = lambda s: {k for group in re.findall(r"\\cite\{([^}]+)\}",s) for k in group.split(",")}
     assert cites(old) <= cites(new) <= keys
+    assert {"thm:v22r1-finite-area","thm:v22r1-topology","prop:v22r1-barrier-divergence","cor:v22r1-holdings","cor:v22r1-critical-scaling"} <= set(labels)
     assert r"\title{When Can Markets Crash Without News?}" in new
     assert (HERE/"paired_limits.tex").read_bytes() == (OLD/"paired_limits.tex").read_bytes()
     print("PASS source labels, citations, title, original theorem statements and proof blocks")
 
 EDGES = [(0,1),(1,2),(2,0),(1,2),(2,0),(0,1),(2,0),(0,1),(1,2)]
 
-def area_exact(edges):
-    x = [Q(0)]*3
-    a = [Q(0)]*3
-    area = [Q(0)]*3
+TREE_EDGES = [(1,2),(2,1),(1,2),(2,1),(2,1),(1,0),(0,1),(1,0),(0,1),(1,2)]
+
+def area_exact(edges, n=3):
+    x = [Q(0)]*n
+    a = [Q(0)]*n
+    area = [Q(0)]*n
     for seller,buyer in edges:
         for i,sig in ((seller,-1),(buyer,1)):
             area[i] += x[i] + Q(sig,2)
             x[i] += sig
             a[i] += 1
-    assert x == [0,0,0]
+    assert x == [0]*n
     return a,area
 
 def check_exact():
     assert area_exact(EDGES) == ([6,6,6],[1,1,1])
     assert area_exact(EDGES[::-1]) == ([6,6,6],[-1,-1,-1])
+    assert area_exact(TREE_EDGES) == ([4,10,6],[2,1,1])
+    assert area_exact(TREE_EDGES[::-1]) == ([4,10,6],[-2,-1,-1])
+    for n in range(3,12):
+        tree = [(i+j,i+k) for i in range(n-2) for j,k in TREE_EDGES]
+        a, area = area_exact(tree,n)
+        assert sum(a)==20*(n-2) and min(area)>=1
     # K=4, p=0: scalar floor is a double root at x=1/2.
     for x in (Q(1,2),Q(2,3),Q(3,4),Q(1)):
         assert 1-4*x*(1-x) == (2*x-1)**2
@@ -103,6 +112,31 @@ def check_numerics():
                 err=max(max(abs(x-K*z*z) for x in J),
                         max(abs(x+K*z*z) for x in revJ))
                 assert err<bound+2e-10, (p,K,z,err,bound)
+    # Explicit componentwise area and log-loss certificates, both patterns.
+    count=0
+    for p in (0.,.5,1.,1.5,2.,2.5):
+        c=max(abs(2-p-(1-p)/x) for x in (.5,1.5))
+        c1=.5*max(abs((1-p)*x**(p-3)) for x in (.5,1.5))
+        cl=.5*max(abs((2-p)*x**(2*p-4)) for x in (.5,1.5))
+        astar=min(-phi(.5,p),phi(1.5,p))
+        for K in (.5,2.,4.):
+            for z in (.005,.001,.0002):
+                for edges in (EDGES,EDGES[::-1],TREE_EDGES,TREE_EDGES[::-1]):
+                    a,area=area_exact(edges)
+                    loss,J=run(edges,z,p,K)
+                    center=[K*float(q)*z*z for q in area]
+                    E=[K*(c1+K*c/2)*(float(q)*z)**3/3 for q in a]
+                    eps=[e+cl*(K*c*(float(q)*z)**2/2)**2 for q,e in zip(a,E)]
+                    assert max(a)*z<astar
+                    assert all(abs(j-u)<=e+2e-10 for j,u,e in zip(J,center,E))
+                    assert all(abs(l-u)<=e+2e-10 for l,u,e in zip(loss,center,eps))
+                    for k in (1,2,3):
+                        crisis=lambda ls:min(sum(ls)/3,sorted(ls,reverse=True)[k-1])
+                        assert crisis([u-e for u,e in zip(center,eps)])-2e-10<=crisis(loss)<=crisis([u+e for u,e in zip(center,eps)])+2e-10
+                    if z==.0002:
+                        assert all(l*q>0 for l,q in zip(loss,area))
+                    count+=1
+    print(f"PASS {count} finite-activity certificate regressions, including sparse paths")
     # Exact primitive for p=0: compare midpoint quadrature to
     # analytical formulas away from the K=4 price barrier.
     for s in (.9,.75,.6):
