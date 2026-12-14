@@ -817,7 +817,7 @@ The program evaluates the primitives with outward-rounded interval arithmetic. F
 
 A second internal implementation, \href{https://github.com/Siyuan-chat/market-crash-reachability/blob/cc9a5507e742c9db440441288249b9ad57ea85ca/research/v19-activity-recovery/verify_c1_independent_rational.py}{\nolinkurl{verify_c1_independent_rational.py}}, uses a rational grid of spacing $10^{- 65}$, directed rounding, explicit Taylor remainder bounds and a separate algorithm for bracketing the inverse primitives. The certificate requires both implementations to pass. Their agreement provides an internal cross-check.
 
-The checker also bounds $M$, dollar sales and share inventories for each asset, checks the trading schedule in calendar time and verifies $(9/16)\cdot 1.23 < {0.84}^{2}$ exactly. Its JSON record distinguishes the certified rate schedule from the historical floating-point trial rate of $0.28$. Only the schedule in Theorem~\ref{thm:two} enters the interval proof.
+The checker also bounds $M$, dollar sales and share inventories for each asset, checks the trading schedule in calendar time and verifies $(9/16)\cdot 1.23 < {0.84}^{2}$ exactly. Only the schedule in Theorem~\ref{thm:two} enters the interval proof.
 \FloatBarrier
 
 \section{Model extensions and open questions}\label{app:r5-extensions}

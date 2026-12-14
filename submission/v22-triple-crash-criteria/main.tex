@@ -252,7 +252,6 @@ For a homogeneous two-node market, the common clock also rules out full coverage
 
 Figure~\ref{fig:v22-floor-resource} illustrates the scalar barrier and necessary sales integral.
 
-\label{sec:v22-diagnostic-figures}
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
@@ -400,7 +399,7 @@ Let $N_{\geq3}$ be the number of vertices in connected components of size at lea
 For full coverage, positivity is equivalent to every component having at least three vertices. This classifies only the second-order capacity; a zero capacity need not exclude finite or higher-order losses. If the graph has no edges there is no nonzero unit history and every positive loss target is unreachable.
 \end{corollary}
 
-The classification follows from the componentwise geometry above: each larger component can supply positive areas on all its vertices; a pair can supply one positive area but no positive aggregate area, and an isolated vertex supplies none. Combining closed blocks with a common rescaling proves sufficiency. The full argument and capacity compactness are in Appendix~\ref{app:r5-variational}.
+The classification follows from the componentwise geometry above: each larger component can supply positive areas on all its vertices; a pair can supply one positive area but no positive aggregate area, and an isolated vertex supplies none. Combining closed blocks with a common rescaling proves sufficiency. The full proof is in Appendix~\ref{app:r5-variational}.
 
 \begin{theorem}[Exact small-target critical-turnover coefficient]\label{thm:v22r2-exact-critical}
 Assume the homogeneous activity-driven law, $F,\kappa>0$, and positive $C^2$ response near $F$. Fix a finite bidirectional graph with at least one edge, a positive horizon, and a coverage $\alpha\in(0,1]$. There are no binding intermediate price equalities or session rules. Allow either execution class, with no additional resource constraints or with any fixed strictly positive gross-sales and gross-share-rate caps and fixed strictly positive initial holdings $H_i^{\rm init}>0$ under a no-short-sale constraint. Write $V_\alpha(M)$ for the supremal terminal crisis among the admissible histories with exactly $M$ paired turnover. For sufficiently small $M>0$,
