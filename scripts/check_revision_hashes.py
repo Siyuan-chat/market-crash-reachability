@@ -17,6 +17,30 @@ READER_REVISION = ROOT / "release/SHA256SUMS_V20_EDITORIAL_R2"
 V21_REVISION = ROOT / "release/SHA256SUMS_V21_SOURCE_R1"
 V22_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R1"
 V22_R2_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R2"
+V22_R3_REVISION = ROOT / "release/SHA256SUMS_V22_SOURCE_R3"
+V22_R3_FILES = {
+    "README.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "release/README.md",
+    "submission/README.md",
+    "submission/v22-triple-crash-criteria/README.md",
+    "submission/v22-triple-crash-criteria/REVIEW_RESPONSE_R3.md",
+    "submission/v22-triple-crash-criteria/SOURCE_AUDIT_R3.json",
+    "submission/v22-triple-crash-criteria/VALIDATION.md",
+    "submission/v22-triple-crash-criteria/appendix_r3.tex",
+    "submission/v22-triple-crash-criteria/check_v22.py",
+    "submission/v22-triple-crash-criteria/economic_scope.tex",
+    "submission/v22-triple-crash-criteria/heterogeneous_calendar.tex",
+    "submission/v22-triple-crash-criteria/hybrid_recovery.tex",
+    "submission/v22-triple-crash-criteria/main.tex",
+    "submission/v22-triple-crash-criteria/paired_limits.tex",
+    "submission/v22-triple-crash-criteria/references_r1.bib",
+    "submission/v22-triple-crash-criteria/sharp_critical_turnover.tex",
+    "submission/v22-triple-crash-criteria/unified_criteria.tex",
+    "scripts/check_revision_hashes.py",
+    "scripts/check_documentation.py",
+}
 V22_R2_FILES = {
     "README.md",
     "submission/README.md",
@@ -238,7 +262,10 @@ def main() -> None:
     v22_r2 = read_manifest(V22_R2_REVISION)
     if set(v22_r2) != V22_R2_FILES:
         raise AssertionError("V22 R2 source manifest must contain exactly the approved paths")
-    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2}
+    v22_r3 = read_manifest(V22_R3_REVISION)
+    if set(v22_r3) != V22_R3_FILES:
+        raise AssertionError("V22 R3 source manifest must contain exactly the approved paths")
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed, **v21, **v22, **v22_r2, **v22_r3}
     mistakes = []
     for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()
@@ -254,7 +281,7 @@ def main() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts/check_v21_analytic.py")],
                    cwd=ROOT, check=True)
     print(f"PASS: {len(expected_files)} distinct paths checked across all manifests")
-    print(f"V21 source R1: {len(v21)} paths. V22 source R1: {len(v22)} paths. R2: {len(v22_r2)} paths.")
+    print(f"V21 source R1: {len(v21)} paths. V22 source R1: {len(v22)} paths. R2: {len(v22_r2)} paths. R3: {len(v22_r3)} paths.")
     print(f"Baseline: {len(frozen)} paths. V14-R1: {len(overlay)} paths.")
     print(f"V20 editorial R1: {len(editorial)} paths. R2: {len(reviewed)} paths.")
     print(f"Lean import records: {len(lean_import_prune)}. Lean workflow: {len(lean_ci)}.")
