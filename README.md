@@ -1,12 +1,12 @@
 # When Can Markets Crash Without News?
 
-**Siyuan Ye · V22-R7 · English theoretical preprint · 14 December 2026**
+**Siyuan Ye · V22-R7 Final · English theoretical preprint · 14 December 2026**
 
-## Read the current paper — V22-R7
+## Read the final paper — V22-R7 Final
 
-**[Complete single-file LaTeX for review](submission/v22-triple-crash-criteria/V22_R7_Full.tex)** · [Modular manuscript](submission/v22-triple-crash-criteria/main.tex) · [Technical appendices](submission/v22-triple-crash-criteria/appendix_r5.tex) · [Validation](submission/v22-triple-crash-criteria/VALIDATION.md) · [R7 audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7.json)
+**[Final single-file LaTeX](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex)** · [Modular manuscript](submission/v22-triple-crash-criteria/main.tex) · [Technical appendices](submission/v22-triple-crash-criteria/appendix_r5.tex) · [Validation](submission/v22-triple-crash-criteria/VALIDATION.md) · [Final source audit](submission/v22-triple-crash-criteria/SOURCE_AUDIT_R7_FINAL.json)
 
-The full TeX contains all twelve included manuscript modules and both bibliography databases. The existing R5 PDF is listed below as a historical rendering; R7 has not yet been render-verified.
+The author has frozen the final scientific text after the last editorial review. The full TeX contains all twelve included manuscript modules and both bibliography databases. [Fixed final source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1) · [Final build and checks (PR #86)](https://github.com/Siyuan-chat/market-crash-reachability/pull/86/checks). The existing R5 PDF is historical; the final PDF must be generated from the fixed final source.
 
 ## Scientific contribution
 
@@ -22,7 +22,7 @@ The following are earlier versions, not the current V22-R7 source.
 
 ### V22-R5 rendered edition
 
-[Read R5 PDF](submission/v22-triple-crash-criteria/V22_R5_EN_Review.pdf) · [Build provenance](submission/v22-triple-crash-criteria/V22_R5_PDF_BUILD.txt) · [Fixed R5 source](https://github.com/Siyuan-chat/market-crash-reachability/commit/85df7f0effafc44f0b78b60ce6a8269bb2fe1e24). The 68-page R5 rendering is a historical review PDF, not the R6 rendering.
+[Read R5 PDF](submission/v22-triple-crash-criteria/V22_R5_EN_Review.pdf) · [Build provenance](submission/v22-triple-crash-criteria/V22_R5_PDF_BUILD.txt) · [Fixed R5 source](https://github.com/Siyuan-chat/market-crash-reachability/commit/85df7f0effafc44f0b78b60ce6a8269bb2fe1e24). The 68-page R5 rendering is a historical review PDF, not the final rendering.
 
 ### V21 analytical reachability source
 
@@ -66,6 +66,6 @@ The [frozen Gate 3 source](submission/v20-gate3-activity-recovery/main.tex) and 
 
 ## Citation and rights
 
-Cite Siyuan Ye, *When Can Markets Crash Without News?*, V22-R7, 14 December 2026, [fixed mathematical source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9a4094c6b11ec46d7752d0d8f2408c3c8e8d917f). See [version identities](docs/VERSIONS.md) for historical citations. The [V14-R1 PDF](submission/v14-turnover-dissipation/manuscript.pdf) has its own [manuscript-build.json](submission/v14-turnover-dissipation/manuscript-build.json). The [V14 deposit](https://doi.org/10.5281/zenodo.23478787) and [software citation](CITATION.cff) identify historical snapshots. R7 has no separate archival DOI or journal acceptance.
+Cite Siyuan Ye, *When Can Markets Crash Without News?*, V22-R7 Final, 14 December 2026, [fixed final source](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1). See [version identities](docs/VERSIONS.md) for historical citations. The [V14-R1 PDF](submission/v14-turnover-dissipation/manuscript.pdf) has its own [manuscript-build.json](submission/v14-turnover-dissipation/manuscript-build.json). The [V14 deposit](https://doi.org/10.5281/zenodo.23478787) and [software citation](CITATION.cff) identify historical snapshots. R7 has no separate archival DOI or journal acceptance.
 
 The [MIT license](LICENSE) covers the software. See [NOTICE.md](NOTICE.md) for manuscripts, figures, data and third-party materials. [Report a correction](CONTRIBUTING.md).

@@ -1,10 +1,10 @@
 # Research status
 
-**14 December 2026 · V22-R7 concise reviewed theoretical preprint**
+**14 December 2026 · V22-R7 Final — frozen scientific text**
 
 [Current source](../submission/v22-triple-crash-criteria/main.tex) · [Build and scope](../submission/v22-triple-crash-criteria/README.md) · [Validation](../submission/v22-triple-crash-criteria/VALIDATION.md).
 
-R7 preserves the integrated R6 mathematical theory, restores the two central full proofs and two analytical figures to the main text, reduces redundant defensive wording and strengthens the distance illustration using the existing budget exclusion theorem. All 71 statement blocks and 61 proofs are retained. The fixed benchmark and execution assumptions are unchanged. R7 build CI and independent review remain outstanding. The existing 68-page R5 PDF is historical.
+The author has accepted R7 Final as the final scientific manuscript. The last micro-polish removes obsolete prose, one unused label and redundant appendix placeholders. The 71 mathematical statement blocks and 61 proof blocks match R7 verbatim. The final source is [fixed at 9d23b3b](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1); the complete TeX and source audit identify that snapshot. Final build CI and PDF visual inspection are separate release checks. The existing 68-page R5 PDF is historical. No journal submission is intended.
 
 ## Historical V21 status
 
