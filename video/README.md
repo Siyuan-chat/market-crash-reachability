@@ -10,16 +10,16 @@ The film runs 3 minutes 8 seconds, including English narration and captions. It 
 
 ## Scientific source and reading guide
 
-The only scientific input is the [frozen English manuscript](../submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex) in [checkout 856da42](https://github.com/Siyuan-chat/market-crash-reachability/tree/856da4279f7d5137680f25892c4497ea78fdffbb). The [scientific manifest](../release/SHA256SUMS_V22_R7_FINAL) pins the complete TeX.
+The only scientific input is the [frozen English manuscript](../paper/paper.tex). The [scientific manifest](../SHA256SUMS) pins the complete TeX.
 
 | Time | Argument | Evidence |
 | --- | --- | --- |
 | 00:05 | Closing a dollar ledger leaves a price gap. | Exact normalized update with 20¢ transfers. |
 | 00:15 | Trade order, signed area and price. | [New numerical replay](flow_curves.py) with overlapping orders in the simultaneous class. The filled curves are net purchases, the blue curves are computed prices. The last panel uses 2¢ with a rescaled vertical axis. |
 | 00:28 | The maximum minimum area is at most 1/N². | Closure and the slope restriction imply the triangular envelope. The dashed segments are upper bounds. The curves for critical turnover compare asymptotic powers. |
-| 00:50 | The aggregate cannot cross one from above. | [Power-law proof](../submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex#L1123-L1133) for p below two. |
+| 00:50 | The aggregate cannot cross one from above. | [Power-law proof](../paper/paper.tex#L1123-L1133) for p below two. |
 | 01:10 | Full coverage limits the common log loss. | [Analytical ceiling and intersection](bounds.py). The bound is necessary. Equality remains open for the stated ten-asset case. |
-| 01:25 | Rotate the high component and equalize the integrated recovery weights. | [Analytical construction](../submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex#L1949-L1967) and [separate numerical replay](global_paths.py) with different parameters. |
+| 01:25 | Rotate the high component and equalize the integrated recovery weights. | [Analytical construction](../paper/paper.tex#L1949-L1967) and [separate numerical replay](global_paths.py) with different parameters. |
 | 01:54 | Nine target prices can approach zero. | The unbounded-loss proof holds for the analytical family. The displayed replay uses a positive terminal direction of 0.01. |
 | 02:04 | A price cycle accumulates a positive dollar balance. | [Analytical pair schedule](paired_cycles.py) with a floating-point replay. The cycle amplitude solves the closure equation. |
 | 02:29 | At least half rounded down, at most N−1 double lower closes. | Proof under the stated complete-graph parameters. At 02:48 the film switches to the separate interval-checked schedule. |
@@ -89,8 +89,8 @@ Synthesis preserves the cue windows by adjusting the speech rate before generati
 
 ## Evidence
 
-[verify.py](verify.py) checks all video timestamps, speech in each caption window, waveform alignment to the voice master, true peaks, loudness, background luma, typography, the caption manuscript and each asset. It compares 33 decoded frames with fresh model renders, tests three transfer sizes against the paper’s [independent integrator](../submission/v22-triple-crash-criteria/check_v22.py), and reruns the repository regression and integrity checks. See the [results and hashes](verification.json).
+[verify.py](verify.py) checks all video timestamps, speech in each caption window, waveform alignment to the voice master, true peaks, loudness, background luma, typography, the caption manuscript and each asset. It compares 33 decoded frames with fresh model renders, tests three transfer sizes against the paper’s [independent integrator](../checks/manuscript.py), and reruns the manuscript and integrity checks. See the [results and hashes](verification.json).
 
-The paper’s [first interval program](support/certify_five_targets.py) is a byte-identical copy of the [historical source cited on line 2367](https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py). [witness.py](witness.py) verifies its digest and runs a copy under build. The [rational-grid checker](../research/v19-activity-recovery/verify_c1_independent_rational.py) runs with its output held in memory. These two checks cover the specified rolling construction. Their agreement is internal evidence. The general mathematical claims rely on the proofs in the manuscript.
+The paper’s [first interval program](support/certify_five_targets.py) differs only in its description and console banner from the [historical source cited on line 2367](https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py). [witness.py](witness.py) verifies its digest and runs a copy under build. The [rational-grid checker](../checks/rolling.py) runs with its output held in memory. These two checks cover the specified rolling construction. Their agreement is internal evidence. The general mathematical claims rely on the proofs in the manuscript.
 
 [Project status](STATUS.md) · [License scope](../NOTICE.md)

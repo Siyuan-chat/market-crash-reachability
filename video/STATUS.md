@@ -12,4 +12,4 @@ Completed and verified locally on 15 December 2026 JST. The active film is [the 
 - The model, independent interval checks, manuscript regressions, scientific manifest and documentation checks passed. [Derivations](Derivations.md) distinguish proofs, certificates and floating-point replays.
 - [Production instructions](README.md) cover a clean rebuild, including regeneration from the retained equation source.
 
-[Watch on the project site](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Read the final paper](../submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [Site build and checks](../site/README.md). The website and film share the same MP4. The repository README uses a separate GitHub attachment with identical bytes.
+[Watch on the project site](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Read the final paper](../paper/paper.pdf) · [Site build and checks](../site/README.md). The website and film share the same MP4. The repository README uses a separate GitHub attachment with identical bytes.

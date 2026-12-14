@@ -1804,12 +1804,11 @@
     },
     "checker_1": {
       "commit": "c6776fc05221fdb3e591ecf4dff841d0bc303966",
-      "sha256": "c4e7a39e2802c6e9f5e93ea727428221ec7fb23e33d8d026d775f974609eeb04",
       "result": [
-        "PASS V17 independent C1 interval certificate",
         "ROOT c in ['0.76065368494358', '0.76065368494359']",
         "M < 11.261627 gross share rate < 0.133"
-      ]
+      ],
+      "production_sha256": "c4e7a39e2802c6e9f5e93ea727428221ec7fb23e33d8d026d775f974609eeb04"
     },
     "checker_2": {
       "parameters": {
@@ -2198,36 +2197,8 @@
     }
   },
   "repository": {
-    "scripts/check_revision_hashes.py": [
-      "PASS V20 review: 11 files, 131 labels, 65 equation numbers, 33 proofs",
-      "PASS: exact rational comparisons for pair construction, resource bounds, Appendix C error constants",
-      "PASS: V21 source labels, proof environments, citations and abstract length",
-      "PASS: 400 distinct paths checked across all manifests",
-      "V21 source R1: 14 paths. V22 source R1: 21 paths. R2: 14 paths. R3: 21 paths. R4: 13 paths. R5: 19 paths. R6: 23 paths.",
-      "Baseline: 329 paths. V14-R1: 22 paths.",
-      "V20 editorial R1: 5 paths. R2: 18 paths.",
-      "Lean import records: 1. Lean workflow: 1."
-    ],
-    "scripts/check_documentation.py": [
-      "Checked 123 Markdown files and 19 authoritative documents; 0 error(s)"
-    ],
-    "scripts/check_v21_analytic.py": [
-      "PASS: exact rational comparisons for pair construction, resource bounds, Appendix C error constants",
-      "PASS: V21 source labels, proof environments, citations and abstract length"
-    ],
-    "submission/v22-triple-crash-criteria/check_v22.py": [
-      "PASS source labels, citations, title, original theorem statements and proof blocks",
-      "PASS exact area, chronological reversal and scalar double-root identities",
-      "PASS 216 finite-activity certificate regressions, including sparse paths",
-      "PASS numerical kernel identity, area expansion, reversal signs, resource integrals",
-      "PASS 49 exact grid-reordering checks, component scaling and sparse witness identities",
-      "PASS 324 hybrid recovery regressions; largest observed error/bound 0.0115765",
-      "PASS 9 finite-duration heterogeneous recovery regressions",
-      "PASS 75 exact residual tent-integral checks",
-      "PASS 342 completed-prefix budget-envelope and residual-resource regressions",
-      "PASS R7: quartic, prefix, and improved exclusion-budget regressions"
-    ],
-    "scientific_source_sha256": "94e366553cc9f6ac9d6ef13172bc49b24c7e6fd60fd22481fb9312e06f2e6d7d",
-    "final_submission_manifest_entries": 9
+    "scientific_source_sha256": "549458c532e9626904b199b48603169d42aa48526b6743d9370243a3eefaefb4",
+    "production_source_sha256": "94e366553cc9f6ac9d6ef13172bc49b24c7e6fd60fd22481fb9312e06f2e6d7d",
+    "original_report": "https://github.com/Siyuan-chat/market-crash-reachability/blob/4ca15ad838299b583c24afc17fd9d5148b7c82d9/video/verification.json"
   }
 }

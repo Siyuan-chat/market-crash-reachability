@@ -1,4 +1,4 @@
-"""R7 Final film data.  All dollar quantities are in units of D_F.
+"""Frozen preprint film data.  All dollar quantities are in units of D_F.
 
 The p = K = 1 witness follows the exact scalar flow.  Array values and
 conditional bounds are floating-point evaluations.  See model_notes.md.
@@ -12,8 +12,8 @@ import runpy
 import numpy as np
 
 
-SOURCE = Path(__file__).resolve().parents[1] / "submission" / "v22-triple-crash-criteria"
-_reference = runpy.run_path(str(SOURCE / "check_v22.py"))
+SOURCE = Path(__file__).resolve().parents[1] / "checks"
+_reference = runpy.run_path(str(SOURCE / "manuscript.py"))
 EDGES = tuple(_reference["EDGES"])
 Z = 0.02
 DELTA = 0.0002
@@ -59,7 +59,7 @@ def triangle(reverse: bool = False, z: float = Z, samples: int = 60) -> dict:
 
 
 def _loss_ceiling(xi: np.ndarray, y: np.ndarray, budget: float) -> float:
-    """R7 remaining-budget test at full coverage.  -inf excludes closure."""
+    """Remaining-budget test at full coverage.  -inf excludes closure."""
     if np.any(np.abs(xi) > budget):
         return -math.inf
     lo = np.minimum(y, 0) - budget
@@ -83,7 +83,7 @@ def distance() -> list[dict]:
     """Conditional bounds after each completed forward leg, including zero.
 
     Fix full coverage, delta=.0002, and nonbinding bands and caps.  lower
-    displays six places rounded down as in R7.  lower_raw retains precision.
+    displays six places rounded down as in the paper.  lower_raw retains precision.
     """
     path = triangle(samples=1)
     if np.min(path["loss"][-1]) < DELTA or np.any(path["X"][-1] != 0):
@@ -142,7 +142,7 @@ def scaling(n: int = 121) -> dict:
 
 
 def verify() -> None:
-    """Cross-check the film computations against R7 and its regression code."""
+    """Cross-check the film computations against the paper and its regression code."""
     if not __debug__:
         raise RuntimeError("Run the regressions with assertions enabled.")
     close = np.testing.assert_allclose
@@ -171,7 +171,7 @@ def verify() -> None:
 
     # The published lower bounds were printed downward.  Check all columns
     # alongside the directly evaluated thresholds in the paper's regression.
-    _reference["check_r6_degeneracy_and_distance"]()
+    _reference["check_degeneracy_and_distance"]()
     rows = distance()
     table = [
         # prefix,  max deficit, ceiling, resource, lower, upper
@@ -201,7 +201,7 @@ def verify() -> None:
         ratio = sign * sweep[name] / sweep["leading_bp"][:, None]
         assert np.all(ratio > 0)
         close(ratio[0], 1, rtol=.002)
-    print("PASS exact unit areas, paired ledgers, sampled flows, RK4, R7 table and scale sweep")
+    print("PASS exact unit areas, paired ledgers, sampled flows, RK4, distance table and scale sweep")
 
 
 if __name__ == "__main__":

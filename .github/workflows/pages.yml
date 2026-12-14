@@ -5,8 +5,10 @@ on:
     paths:
       - 'site/**'
       - 'video/**'
-      - 'submission/v22-triple-crash-criteria/V22_R7_Final.pdf'
-      - 'submission/v22-triple-crash-criteria/V22_R7_Final_PDF_BUILD.txt'
+      - 'paper/paper.pdf'
+      - 'paper/paper.tex'
+      - 'SHA256SUMS'
+      - 'checks/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -30,10 +32,11 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install numpy==2.4.6 scipy==1.17.1
       - run: node --check site/app.js
+      - run: python checks/freeze.py
       - run: python site/build.py
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/site
+          path: build/pages
   deploy:
     needs: build
     runs-on: ubuntu-latest

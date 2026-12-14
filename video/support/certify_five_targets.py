@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outward-rounded interval check for V17 construction III (p=0, K=2).
+"""Outward-rounded interval check for construction III (p=0, K=2).
 
 Only mpmath interval elementary operations and an *explicit remainder-bounded*
 Taylor series for arctangent are used in the proof-critical path.  Numeric
@@ -251,7 +251,7 @@ if __name__=='__main__':
     result=verify()
     out=Path(__file__).with_name('five_target_certificate.json')
     out.write_text(json.dumps(result,indent=2)+'\n')
-    print('PASS V17 independent C1 interval certificate')
+    print('PASS independent C1 interval certificate')
     print('ROOT c in',result['c_root_bracket'])
     print('M <',result['max_paired_turnover_certified_upper'],'gross share rate <',result['max_gross_share_rate_certified_upper'])
     print('WROTE',out)

@@ -11,10 +11,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 VIDEO = ROOT / "video"
-PAPER = ROOT / "submission/v22-triple-crash-criteria"
-DIST = ROOT / "build/site"
+PAPER = ROOT / "paper"
+DIST = ROOT / "build/pages"
 FILM = "When-Can-Markets-Crash-Without-News.mp4"
-PDF = "V22_R7_Final.pdf"
+PDF = "paper.pdf"
 sys.path.insert(0, str(VIDEO))
 from flow_curves import overlap
 
@@ -49,8 +49,8 @@ def main():
         raise RuntimeError("Assertions required")
     report = json.loads((VIDEO / "verification.json").read_text("utf-8"))
     paper_hash = digest(PAPER / PDF)
-    assert paper_hash + "  " + PDF in (PAPER / "V22_R7_Final_PDF_BUILD.txt").read_text("utf-8")
-    assert digest(PAPER / "V22_R7_Final_Full.tex") == report["repository"]["scientific_source_sha256"]
+    assert paper_hash + "  paper/" + PDF in (ROOT / "SHA256SUMS").read_text("utf-8").splitlines()
+    assert digest(PAPER / "paper.tex") == report["repository"]["scientific_source_sha256"]
     for name in (FILM, "Cover.png", "English.srt", "timing.json"):
         assert digest(VIDEO / name) == report["assets"][name]["sha256"], name
     page = (HERE / "index.html").read_text("utf-8")

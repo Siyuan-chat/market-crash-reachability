@@ -1,6 +1,6 @@
 # Ten-asset paths in the film
 
-[R7 Final](../submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex)
+[Frozen preprint](../paper/paper.tex)
 at commit `856da42` gives the constructions and distinguishes their evidence
 in lines 2537–2615. [global_paths.py](global_paths.py) recomputes the curves
 from the equations. Its drawing samples use floating-point arithmetic.
@@ -45,7 +45,7 @@ H_i^-=\tfrac12\left[1-x_i(T)+\int_0^T
 $$
 
 The numerical choices $h=0.2$ for trial I and $c=0.001$ for trial II
-are recorded in the [repository parameter log](../research/v19-activity-recovery/GATE0_BASELINE_FREEZE_2026-11-05.md#L26-L27).
+are recorded in the [path computations](global_paths.py).
 The comparison uses the final paper's table in lines 2591–2601.
 Recomputed residuals depend on the solver. They give no exact root certificate.
 
@@ -102,7 +102,7 @@ python -B video/global_paths.py --check-interval
 
 The numerical checks compare 64- and 96-node quadrature, the published
 trial values, sampled net rates, both sessions' bands and terminal balances.
-The optional flag also runs the [rational checker](../research/v19-activity-recovery/verify_c1_independent_rational.py)
+The optional flag also runs the [rational checker](../checks/rolling.py)
 from line 2376 with assertions enabled and its certificate held in memory.
 The checker brackets the root and bounds the entire schedule. The replay
 comparison allows $10^{-13}$ rounding tolerance for amounts and prices at

@@ -1,4 +1,4 @@
-"""Replay one matched pair in the analytical construction, V22-R7 lines 2089–2133.
+"""Replay one matched pair in the analytical construction, paper lines 2089–2133.
 
 The amount clock counts each transfer once. A positive signed amount buys x
 and sells y. This path is distinct from the nine-excursion interval example.

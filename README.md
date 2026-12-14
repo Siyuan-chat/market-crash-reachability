@@ -1,8 +1,8 @@
 # When Can Markets Crash Without News?
 
-**Siyuan Ye** · Independent Researcher · 14 December 2026 · **V22-R7 Final**
+**Siyuan Ye** · Independent Researcher · 14 December 2026 · **Frozen preprint**
 
-[**Read the paper · PDF, 71 pages**](submission/v22-triple-crash-criteria/V22_R7_Final.pdf) · [**Interactive project page**](https://siyuan-chat.github.io/market-crash-reachability/) · [Complete LaTeX](submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex) · [Reproduce](REPRODUCE.md) · [Cite](#citation)
+[**Read the paper · PDF, 71 pages**](paper/paper.pdf) · [**Interactive project page**](https://siyuan-chat.github.io/market-crash-reachability/) · [Complete LaTeX](paper/paper.tex) · [Reproduce](REPRODUCE.md) · [Lean checks](formal/README.md) · [Cite](#citation) · [**Earlier editions**](docs/VERSIONS.md)
 
 Can every asset finish lower when fundamentals stay fixed and each asset has exactly as many dollars bought as sold? **Yes, under the trading rules studied here.** Each sale funds an equal purchase. Subsequent trades also let earlier price changes decay. Reversing the same nine transfers can turn a loss on all three assets into a gain on all three.
 
@@ -49,25 +49,29 @@ The bound limits the loss **shared by all assets**. A construction at $p=0$ brin
 
 | Question | Result and evidence |
 |---|---|
-| Can a closed dollar ledger generate a profit on a share round trip? | The [dissipation identity](submission/v22-triple-crash-criteria/main.tex#L35-L130) rules out profitable share round trips from the benchmark. Balancing dollars need not restore share holdings. |
-| How many prices can close at the lower limit twice? | Under the specified rolling ±25% bands, [analytical bounds](submission/v22-triple-crash-criteria/main.tex#L235-L346) put the ten-asset maximum between five and nine. A [separate interval-verified path](video/global_notes.md) attains five. |
-| How far is the current state from crisis? | A [feasible completion](submission/v22-triple-crash-criteria/main.tex#L525-L632) bounds the required additional turnover from above. Excluding insufficient budgets bounds it from below. |
+| Can a closed dollar ledger generate a profit on a share round trip? | The [dissipation identity](paper/paper.tex#L481-L518) rules out profitable share round trips from the benchmark. Balancing dollars need not restore share holdings. |
+| How many prices can close at the lower limit twice? | Under the specified rolling ±25% bands, [analytical bounds](paper/paper.tex#L717-L735) put the ten-asset maximum between five and nine. A [separate interval-verified path](video/global_notes.md) attains five. |
+| How far is the current state from crisis? | A [feasible completion](paper/paper.tex#L914-L1021) bounds the required additional turnover from above. Excluding insufficient budgets bounds it from below. |
 
-[Research overview](docs/RESEARCH_OVERVIEW.md) · [Results, assumptions and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Guide to the repository](docs/REPOSITORY_STRUCTURE.md)
+[Results and evidence](docs/RESULTS_AND_EVIDENCE.md) · [Project status](docs/STATUS.md)
 
-## Reproduce the final paper
+## Frozen preprint and verification
 
-Use Python 3.11 with assertions enabled. From a current checkout, run
+The [14 December 2026 snapshot](https://github.com/Siyuan-chat/market-crash-reachability/tree/frozen-2026-12-14) fixes the PDF, typesetting inputs, computational checks and proof sources. Verify the [checksums](SHA256SUMS) and run the manuscript tests with Python 3.11.
 
 ~~~sh
-python scripts/check_revision_hashes.py
-python submission/v22-triple-crash-criteria/check_v22.py
+python checks/freeze.py
+python checks/manuscript.py
 ~~~
 
-The [modular source](submission/v22-triple-crash-criteria/main.tex), [PDF build record](submission/v22-triple-crash-criteria/V22_R7_Final_PDF_BUILD.txt), [validation record](submission/v22-triple-crash-criteria/VALIDATION.md) and [reproduction guide](REPRODUCE.md) identify the exact inputs. The [Lean development](formal/README.md) covers selected historical results. The full paper is not Lean-formalized.
+The [Lean project](formal/README.md) checks selected results on signed area and graph structure, aggregate loss, execution costs and minimum remaining turnover. Its 58 theorems include supporting lemmas. The full manuscript has further analytic proofs. See the [assumptions and scope](formal/README.md), [axiom report](formal/axioms.txt) and [reproduction instructions](REPRODUCE.md).
 
 ## Citation
 
-Siyuan Ye (2026). *When Can Markets Crash Without News?* V22-R7 Final, 14 December. [Frozen manuscript](https://github.com/Siyuan-chat/market-crash-reachability/commit/9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1).
+Siyuan Ye (2026). *When Can Markets Crash Without News?* Frozen preprint, 14 December. [Dated PDF](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.pdf) · [Citation metadata](CITATION.cff)
 
-[Earlier editions and archive DOIs](docs/VERSIONS.md) · [English manuscript index](submission/README.md) · [Report a correction](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Research and third-party rights](NOTICE.md)
+## Earlier editions
+
+[**Browse earlier manuscripts, translations and DOIs**](docs/VERSIONS.md) · [Complete historical index](https://github.com/Siyuan-chat/market-crash-reachability/blob/4ca15ad838299b583c24afc17fd9d5148b7c82d9/docs/VERSIONS.md) · [Historical repository](https://github.com/Siyuan-chat/market-crash-reachability/tree/4ca15ad838299b583c24afc17fd9d5148b7c82d9)
+
+[Report a correction](CONTRIBUTING.md) · [MIT software license](LICENSE) · [Research and third-party rights](NOTICE.md)

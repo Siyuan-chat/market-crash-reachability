@@ -1,4 +1,4 @@
-"""Ten-asset samples for V22-R7 Final, normalized prices S/F in calendar time.
+"""Ten-asset samples for Frozen preprint, normalized prices S/F in calendar time.
 
 Use halving(), severe(q) or rolling(). Each row in prices corresponds to t.
 The radial trials are numerical reconstructions. The rolling illustration
@@ -238,17 +238,17 @@ def _check_interval(path):
     from fractions import Fraction
     from pathlib import Path
 
-    src = Path(__file__).resolve().parents[1] / "research/v19-activity-recovery"
+    src = Path(__file__).resolve().parents[1] / "checks"
     stream = io.StringIO()
 
     def output(filename, mode, encoding):
         if (filename, mode, encoding) != (
-                "research/v19-activity-recovery/independent_c1_certificate.json",
+                "independent_c1_certificate.json",
                 "w", "utf-8"):
             raise ValueError("Unexpected checker output")
         return nullcontext(stream)
 
-    module = runpy.run_path(str(src / "verify_c1_independent_rational.py"),
+    module = runpy.run_path(str(src / "rolling.py"),
                             init_globals={"open": output})
     if not module["verify"]():
         raise ArithmeticError("Rational certificate failed")

@@ -1,0 +1,35 @@
+name: Frozen preprint
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check inputs, links and manuscript
+        run: |
+          python checks/freeze.py
+          python checks/links.py
+          python checks/manuscript.py
+          python checks/construction.py
+          python checks/rolling.py
+          python -m pip install mpmath==1.3.0
+          python video/witness.py
+      - name: Typeset from the archived inputs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-science texlive-bibtex-extra texlive-pictures poppler-utils
+          python checks/typeset.py
+          pdfinfo build/rebuilt.pdf | grep -E '^Pages: +71$'
+          pdftotext build/rebuilt.pdf - | grep -i 'Market dynamics and dissipation'

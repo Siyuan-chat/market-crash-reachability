@@ -1,6 +1,7 @@
-"""Recreate the numerical labels from the first R7 interval checker.
+"""Recreate the numerical labels from the first interval checker.
 
-The original script is copied unmodified from the URL in Final line 2367.
+The checker follows the program cited on line 2367 of the paper.
+Only its description and console banner have been updated.
 It writes only beside its own file, so run an identified copy under build/.
 """
 import json, hashlib, shutil, subprocess, sys
@@ -11,7 +12,7 @@ B=ROOT/"build"
 B.mkdir(exist_ok=True)
 SOURCE=ROOT/"support"/"certify_five_targets.py"
 FIRST="c6776fc05221fdb3e591ecf4dff841d0bc303966"
-SHA_FIRST="c4e7a39e2802c6e9f5e93ea727428221ec7fb23e33d8d026d775f974609eeb04"
+SHA_FIRST="08f9673ba643328970a7a0221e232211af385882b7c79f3c6950ec56c801b959"
 LABELS=ROOT/"support"/"rolling_limits.json"
 
 

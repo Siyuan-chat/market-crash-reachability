@@ -1,4 +1,4 @@
-"""Validate the export and the V22-R7 computations without writing into the paper tree."""
+"""Validate the export and the manuscript computations without writing into the paper tree."""
 import argparse, subprocess, os, sys, re, io, json, hashlib, textwrap
 from fractions import Fraction as Q
 from pathlib import Path
@@ -12,9 +12,9 @@ from script import wrap
 import model, global_paths, bounds, flow_curves
 
 REPO=ROOT.parent
-SOURCE=REPO/"submission"/"v22-triple-crash-criteria"
+SOURCE=REPO/"paper"
 from witness import run_first, FIRST, SHA_FIRST
-SHA_TEX="94e366553cc9f6ac9d6ef13172bc49b24c7e6fd60fd22481fb9312e06f2e6d7d"
+SHA_TEX="549458c532e9626904b199b48603169d42aa48526b6743d9370243a3eefaefb4"
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -28,18 +28,13 @@ def execute(args):
 
 
 def repo_checks():
-    assert sha(SOURCE/"V22_R7_Final_Full.tex")==SHA_TEX
+    assert sha(SOURCE/"paper.tex")==SHA_TEX
     checks={}
-    for rel in ["scripts/check_revision_hashes.py","scripts/check_documentation.py",
-                "scripts/check_v21_analytic.py","submission/v22-triple-crash-criteria/check_v22.py"]:
+    for rel in ["checks/freeze.py","checks/manuscript.py","checks/construction.py"]:
         result=execute([sys.executable,"-B",rel])
         print(rel,result[-1],flush=True)
         checks[rel]=result
-    frozen=(REPO/"release/SHA256SUMS_V22_R7_FINAL").read_text().splitlines()
-    science=[(line.split()[0],line.split()[1]) for line in frozen if line.split()[1].startswith("submission/v22-")]
-    assert science
-    for h,rel in science: assert sha(REPO/rel)==h,rel
-    checks.update(scientific_source_sha256=SHA_TEX,final_submission_manifest_entries=len(science))
+    checks["scientific_source_sha256"]=SHA_TEX
     return checks
 
 
@@ -134,7 +129,7 @@ def captions():
         assert abs(float(stream.duration*stream.time_base)-DURATION)<.001
         assert not (set(f.metadata)&{"artist","author","album","comment"})
         meta=[f.metadata,*[s.metadata for s in f.streams],*[c["metadata"] for c in f.chapters()]]
-        assert not any(re.search("Siyuan|V22|R7|Final edition",s,re.I) for s in
+        assert not any(re.search(r"Siyuan|\b[Vv]\d{2}|\bR\d\b|Final edition",s,re.I) for s in
                        [script,json.dumps(meta),*( (ROOT/p).read_text(encoding="utf8")
                           for p in ["film.py","preview.py","timing.json","English.srt","pronunciation.json"])])
     def decode(path):

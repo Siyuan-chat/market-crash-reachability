@@ -1,7 +1,7 @@
 # Three-asset calculations in the film
 
-The [R7 Final paper](../submission/v22-triple-crash-criteria/V22_R7_Final_Full.tex)
-supplies the model and witness. The [supplemental checks](../submission/v22-triple-crash-criteria/check_v22.py)
+The [Frozen preprint paper](../paper/paper.tex)
+supplies the model and witness. The [supplemental checks](../checks/manuscript.py)
 provide the ordered edge list, the rational unit-area calculation and an independent
 Runge–Kutta solver. The references below use the source at commit `856da42`.
 

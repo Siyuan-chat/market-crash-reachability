@@ -1,33 +1,10 @@
 cff-version: 1.2.0
-message: >-
-  Cite the final English preprint below for the mathematical results.
-  The software DOI and version identify the earlier archived code only.
-  See docs/VERSIONS.md for earlier paper DOIs and NOTICE.md for rights.
+message: "Please cite the frozen preprint for mathematical results. Historical archive DOIs are listed in docs/VERSIONS.md."
 type: software
-abstract: >-
-  Reproducibility software for a theoretical study of endogenous systemic
-  market drawdown reachability under resilient liquidity, nonlinear price
-  impact and paired-dollar execution in an idealized multi-asset market.
-  Includes numerical checks, one interval-certified ten-asset existence
-  construction and a partial Lean 4 formalization of foundational results.
-keywords:
-  - market crash reachability
-  - endogenous market crashes
-  - systemic drawdown
-  - market microstructure
-  - nonlinear price impact
-  - market resilience
-  - mathematical finance
-  - interval arithmetic
-  - Lean 4
 title: "When Can Markets Crash Without News? — Reproducibility Software"
 authors:
   - family-names: Ye
     given-names: Siyuan
-version: 1.0.0rc1+git.d6e2606
-date-released: 2026-10-17
-commit: d6e2606590f955a6287c6945488a080e5acab004
-doi: 10.5281/zenodo.23428183
 license: MIT
 repository-code: "https://github.com/Siyuan-chat/market-crash-reachability"
 url: "https://siyuan-chat.github.io/market-crash-reachability/"
@@ -39,9 +16,5 @@ preferred-citation:
       given-names: Siyuan
   year: 2026
   month: 12
-  version: "V22-R7 Final"
-  url: "https://github.com/Siyuan-chat/market-crash-reachability/blob/e5c48dfb4454b6c80ed1cd07ec31b1d9c2896036/submission/v22-triple-crash-criteria/V22_R7_Final.pdf"
-  notes: >-
-    Final English preprint, 14 December 2026.
-    Scientific source commit 9d23b3ba6d128d8d8b2a87c6f686c7004f210cb1.
-    No DOI has been assigned to this edition.
+  url: "https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.pdf"
+  notes: "Frozen preprint, 14 December 2026."
