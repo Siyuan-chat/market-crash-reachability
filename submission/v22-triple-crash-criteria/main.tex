@@ -1,4 +1,4 @@
-% V22 triple crash criteria, based on frozen V21 commit 389f282a46bef2b1e03bb787b65bc92e29b7a822. V21 is preserved unchanged.
+% V22-R1 independent-review revision of e25efc941a6767ddda16d672b48b50edf23ac027; V21 and original V22 remain in Git history.
 % Compile from this directory using the SIAM class and bibliography style from the pinned distribution.
 \documentclass[review,hidelinks,onefignum,onetabnum]{siamonline250211}
 \usepackage{microtype,xurl,needspace}
@@ -13,14 +13,14 @@
 \renewcommand{\footercopyright}{}
 \setlength{\headheight}{14pt}
 \title{When Can Markets Crash Without News?}
-\author{Siyuan Ye\thanks{Independent Researcher. V22 working manuscript, 14 December 2026.}}
+\author{Siyuan Ye\thanks{Independent Researcher. V22-R1 working manuscript, 14 December 2026.}}
 \hypersetup{pdftitle={When Can Markets Crash Without News?},pdfauthor={Siyuan Ye}}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \raggedbottom
 \maketitle
 \begin{abstract}
-When can market prices fall together without an adverse change in fundamentals? We study a deterministic multiasset market with paired executed-dollar transfers, exact terminal dollar closure and recovery driven by asset-specific gross trading activity. Three criteria separate structural exclusion, resource feasibility and realization by a specified trading history. An impact--recovery ratio gives individual price barriers; recovery-adjusted turnover and share-sale integrals strengthen necessary resource bounds. In response-adapted price coordinates an exact nonlinear history kernel characterizes terminal losses, and a uniform small-turnover expansion identifies the signed area of the cumulative dollar ledger against gross activity. Reversing the order of the same closed triangular trades changes local all-asset losses into gains. Common-clock restrictions distinguish homogeneous two-asset markets from markets with at least three assets. For ten assets, sublinear power responses are necessary and sufficient for arbitrarily severe 90\% coverage losses under uniform finite turnover, gross-sales and gross-rate budgets for suitable recovery parameters. A scalable analytical construction attains two successive lower-limit closes in at least $\lfloor N/2\rfloor$ assets under rolling 25\% bands; a separate internally interval-verified witness improves the ten-asset resource bounds. The criteria delineate excluded, demonstrated reachable and unresolved regimes without assuming a law for future orders or assigning crash probabilities.
+When can prices fall together without an adverse change in fundamentals? We study a deterministic multiasset market with paired executed-dollar transfers, closed terminal dollar ledgers and recovery driven by asset-specific gross trading activity. Three criteria separate structural exclusion, resource feasibility and realization by a specified history. Impact--recovery barriers yield necessary sale integrals whose divergence distinguishes simple from degenerate floors. An exact nonlinear history kernel and a uniform signed-area expansion describe order-dependent price changes. Explicit finite-activity errors certify terminal losses without solving the price equation, within a stated activity domain. Ten-transfer patterns on two-edge paths yield local full-coverage losses on any bidirectional graph whose components contain at least three vertices; under a common local elasticity condition this topology criterion is sharp. For such graphs the critical turnover for small full-coverage targets is of square-root order. In a ten-asset family, sublinear responses characterize arbitrary 90\% coverage losses under uniform finite initial holdings, turnover and gross-rate budgets for suitable recovery parameters. A scalable analytical construction attains two successive lower-limit closes in at least $\lfloor N/2\rfloor$ assets under rolling 25\% bands. The results establish deterministic exclusion or reachability, not equilibrium, order selection or crash probabilities.
 \end{abstract}
 \begin{keywords}market crashes, trading activity, price impact, systemic loss, reachability, structural barriers, path dependence, execution constraints\end{keywords}
 \begin{MSCcodes}91G15, 91G45, 93B03, 65G30\end{MSCcodes}
@@ -35,18 +35,20 @@ Public news, forced sales, liquidity withdrawal and information revealed through
 
 In resilient execution models the state of liquidity typically evolves with calendar time \cite{ObizhaevaWang2013,AlfonsiSchied2010}. Here an asset recovers toward its benchmark only as dollars trade in that asset. Equal simultaneous purchases and sales can leave net flow unchanged while increasing gross activity. We study both a permissive control class and a stricter one-direction class. A comparison law is $dS_i=(g(S_i)/S_i)dX_i-(S_i-F)(\rho\,dt+\kappa\,dA_i)$: calendar-time recovery corresponds to $\kappa=0$ and the present model to $\rho=0$. We neither claim that real prices cease to recover during inactivity nor analyze the hybrid law here. Multivariate transient impact, cross-impact restrictions and strategic instability are treated in \cite{AlfonsiKlockSchied2016,SchneiderLillo2019,CordoniLillo2024}. The price law is also distinct from equilibrium and manipulation restrictions \cite{Gatheral2010,HubermanStanzl2004}; large-trader and liquidity-adjusted pricing models \cite{BankBaum2004,CetinJarrowProtter2004} motivate state-dependent responses without supplying our execution law.
 
+The endogenous-market perspective in \cite{Bouchaud2010Endogenous} emphasizes order-flow and liquidity feedback, and \cite{BellaniEtAl2023} relates the scheduling of individual executions to price impact in a state-dependent order-book model. Our deterministic paired-flow setting neither models those stochastic feedback mechanisms nor estimates impact from data. The signed area is a second-order iterated integral, consistent with the role of chronological calculus in noncommuting controlled flows \cite{AgrachevGamkrelidze1979}. The contribution here is the model-specific coefficient, rigorous finite-activity enclosure and graph-constrained reachability consequences, not the invention of iterated-integral or integrating-factor methods.
+
 Our main mathematical device is the generalized price coordinate in which direct executed-dollar transfers are additive and cancel in aggregate. Activity-driven recovery nevertheless depends on the price at which each node trades. This leads to three criteria.
 
-\emph{Structural criterion.} An impact--recovery ratio yields an exclusion barrier at a general response function. Collective constraints from the common clock of a homogeneous two-asset market, or from the aggregate potential, can prohibit crashes even when a scalar price target is not excluded. The topology and the breadth of the required loss matter.
+\emph{Structural criterion.} An impact--recovery ratio yields an exclusion barrier at a general response function. Collective constraints from the common clock of a homogeneous two-asset market, or from the aggregate potential, can prohibit crashes even when a scalar price target is not excluded. The topology and the breadth of the required loss matter. A two-edge path suffices for local full-coverage loss; covering each component by these paths extends the construction beyond complete markets (Theorem~\ref{thm:v22r1-topology}).
 
-\emph{Resource criterion.} Pure-seller comparison yields recovery-adjusted lower bounds on turnover and shares, supplemented by constraints from ledger closure, above-benchmark activity, execution speed, inventories and market cuts. A critical-turnover infimum separates the exact budgeted reachability question from computable lower bounds and constructive upper bounds. For severe partial-coverage losses, an inventory-exponent theorem gives an exact threshold in a specified ten-asset family.
+\emph{Resource criterion.} Pure-seller comparison yields recovery-adjusted lower bounds on turnover and shares, supplemented by constraints from ledger closure, above-benchmark activity, execution speed, inventories and market cuts. A critical-turnover infimum separates the exact budgeted reachability question from computable lower bounds and constructive upper bounds. Resource divergence at a scalar floor depends on the order of its root. For severe partial-coverage losses, the inventory-exponent theorem gives an exact threshold in a specified ten-asset family even under genuine initial-holdings constraints (Corollary~\ref{cor:v22r1-holdings}).
 
-\emph{Path criterion.} An exact nonlinear history kernel connects terminal prices to signed ledgers weighted by effective recovery. Its local expansion is governed by the signed area under the ledger in each asset's own activity clock. A chronological reversal of the same nine-transfer triangular pattern changes all local losses into gains while preserving every directed-edge total and gross dollar activity. Two-asset common-clock cancellation and heterogeneous responses explain why higher-order terms and parameter equality matter.
+\emph{Path criterion.} An exact nonlinear history kernel connects terminal prices to signed ledgers weighted by effective recovery. Its local expansion is governed by the signed area under the ledger in each asset's own activity clock. A chronological reversal of the same nine-transfer triangular pattern changes all local losses into gains while preserving every directed-edge total and gross dollar activity. Two-asset common-clock cancellation and heterogeneous responses explain why higher-order terms and parameter equality matter. Theorem~\ref{thm:v22r1-finite-area} gives explicit componentwise errors and a two-sided terminal loss certificate for a specified small-activity history. It avoids solving the full price equation but leaves additional execution constraints to be checked.
 
 We then relate these levels in a reachability classification and use the results to interpret three analytical constructions: halving all ten prices, driving nine arbitrarily close to zero under uniform resource budgets, and achieving repeated lower-limit closes for at least half the assets (rounded down) in a general complete market. The separate ten-asset interval witness is retained for its tighter bounds. We preserve the distinction between a proof of feasibility, a lower bound excluding feasibility, and a floating-point illustration. No order-selection mechanism or statistical prediction is implied. In particular, where no obstruction or construction resolves the target we leave the region open.
 \section{The activity-driven paired-dollar market}\label{sec:model}
 
-Consider $N \geq 2$ assets with a common fixed benchmark $F > 0$, transaction prices $S_{i}$ and a positive, locally $C^{2}$ response function $g$. The trading graph contains both orientations of each edge between distinct assets. In its incidence matrix $B$, an edge from seller $i$ to buyer $j$ has entries $B_{ie} = - 1$ and $B_{je} = 1$. The controlled portfolio reallocates dollars along the directed edges; a sale by this portfolio finances its purchase in another asset. Gross activity below is the sum of its own purchases and sales, not exchange-wide volume. Set all signed and gross ledgers initially to zero. The control consists of nonnegative measures $\,\mathrm{d}z_{e}$ of dollars traded along the edges. For asset $i$, the signed dollar ledger, gross dollar activity and price obey
+Consider $N \geq 2$ assets with a common fixed benchmark $F > 0$, transaction prices $S_{i}$ and a positive, locally $C^{2}$ response function $g$. For a specified undirected trading graph, each allowed edge between distinct assets is represented by both orientations. Results requiring a complete graph or a particular matching state this separately. In its incidence matrix $B$, an edge from seller $i$ to buyer $j$ has entries $B_{ie} = - 1$ and $B_{je} = 1$. The controlled portfolio reallocates dollars along the directed edges; a sale by this portfolio finances its purchase in another asset. Gross activity below is the sum of its own purchases and sales, not exchange-wide volume. Set all signed and gross ledgers initially to zero. The control consists of nonnegative measures $\,\mathrm{d}z_{e}$ of dollars traded along the edges. For asset $i$, the signed dollar ledger, gross dollar activity and price obey
 \begin{equation}\label{eq:model}
 \begin{gathered}
 \,\mathrm{d}X_{i} = \sum_{e}B_{ie}\,\mathrm{d}z_{e},\quad \,\mathrm{d}A_{i} = \sum_{e}\left| B_{ie} \right|\,\mathrm{d}z_{e}, \\
@@ -371,6 +373,39 @@ For any closed node ledger in a finite sequence, reversing the chronological ord
 \end{proof}
 
 This comparison isolates path order while holding the entire set of dollar transfers fixed. In particular, total volume, closing dollar balance and price-response parameters cannot distinguish these two outcomes. The result is local in turnover; it does not prove a sign rule for large trades.
+
+\subsection{Local reachability on sparse trading graphs}\label{sec:v22r1-topology}
+
+\begin{theorem}[Local full-coverage reachability on bidirectional graphs]\label{thm:v22r1-topology}
+Let the permitted transfers be the two orientations of the edges of a finite undirected graph $G$. Assume the common benchmark $F>0$, positive locally $C^2$ response $g$ near $F$, and $\kappa>0$. If every connected component of $G$ has at least three vertices, then there exists a finite ordered sequence of equal-dollar transfers in $\mathsf C_1$ whose node ledgers close and whose node areas are all strictly positive. Scaling every transfer by the same sufficiently small positive amount produces full-coverage terminal loss. The result holds for any positive horizon, with arbitrarily small turnover, gross share sales and gross share rates, provided there are no binding intermediate equalities or price bands.
+
+An isolated vertex excludes full coverage at any turnover. If the common elasticity $e(S)=Sg'(S)/g(S)\geq1$ in a neighborhood of $F$, then a component of size two excludes full coverage for all sufficiently small total turnover. Thus under this local elasticity condition the existence of a family of full-coverage loss paths with turnover tending to zero is equivalent to every component having at least three vertices. If $e\geq1$ throughout the positive price domain, a component of size two excludes full coverage at any finite turnover.
+\end{theorem}
+\begin{proof}
+Take any two-edge path $a-b-c$ of distinct vertices. Execute ten transfers of the same amount $z>0$, in the order
+\begin{equation}\label{eq:v22r1-ten-legs}
+ b\to c,\ c\to b,\ b\to c,\ c\to b,\ c\to b,\
+ b\to a,\ a\to b,\ b\to a,\ a\to b,\ b\to c.
+\end{equation}
+This construction uses only the two available undirected edges and balances the dollars on each orientation pair. The incident sign lists in the node activity clocks are
+\[
+\begin{array}{c|l}
+ a &(+,-,+,-)\\
+ b &(-,+,-,+,+,-,+,-,+,-)\\
+ c &(+,-,+,-,-,+).
+\end{array}
+\]
+For a sign list $(\sigma_1,\ldots,\sigma_d)$ of sum zero, the ledger is piecewise linear in the node's activity and its area equals
+\[
+ z^2\sum_{j=1}^d(d+\tfrac12-j)\sigma_j.
+\]
+The three lists yield respectively $2z^2,z^2,z^2$. The area calculation uses no price equation. Every vertex in a connected component of size at least three lies on a two-edge path: a vertex of degree at least two is a center, and a leaf has a neighbor of degree at least two. Choose finitely many such paths covering all vertices and concatenate their ten-transfer patterns. At the end of each pattern every dollar ledger returns to zero, so the areas add even at shared vertices. For some integers $q_i\geq1$, the resulting areas are $q_i z^2$ and the paired turnover is $10Pz$, where $P$ is the number of chosen paths. Theorem~\ref{thm:v22-area}, or the explicit enclosure of Theorem~\ref{thm:v22r1-finite-area}, gives $L_i(T)=(\kappa/D_F)q_i z^2+O(z^3)>0$ for all nodes when $z$ is sufficiently small. The small-activity enclosure proves positivity throughout. Assign equal positive time to all legs over the prescribed horizon. Prices stay uniformly away from zero and each rate and gross sale amount is $O(z)$ for this fixed graph and horizon. All strictly positive fixed upper budgets therefore hold for sufficiently small $z$.
+
+An isolated vertex never trades, so its price remains $F$. A two-vertex component has no transfers to other components, and both its node clocks coincide. Proposition~\ref{prop:two-node-barriers} applies to that component with its own closed ledgers. It excludes both prices ending below $F$ when the elasticity condition holds on its price range. For sufficiently small global turnover this range lies in the chosen neighborhood of $F$ by the preceding finite-activity bound; for a global elasticity condition no small-turnover restriction is needed. This proves the claimed necessity and the stated local equivalence.
+\end{proof}
+
+The construction applies also to trees; a triangle is not necessary. The complete-graph triangle theorem remains a shorter witness on that graph. These are finite-graph results, with constants that can depend on graph size and the chosen cover; no uniform large-$N$ rate or turnover bound is inferred here.
+
 \subsection{The two-asset boundary and partial coverage}\label{sec:twoasset}
 
 With only two assets, every transfer advances both activity clocks by the same amount. A third asset allows one clock to stand still while the other two advance. This freedom underlies Theorem~\ref{thm:triangle}. We now ask how the common clock constrains a two-asset market when the loss criterion requires a positive mean log loss and a decline in at least one asset.
@@ -831,7 +866,7 @@ The answer to when markets can crash without news is conditional on the specifie
 
 The mechanism is not a negative terminal dollar balance. Even when every ledger closes, the activity-driven recovery term depends on the path. Its exact history kernel and local signed-area expansion explain why identical dollar transfers in a different order can produce opposite all-asset price changes. With a common two-asset clock the second-order aggregate cancels for homogeneous parameters, and higher-order effects and resource size decide the remaining regimes. Heterogeneity can remove this cancellation.
 
-The existing constructions show that these criteria do not make crashes merely hypothetical at the mathematical level: exact halving, arbitrary partial-coverage severity under suitable uniform finite resources, and rolling-limit losses are all attainable in specified models. A positive floor at strong recovery and the sharp inventory threshold for sublinear responses delimit those severe-loss results. Some exact resource optima and collective reachability boundaries remain unknown. The three criteria establish exclusion, possible reachability or realization by a prescribed path, not inevitable collapse. Inferring future trades, calibrating the price law and constructing an empirically validated warning signal require further assumptions and data.
+The existing constructions show that these criteria do not make crashes merely hypothetical at the mathematical level: exact halving, arbitrary partial-coverage severity under suitable uniform finite resources, and rolling-limit losses are all attainable in specified models. A positive floor at strong recovery and the sharp inventory threshold for sublinear responses delimit those severe-loss results. The finite-activity enclosure, sparse-graph construction and square-root critical-turnover scaling connect the path and resource criteria locally. The scalar floor asymptotics describe the divergent resource requirement at structural barriers. The initial-holdings threshold distinguishes actual no-short feasibility from gross-sales budgets. Some exact resource optima and collective reachability boundaries remain unknown. The three criteria establish exclusion, possible reachability or realization by a prescribed path, not inevitable collapse. Inferring future trades, calibrating the price law and constructing an empirically validated warning signal require further assumptions and data.
 \Needspace{6\baselineskip}
 \appendix
 \section{One-sided variation and gross share sales}\label{app:bv}
@@ -1113,6 +1148,6 @@ A second internal implementation, \href{https://github.com/Siyuan-chat/market-cr
 The checker also bounds $M$, dollar sales and share inventories for each asset, checks the trading schedule in calendar time and verifies $(9/16)\cdot 1.23 < {0.84}^{2}$ exactly. Its JSON record distinguishes the certified rate schedule from the historical floating-point trial rate of $0.28$. Only the schedule in Theorem~\ref{thm:two} enters the interval proof.
 
 \bibliographystyle{siamplain}
-{\small\bibliography{../v20-gate4-siam-review/references}}
+{\small\bibliography{../v20-gate4-siam-review/references,references_r1}}
 \end{document}
 
