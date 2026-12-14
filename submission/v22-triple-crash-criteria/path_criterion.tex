@@ -3,7 +3,7 @@
 
 The scalar barriers and resource tests exclude some crashes without specifying the order of trades. They do not determine the outcome of an admissible execution. To answer that question, we use the response-adapted coordinate of Section~\ref{sec:2.1} and derive an exact path functional.
 
-\paragraph{Theorem~\ref{thm:v22-path}.}
+\paragraph{Proposition~\ref{thm:v22-path}.}
 \begin{proof}
 The signs of $R(S)$ and $\Phi(S)$ agree away from $F$. Moreover, $R'(F)=\Phi'(F)=F/g(F)$, so their ratio extends continuously to $1$. A positive completed path has compact price range in $(0,\infty)$; bounded activity and the continuous ratio give finite $\Lambda_i$. By \eqref{eq:phi}, the transformed equation becomes $dy_i=dX_i-y_i\,d\Lambda_i$. Use a continuous parameter on the completed path (or the node's activity clock); the integrating factor and chain rule yield
 \[
@@ -31,7 +31,7 @@ For two homogeneous assets, the incident clocks coincide and the ledgers are opp
 
 \subsubsection{Certified finite-activity area test}\label{sec:v22r1-finite-area}
 
-The exact kernel in Theorem~\ref{thm:v22-path} is not a closed-form functional of the order flow alone, because its clock is state dependent. The next result gives a computable finite-activity enclosure from the specified edge-dollar history and the response law, without integrating the nonlinear price equation.
+The exact kernel in Proposition~\ref{thm:v22-path} is not a closed-form functional of the order flow alone, because its clock is state dependent. The next result gives a computable finite-activity enclosure from the specified edge-dollar history and the response law, without integrating the nonlinear price equation.
 
 \begin{theorem}[Explicit area error and a two-sided terminal certificate]\label{thm:v22r1-finite-area}
 Choose $a_*>0$ such that $[-a_*,a_*]$ lies inside the image under $\Phi$ of a positive neighborhood of $F$ on which $g$ is positive and $C^2$. Define
@@ -62,7 +62,7 @@ Let $\mathcal C_\alpha(\mathbf l)$ denote the minimum of the mean and the $\lcei
 If the lower bound is at least $\delta$, the history realizes the terminal loss target; if the upper bound is strictly below $\delta$, it does not. The remaining case is undecided by these bounds. The test certifies terminal price losses only; any additional inventory, rate and session-band constraints must be verified separately before inferring admissible market reachability.
 \end{theorem}
 \begin{proof}
-In a node's activity clock $a$, on any segment before exit from the coordinate interval, Theorem~\ref{thm:v22-path}'s integrating factor gives $|y_i(a)|\leq a$. Indeed, the effective clock is nondecreasing and $|dX_i|\leq da$. Since the prescribed total incident activity is strictly less than $a_*$, a first exit is impossible. Local existence and continuation for the scalar equation in the activity clock, with measurable signed rate in $[-1,1]$, thus yield a positive price path for the entire history. The same argument applies along completed ordered events. This establishes the price-domain hypothesis from the prescribed amounts rather than from an unknown solution.
+In a node's activity clock $a$, on any segment before exit from the coordinate interval, Proposition~\ref{thm:v22-path}'s integrating factor gives $|y_i(a)|\leq a$. Indeed, the effective clock is nondecreasing and $|dX_i|\leq da$. Since the prescribed total incident activity is strictly less than $a_*$, a first exit is impossible. Local existence and continuation for the scalar equation in the activity clock, with measurable signed rate in $[-1,1]$, thus yield a positive price path for the entire history. The same argument applies along completed ordered events. This establishes the price-domain hypothesis from the prescribed amounts rather than from an unknown solution.
 
 As $\widetilde R(0)=0$ and $\widetilde R'(0)=1$, the derivative bounds yield $|\widetilde R(y)|\leq c|y|$ and $|\widetilde R(y)-y|\leq c_1 y^2$. Integration of the transformed equation on the activity prefix gives
 \[
