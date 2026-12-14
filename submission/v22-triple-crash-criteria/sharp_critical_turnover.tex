@@ -5,22 +5,7 @@ The preceding square-root estimate leaves its leading coefficient undetermined. 
 
 The definition is given in Definition~\ref{def:v22r2-capacity} in the main text.
 
-\begin{theorem}[Compact variational problem and certified approximation]\label{thm:v22r2-compact}
-The supremum in \eqref{eq:v22r2-unit-area} is attained in $\mathcal Z_G$ and is nonnegative. Its value is unchanged if the supremum is restricted to finite ordered one-edge-at-a-time histories. For any integer $n\geq1$, partition the unit turnover clock into $n$ equal intervals. In interval $j$, give each edge an amount $\mu_{je}\geq0$, with $\sum_e\mu_{je}=1/n$, and execute those edges in any fixed prescribed order. Impose $\sum_j B\mu_j=0$. Let $\Gamma_{\alpha,n}(G)$ be the maximum area criterion over these finite-dimensional amount arrays. Then
-\begin{equation}\label{eq:v22r2-discretization}
- 0\leq\Gamma_\alpha(G)-\Gamma_{\alpha,n}(G)\leq 1/n .
-\end{equation}
-The maximization in $\Gamma_{\alpha,n}$ is a compact finite-dimensional problem with quadratic node areas and linear amount constraints. No nonlinear price equation is needed. The error bound concerns its global optimum, not the result of an arbitrary local numerical optimizer.
-\end{theorem}
-\begin{proof}
-Each $Z_e$ is 1-Lipschitz, since the components are nondecreasing and sum to $s$. The defining constraints are closed under uniform convergence; thus $\mathcal Z_G$ is compact by Arzel\`a--Ascoli. It is nonempty, since one undirected edge can be used with both directions at equal rates. This latter history has $U=0$ and zero areas. Each $U_i,V_i$ is 1-Lipschitz, with total variation of $U_i$ at most $V_i(1)\leq1$. If $Z^{(m)}\to Z$ uniformly, the corresponding $U^{(m)},V^{(m)}$ converge uniformly. For the area, split its difference into an integral of $U^{(m)}-U$ against $dV^{(m)}$ and an integral of $U$ against $d(V^{(m)}-V)$. The former is bounded by $\|U^{(m)}-U\|_\infty$ and the latter, by integration by parts and the closed endpoint ledgers, by $\|V^{(m)}-V\|_\infty$. Thus all areas, and hence their crisis functional, are continuous.
-
-For an arbitrary history, choose $\mu_{je}$ to be its actual edge increments on interval $j$. The ordered replacement has exactly the original edge totals and all node ledger and activity values at grid endpoints. In either history on an interval starting at $s_j$, the node's area contribution differs from $U_i(s_j)\Delta V_{ij}$ by at most $(\Delta V_{ij})^2/2$: use $|U_i(s)-U_i(s_j)|\leq V_i(s)-V_i(s_j)$ and integrate against $dV_i$. Therefore the difference of the two areas is bounded by
-\[
- \sum_j(\Delta V_{ij})^2\leq n^{-1}\sum_j\Delta V_{ij}\leq n^{-1}.
-\]
-The vector criterion is 1-Lipschitz in the sup norm. Applying the replacement to a maximizer gives the lower estimate for the ordered maximum, and the upper estimate follows from inclusion in $\mathcal Z_G$. A single ordered edge of amount $\mu$ contributes $U_{i,\rm in}\mu+B_{ie}\mu^2/2$ at an incident node and zero elsewhere, so the full node areas are quadratic in the amounts. Continuity on the compact amount polytope gives the asserted finite-dimensional maximum.
-\end{proof}
+The statement and proof of Theorem~\ref{thm:v22r2-compact} are given in the main text.
 
 \paragraph{Theorem~\ref{thm:v22r2-exact-critical}.}
 \begin{proof}
