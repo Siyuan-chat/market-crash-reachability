@@ -1,0 +1,52 @@
+
+\section{Resource criterion: turnover, inventories and execution capacity}\label{sec:resources}
+
+In addition to the structural restrictions, prescribe a horizon, inventory or cumulative gross-sales limits, a gross share rate cap when applicable, and any rolling price bands. A market may allow a target in principle and nevertheless have insufficient resources to attain it. The following bound accounts for recovery during the downward price excursion itself.
+
+\begin{theorem}[Recovery-adjusted resource lower bounds]\label{thm:v22-resource}
+Assume $D_-(S)>0$ on $[s_\delta,F]$ and define
+\begin{equation}\label{eq:v22-m}
+m_\delta=\int_{s_\delta}^{F}\frac{dS}{D_-(S)},\qquad
+h_\delta=\int_{s_\delta}^{F}\frac{dS}{S D_-(S)}.
+\end{equation}
+If $k=\lceil\alpha N\rceil$ assets finish at or below $s_\delta$, then for each such asset its actual cumulative dollar sales $b_i$ and gross share sales satisfy $b_i\geq m_\delta$ and $H_i^-\geq h_\delta$. Hence
+\begin{equation}\label{eq:v22-resource}
+M\geq k m_\delta,\qquad
+\sum_i H_i^-\geq k h_\delta.
+\end{equation}
+These bounds apply to both $\mathsf C_0$ and $\mathsf C_1$, even without terminal closure. With terminal closure, suppose all target price paths satisfy $S_i\leq U$ and $R_{\max}=\max_{S\in[F,U]}R(S)>0$. Then the dollar bound strengthens to
+\begin{equation}\label{eq:v22-combined}
+M\geq k\max\left\{m_\delta,\frac12\left(m_\delta+
+\frac{-\Phi(s_\delta)}{\kappa R_{\max}}\right)\right\}.
+\end{equation}
+If $R_{\max}=0$, a terminal loss with a closed ledger is impossible. If the structural barrier of Theorem~\ref{thm:v22-structural} intervenes, define $m_\delta=h_\delta=+\infty$ as exclusion bounds.
+\end{theorem}
+\begin{proof}
+Write $dP_i=(dA_i+dX_i)/2$ and $dB_i=(dA_i-dX_i)/2$ for actual gross dollar purchases and sales. Both are nonnegative measures, and every paired dollar enters exactly one $B_i$. On a completed path between the last crossing of $F$ before a first subsequent crossing of $s_\delta$ and that crossing of $s_\delta$, the price stays in $[s_\delta,F]$. On this segment
+\[
+dS_i=\left[\frac{g(S_i)}{S_i}+\kappa(F-S_i)\right]dP_i-D_-(S_i)dB_i
+\geq-D_-(S_i)dB_i .
+\]
+Apply the chain rule to the primitives with derivatives $1/D_-(S)$ and $1/(S D_-(S))$, respectively, and integrate. This yields $m_\delta\leq\int dB_i$ and $h_\delta\leq\int dB_i/S_i$ on the segment, hence the corresponding full-path bounds. Summing over the targets proves \eqref{eq:v22-resource}. Under closure, $b_i=P_i(T)=A_i(T)/2$. The descent segment lies below or at $F$ and requires at least $m_\delta$ incident activity. The equality in \eqref{eq:phi} implies that the disjoint activity above $F$ is at least $-\Phi(s_\delta)/(\kappa R_{\max})$. Therefore $2b_i$ is at least the sum of these two lower bounds. Summation yields \eqref{eq:v22-combined}. If there is no positive contribution to the recovery integral, closure and a terminal loss contradict \eqref{eq:phi}. Finally, a root is an exclusion by Theorem~\ref{thm:v22-structural}; the positive integrals diverge on approach to the first root from above by local Lipschitz continuity.
+\end{proof}
+
+For $\kappa>0$ and an unobstructed descent, $D_-(S)<g(S)/S$ strictly on $(s_\delta,F)$, so the first two bounds improve the corresponding impact-only integrals $-\Phi(s_\delta)$ and $-\Psi(s_\delta)$. They are necessary, not sufficient: the receiving assets, inventory, time and terminal closure can require further trades. Gross cumulative sales are not the same as initial inventory; the former bounds the latter only in the sufficient-inventory sense of Definition~\ref{def:controls}. With a genuine no-short-sale condition, initial holdings must also cover the loss of shares in \eqref{eq:cost}.
+
+\begin{proposition}[A closed-ledger resource bound from the history kernel]\label{prop:v22-kernel-resource}
+Let a target asset's entire path stay in a compact positive interval $I$ containing $F$. Define
+\[
+c_I=\max_{S\in I}\frac{R(S)}{\Phi(S)}, 
+\]
+with the ratio set to $1$ at $F$. This constant is finite and positive. If its dollar ledger closes and its terminal price is at most $s_\delta$, then
+\begin{equation}\label{eq:v22-kernel-resource}
+-\Phi(s_\delta)\leq
+\min\big\{\kappa c_I b_i^2,\ b_i(1-e^{-2\kappa c_I b_i})\big\}.
+\end{equation}
+In particular, if all $k$ targets obey the same compact price envelope, then
+$M\geq k\sqrt{-\Phi(s_\delta)/(\kappa c_I)}$.
+\end{proposition}
+\begin{proof}
+The exact kernel identity in Theorem~\ref{thm:v22-path} below applies to each completed path. In the node's activity clock $a$, ledger closure and $|dX_i|\leq dA_i$ imply $|X_i(a)|\leq\min(a,2b_i-a)$ for $0\leq a\leq2b_i$. The history weight is nonnegative, at most one before multiplication by $d\Lambda_i$, and $d\Lambda_i\leq\kappa c_I\,da$. Consequently the magnitude of the integral in \eqref{eq:v22-J} is at most $\kappa c_I\int_0^{2b_i}\min(a,2b_i-a)\,da=\kappa c_I b_i^2$. Alternatively, use $|X_i|\leq b_i$ and integrate the kernel exactly to get $b_i(1-e^{-\Lambda_i(T)})\leq b_i(1-e^{-2\kappa c_I b_i})$. For a terminal loss the same integral equals $-\Phi(S_i(T))\geq-\Phi(s_\delta)$. Summing the dollar sales gives the last claim.
+\end{proof}
+
+These conditional estimates can be combined by taking the maximum of applicable lower bounds, rather than summing overlapping estimates. The compact-envelope hypothesis is essential to a uniform $c_I$ estimate; one must not silently replace it with an arbitrary unbounded positive price range.

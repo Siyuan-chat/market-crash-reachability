@@ -1,0 +1,20 @@
+{
+  "base": "389f282a46bef2b1e03bb787b65bc92e29b7a822",
+  "originalLabels": 147,
+  "revisedLabels": 178,
+  "oldProofs": 38,
+  "revisedProofs": 45,
+  "oldStatements": 43,
+  "revisedStatements": 53,
+  "missing": [],
+  "dup": [],
+  "unresolved": [],
+  "lostProof": 0,
+  "lostStatements": 0,
+  "lostCites": [],
+  "invalidCites": [],
+  "badEnv": [],
+  "abstractWords": 197,
+  "hardcoded": [],
+  "titleCorrect": true
+}
