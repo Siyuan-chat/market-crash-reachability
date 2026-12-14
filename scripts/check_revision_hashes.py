@@ -1,22 +1,39 @@
-"""Verify the frozen release SHA-256 manifest plus a pinned working-revision overlay.
+"""Verify the frozen distribution, named revisions and the V20 reader files.
 
-The immutable original manifest release/SHA256SUMS remains byte-for-byte
-unchanged. A working manuscript necessarily changes README/version/source
-files, so the new revision is pinned *separately* in
-release/SHA256SUMS_V14_R1. The overlay may only replace these explicitly
-reviewed manuscript/editorial and test workflow paths. It must not override
-the frozen model, data, interval certificates, historical Lean proofs,
-earlier PDFs, or original release metadata.
-
-Without the revision overlay, verify the historical manifest normally.
+Historical manifests stay in place. Each revision can supersede only the
+paths enumerated for it. Editorial R2 covers public guides and validation
+scripts. The manuscript has its own separately pinned manifest.
 """
 from __future__ import annotations
 
 from hashlib import sha256
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+READER_REVISION = ROOT / "release/SHA256SUMS_V20_EDITORIAL_R2"
+READER_FILES = {
+    "CONTRIBUTING.md",
+    "README.md",
+    "REPRODUCE.md",
+    "docs/README.md",
+    "docs/REPOSITORY_STRUCTURE.md",
+    "docs/REPRODUCIBILITY.md",
+    "docs/RESEARCH_OVERVIEW.md",
+    "docs/RESULTS_AND_EVIDENCE.md",
+    "docs/STATUS.md",
+    "docs/VERSIONS.md",
+    "release/README.md",
+    "research/README.md",
+    "scripts/README.md",
+    "scripts/check_documentation.py",
+    "scripts/check_revision_hashes.py",
+    "scripts/check_v20_review.py",
+    "submission/README.md",
+    "verification/README.md",
+}
 BASE = ROOT / "release/SHA256SUMS"
 REVISION = ROOT / "release/SHA256SUMS_V14_R1"
 
@@ -152,8 +169,15 @@ def main() -> None:
     if set(lean_ci) != LEAN_CI_WORKFLOW_FILES:
         raise AssertionError("Lean CI overlay may pin only the lean.yml workflow")
 
+    reviewed = read_manifest(READER_REVISION)
+    if set(reviewed) != READER_FILES:
+        raise AssertionError(
+            f"Editorial R2 manifest paths differ: missing={sorted(READER_FILES - set(reviewed))}, "
+            f"unexpected={sorted(set(reviewed) - READER_FILES)}"
+        )
+    expected_files = {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci, **reviewed}
     mistakes = []
-    for name, expected in {**frozen, **overlay, **lean_import_prune, **editorial, **lean_ci}.items():
+    for name, expected in expected_files.items():
         found = sha256((ROOT / name).read_bytes()).hexdigest()
         if found != expected:
             mistakes.append((name, expected, found))
@@ -162,13 +186,12 @@ def main() -> None:
             print(f"MISMATCH {name}: expected={expected}, actual={found}")
         raise AssertionError(f"{len(mistakes)} SHA-256 mismatch(es)")
 
-    print(f"PASS: {len(frozen)} frozen baseline paths, "
-          f"{len(overlay)} separately pinned working-revision files "
-          f"({len(frozen.keys() | overlay.keys())} distinct tracked files)")
-    print(f"Current V20 editorial overlay: {len(editorial)} whitelisted paths")
-    print(f"Pinned Lean CI workflow: {len(lean_ci)} YAML file; Lean source unmodified")
-    print("Original release/SHA256SUMS unchanged; no certificate hashes overridden")
-    print(f"Lean entrypoint import-only overlay: {len(lean_import_prune)} pinned file(s)")
+    subprocess.run([sys.executable, str(ROOT / "scripts/check_v20_review.py")],
+                   cwd=ROOT, check=True)
+    print(f"PASS: {len(expected_files)} distinct paths checked across all manifests")
+    print(f"Baseline: {len(frozen)} paths. V14-R1: {len(overlay)} paths.")
+    print(f"V20 editorial R1: {len(editorial)} paths. R2: {len(reviewed)} paths.")
+    print(f"Lean import records: {len(lean_import_prune)}. Lean workflow: {len(lean_ci)}.")
 
 
 if __name__ == "__main__":

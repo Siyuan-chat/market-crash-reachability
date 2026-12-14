@@ -11,7 +11,13 @@ PRIMARY = ['README.md', 'REPRODUCE.md', 'CONTRIBUTING.md',
            'docs/REPOSITORY_STRUCTURE.md', 'docs/STATUS.md',
            'docs/RESEARCH_OVERVIEW.md', 'docs/RESULTS_AND_EVIDENCE.md',
            'docs/REPRODUCIBILITY.md', 'docs/VERSIONS.md', 'formal/README.md',
-           'submission/README.md', 'submission/v14-turnover-dissipation/README.md']
+           'submission/README.md', 'submission/v14-turnover-dissipation/README.md',
+           'submission/v20-gate4-siam-review/README.md', 'docs/README.md',
+           'research/README.md', 'verification/README.md', 'scripts/README.md',
+           'release/README.md']
+REVIEW = 'submission/v20-gate4-siam-review'
+REVIEW_FILES = ('V20_EN_SIAM_Review.pdf', 'V20_EN_SIAM_Review.docx',
+                'V20_EN_SIAM_Review_Source.zip')
 # Historical technical records and manuscript disclosures are checked for links,
 # but current-version/workflow rules apply only to the explicit primary set.
 KNOWN_DOIS = {'10.5281/zenodo.' + x for x in
@@ -73,11 +79,22 @@ def check():
             doi = doi.rstrip(').,;:')
             if doi not in KNOWN_DOIS:
                 errors.append(f'{name}: unreviewed DOI {doi}')
-        for command_path in re.findall(r'python\s+((?:scripts|verification|formal)/[\w/.-]+\.py)', source):
+        for command_path in re.findall(r'python\s+((?:scripts|verification|formal|research)/[\w/.-]+\.py)', source):
             if not (ROOT / command_path).is_file():
                 errors.append(f'{name}: missing reproduction program {command_path}')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    for required in ('Latest English working manuscript: V16', 'not Lean-formalized',
+    for page in ('README.md', 'submission/README.md', 'docs/STATUS.md', 'docs/VERSIONS.md'):
+        source = (ROOT / page).read_text(encoding='utf-8')
+        if 'V20' not in source or 'Gate 4' not in source:
+            errors.append(f'{page}: missing current English edition')
+        # A historical edition or an expiring CI artifact cannot replace a current download.
+        paths = re.findall(r'\]\(([^)\s]+)\)', source)
+        links = {((ROOT / page).parent / unquote(urlsplit(link).path)).resolve()
+                 for link in paths if not urlsplit(link).scheme}
+        for filename in REVIEW_FILES:
+            if (ROOT / REVIEW / filename) not in links:
+                errors.append(f'{page}: missing direct link to {filename}')
+    for required in ('V20 · Gate 4 · English working manuscript', 'not Lean-formalized',
                      'submission/v14-turnover-dissipation/manuscript.pdf',
                      'docs/REPOSITORY_STRUCTURE.md', 'manuscript-build.json'):
         if required not in readme:
@@ -90,17 +107,17 @@ def check():
         record = json.loads(record_path.read_text(encoding='utf-8'))
         pdf_bytes = pdf_path.read_bytes()
         if not pdf_bytes.startswith(b'%PDF-'):
-            errors.append('V14 working manuscript PDF has no PDF header')
+            errors.append('V14 manuscript PDF has no PDF header')
         if sha256(pdf_bytes).hexdigest() != record.get('pdf_sha256'):
-            errors.append('V14 working PDF SHA-256 differs from manuscript-build.json')
+            errors.append('V14-R1 PDF SHA-256 differs from manuscript-build.json')
         if len(pdf_bytes) != record.get('pdf_size'):
-            errors.append('V14 working PDF size differs from manuscript-build.json')
+            errors.append('V14-R1 PDF size differs from manuscript-build.json')
         if not record.get('source_commit') or not record.get('workflow_run'):
-            errors.append('V14 working PDF build provenance is incomplete')
+            errors.append('V14-R1 PDF build provenance is incomplete')
         if record.get('problems'):
-            errors.append('V14 working PDF build metadata reports problems')
+            errors.append('V14-R1 PDF build metadata reports problems')
     except (OSError, json.JSONDecodeError, TypeError) as exc:
-        errors.append('V14 working PDF provenance unreadable: ' + str(exc))
+        errors.append('V14-R1 PDF provenance unreadable: ' + str(exc))
     citation = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
     for identity in ('1.0.0rc1+git.d6e2606', 'd6e2606590f955a6287c6945488a080e5acab004',
                      '10.5281/zenodo.23428183', '10.5281/zenodo.23444647'):

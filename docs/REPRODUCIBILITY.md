@@ -1,6 +1,12 @@
-# Reproducibility: current GitHub V14-R1 and the original baseline
+# Technical reproduction guide
 
-The current [V14-R1 working manuscript](../submission/v14-turnover-dissipation/main.tex) and [its CI-built PDF](../submission/v14-turnover-dissipation/manuscript.pdf) are distinct from the frozen 20 October V14 Zenodo deposit. The manuscript has new idealized A1/A2 numerical reconstructions and an analytical BV lemma beyond that deposit. Use [the working-version SHA-256 checker](../scripts/check_revision_hashes.py) for the original baseline plus the explicitly reviewed V14-R1 overlay; `check_hashes.py` below examines only the frozen baseline.
+## V20 and the current downloads
+
+Use the [V20 instructions](../REPRODUCE.md) to check the [review files](../submission/v20-gate4-siam-review/README.md) and rebuild the English PDF. The [research guide](../research/README.md) separates the activity-driven calculations from earlier physical-time results. The [manifest guide](../release/README.md) explains how the repository checks subsequent editorial updates.
+
+## Original baseline and historical V14-R1
+
+The remaining procedures refer to earlier editions. The [V14-R1 source](../submission/v14-turnover-dissipation/main.tex) and [CI-built PDF](../submission/v14-turnover-dissipation/manuscript.pdf) include A1/A2 reconstructions and an analytical BV lemma added after the 20 October deposit. For a baseline checksum check, use the corresponding frozen checkout.
 
 Install Python 3.11 and run `python -m pip install .` in a fresh virtual
 environment. Dependencies are pinned in `pyproject.toml`. Python 3.10 is also
@@ -92,4 +98,4 @@ Install Elan and the toolchain in `formal/lean/lean-toolchain` (Lean 4.19.0). `l
 
 Additional ordinary regression: `python scripts/check_sublinear_severe_extension.py`. Optional floating-point cross-check: `python verification/loss_breadth/verify_all.py --audit` (NumPy/SciPy required). Neither substitutes for analytical proof or an independent external audit. See [certificate methodology](../verification/loss_breadth/README.md), [evidence matrix](RESULTS_AND_EVIDENCE.md) and [versions](VERSIONS.md).
 
-Documentation QA: `python scripts/check_documentation.py`. Current working-file integrity: `python scripts/check_revision_hashes.py`; original frozen manifest alone: `python scripts/check_hashes.py`. The current working-tree release manifest may track documentation changes; the immutable software archive and historical certificate input manifests retain their original identities. No blanket byte-identity requirement applies to PDFs rebuilt with different TeX environments.
+Documentation QA: `python scripts/check_documentation.py`. Current working-file integrity: `python scripts/check_revision_hashes.py`; original frozen manifest alone: `python scripts/check_hashes.py`. The original manifest stays fixed. Separate checksum lists record reviewed changes. No blanket byte-identity requirement applies to PDFs rebuilt with different TeX environments.
