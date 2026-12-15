@@ -7,33 +7,72 @@ import re
 HERE = Path(__file__).resolve().parent
 
 def check_source():
-    new = (HERE.parent / "paper/paper.tex").read_text(encoding="utf-8")
-    bib, new = new.split(r"\end{filecontents*}", 1)
+    new = (HERE / "paper.tex").read_text(encoding="utf-8")
+    def include(m):
+        return (HERE / (m[1] + ".tex")).read_text(encoding="utf-8")
+    new = re.sub(r"\\input\{(\w+)\}", include, new)
+    guide = re.sub(r"\\symbolinput\{(\w+)\}", include, (HERE/"notation.tex").read_text(encoding="utf8"))
+    bib = (HERE / "references.bib").read_text(encoding="utf-8")
     labels = re.findall(r"\\label\{([^}]+)\}", new)
     assert len(labels) == len(set(labels))
     assert set(re.findall(r"\\(?:eqref|ref)\{([^}]+)\}", new)) <= set(labels)
     keys = set(re.findall(r"^@\w+\{([^,]+),", bib, re.M))
     cites = {k.strip() for group in re.findall(r"\\cite\{([^}]+)\}", new) for k in group.split(",")}
     assert cites <= keys, cites - keys
-    assert {"thm:finite-area","thm:topology","prop:barrier-divergence","cor:holdings","cor:critical-scaling"} <= set(labels)
+    assert {"thm:finite-area","thm:topology","prop:barrier-divergence","cor:holdings","prop:unequal","prop:unified","app:envelope"} <= set(labels)
     assert {"def:capacity","thm:compact","thm:exact-critical","cor:topology-capacity","prop:component","thm:hybrid","cor:hybrid-triangles"} <= set(labels)
     assert {"def:distance","prop:distance","thm:budget","prop:resource","eq:gap","eq:bellman","eq:lower-turnover"} <= set(labels)
     # Structure: integrated core theory, complete technical evidence.
     main, appendices = new.split(r"\appendix", 1)
     assert len(re.findall(r"(?m)^\\section\{", main)) == 8
-    assert len(re.findall(r"(?m)^\\section\{", appendices)) == 8
+    core, supplement = appendices.split(r"\label{sup:start}")
+    assert len(re.findall(r"(?m)^\\section\{", core)) == 8
+    assert len(re.findall(r"(?m)^\\section\{", supplement)) == 5
+    abstract = main.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].strip()
+    intro = main.split(r"\label{sec:intro}")[1].split(r"\section{")[0].strip()
+    assert 0 < len(abstract.split()) <= 150
+    assert not re.search(r"\n\s*\n|\\par\b|\\\\", abstract)
+    assert all(mark not in abstract for mark in ("$", r"\(", r"\[", r"\begin{", r"\cite{"))
+    assert all(term in abstract.lower() for term in ("characterize crashes", "distance to crisis", "graph capacity", "dynamic programming"))
+    assert "infimum" not in abstract.lower()
+    assert not re.search(r"\\(?:subsection|subsubsection|paragraph|item|begin\{(?:enumerate|itemize|description)\})", intro)
+    assert r"\cite{" in intro.split("\n\n")[1]
+    assert "?" not in new.split(r"\begin{document}",1)[1]
+    assert {"thm:path", "prop:distance", "thm:budget"} <= set(re.findall(r"\\ref\{([^}]+)\}",intro))
+    order = [intro.index(r"\ref{"+key+"}") for key in ("sec:model","sec:path","sec:examples","sec:unified","sec:robustness-summary","sec:distance")]
+    assert order == sorted(order)
+    assert r"\renewcommand{\qedsymbol}{}" in new
+    assert not any(token in new for token in (r"\boxed", r"\fbox",r"\mathscr W","tar target","vrctan"))
+    assert r"\hyperref[#1]{\textup{(\ref*{#1})}}" in new
+    assert 'Lean 4 project' in new and '#film' in new and '#episodes' in new
+    assert main.count(r"\footnote{") == 9
+    assert {"app:mechanics","eq:triangle","eq:cost","eq:radial-general","app:notation"} <= set(labels)
+    assert new.index(r"\label{app:mechanics}") < new.index(r"\bibliography{") < new.index(r"\label{app:notation}")
+    groups = re.findall(r"(?m)^\\symbolgroup\{.+\}\{(\w+)\}", guide)
+    assert len(groups) == len(set(groups)) == 25
+    assert set(re.findall(r"\\symtopic\{(\w+)\}", guide)) <= set(groups)
+    assert len(re.findall(r"(?m)^\\symbolrow\{", guide)) == 182
+    assert len(re.findall(r"(?m)^\$.*? & ", (HERE/"core_notation.tex").read_text(encoding="utf8"))) == 32
     assert len(re.findall(r"\\begin\{proof\}", new)) == 61
     assert len(re.findall(r"\\begin\{(?:theorem|proposition|lemma|corollary|definition|remark)\}", new)) == 71
     for lab in ("cor:dissipation","cor:degenerate","thm:topology",
                 "thm:compact","thm:critical","cor:holdings",
                 "thm:paired-limits","cor:breadth","thm:hybrid",
-                "cor:hybrid-triangles","tab:distance","tab:capacity"):
+                "cor:hybrid-triangles","par:baseline","prop:unequal"):
         assert r"\label{" + lab + "}" in main
     assert {"app:scope","app:resource-proofs","app:path","app:variational","app:distance","app:constructions","app:extensions","app:evidence"} <= set(labels)
-    assert all(r"\label{"+lab+"}" in main for lab in ("fig:area","fig:floor-resource","eq:distance-bracket","sec:topology"))
+    assert all(r"\label{"+lab+"}" in main for lab in ("fig:area","fig:floor-resource","sec:topology","thm:budget"))
     assert r"\title{When Can Markets Crash Without News?}" in new
     # Check the supporting appendices.
     assert {"sec:finance","eq:wealth","sec:hetero-calendar","app:global","app:witness"} <= set(labels)
+    assert all(r"\label{"+lab+"}" in appendices for lab in (
+        "tab:capacity","tab:distance","eq:distance-bracket","eq:pair-loss",
+        "eq:recovery-upper","eq:y-lower","eq:loss-upper","eq:hybrid-bound"))
+    assert r"\begin{table}" not in main
+    assert r"\label{cor:critical-scaling}" not in new
+    assert r"\gamma_0=(5+\sqrt{13})^{-2}" in appendices
+    assert new.count(r"\begin{proof}")==new.count(r"\end{proof}")
+    assert all((HERE/f).is_file() for f in re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}",new))
     print("PASS final source, cross-references, citations, 71 statement blocks and 61 proofs")
 
 

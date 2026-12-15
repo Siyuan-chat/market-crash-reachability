@@ -1,0 +1,70 @@
+\symbolgroup{F.1 and F.5\quad Radial price paths and paired flows}{fgh1}
+\symbolrow{a_0,\ \widetilde{\kappa}}{Common gross dollar rate per asset and the resulting recovery rate $K a_0$ in the construction clock. Here $F=\eta=1$.}
+\symbolrow{u_i,\ \dot u_i}{The pairing lemmas and the $p=0$ calculations in F.1 and F.4 use $u_i=\dot X_i$ for a rate. The general exponent proof and F.5 use $u_i=X_i$ for the ledger and $\dot u_i$ for its rate.}
+\symbolrow{b_i,\ s_i}{Dollar purchase and sale rates $(a_0+u_i)/2$ and $(a_0-u_i)/2$ in the rate convention. Pairing them gives turnover $Na_0T/2$.}
+\symbolrow{\nu,\ \rho,\ Y_i,\ v_i}{With $\nu=2-p>1$, the radius is $\rho=(\sum_i x_i^\nu)^{1/\nu}$. Each fraction $Y_i=(x_i/\rho)^\nu$ gives a direction component $v_i=Y_i^{1/\nu}$. The fractions sum to one.}
+\symbolrow{\mathcal S_\nu(Y),\ \mathcal S_2(Y)}{Radial source $\sum_i v_i^{\nu-1}$, equal to $\sum_i\sqrt{Y_i}$ for $p=0$. Permuting the components preserves the source and hence the radial drift $\widetilde{\kappa}(\mathcal S_\nu-\rho)$.}
+\symbolrow{\mathcal S_b,\ \rho_b(t)}{Constant source and associated radius before smoothing, for stage parameter $b$. The radius moves from $10^{1/\nu}$ toward $\mathcal S_b$.}
+\symbolrow{\psi_\nu(x),\ \psi(z)}{Recovery integrand $x^{\nu-1}(x-1)$ in the dollar ledger. For $\nu=2$ it is $\psi(z)=z(z-1)$, where $z$ is a price.}
+\symbolrow{a,\ b,\ b^*,\ r_{\rm end}(b)}{In I, one component is high at $a=\sqrt{1-9b^2}$ and nine are low at $b$. The initial test uses $r_{\rm end}(b)=\rho_b(40)/\sqrt{10}-1/2$. The choice $b^*$ gives exact halving after smoothing.}
+\symbolrow{a(b),\ c,\ b}{In II, the high target takes $a(b)=(1-8c^\nu-b^\nu)^{1/\nu}$, eight other targets take $c$, and the compensator takes $b$. Each target is high once.}
+\symbolrow{q,\ q_0}{Terminal target component and its upper bound in F.5. Each target ends at price $q\rho(T)$, leaving fraction $1-9q^\nu$ for the compensator. Only the limiting argument uses $q=0$.}
+\symbolrow{F_q(b),\ F_0(0)}{Compensator's terminal dollar balance before smoothing and its value at $q=b=0$. The subscript in $F_q$ fixes the terminal target component.}
+\symbolrow{\mathcal S_0,\ \rho_0,\ \mathcal S_{b_+},\ \rho_{b_+}}{Stage source and radius at $b=0$ and $b=b_+$, respectively. The two cases yield opposite signs of $F_0(b)$ for sufficiently large $T$.}
+\symbolrow{b_-,\ b_+,\ b(q)}{Lower and upper choices of $b$ giving opposite signs of the compensator balance for $0\le q\le q_0$. An intermediate $b(q)$ closes the smoothed ledger.}
+\symbolrow{s,\ \dot A_i^-}{Fraction $(t-T+h)/h$ of the final ramp elapsed and gross dollar sale rate. The floor $x_i\ge c(1-s)^{1/\nu}$ bounds shares sold on the ramp by $a_0 h\nu/[c(\nu-1)]$.}
+\symbolrow{M_0,\ H_0}{Turnover and per-asset gross share sales budgets fixed as $q$ falls. In F.5, $M_0=10a_0T/2$ and $H_0$ covers both the nine targets and the compensator.}
+\symbolgroup{F.2\quad Sequential execution and the share clock}{fgh2}
+\symbolrow{Y,\ Y_0,\ V_e(Y)}{State comprising prices and cumulative gross share sales, its value at the start of an interval, and its change per dollar on edge $e$. The seller records $1/S_i$ shares per dollar.}
+\symbolrow{C,\ \mathsf L}{Common bound on the sizes of the edge vector fields and their common Lipschitz constant on the chosen neighborhood.}
+\symbolrow{I_j,\ \mu_{je},\ \mu_j}{Time interval $j$, dollars executed on edge $e$ during that interval, and total interval turnover $\sum_e\mu_{je}$. The sequential schedule preserves each $\mu_{je}$.}
+\symbolrow{r_j}{Remainder after evaluating the interval's trades at the starting state. Its norm is at most $\mathsf L C\mu_j^2$.}
+\symbolrow{\mathcal H(t),\ H_i^+}{Cumulative gross shares traded across all assets and shares purchased on incoming edges at asset $i$. At closure $\mathcal H(T)=\sum_i(H_i^++H_i^-)\le 2NH_0$.}
+\symbolrow{\tau(t),\ \widetilde A_i,\ \widetilde S_i}{For $\mathcal H(T)>0$, the clock $\tau=(t+T\mathcal H(t)/\mathcal H(T))/2$ averages elapsed time and scaled share volume. Tildes denote activity and price in this clock, which caps the total share rate at $4NH_0/T$.}
+\symbolgroup{F.3\quad Two consecutive lower closes in matched pairs}{fgh3}
+\symbolrow{m,\ x,\ y,\ \beta}{Number $\lfloor N/2\rfloor$ of pairs, target price, compensator price and pure buying equilibrium $(1+\sqrt{3})/2$. In the flow equations $x'$ is the price derivative per dollar traded.}
+\symbolrow{a,\ b,\ s,\ B(a,b),\ D(a,b)}{For price endpoints $a<b$ and integration price $s$, $B$ is the dollar purchase needed to rise from $a$ to $b$ and $D$ the dollar sale needed to fall from $b$ to $a$.}
+\symbolrow{P_\pm(s),\ P_\pm'(s)}{Dollar primitives for purchases $(+)$ and sales $(-)$, with derivatives $s/[1\mp2s(s-1)]$. Their increments give $B$ and $D$, respectively. S2.1 and S2.2 invert these functions.}
+\symbolrow{h_*,\ B_0}{Target price $11/10$ at the base of each cycle and initial dollar purchase $B(1,h_*)$ needed to reach it.}
+\symbolrow{\epsilon,\ \epsilon_{\max},\ n_{\mathrm{cyc}}}{Price rise per cycle, its cap $1/100$ and number of cycles. Each cycle returns the target to $h_*$.}
+\symbolrow{b,\ d,\ J(\epsilon)}{Target purchase and sale in dollars per cycle and their difference $b-d$. The compensator sells $b$ and buys $d$.}
+\symbolrow{D_1,\ D_2,\ D_*}{Dollar sales to bring the target from $h_*$ to $3/4$, then to $9/16$, and their sum. Closure requires $n_{\mathrm{cyc}}J(\epsilon)=D_*-B_0$.}
+\symbolrow{u,\ t}{Local substitutions $u=s-1$ and $t=2(1+u)u$ for the lower bound on $B(1,5/4)$. Here $t$ enters the denominator $1-t$.}
+\symbolrow{M_{\rm pair}}{Turnover $B_0+D_*+n_{\mathrm{cyc}}(b+d)$ of one pair. Each member sells half this dollar amount over the two sessions.}
+\symbolgroup{F.4 and F.5\quad Stage boundaries, smoothing and error bounds}{fgh4}
+\symbolrow{m,\ j,\ t_j,\ t,\ \tau}{Number of stages ($10$ in I, $9$ in II), stage index and end time, with $t_0=0$ and $t_m=T$. In the cut equations $t$ collects the internal boundaries and $\tau$ denotes one moving cut.}
+\symbolrow{W_b(t),\ w_*,\ w^*}{Difference between the recovery integrands of the high and low targets at time $t$, with $0<w_*\le W_b(t)\le w^*$. Equal integrated weights give stage lengths of at least $w_*T/(mw^*)$.}
+\symbolrow{A_j,\ D_j}{Stage weight $\int_{t_{j-1}}^{t_j} W_b(t)\,dt$ and adjacent target ledger difference $\widetilde{\kappa}(A_j-A_{j+1})$ before smoothing.}
+\symbolrow{J_0,\ \partial_tD^0,\ J_0^{-1}}{Jacobian of adjacent ledger differences in the internal cut times before smoothing, and its inverse. The inverse at the equal-weight cuts corrects residuals after smoothing.}
+\symbolrow{\mathbf T_n,\ \mathbf T_n^{-1}}{Dirichlet tridiagonal matrix of size $n=m-1$, with diagonal $2$ and neighboring entries $-1$, and its discrete Green matrix. The inverse has maximum row sum $\max_i i(m-i)/2$.}
+\symbolrow{\operatorname{diag}(W_b(t_j)),\ \det J_0}{Diagonal matrix of cut weights in $J_0=\widetilde{\kappa}\mathbf T_{m-1}\operatorname{diag}(W_b(t_j))$. The positive determinant guarantees invertibility.}
+\symbolrow{h,\ r,\ n_w}{Duration of each linear transition in $Y$, maximum allowed shift of any original cut, and number of transition windows including both endpoints.}
+\symbolrow{\rho_h,\ X_i^h,\ X_i^0}{Radius with ramps of width $h$, terminal dollar ledger with ramps and the corresponding ledger with instantaneous changes of direction.}
+\symbolrow{D_j^h,\ D^h,\ D^0}{Smoothed difference $X_j^h(T)-X_{j+1}^h(T)$, the vector of such differences and its version before smoothing. Solving $D^h=0$ equalizes the target balances.}
+\symbolrow{\Delta_h(t;\tau),\ d_b,\ D_*}{Change in radial source on the moving ramp, its profile $d_b((t-\tau)/h)$ and an upper bound on its absolute value. In F.4 one may take $D_*=4$.}
+\symbolrow{\partial_\tau\rho_h,\ E_\rho}{Sensitivity of the radius to a moving cut and error coefficient satisfying $\|\rho_h-\rho_b\|_\infty\le E_\rho h$. The cut sensitivity has $L^1$ norm at most $2\widetilde{\kappa}D_*h$.}
+\symbolrow{f(\rho,Y),\ f_Y,\ f_\rho}{Single-asset integrand $\psi(\rho\sqrt Y)$ and its partial derivatives with respect to the fraction and radius. They separate the effect of moving the ramp from the resulting change in radius.}
+\symbolgroup{S2.1 and S2.2\quad Interval verification for five pairs}{fgh5}
+\symbolrow{x_j,\ y_j,\ z,\ x',\ y'}{Target and compensator prices in pair $j$, dollar amount transferred and prices after buying the target and selling the compensator. Primes here denote new prices.}
+\symbolrow{c,\ f(c),\ c_*}{Common compensator price at the end of each outward leg, resulting signed target dollar balance and a root of that balance inside the verified interval.}
+\symbolrow{A_1,\ A_2,\ A}{First- and second-session dollar turnover of one pair and their sum. The five subsequent compensator transfers add $5/25$ dollars to market turnover, giving $M=5A+5/25$.}
+\symbolrow{G,\ G(40)}{Geometric price index $(\prod_i x_i)^{1/10}$ and its second closing value. The bound $G(40)<0.84$ implies an index decline exceeding $16\%$.}
+\symbolrow{\operatorname{artanh},\ \arctan,\ \pi}{Inverse hyperbolic tangent and inverse tangent in the purchase and sale primitives, and the circle constant. For positive argument $t$ the interval check uses $\arctan t=\pi/4+\arctan((t-1)/(t+1))$.}
+\symbolgroup{S3\quad Unmatched flows and heterogeneous responses}{fgh6}
+\symbolrow{e_i(t),\,\|e_i\|_{L^1(0,T)}}{An unmatched signed dollar rate changes the ledger without adding paired volume. Its norm $\int_0^T|e_i(t)|\,dt$ measures total absolute forcing.}
+\symbolrow{S^e,S^0,\,y_i^e,y_i^0}{Superscripts $e$ and $0$ distinguish prices and transformed coordinates with and without forcing for identical paired flows. The same convention applies to $X_i$ and $\mathcal C_\alpha$.}
+\symbolrow{I=[m,U],\,\mathsf L,\,G_I}{On the common price interval, $\mathsf L$ bounds the Lipschitz constant of $R\circ\Phi^{-1}$ on $\Phi(I)$. The bound $G_I=\sup_I(g/S)$ converts coordinate errors to price errors.}
+\symbolrow{\eta_i,\,D_i,\,q_i,\,w_i}{For $g_i(S)=\eta_i(S/F)^2$, $q_i=\log(S_i/F)$ is the log return. Choosing weights $w_i=D_i=F^2/\eta_i$ cancels direct paired impact in the weighted sum.}
+\symbolrow{\Phi_i(S),\,R_i(S)}{The quadratic coordinate $D_i\log(S/F)$ and recovery function $D_i(1-F/S)$ use the node's own dollar scale.}
+\symbolrow{U_i,\,A_i^+,\,\chi_i^+,\,\delta_i}{With price ceiling $U_i$, $\chi_i^+=[1-F/U_i]_+$ bounds the recovery factor above $F$. Activity $A_i^+$ there limits the attainable weighted sum of target log losses $\sum_i D_i\delta_i$.}
+\symbolrow{\sigma_i,\,q_i^{(0)}(a)}{The incidence sign reverses on the return leg. Using the initial sign, the leading log return is the triangle $\sigma_i\min(a,2z-a)/D_i$ over two legs of size $z$.}
+\symbolgroup{G and S4\quad Calendar recovery and unresolved extrema}{fgh7}
+\symbolrow{r(y),\,s,\,\lambda}{Here $r(y)=\widetilde R(y)$. Over the final trading window $s=Q(t-T+M/Q)/M$ runs from zero to one, and $\lambda=\mu/Q$ measures calendar recovery per dollar traded.}
+\symbolrow{B_\mu}{The coefficient $(\kappa c+2\mu T c_1)/(ND_F)+2c_\ell/N$ bounds mean loss per unit of $M^2$ for small closed histories with common calendar recovery.}
+\symbolrow{K_0,\,\delta_{\rm all}^*(K_0)}{At $K_0=4\cdot10^{-18}$ and $p=0$, the supremum of the smallest log loss across ten assets with closed ledgers in $\mathsf C_0$ lies between $\log 2$ and $\tfrac12\log 10$.}
+\symbolrow{k_*^{\rm band}}{The largest number of ten assets that can close at both lower limits in $\mathsf C_1$ under the specified rolling bands. The proven range is five to nine.}
+\symbolgroup{S5.1--S5.3\quad Sensitivity, trial paths and guaranteed losses}{fgh8}
+\symbolrow{x^{p-2}}{Direct change in log price per normalized dollar of signed flow. At $p=2$ this sensitivity is independent of price.}
+\symbolrow{t}{Auxiliary time in the radial price plots and physical time in the two-session price and share rate plots.}
+\symbolrow{q_\delta}{Terminal target component $e^{-2\delta-5}$ chosen to guarantee $\mathcal C_{0.9}(T)>\delta$ in the analytic example. The floating-point trials use separate choices of $q$.}
+\symbolrow{\max_i|X_i(T)|,\ \max_i H_i^-}{Largest absolute closing dollar imbalance and largest cumulative share sales across assets. The first measures the numerical error in closing the trial ledgers.}

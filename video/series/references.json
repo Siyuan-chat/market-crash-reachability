@@ -9,9 +9,8 @@
     "venue": "American Economic Review 83(5), 1112–1130",
     "url": "https://eml.berkeley.edu/~dromer/papers/DRomer_AER1993.pdf",
     "evidence_location": "Journal article, opening summary on p. 1112. The NBER working paper is the July 1992 version.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      1045
+      "paper.tex#L47"
     ],
     "episode_ids": [
       "00",
@@ -20,7 +19,8 @@
     "role": "Cited in the paper",
     "claim": "Romer shows how trading itself can reveal information and move prices without outside news.",
     "connection": "With fundamental benchmarks fixed, can one group lower all closing prices while balancing every asset’s dollar ledger?",
-    "connection_line": 418
+    "connection_line": "paper.tex#L44",
+    "cited_in_paper": true
   },
   {
     "id": "GennotteLeland1990",
@@ -32,10 +32,8 @@
     "venue": "American Economic Review 80(5), 999–1021",
     "url": "https://ideas.repec.org/a/aea/aecrev/v80y1990i5p999-1021.html",
     "evidence_location": "Journal abstract via RePEc. The authors’ December 1989 revision of Berkeley Finance Working Paper 192 gives the same mechanism in its abstract.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045
+      "paper.tex#L47"
     ],
     "episode_ids": [
       "00"
@@ -43,7 +41,8 @@
     "role": "Cited in the paper",
     "claim": "In Gennotte and Leland’s model, investors learn from prices. Even a small amount of hedging can then lead to an abrupt price break.",
     "connection": "The paper fixes the trading rules and asks which prices a group can reach. How traders choose a path remains open.",
-    "connection_line": 420
+    "connection_line": "paper.tex#L44",
+    "cited_in_paper": true
   },
   {
     "id": "HuangWang2009",
@@ -55,10 +54,8 @@
     "venue": "Review of Financial Studies 22(7), 2607–2643",
     "url": "https://doi.org/10.1093/rfs/hhn086",
     "evidence_location": "Journal abstract, opening two sentences.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045
+      "paper.tex#L47"
     ],
     "episode_ids": [
       "01"
@@ -66,7 +63,8 @@
     "role": "Cited in the paper",
     "claim": "Huang and Wang show how costly market participation can keep traders with matching needs from trading at the same time, creating an order imbalance.",
     "connection": "Each sale funds a simultaneous purchase of equal value. Even with that restriction, reversing the order of nine transfers can change every closing price.",
-    "connection_line": 1575
+    "connection_line": "paper.tex#L966",
+    "cited_in_paper": true
   },
   {
     "id": "HubermanStanzl2004",
@@ -78,10 +76,8 @@
     "venue": "Econometrica 72(4), 1247–1275",
     "url": "https://doi.org/10.1111/j.1468-0262.2004.00531.x",
     "evidence_location": "Journal abstract, opening two sentences.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045
+      "paper.tex#L51"
     ],
     "episode_ids": [
       "02"
@@ -89,7 +85,8 @@
     "role": "Cited in the paper",
     "claim": "Huberman and Stanzl show that ruling out quasi-arbitrage requires linear impact in their model with permanent, time-independent price impact.",
     "connection": "Here impact can fade. The cost bound applies to each admissible path from the benchmark that restores the group’s share holdings.",
-    "connection_line": 504
+    "connection_line": "paper.tex#L155",
+    "cited_in_paper": true
   },
   {
     "id": "Gatheral2010",
@@ -101,10 +98,8 @@
     "venue": "Quantitative Finance 10(7), 749–759",
     "url": "https://doi.org/10.1080/14697680903373692",
     "evidence_location": "Journal abstract. For the round-trip condition, see §3 of the author’s 30 October 2008 working paper.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045
+      "paper.tex#L51"
     ],
     "episode_ids": [
       "00",
@@ -113,7 +108,8 @@
     "role": "Cited in the paper",
     "claim": "Gatheral relates the shape of market impact and its decay to the requirement that a round trip have nonnegative expected cost.",
     "connection": "Equal purchases and sales in dollars can change share holdings. Starting at the benchmark with no external cash flows, restoring the original holdings cannot generate a cash profit.",
-    "connection_line": 504
+    "connection_line": "paper.tex#L155",
+    "cited_in_paper": true
   },
   {
     "id": "AlfonsiSchied2010",
@@ -125,10 +121,8 @@
     "venue": "SIAM Journal on Financial Mathematics 1(1), 490–522",
     "url": "https://doi.org/10.1137/090762786",
     "evidence_location": "Journal abstract, opening sentence.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045
+      "paper.tex#L49"
     ],
     "episode_ids": [
       "02"
@@ -136,7 +130,8 @@
     "role": "Cited in the paper",
     "claim": "Alfonsi and Schied study manipulation and optimal execution in a limit order book with nonlinear impact and exponential recovery.",
     "connection": "The paper keeps separate accounts of cash, shares and trading in dollars. Balancing the dollar accounts alone can leave the group with fewer shares.",
-    "connection_line": 1050
+    "connection_line": "paper.tex#L695",
+    "cited_in_paper": true
   },
   {
     "id": "AgrachevGamkrelidze1979",
@@ -148,9 +143,8 @@
     "venue": "Mathematics of the USSR-Sbornik 35(6), 727–785",
     "url": "https://doi.org/10.1070/SM1979v035n06ABEH001623",
     "evidence_location": "English translation, abstract at Math-Net.Ru.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      575
+      "paper.tex#L231"
     ],
     "episode_ids": [
       "03",
@@ -159,7 +153,8 @@
     "role": "Cited in the paper",
     "claim": "Agrachev and Gamkrelidze developed tools for studying how the order of successive flows affects their composition.",
     "connection": "For small closed transfers, a signed area gives the leading term of each log loss, and reversal flips the area exactly. Sections 3 and 5 derive the expansion and its implications for turnover.",
-    "connection_line": 554
+    "connection_line": "paper.tex#L210",
+    "cited_in_paper": true
   },
   {
     "id": "ContSchaanning2017",
@@ -171,10 +166,8 @@
     "venue": "Norges Bank, Working Paper 2/2017",
     "url": "https://www.norges-bank.no/aktuelt/publikasjoner/Working-Papers/2017/22017/",
     "evidence_location": "Working paper, abstract, first two paragraphs.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045
+      "paper.tex#L47"
     ],
     "episode_ids": [
       "04",
@@ -183,7 +176,8 @@
     "role": "Cited in the paper",
     "claim": "Cont and Schaanning study how leverage or capital constraints can force sales and transmit losses through common holdings.",
     "connection": "An edge here records which sale funds which purchase. How far can all ten prices fall, and how many assets can close at a lower limit twice?",
-    "connection_line": 673
+    "connection_line": "paper.tex#L342",
+    "cited_in_paper": true
   },
   {
     "id": "SchneiderLillo2019",
@@ -195,9 +189,8 @@
     "venue": "Quantitative Finance 19(1), 137–154",
     "url": "https://doi.org/10.1080/14697688.2018.1467033",
     "evidence_location": "Journal abstract and opening of the authors’ abstract on arXiv.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      1045
+      "paper.tex#L51"
     ],
     "episode_ids": [
       "04"
@@ -205,7 +198,8 @@
     "role": "Cited in the paper",
     "claim": "Schneider and Lillo derive restrictions on how trading in one asset can affect another asset’s price under no dynamic arbitrage.",
     "connection": "Here a transfer links two assets through its funding. Each price responds to that asset’s own signed and gross flows.",
-    "connection_line": 426
+    "connection_line": "paper.tex#L74",
+    "cited_in_paper": true
   },
   {
     "id": "BucciEtAl2019",
@@ -217,7 +211,6 @@
     "venue": "Physical Review Letters 122(10), 108302",
     "url": "https://doi.org/10.1103/PhysRevLett.122.108302",
     "evidence_location": "Published abstract, opening sentence, also available via PubMed.",
-    "cited_in_frozen_text": false,
     "paper_locations": [],
     "episode_ids": [
       "05"
@@ -225,7 +218,8 @@
     "role": "Further reading",
     "claim": "Bucci and coauthors find a transition from a linear to a square-root relationship between order size and market impact in US equity data.",
     "connection": "With positive area capacity and no binding intermediate price equalities or session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover.",
-    "connection_line": 793
+    "connection_line": "paper.tex#L482",
+    "cited_in_paper": false
   },
   {
     "id": "ObizhaevaWang2013",
@@ -237,11 +231,9 @@
     "venue": "Journal of Financial Markets 16(1), 1–32",
     "url": "https://doi.org/10.1016/j.finmar.2012.09.001",
     "evidence_location": "Journal article, §1, pp. 2–3, on replenishment and execution cost.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      420,
-      1045,
-      1072
+      "paper.tex#L49",
+      "paper.tex#L717"
     ],
     "episode_ids": [
       "00",
@@ -250,7 +242,8 @@
     "role": "Cited in the paper",
     "claim": "Obizhaeva and Wang show how the speed at which liquidity recovers after a trade affects the optimal execution schedule and its cost.",
     "connection": "Each asset’s recovery clock advances with the group’s gross dollar volume in that asset. Section 6 adds calendar time to test what changes during a pause.",
-    "connection_line": 859
+    "connection_line": "paper.tex#L531",
+    "cited_in_paper": true
   },
   {
     "id": "Large2007Resiliency",
@@ -262,10 +255,9 @@
     "venue": "Journal of Financial Markets 10(1), 1–25",
     "url": "https://doi.org/10.1016/j.finmar.2006.09.001",
     "evidence_location": "Journal abstract, first three sentences.",
-    "cited_in_frozen_text": true,
     "paper_locations": [
-      1045,
-      1072
+      "paper.tex#L49",
+      "paper.tex#L717"
     ],
     "episode_ids": [
       "06"
@@ -273,7 +265,8 @@
     "role": "Cited in the paper",
     "claim": "Large estimates how quickly and how often an electronic order book on the London Stock Exchange replenishes after a large trade.",
     "connection": "The paper assumes a recovery clock tied to the specified group’s trading. Identifying that clock in market data would require separate evidence.",
-    "connection_line": 1072
+    "connection_line": "paper.tex#L716",
+    "cited_in_paper": true
   },
   {
     "id": "AlfonsiFruthSchied2010",
@@ -285,15 +278,17 @@
     "venue": "Quantitative Finance 10(2), 143–157",
     "url": "https://doi.org/10.1080/14697680802595700",
     "evidence_location": "Authors’ preprint, abstract, comparison of two resilience models.",
-    "cited_in_frozen_text": false,
-    "paper_locations": [],
+    "paper_locations": [
+      "paper.tex#L49"
+    ],
     "episode_ids": [
       "06"
     ],
-    "role": "Further reading",
+    "role": "Cited in the paper",
     "claim": "Alfonsi, Fruth and Schied compare recovery of order book volume with recovery of the bid–ask spread in a book of general shape.",
     "connection": "Here the recovering quantity is a price’s deviation from a fixed benchmark. The two clocks determine when that deviation shrinks.",
-    "connection_line": 860
+    "connection_line": "paper.tex#L531",
+    "cited_in_paper": true
   },
   {
     "id": "AlmgrenChriss2001",
@@ -304,10 +299,9 @@
     "title": "Optimal execution of portfolio transactions",
     "venue": "Journal of Risk 3(2), 5–39, Winter 2000/01",
     "url": "https://doi.org/10.21314/JOR.2001.041",
-    "evidence_location": "Publisher’s abstract, first paragraph. The issue archive labels this issue Winter 2000. The frozen bibliography uses 2001.",
-    "cited_in_frozen_text": true,
+    "evidence_location": "Publisher’s abstract, first paragraph. The issue archive labels this issue Winter 2000. The manuscript bibliography uses 2001.",
     "paper_locations": [
-      1296
+      "supplement.tex#L74"
     ],
     "episode_ids": [
       "07"
@@ -315,7 +309,8 @@
     "role": "Cited in the paper",
     "claim": "Almgren and Chriss weigh the expected execution cost and volatility risk of completing a specified trade.",
     "connection": "The distance is the infimum of the extra paired turnover needed to reach a target from a given state and close every dollar ledger. Two cents is exact for one particular state.",
-    "connection_line": 917
+    "connection_line": "paper.tex#L593",
+    "cited_in_paper": true
   },
   {
     "id": "KimRhee1997",
@@ -327,7 +322,6 @@
     "venue": "Journal of Finance 52(2), 885–901",
     "url": "https://doi.org/10.1111/j.1540-6261.1997.tb04827.x",
     "evidence_location": "Journal abstract, p. 885, and introduction, p. 887.",
-    "cited_in_frozen_text": false,
     "paper_locations": [],
     "episode_ids": [
       "08"
@@ -335,7 +329,8 @@
     "role": "Further reading",
     "claim": "Kim and Rhee report evidence of volatility spillovers, delayed price discovery and trading interference around historical Tokyo Stock Exchange price limits.",
     "connection": "In a hypothetical ten-asset market with rolling ±25% limits, five assets can close at the lower limit twice. The exact maximum remains open.",
-    "connection_line": 727
+    "connection_line": "paper.tex#L408",
+    "cited_in_paper": false
   },
   {
     "id": "JPX2026",
@@ -346,11 +341,10 @@
     "title": "Daily Price Limits",
     "venue": "Trading Rules of Domestic Stocks, Tokyo Stock Exchange",
     "url": "https://www.jpx.co.jp/english/equities/trading/domestic/06.html",
-    "evidence_location": "JPX rules page, opening paragraph and price table. The year records access in October 2026 as stated in the frozen bibliography.",
-    "cited_in_frozen_text": true,
+    "evidence_location": "JPX rules page, opening paragraph and price table. The year records access in October 2026 as stated in the manuscript bibliography.",
     "paper_locations": [
-      734,
-      1336
+      "paper.tex#L415",
+      "supplement.tex#L112"
     ],
     "episode_ids": [
       "08"
@@ -358,6 +352,7 @@
     "role": "Exchange rules",
     "claim": "JPX describes daily limits in absolute yen, generally set from a base price such as the previous close.",
     "connection": "The paper applies a hypothetical percentage band around each preceding close. The ten-asset example is a stress scenario, independent of the exchange’s rule table.",
-    "connection_line": 716
+    "connection_line": "paper.tex#L398",
+    "cited_in_paper": true
   }
 ]

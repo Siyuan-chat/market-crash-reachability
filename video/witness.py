@@ -1,6 +1,6 @@
 """Recreate the numerical labels from the first interval checker.
 
-The checker follows the program cited on line 2367 of the paper.
+The checker follows the program cited in Supplement S2 of the paper.
 Only its description and console banner have been updated.
 It writes only beside its own file, so run an identified copy under build/.
 """

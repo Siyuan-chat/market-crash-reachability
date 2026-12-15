@@ -1,0 +1,41 @@
+\section*{Companion guide to notation}
+This guide accompanies \emph{When Can Markets Crash Without News?} by Siyuan Ye. Entries follow the paper and its supplement. The first groups give the market variables and their units. Later groups specify local uses in proofs. The incidence matrix is $B$ and the remaining turnover budget is $\overline{M}$. The page numbers below link to the corresponding groups.
+
+\begingroup
+\small
+\newcommand{\symtopic}[2]{\hyperref[sym:#1]{#2\dotfill\pageref*{sym:#1}}}
+\medskip
+\noindent
+\begin{tabular*}{\linewidth}{@{}p{.31\linewidth}@{\extracolsep{\fill}}p{.31\linewidth}p{.31\linewidth}@{}}
+\symtopic{main2}{Trading and clocks} & \symtopic{main7}{Graph capacity} & \symtopic{be5}{Graph bounds} \\
+\symtopic{main3}{Prices and wealth} & \symtopic{main8}{Calendar time} & \symtopic{be7}{Budget tests} \\
+\symtopic{main4}{Losses and coverage} & \symtopic{main9}{Cost to go} & \symtopic{fgh1}{Constructions} \\
+\symtopic{main5}{Signed area} & \symtopic{be1}{Floors and rates} & \symtopic{fgh6}{Extensions} \\
+\symtopic{main6}{Scale and bands} & \symtopic{be3}{Local estimates} & \symtopic{fgh8}{Numerical examples}
+\end{tabular*}\par
+\makeatletter
+\newcommand{\symbolinput}[1]{\@@input #1.tex }
+\makeatother
+\newcommand{\symbolgroup}[2]{\addlinespace[.6em]\multicolumn{2}{@{}l@{}}{\phantomsection\label{sym:#2}\color{deepblue}\bfseries #1}\\*[.22em]}
+\newcommand{\symbolrow}[2]{$#1$ & #2\\[.32em]}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{42mm}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-46mm\relax}@{}}
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l@{}}{\textit{Companion guide\quad List of symbols and definitions (continued)}}\\[.55em]
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\symbolinput{notation_main}
+\symbolinput{notation_be}
+\symbolinput{notation_fgh}
+\end{longtable}
+\endgroup

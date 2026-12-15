@@ -2,7 +2,7 @@
 
 EP00 · Prologue · Prior work
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1034)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L685)
 
 ## 00:00 · What a trade reveals
 
@@ -42,4 +42,4 @@ Trading can reveal information, and hedging can amplify price changes. Execution
 
 We fix benchmarks, pair each sale with a purchase and close every dollar ledger. What price losses can those conditions produce?
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L417) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1034)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L44) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L685)

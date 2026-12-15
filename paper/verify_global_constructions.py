@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Exact-rational checks for explicit positive-h constructions I and II.
 
-Checks numerical inequalities, not the analytic Banach/IVT argument.
-Does NOT certify the legacy h=.2 or h=.012 numerical witnesses.
+The checks concern the rational estimates in Appendix F.
+The numerical paths in Supplement S5 are reproduced by figures/draw_figures.py.
 """
+if not __debug__:
+    raise RuntimeError("Run with Python assertions enabled.")
 from fractions import Fraction as Q
 from math import factorial
 h=Q(1,10**16); r=Q(1,10**6); a0=10**17
@@ -53,4 +55,4 @@ assert Q(10*a0*200,2)==10**20
 assert a0*(Q(200)/bl+2*h/c)<3*10**24
 print("PASS: exact-rational sharp endpoints, stage gaps,")
 print("       fixed-h contraction bounds and uniform C0 resource envelopes")
-print("Scope: analytic alternative witnesses, NOT cached numerical roots")
+print("Scope: analytic constructions I and II in Appendix F")

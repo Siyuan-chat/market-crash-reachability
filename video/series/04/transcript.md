@@ -2,7 +2,7 @@
 
 EP04 · §4 · Global reachability and structural bounds
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L624)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L293)
 
 ## 00:00 · From fire sales to paired transfers
 
@@ -42,4 +42,4 @@ Cont and Schaanning study how forced sales can transmit losses through common ho
 
 An edge here records which sale funds which purchase. We ask how far all ten prices can fall under that rule.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1123) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1951) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1972) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L727)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L762) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L1268) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L1289) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L408)

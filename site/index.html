@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When Can Markets Crash Without News? · Siyuan Ye</title>
-  <meta name="description" content="Ten prices can fall by half with fixed fundamentals and balanced dollar flows. Explore the proof, four experiments and nine short films.">
+  <meta name="description" content="A path criterion determines when balanced trades can cause a crash. Explore turnover bounds, distance to crisis and nine short films.">
   <link rel="canonical" href="https://siyuan-chat.github.io/market-crash-reachability/">
   <meta name="citation_title" content="When Can Markets Crash Without News?">
   <meta name="citation_author" content="Siyuan Ye">
-  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_publication_date" content="2026/12/16">
   <meta name="citation_pdf_url" content="https://siyuan-chat.github.io/market-crash-reachability/paper.pdf">
   <meta property="og:title" content="When Can Markets Crash Without News?">
   <meta name="author" content="Siyuan Ye">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://siyuan-chat.github.io/market-crash-reachability/">
-  <meta property="og:description" content="Which losses can trading produce under fixed fundamentals? A mathematical preprint with interactive examples and short films.">
+  <meta property="og:description" content="Trading can cause a crash with fixed fundamentals. Explore the path criterion, the required turnover and distance to crisis.">
   <meta property="og:image" content="https://siyuan-chat.github.io/market-crash-reachability/share.png">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Two computed price paths for asset B under opposite trade orders, from the paper by Siyuan Ye.">
@@ -108,7 +108,7 @@
         <summary>Proofs and open questions</summary>
         <div class="textlinks">
           <a href="#results">Results ↗</a><a href="#framework">Mathematics ↗</a>
-          <a href="#open">Open questions ↗</a><a href="{{repo}}/blob/main/REPRODUCE.md">Reproduce ↗</a>
+          <a href="#open">Open questions ↗</a><a href="guide.pdf">Notation ↗</a><a href="{{repo}}/tree/main/formal">Lean 4 proofs ↗</a><a href="{{repo}}/blob/main/REPRODUCE.md">Reproduce ↗</a>
         </div>
       </details>
       <details class="drawer">
@@ -127,7 +127,7 @@
   <section class="wrap band" id="trades">{{trades}}</section>
   <section id="results" class="wrap band">
     <div class="heading"><h2>Key findings</h2><a href="{{repo}}/blob/main/docs/RESULTS_AND_EVIDENCE.md">Results and evidence ↗</a></div>
-    <p class="scope">The model asks what trading can produce under stated constraints. It does not estimate the probability of a crash.</p>
+    <p class="scope">The [[thm:path|path criterion]] tests whether trades reach a specified depth and breadth of loss. The [[thm:exact-critical|turnover law]] gives the leading cost of small losses. From any current state, the [[def:distance|distance to crisis]] measures the additional turnover needed to reach the target and close the dollar ledgers.</p>
     <div class="findings">
       <div id="halving"><h3><b>50%</b> common decline</h3>
         <p>All ten prices can fall by half. A 70% decline in all ten is impossible in this example.</p>
@@ -141,7 +141,7 @@
         <p>In a separate construction, nine of ten prices can approach zero while all prices stay positive.</p>
         <details><summary>Analytical family and parameters</summary>
           <p>Coverage counts assets. The nine targets share a price ratio that tends to zero across paths. The tenth carries the remaining weight. Here p = 0, K = 10⁻¹⁷, T = 200 and M = 10²⁰.</p>
-          <p>[[thm:nine|Nine-target proof]]</p>
+          <p>[[thm:nine|Nine-target proof]] · [[thm:nine-general|Power-law extension]]</p>
         </details>
         <div class="links">[[04|Watch EP04]]<a href="derivations.html#t102">Derivation</a></div>
       </div>
@@ -165,7 +165,7 @@
       <div><small>03 &nbsp; This paper</small>[[01|Balanced dollars → which prices?]]<a href="sources.html#HuangWang2009">Timing and paired flows</a></div>
       <figcaption>Conceptual comparison. Arrows relate the questions in the literature. The price paths in the experiments are model calculations.</figcaption>
     </figure>
-    <div class="links">[[app:scope|Read the related work in Appendix A]]<a href="sources.html">Explore the sources</a><a href="paper.pdf#page=20">Appendix A · PDF</a></div>
+    <div class="links"><a href="paper.pdf#page=1">Related work in the introduction</a><a href="sources.html">Explore the sources</a><a href="paper.pdf#page=21">Appendix A · Model conventions</a></div>
   </section>
   <section class="wrap band" id="bound">{{bound}}<div class="links">[[04|Watch EP04]]</div></section>
   <section class="wrap band" id="framework">
@@ -217,21 +217,21 @@
   <section id="distance" class="wrap band">{{distance}}<div class="links">[[07|Watch EP07]]</div></section>
   <section id="open" class="wrap band">
     <div class="heading"><h2>Open problems</h2>[[08|Watch EP08 ↗]]</div>
-    <p class="scope">Questions left by this preprint under its stated assumptions.</p>
+    <p class="scope">Open problems under the assumptions of Supplement S4.</p>
     <ol class="problems">
       <li><h3>What is the sharp common-loss threshold in the ten-asset halving model?</h3><p>At p = 0 and fixed K₀ = 4 × 10⁻¹⁸, the supremum of the common decline lies between 50% and about 68.38%. [[eq:open-all-bracket|Full-coverage bracket]]</p></li>
       <li><h3>Can six or more of the same ten assets close at their lower limits in both sessions?</h3><p>Under the rolling ±25% rule with p = 0, K = 2 and class C₁, the maximum lies between five and nine. Resources are finite with no additional fixed budget. [[eq:open-coverage-bracket|Coverage bracket]]</p></li>
       <li><h3>Which trading sequences attain or approximate a given graph’s area capacity?</h3><p>The sign criterion leaves the optimal value and ordering to be determined on specific graphs. [[sec:open-sharpness|Capacity questions]]</p></li>
-      <li><h3>How efficiently can we certify bounds on remaining turnover in large markets?</h3><p>The distance definition and the bounds in §7 suggest a computational problem for general states. [[sec:discussion|Research directions]]</p></li>
+      <li><h3>How fast must the group trade to bring five assets to both lower limits?</h3><p>The two-session model gives a necessary rate and a feasible schedule. The minimum gross share rate between these bounds remains open. [[eq:open-speed-bracket|Rate bounds]]</p></li>
     </ol>
     <div class="links"><a href="{{repo}}/issues">Discuss an open problem ↗</a><a href="{{repo}}/blob/main/CONTRIBUTING.md">Report a correction ↗</a></div>
   </section>
   <section class="wrap band" id="resources">
     <h2 id="cite">Citation and resources</h2>
-    <p class="scope">Siyuan Ye (2026). <i>When Can Markets Crash Without News?</i> Frozen preprint, 14 December. 71 pages.</p>
+    <p class="scope">Siyuan Ye (2026). <i>When Can Markets Crash Without News?</i> Final manuscript R03, 16 December. 70 pages.</p>
     <div class="links"><button id="copy-bib" type="button" hidden>Copy BibTeX</button><a href="paper.bib" download>Download .bib ↓</a><a href="{{repo}}/blob/main/CITATION.cff">Citation metadata</a><span role="status" id="bib-status"></span></div>
     <pre id="bib" tabindex="0">{{bib}}</pre>
-    <div class="links"><a href="paper.pdf">Paper PDF</a>[[sec:intro|Frozen LaTeX]]<a href="{{repo}}/blob/main/REPRODUCE.md">Reproduce</a><a href="{{repo}}/tree/main/formal">Lean checks</a><a href="{{repo}}/blob/main/docs/STATUS.md">Research status</a><a href="{{repo}}/blob/main/docs/VERSIONS.md">Earlier editions, translations and DOIs</a><a href="{{repo}}/blob/main/LICENSE">Software license</a><a href="{{repo}}/blob/main/NOTICE.md">Rights</a></div>
+    <div class="links"><a href="paper.pdf">Paper PDF</a><a href="guide.pdf">Notation guide</a><a href="source.zip" download>LaTeX and checks ↓</a><a href="{{repo}}/tree/main/paper">Browse source</a><a href="{{repo}}/blob/main/REPRODUCE.md">Reproduce</a><a href="{{repo}}/tree/main/formal">Lean 4 proofs</a><a href="{{repo}}/blob/main/docs/STATUS.md">Research status</a><a href="{{repo}}/blob/main/docs/VERSIONS.md">Manuscript index</a><a href="{{repo}}/blob/main/LICENSE">Software license</a><a href="{{repo}}/blob/main/NOTICE.md">Rights</a></div>
   </section>
   <footer class="wrap band" id="about"><div><h2>About the author</h2><p>Siyuan Ye is an independent researcher. This project studies how trading paths, price impact and recovery constrain market-wide losses.</p></div><div class="links"><a href="https://github.com/Siyuan-chat">GitHub profile ↗</a><a href="{{repo}}/issues">Discussion ↗</a><a href="#main">Back to top ↑</a></div></footer>
  </div>
@@ -273,7 +273,7 @@
 </main>
 <footer class="credit">
   <a href="#about">Siyuan Ye · Independent Researcher</a>
-  <a href="#cite">Frozen preprint · 14 December 2026</a>
+  <a href="#cite">Final manuscript R03 · 16 December 2026</a>
 </footer>
 <dialog id="player" aria-labelledby="screen-title"></dialog>
 <script type="application/json" id="offline-captions">{{offline}}</script>

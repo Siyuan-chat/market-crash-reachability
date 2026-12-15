@@ -8,8 +8,7 @@ on:
       - 'docs/RELATED_WORK.md'
       - 'CITATION.cff'
       - 'video/**'
-      - 'paper/paper.pdf'
-      - 'paper/paper.tex'
+      - 'paper/**'
       - 'SHA256SUMS'
       - 'checks/**'
       - '.github/workflows/pages.yml'
@@ -38,7 +37,7 @@ jobs:
       - run: node --check site/experiments.js
       - run: node --check site/test_experiments.js
       - run: node site/test_experiments.js
-      - run: python checks/freeze.py
+      - run: python checks/release.py
       - run: python site/build.py
       - run: python site/test_experiments.py
       - run: python site/test_site.py

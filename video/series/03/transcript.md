@@ -2,7 +2,7 @@
 
 EP03 · §3 · Path geometry and existence of loss paths
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=03#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L520)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=03#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L174)
 
 ## 00:00 · A sequential schedule
 
@@ -42,4 +42,4 @@ Agrachev and Gamkrelidze developed tools for studying how the order of successiv
 
 For small closed transfers, a signed area gives the leading term of each log loss. Reversing the order flips the area exactly.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L554) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L594) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1575)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L210) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L263) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L966)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent exact-grid rational interval certification of Construction III.
+"""Independent exact-grid rational interval certification of the five-target schedule in Theorem S2.1.
 
 No mpmath, numpy or scipy. All arithmetic rounds outward to 10^-65.
 log and atan are evaluated by convergent rational series with explicit tails.

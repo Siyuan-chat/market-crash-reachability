@@ -12,7 +12,6 @@ from flow_curves import overlap
 from model import BP, DELTA, EDGES, Z, distance, triangle
 
 BLOB = "https://github.com/Siyuan-chat/market-crash-reachability/blob/"
-TEX = BLOB + "frozen-2026-12-14/paper/paper.tex"
 ASSETS = "ABC"
 AMOUNTS = (20, 2)
 METHODS = ("overlap", "sequential")
@@ -165,7 +164,7 @@ def trades(data):
   <p id="rx-loss" class="rx-note" hidden data-rx></p>
   <div class="rx-row rx-sources">
     <a href="derivations.html#t43">Trade order</a><a href="derivations.html#t16">Dollars and shares</a>
-    <a href="paper.pdf#page=35">Corollary C.4 · Sufficiently small sequential transfers</a>
+    <a href="paper.pdf#page=29">Corollary C.4 · Sufficiently small sequential transfers</a>
   </div>
   <details><summary>Trades, units and model</summary>
     <p>Each arrow points from the asset sold to the asset bought. Forward follows {directions}. Reverse reads this list backwards and keeps each arrow intact.</p>
@@ -174,7 +173,7 @@ def trades(data):
     Paired turnover totals <span id="rx-turnover">$1.80</span>. Each asset sees
     <span id="rx-side">$0.60</span> in buys and the same in sales, giving <span id="rx-total">$1.20</span> in gross activity.</p>
     <p>Both curves show the simple return x − 1. A decline gives a negative return and a positive log loss L = −log x. Their magnitudes differ. One basis point (bp) is 0.01%.</p>
-    <div class="rx-row rx-sources"><a href="{TEX}#L1575-L1581">Corollary C.4 · TeX</a>
+    <div class="rx-row rx-sources"><a href="paper.pdf#page=7">Eq. (3.7) · Nine transfers</a>
       <a href="{BLOB}main/video/flow_curves.py#L18-L42">Overlapping model</a>
       <a href="{BLOB}main/video/model.py#L23-L58">Sequential model</a></div>
   </details>
@@ -231,10 +230,9 @@ def bound():
   A target requires Q ≤ N(1 − d)<sup>2−p</sup>. The log-loss ceiling is δ<sub>max</sub> = log N / (2 − p),
   so d ≤ 1 − exp(−δ<sub>max</sub>).</p>
   <div class="rx-row rx-sources">
-    <a href="paper.pdf#page=22">Paper · Theorem B.4</a>
-    <a href="{TEX}#L1123-L1132">Aggregate bound · TeX</a>
-    <a href="paper.pdf#page=65">Paper · Eq. (G.12)</a>
-    <a href="{TEX}#L2506-L2516">Full-coverage bounds · TeX</a>
+    <a href="paper.pdf#page=23">Theorem B.4 · Aggregate bound</a>
+    <a href="paper.pdf#page=37">Construction I · Halving all ten prices</a>
+    <a href="paper.pdf#page=65">Eq. (S4.1) · Full-coverage bounds</a>
     <a href="derivations.html#t70">Derivation</a>
   </div>
 </div>"""
@@ -285,8 +283,8 @@ def network():
   <p>A pair can contribute one positive area, but its two areas sum to zero. Higher-order effects may survive when second-order capacity vanishes.
   This local test uses activity-driven recovery. Section 6 gives a separate sufficient condition with calendar-time recovery.</p>
   <div class="rx-row rx-sources">
-    <a href="paper.pdf#page=12">Paper · Corollary 5.4</a>
-    <a href="{TEX}#L781-L791">Topology criterion · TeX</a>
+    <a href="paper.pdf#page=14">Corollary 5.4 · Topology criterion</a>
+    <a href="paper.pdf#page=17">Corollary 6.2 · Calendar-time recovery</a>
     <a href="derivations.html#t43">Area and turnover</a>
   </div>
 </div>"""
@@ -341,11 +339,11 @@ def distance_block(rows):
     </div>
   </div>
   <p>The lower bound can rise during the sequence. It is rounded down to four decimal places in normalized cents.
-  The remaining trades give a feasible upper bound. Table 2 reports steps 0, 3, 5, 7, 8 and 9. The same model supplies the other steps.</p>
+  The remaining trades give a feasible upper bound. Table S1 reports steps 0, 3, 5, 7, 8 and 9. The same model supplies the other steps.</p>
   <div class="rx-row rx-sources">
-    <a href="paper.pdf#page=18">Paper · §7.3</a>
-    <a href="paper.pdf#page=19">Eq. (7.8) and Table 2</a>
-    <a href="{TEX}#L990-L1020">Distance bounds · TeX</a>
+    <a href="paper.pdf#page=18">Definition 7.1 · Distance to crisis</a>
+    <a href="paper.pdf#page=19">Theorem 7.3 · Remaining budget</a>
+    <a href="paper.pdf#page=61">§S1.5 · Eq. (S1.17) and Table S1</a>
     <a href="derivations.html#t154">Derivation</a>
     <a href="{BLOB}main/video/model.py#L82-L128">Source</a>
   </div>

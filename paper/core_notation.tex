@@ -1,0 +1,48 @@
+\section{Core notation}\label{app:notation}
+\begingroup
+\small
+\newcommand{\notationgroup}[1]{\addlinespace[.55em]\multicolumn{2}{@{}l@{}}{\textbf{#1}}\\[.15em]}
+\noindent
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbols} & \textbf{Meaning} \\
+\midrule
+\notationgroup{Trading and resource limits}
+$G,\ N,\ e$ & Trading graph, number of assets and directed edge. \\
+$B,\ |B|$ & Incidence matrix ($+1$ buyer, $-1$ seller) and its entrywise absolute value. \\
+$z_e(t),\ T$ & Dollars transferred along edge $e$ by time $t$ and terminal time. \\
+$X_i,\ A_i$ & Net dollars bought and gross dollars traded in asset $i$. Closure requires $X_i(T)=0$ for every $i$. \\
+$m,\ M$ & Paired turnover $m=\sum_e z_e$ and its total $M=m(T)$, counting each transfer once. \\
+$\mathsf C_0,\ \mathsf C_1$ & $\mathsf C_0$ allows simultaneous buys and sales in one asset. $\mathsf C_1$ forbids them. \\
+$\theta_i,\ H_i,\ H_i^-$ & Shares held, initial holdings and cumulative gross share sales. \\
+$r_i^{\rm gross},\ v,\ v_i$ & Gross share rate $\dot A_i/S_i$ and common or asset-specific cap. \\
+\notationgroup{Prices, recovery and wealth}
+$F,\ S_i,\ x_i$ & Common initial benchmark, current price and price ratio $S_i/F$. \\
+$g(S),\ g_p(S)$ & Price response per signed share and its power form $\eta(S/F)^p$. \\
+$\kappa,\ \mu,\ \mu_i$ & Recovery per gross dollar and calendar rates (common or asset-specific). \\
+$D_F,\ K$ & Dollar scale $F^2/g(F)$ and dimensionless recovery $\kappa D_F$. \\
+$u_i,\ a_i$ & Net and gross dollar ledgers in units of $D_F$. \\
+$\Phi(S),\ \Psi(S)$ & Dollar and share coordinates, zero at $F$, with derivatives $S/g(S)$ and $1/g(S)$. \\
+$R(S),\ J_i(t)$ & Recovery term $S(S-F)/g(S)$ and signed recovery $\kappa\int_0^t R(S_i)\,dA_i=X_i(t)-\Phi(S_i(t))$ under activity alone. \\
+$E(S),\ \mathcal E$ & Stored cost $\Phi(S)-F\Psi(S)$ and aggregate coordinate $\sum_i\Phi(S_i)$. \\
+$C,\ W_F,\ \widetilde W$ & Cash, benchmark wealth $C+F\sum_i\theta_i$ and adjusted wealth $W_F+\sum_i E(S_i)$. \\
+\notationgroup{Terminal losses and graph capacity}
+$L_i,\ \bar L$ & Log loss $\log(F/S_i)$ and its mean across assets. \\
+$\alpha,\ k,\ Q_\alpha$ & Required fraction, count $k=\lceil\alpha N\rceil$ and $k$th largest value. \\
+$\mathcal C_\alpha,\ \delta,\ s_\delta$ & Crisis severity $\min\{\bar L,Q_\alpha\}$, target depth and target price $Fe^{-\delta}$. \\
+$D_-(S),\ m_\delta,\ h_\delta$ & Downward speed per dollar sold and lower bounds on dollar and share sales to reach $s_\delta$ from $F$. \\
+$\mathcal P_i$ & Signed area $\int X_i\,dA_i$ along the trading path. \\
+$Z\in\mathcal Z_G,\ s$ & Closed unit-turnover history on $G$ and normalized clock $s=m/M$. \\
+$U,\ V,\ p_i[Z]$ & Unit ledgers $BZ$, $|B|Z$ and node area $\int_0^1 U_i\,dV_i=\mathcal P_i/M^2$. \\
+$\Gamma_\alpha(G)$ & Maximum of $\mathcal C_\alpha(\mathbf p[Z])$ over $Z\in\mathcal Z_G$. \\
+$\mathcal A,\ M_{\rm crit}$ & Admissible closed executions and the infimum of $M$ over those reaching the target. \\
+\notationgroup{Distance from the current state}
+$q,\ \xi_i,\ y_i,\ j_i$ & Current state and values of $X_i(t)$, $\Phi(S_i(t))$ and $J_i(t)$. \\
+$d_i^\delta(t),\ I_i$ & Signed recovery gap $-\Phi(s_\delta)-j_i$ and future recovery $J_i(T)-j_i$. \\
+$\mathcal F(t,q),\ \mathcal K_{\alpha,\delta}$ & Feasible continuations before a turnover cap and terminal states meeting both closure and crisis conditions. \\
+$M_f,\ \overline{M}$ & Future paired turnover and its proposed dollar budget in Section~\ref{sec:distance}. \\
+$\mathfrak D_{\alpha,\delta}(t,q)$ & Infimum of $M_f$ over continuations in $\mathcal F(t,q)$ ending in $\mathcal K_{\alpha,\delta}$. \\
+$\mathcal U_\alpha(\overline{M})$ & Upper bound on terminal crisis severity when $M_f\leq \overline{M}$. \\
+\bottomrule
+\end{tabularx}\par
+\endgroup

@@ -2,7 +2,7 @@
 
 EP08 · §8 · Conclusion
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=08#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1022)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=08#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L660)
 
 ## 00:00 · A hypothetical price band
 
@@ -42,4 +42,4 @@ Kim and Rhee examine price limits on the Tokyo Stock Exchange.
 
 The same five assets can close at both lower limits under hypothetical rolling ±25% bands. Ten cannot. Six through nine remain open.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1022) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L2513) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L2521) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L2333) · [Source 5](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1151)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/supplement.tex#L375) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L401) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L790) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/supplement.tex#L514) · [Source 5](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/supplement.tex#L518) · [Source 6](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L660)

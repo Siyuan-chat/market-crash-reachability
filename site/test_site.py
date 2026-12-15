@@ -20,16 +20,16 @@ REPO = "https://github.com/Siyuan-chat/market-crash-reachability"
 TITLE = "When Can Markets Crash Without News?"
 FILM = "When-Can-Markets-Crash-Without-News.mp4"
 IDS = [f"{n:02}" for n in range(9)]
-PAGES = [20, 1, 2, 4, 8, 11, 14, 16, 19]
-FURTHER = {"AlfonsiFruthSchied2010", "BucciEtAl2019", "KimRhee1997"}
-TEX = REPO + "/blob/frozen-2026-12-14/paper/paper.tex#L"
+PAGES = [21, 1, 3, 6, 9, 12, 16, 18, 20]
+FURTHER = {"BucciEtAl2019", "KimRhee1997"}
+TEX = REPO + "/blob/main/paper/"
 BIB = """@unpublished{Ye2026MarketCrash,
   author = {Ye, Siyuan},
   title  = {When Can Markets Crash Without News?},
   year   = {2026},
   month  = dec,
-  note   = {Frozen preprint, 14 December 2026},
-  url    = {https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.pdf}
+  note   = {Final manuscript, 16 December 2026},
+  url    = {https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.pdf}
 }"""
 
 
@@ -141,7 +141,8 @@ def destination(owner, url):
                 raise ValueError(f"Invalid episode {url}")
         else:
             raise ValueError(f"Unknown player link {url}")
-    if name.endswith(".pdf") and fragment and not re.fullmatch(r"page=(?:[1-9]|[1-6]\d|7[01])", fragment):
+    if name.endswith(".pdf") and fragment and (not re.fullmatch(r"page=(?:[1-9]|[1-6]\d|70)", fragment) or
+            (name.endswith("guide.pdf") and int(fragment[5:]) > 10)):
         raise ValueError(f"Bad PDF fragment {url}")
     return name, query, fragment
 
@@ -152,7 +153,7 @@ class URLTests(unittest.TestCase):
                          ("index.html", {"episode": "03", "at": "1.25"}, "series"))
         self.assertEqual(destination("transcript.html", "./?t=79#film"),
                          ("index.html", {"t": "79"}, "film"))
-        self.assertEqual(destination("index.html", "paper.pdf#page=71"), ("paper.pdf", {}, "page=71"))
+        self.assertEqual(destination("index.html", "paper.pdf#page=70"), ("paper.pdf", {}, "page=70"))
         self.assertEqual(destination("nested/page.html", "../series/05/English.vtt"),
                          ("series/05/English.vtt", {}, ""))
         self.assertEqual(destination("index.html", "#cite"), ("index.html", {}, "cite"))
@@ -161,7 +162,7 @@ class URLTests(unittest.TestCase):
 
     def test_bad_links(self):
         for link in ("", "#", "/paper.pdf", "../escape", "%2e%2e/escape", "paper.pdf#page=0",
-                     "paper.pdf#page=72", "?episode=9#series", "?episode=00&episode=01#series",
+                     "paper.pdf#page=71", "guide.pdf#page=11", "?episode=9#series", "?episode=00&episode=01#series",
                      "?episode=03&at=-1#series", "?at=2#series", "?t=180#film", "?t=188#film", "?t=0#series"):
             with self.subTest(link=link), self.assertRaises(ValueError):
                 destination("index.html", link)
@@ -178,14 +179,16 @@ class PublishedSite(unittest.TestCase):
         cls.entries = json.loads(read(SERIES / "manifest.json"))
         cls.refs = json.loads(read(SERIES / "references.json"))
         cls.readme = read(ROOT / "README.md")
-        cls.tex = read(ROOT / "paper" / "paper.tex")
+        cls.bibliography = read(ROOT / "paper" / "references.bib")
+        cls.tex = {f"{file}#L{n}": line for file in ("paper.tex", "supplement.tex")
+                   for n, line in enumerate(read(ROOT / "paper" / file).splitlines(), 1)}
         cls.durations = {r["id"]: r["duration_seconds"] for r in cls.entries}
 
     def check_repo_link(self, url):
         parts = urlsplit(url)
         path = unquote(parts.path)
         if parts.scheme:
-            match = re.match(re.escape(REPO) + r"/(?:blob|tree)/(?:main|frozen-2026-12-14)/", url)
+            match = re.match(re.escape(REPO) + r"/(?:blob|tree)/main/", url)
             if not match:
                 return
             path = unquote(urlsplit(url[match.end():]).path)
@@ -195,7 +198,7 @@ class PublishedSite(unittest.TestCase):
         if not anchor:
             return
         if target.suffix == ".pdf":
-            destination("index.html", "paper.pdf#" + anchor)
+            destination("index.html", target.name + "#" + anchor)
         elif target.suffix == ".md":
             source = read(target)
             headings = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
@@ -238,7 +241,7 @@ class PublishedSite(unittest.TestCase):
         self.assertIn(BASE, self.home.urls)
         for key, expected in {
             "citation_title": TITLE, "citation_author": "Siyuan Ye",
-            "citation_publication_date": "2026/12/14", "citation_pdf_url": BASE + "paper.pdf",
+            "citation_publication_date": "2026/12/16", "citation_pdf_url": BASE + "paper.pdf",
             "og:title": TITLE, "og:url": BASE, "og:image": BASE + "share.png",
             "twitter:card": "summary_large_image", "twitter:image": BASE + "share.png",
         }.items():
@@ -247,7 +250,13 @@ class PublishedSite(unittest.TestCase):
             self.assertTrue(self.home.meta[key].strip())
         self.assertEqual(struct.unpack(">II", (SITE / "share.png").read_bytes()[16:24]), (1200, 630))
         self.assertEqual(digest(SITE / "paper.pdf"),
-                         "ff9f102dd8c0435ef9a7ac231633b462a9ecf32bb13bb8da683af74bf47e803a")
+                         "1c3a4d71dd98afd64fb7f389c91cc6cef69ee859c25b766616e093ae26ec195f")
+
+        for name in ('paper.pdf', 'guide.pdf', 'source.zip'):
+            self.assertIn(name, self.home.urls)
+            self.assertEqual(digest(SITE / name), digest(ROOT / 'paper' / name))
+        self.assertIn('Final manuscript R03', self.home.text)
+        self.assertIn('paper.pdf#page=62', self.pages['episode-08.html'].urls)
 
     def test_overview_and_experiments(self):
         self.assertEqual(self.home.tags["video"], 1)
@@ -314,16 +323,16 @@ class PublishedSite(unittest.TestCase):
         ids = [ref["id"] for ref in self.refs]
         self.assertTrue(unique(ids))
         self.assertEqual(len(ids), 16)
-        self.assertEqual({r["id"] for r in self.refs if not r["cited_in_frozen_text"]}, FURTHER)
+        self.assertEqual({r["id"] for r in self.refs if not r["cited_in_paper"]}, FURTHER)
         for r in self.refs:
             key = r["id"]
             with self.subTest(key=key):
                 self.assertEqual(key, r["bibkey"])
-                self.assertRegex(self.tex, r"(?m)^@\w+\{" + re.escape(key) + ",")
-                locations = [i for i, line in enumerate(self.tex.splitlines(), 1) if any(
+                self.assertRegex(self.bibliography, r"(?m)^@\w+\{" + re.escape(key) + ",")
+                locations = [i for i, line in self.tex.items() if any(
                     key in keys.split(",") for keys in re.findall(r"\\cite\{([^}]+)\}", line))]
                 self.assertEqual(locations, r["paper_locations"])
-                self.assertEqual(bool(locations), r["cited_in_frozen_text"])
+                self.assertEqual(bool(locations), r["cited_in_paper"])
                 role = "Exchange rules" if key == "JPX2026" else (
                     "Further reading" if key in FURTHER else "Cited in the paper")
                 self.assertEqual(r["role"], role)
@@ -349,7 +358,7 @@ class PublishedSite(unittest.TestCase):
         self.assertEqual([card["data-episode"] for card in self.home.catalog], IDS)
         expected = {"index.html", "sources.html", "transcript.html", "derivations.html",
                     FILM, "Cover.png", "english.vtt", "app.js", "screen.css", "reading.css",
-                    "experiments.css", "experiments.js", "mark.svg", "paper.pdf", "paper.bib", "share.png"}
+                    "experiments.css", "experiments.js", "mark.svg", "paper.pdf", "guide.pdf", "source.zip", "paper.bib", "share.png"}
         for e, card in zip(self.entries, self.home.catalog):
             number = e["id"]
             with self.subTest(episode=number):
@@ -392,7 +401,7 @@ class PublishedSite(unittest.TestCase):
                  if title in ("Source notes", "Paper evidence")]
         self.assertEqual(len(notes), 18)
         self.assertIn(("sources.html#BucciEtAl2019", "Source notes"), notes[10:12])
-        self.assertIn((TEX + "793", "Paper evidence"), notes[10:12])
+        self.assertIn(("paper.pdf#page=14", "Paper evidence"), notes[10:12])
         for page in (self.home, self.pages["episode-05.html"]):
             self.assertIn("no intermediate price equality or session rule binds", page.text)
             self.assertNotIn("square-root law requires", page.text)
@@ -401,7 +410,7 @@ class PublishedSite(unittest.TestCase):
 
     def test_timed_evidence(self):
         refs = {r["id"]: r for r in self.refs}
-        labels = {name: i for i, line in enumerate(self.tex.splitlines(), 1)
+        labels = {name: i for i, line in self.tex.items()
                   for name in re.findall(r"\\label\{([^}]+)\}", line)}
         for e in self.entries:
             number = e["id"]

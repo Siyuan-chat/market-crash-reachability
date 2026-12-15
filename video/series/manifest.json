@@ -5,7 +5,7 @@
     "section_title": "Prior work",
     "title": "Why can prices move without news?",
     "paper_label": "app:scope",
-    "paper_page": 20,
+    "paper_page": 21,
     "evidence_labels": [
       "sec:intro",
       "app:scope"
@@ -63,7 +63,7 @@
       "captions": "d7316492cd5de0c694b78ceb99d41f80a770c59752099472b6b425230201dfb8",
       "srt": "ab3214a76ecbb9fe1adde6bfebd007aee9b935b7ef070ed877af5fd5475297b4",
       "timing": "a30b565e9531d21ed5ba969ef84c33d3d454b80e1897badae0dc7891bb50e2ca",
-      "transcript": "cc0d93b419e4f914b26b067f969012d181876048bf977f23f8976e34f2693338"
+      "transcript": "0d783c3478072f8403fc02aef51209c4d6185170fc8ffc77838cb12e777aac56"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -127,7 +127,7 @@
       "captions": "9061fe79d1fbeb1e1d672938ef0d918c4547e4317d8bc0deabd9e1c54bd1a0f8",
       "srt": "9a0a318671a476700f98abd8391a132122f6c40aa651cdffcd7c06dc7f8c844c",
       "timing": "d825411fae697768f120393d0dd31780bdf934947af5f6460d9e255aa315cae7",
-      "transcript": "7f966c234b0693fad9e8a16d488ac0be61e4bb87b75a8703a3b7c9d5af3f5d6a"
+      "transcript": "1d417074e596e3548ad99440b1d1b3223283faa925c3fc78c912d45af30aaa0c"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -140,7 +140,7 @@
     "section_title": "Market dynamics and dissipation",
     "title": "Why can equal purchases and sales leave a loss?",
     "paper_label": "sec:model",
-    "paper_page": 2,
+    "paper_page": 3,
     "evidence_labels": [
       "eq:model",
       "eq:phi",
@@ -194,7 +194,7 @@
       "captions": "02c5e854ddd5f448073ef6322aac3bef5a81ce9bc214a02c4041ec8ccdfc3f9c",
       "srt": "e082d0ed005e0a3ee2cd121cc002750ce9c2b96864a54aa9090ef7079ca37f09",
       "timing": "5c7f74d1ebce286df0a6ae714a793fe2686ed87ba15a448a96473988e891d193",
-      "transcript": "c5671fd49f6c58c50ce076c00f0e4f4caffe8631363c18ccd62559afcdad7aeb"
+      "transcript": "7358b3d369126885d3ea67b380d95327134875dd78fd5a60ce97c5eda13f9066"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -207,7 +207,7 @@
     "section_title": "Path geometry and existence of loss paths",
     "title": "What changes when trades run in reverse?",
     "paper_label": "sec:path",
-    "paper_page": 4,
+    "paper_page": 6,
     "evidence_labels": [
       "thm:area",
       "thm:topology",
@@ -257,7 +257,7 @@
       "captions": "0d7ef9afe33f670cce7d5c10112bbd9f6c691d4b194c98769a2c70725e9b6324",
       "srt": "41c1b83ad41bd237b92bfaf19b36ddcb2cc5e61f3d1a54953849087596e357f5",
       "timing": "9697ea432d4b74c3703a9355f8860fd07f7e1775791dd263c22c15055fac84d1",
-      "transcript": "3087cf902a726f29a4681660b5f2c53510494fd25adfe5fe6fea743242324b45"
+      "transcript": "1ab359b2096d686d55b46f67eaded6fed02e297e5d35fd52fc4d9575750e7aac"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -271,7 +271,7 @@
     "section_title": "Global reachability and structural bounds",
     "title": "How far can all ten prices fall?",
     "paper_label": "sec:examples",
-    "paper_page": 8,
+    "paper_page": 9,
     "evidence_labels": [
       "thm:aggregate",
       "thm:tenhalf",
@@ -324,7 +324,7 @@
       "captions": "e97ebd9056de83b6cdc407e986ad4d4b38780accf83363c55467e315a4b61894",
       "srt": "1e801accb8bb1b02f7077c7731e6952b93d461e62aeb4bdead91fcedf9b9cece",
       "timing": "d43a3f35c73434cff21b8f6c4d03126a105fff8eb6ccf6c7bc4d82cf21dac1fa",
-      "transcript": "606cffc39ae6ccea87048cd260385acb4bea21c3332ee031a9a4a78e3295d835"
+      "transcript": "5268b62e0b88fc03e65261a860ab7199ddc0d59b914811adea10b99a4b4e62e6"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -337,7 +337,7 @@
     "section_title": "Variational capacity and critical turnover",
     "title": "How much trading does a loss require?",
     "paper_label": "sec:unified",
-    "paper_page": 11,
+    "paper_page": 12,
     "evidence_labels": [
       "thm:exact-critical",
       "def:capacity",
@@ -390,7 +390,7 @@
       "captions": "b5218e0bf75409c07a2f34b04149bf067e5e4dadb519c641c6babdc7939de442",
       "srt": "6163048a74896dd898c3ccbca965ade13d713465d4ad2f45513ec2af96daaa13",
       "timing": "3d9472e8c30bffbed85fd0ced0b31d09898741f7f6e52e8c5e12594a0984f47d",
-      "transcript": "539071f710186cb153b3a23fe49e2f4239dacc0f43341204e4dccfd727dc96fd"
+      "transcript": "08c3a31ce45e381147e3cf6d90a485b4cea4be4ada8930f48c380862c4e60a73"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -403,7 +403,7 @@
     "section_title": "Robustness of the mechanism",
     "title": "What if prices recover while trading stops?",
     "paper_label": "sec:robustness-summary",
-    "paper_page": 14,
+    "paper_page": 16,
     "evidence_labels": [
       "eq:hybrid",
       "cor:hybrid-triangles",
@@ -457,7 +457,7 @@
       "captions": "b122787f4037a39bee637324c2d34970679d222643116e684c7f9648bab34e28",
       "srt": "d17731af32220fe86fc82f027415f4f61ee9a3b5220875a4f2f6123eda790a2e",
       "timing": "bf79d4abc6f9850c41db32f8157a71dc624a5c2aeeeb0c8f6d67f27b42961a1b",
-      "transcript": "442634bd3243b1dd31074b305236b93ccbf2783bcda598929ef4ea9df6db4d9a"
+      "transcript": "9fc801177439bae9d8fa4327de8b35b29c15f4c17484c04c64163d56a95029e4"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -470,7 +470,7 @@
     "section_title": "Distance from the current state to crisis",
     "title": "Why are exactly two cents enough?",
     "paper_label": "sec:distance",
-    "paper_page": 16,
+    "paper_page": 18,
     "evidence_labels": [
       "def:distance",
       "thm:budget",
@@ -520,7 +520,7 @@
       "captions": "c7148fea142f5b1174d9c18b320fb344cae4b291c34be3735366549bf03ab944",
       "srt": "e58157f56d6cc2ceabb9de601ac3a565db19a87ad2179a9e5d3fec681256cc63",
       "timing": "4a7801229b111257b7f6808b0c94922b453e46f1bba7b05d3ec09feafd5ac756",
-      "transcript": "080aed62e14263b646f3948aa15e305d4bbbd5ad9f1751a33591d9504fd36271"
+      "transcript": "560624d7e33dddd719a9d29b1c0b8eaedac3b64f07169a8edbe81e0a754ca6d4"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -533,13 +533,14 @@
     "section_title": "Conclusion",
     "title": "What can the model tell us about a crash?",
     "paper_label": "sec:discussion",
-    "paper_page": 19,
+    "paper_page": 20,
     "evidence_labels": [
-      "sec:discussion",
-      "eq:open-all-bracket",
-      "eq:open-coverage-bracket",
       "thm:two",
-      "cor:at-most-n-minus-one"
+      "thm:paired-limits",
+      "cor:at-most-n-minus-one",
+      "eq:open-coverage-bracket",
+      "eq:open-speed-bracket",
+      "sec:discussion"
     ],
     "source_refs": [
       "KimRhee1997",
@@ -589,11 +590,11 @@
       "captions": "b9838271db19178be4004d4b20e224fe331280917a6314ee9380152ea9974aa3",
       "srt": "c5bd0369afbb11c3bd163ac783d3eecb191c7125ddcda54e6671db4af396c778",
       "timing": "e9508f1ca7a5c7a30eb5f870694850b681e30eff5d88611f240877583d9c8fb8",
-      "transcript": "a11bcc507735ecb24aae714feb8018e53e0032e9360bca905a6cdf729c4f6f53"
+      "transcript": "fd63ff8c37d3c1b04d214aa12d4951ed64da57818a3a97f44d24507a8559f1e7"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
     "key_equation": "0.75\\times 1.25=0.9375<1",
-    "key_result": "Theorem F.12 uses five pairs, then five 4¢ transfers among the compensators. If all ten close at 75% on day one, the sum of squared prices cannot fall on day two (p = 0). At least one asset must close day two at or above its opening price."
+    "key_result": "Theorem S2.1 uses five pairs, then five 4¢ transfers among the compensators. If all ten close at 75% on day one, the sum of squared prices cannot fall on day two (p = 0). At least one asset must close day two at or above its opening price."
   }
 ]

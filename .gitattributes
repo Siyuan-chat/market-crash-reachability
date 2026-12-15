@@ -1,4 +1,5 @@
 * text=auto eol=lf
 *.pdf binary
+*.zip binary
 *.png binary
 data/certificates/*.json -text

@@ -1,0 +1,20 @@
+\subsection{Financial quantities and analytical mechanics}\label{app:mechanics}
+The work balance determines the cost of changing a position. Signed area determines the leading price effect of a closed sequence. Table~\ref{tab:mechanics} gives the corresponding concepts in analytical mechanics \cite{Arnold1989} and optimal control \cite{Liberzon2012}.
+
+\begin{table}[!ht]\caption{Financial quantities and their roles in the proofs.}\label{tab:mechanics}
+\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Financial quantity & Role in the calculation \\
+\midrule
+$\Phi(S)$ and $\Psi(S)$ & Generalized coordinates give unit coefficients for signed inputs measured in dollars and shares, respectively.\\
+$(S-F)\,d\theta$ & Work relative to the benchmark splits into a change in stored cost $dE$ and dissipation. Summation gives \eqref{eq:dissipation}.\\
+$\mathcal P_i$ & An oriented line integral records trade order. It has units of dollars squared and changes sign under reversal.\\
+$\rho$ and $Y_i$ & Radial reduction separates scale from shape. Permutations preserve the source in \eqref{eq:radial-general}.\\
+$\mathfrak D_{\alpha,\delta}$ & The cost to go in \eqref{eq:bellman} adds across successive segments when the intermediate state retains the remaining constraints.\\
+\bottomrule
+\end{tabularx}\par\endgroup\end{table}
+
+\medskip
+For example, buy $z$ dollars of one asset and then sell $z$ dollars. At incident activity $a$ the ledger is $\min(a,2z-a)$, giving $\mathcal P=z^2$. Selling first gives $\mathcal P=-z^2$. The leading log loss changes sign by \eqref{eq:log-area}, while the stored cost and cumulative dissipation remain nonnegative in both orders.

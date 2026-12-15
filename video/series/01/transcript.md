@@ -2,7 +2,7 @@
 
 EP01 · §1 · Introduction
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=01#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L417)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=01#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L44)
 
 ## 00:00 · A fixed benchmark
 
@@ -42,4 +42,4 @@ Huang and Wang show how costly market participation can keep traders with matchi
 
 Each sale funds a simultaneous purchase of equal value. Even with that restriction, the sequence of transfers can change every closing price.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L417) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1551)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L44) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L945)

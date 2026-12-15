@@ -1,14 +1,14 @@
 # Three-asset calculations in the film
 
-The [Frozen preprint paper](../paper/paper.tex)
-supplies the model and witness. The [supplemental checks](../checks/manuscript.py)
-provide the ordered edge list, the rational unit-area calculation and an independent
-Runge–Kutta solver. The references below use the source at commit `856da42`.
+The [final manuscript](../paper/paper.pdf) gives the price law and the
+triangular execution. The [manuscript checks](../paper/verify_manuscript.py)
+supply the ordered edge list, an exact rational area calculation and an
+independent Runge–Kutta solver for comparison with [model.py](model.py).
 
 ## The common example
 
-The paper sets $p=K=1$, $z=0.02$, $M=9z=0.18$, full coverage and
-$\delta=0.0002$ in the illustrative distance bracket (lines 991–1020).
+[Supplement S1.5](../paper/paper.pdf#page=61) sets $p=K=1$, $z=0.02$, $M=9z=0.18$, full coverage and
+$\delta=0.0002$ for the triangular sequence in [equation (3.7)](../paper/paper.pdf#page=7).
 Each arrow points from seller to buyer. Read the following sequence left to right.
 
 $$
@@ -25,7 +25,7 @@ equalities. Share amounts depend on the executed prices.
 `triangle(reverse=False, z=0.02, samples=60)` uses one row at the origin and
 60 subintervals per leg by default. Prefix $k$ ends at row $60k$. Columns
 0, 1, 2 correspond to $a,b,c$. The clock measures cumulative paired turnover
-and makes no calendar-time assumption (paper lines 426–459).
+and uses the [turnover clock in §2.1](../paper/paper.pdf#page=3).
 
 | Key | Meaning |
 | --- | --- |
@@ -47,8 +47,8 @@ $$
 
 An inactive asset stays fixed. Price and area are evaluated at each sample
 from the start of the leg. The area identity is exact for every transfer size.
-The small-turnover expansion only describes terminal log losses at closure
-(paper lines 556–572, 1550–1579).
+The [small-turnover expansion (3.6)](../paper/paper.pdf#page=7) describes terminal log losses at dollar closure.
+[Corollary C.4](../paper/paper.pdf#page=29) gives the effect of reversing the trade order for sufficiently small trades.
 
 | Order | Exact area per asset | Leading log loss (bp) | Evaluated log losses for a, b, c (bp) |
 | --- | ---: | ---: | --- |
@@ -63,7 +63,7 @@ fixed path family, without optimizing over histories.
 ## Remaining turnover
 
 `distance()` evaluates the forward witness at every completed prefix.
-The distance is the infimum over admissible continuations that close the
+The [distance in §7](../paper/paper.pdf#page=18) is the infimum over admissible continuations that close the
 ledgers and reach the target. A budget equal to an infimum requires a
 separate attainment argument. Here the prescribed suffix costs
 $M_w=(9-k)z$, so it supplies an upper bound. At prefix 8 closure already
@@ -74,14 +74,14 @@ $[\min(y_i,0)-B,\max(y_i,0)+B]$. The code evaluates all three recovery
 bounds including the positive-part tent integral. Full coverage reduces
 the loss criterion to the minimum component. The initial exclusion
 threshold is $2\sqrt{1-e^{-\delta}}$, and bisection handles intermediate
-prefixes. The resource bound uses $D_-(s)=s$ in these units. See the
-paper at lines 917–999 and 1856–1920.
+prefixes. The resource bound uses $D_-(s)=s$ in these units. See
+[Theorem 7.3](../paper/paper.pdf#page=19), the [envelope construction](../paper/paper.pdf#page=34) and [Proposition E.1](../paper/paper.pdf#page=36).
 
 The output includes the closure requirement, exclusion threshold,
 resource bound, maximum signed deficit, upper loss ceiling U at the
 witness budget, and the combined interval. The field `lower_raw` retains
 the numerical lower endpoint. The field `lower` rounds it down to six
-decimal places. Prefixes 0, 3, 5, 7, 8 and 9 reproduce the paper's table.
+decimal places. Prefixes 0, 3, 5, 7, 8 and 9 reproduce [Table S1](../paper/paper.pdf#page=61).
 Prefixes 1, 2, 4 and 6 are additional evaluations with the same equations.
 
 ## Reproduction
@@ -89,6 +89,6 @@ Prefixes 1, 2, 4 and 6 are additional evaluations with the same equations.
 Run `python -B video/model.py` at the repository root with NumPy installed.
 The checks cover exact rational unit areas, conservation along the paths,
 sample-density independence at leg boundaries, terminal comparisons with
-the independent Runge–Kutta solver, the published table and the scaling
+the independent Runge–Kutta solver, Table S1 and the scaling
 sweep. Price and bound evaluations use floating point. No interval
 certification or global optimum is claimed.

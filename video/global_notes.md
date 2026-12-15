@@ -1,8 +1,8 @@
 # Ten-asset paths in the film
 
-[Frozen preprint](../paper/paper.tex)
-at commit `856da42` gives the constructions and distinguishes their evidence
-in lines 2537–2615. [global_paths.py](global_paths.py) recomputes the curves
+The [final manuscript](../paper/paper.pdf) gives the constructions in
+[Appendix F](../paper/paper.pdf#page=37) and numerical illustrations in
+[Supplement S5.2](../paper/paper.pdf#page=68) and [S5.3](../paper/paper.pdf#page=70). [global_paths.py](global_paths.py) recomputes the curves
 from the equations. Its drawing samples use floating-point arithmetic.
 
 ## Arrays and units
@@ -21,11 +21,11 @@ every transition. Use the time coordinates when revealing a trajectory.
 
 ## Numerical halving and severe loss trials
 
-The first two paths use class $\mathsf C_0$ on the complete graph. Lines
-1930–1996 and 2145–2177 give the radial equations and smoothing construction.
+The first two paths use class $\mathsf C_0$ on the complete graph.
+[Appendix F.4](../paper/paper.pdf#page=43) gives the radial equations and smoothing construction.
 For each trial, solve jointly for the direction parameter $b$ and the
 internal cut times. Interpolate the squared directions $Y_i$ over each ramp.
-The calculation integrates
+The replay uses $R$ for the radius and $\rho$ for the coefficient denoted by $\widetilde\kappa$ in [equation (F.6)](../paper/paper.pdf#page=43). It integrates
 
 $$
 x_i=R\sqrt{Y_i},\qquad
@@ -46,7 +46,7 @@ $$
 
 The numerical choices $h=0.2$ for trial I and $c=0.001$ for trial II
 are recorded in the [path computations](global_paths.py).
-The comparison uses the final paper's table in lines 2591–2601.
+The first three rows below use the same inputs as [Table S3](../paper/paper.pdf#page=69).
 Recomputed residuals depend on the solver. They give no exact root certificate.
 
 | Trial | Target count | Target close | Compensator close | Crisis score | Maximum gross shares sold |
@@ -58,20 +58,20 @@ Recomputed residuals depend on the solver. They give no exact root certificate.
 
 Trial I uses $T=40$, $K=1/75$ and $M=6000$. Trial II uses $T=4$,
 $K=0.002$ and $M=10000$. In II the first nine assets are targets. The
-last sample has $x_i(T)=qR(T)$ on those assets. The paper reports unstable
-share quadrature at $q=10^{-8}$, so the corresponding sales fields are null.
+last sample has $x_i(T)=qR(T)$ on those assets. The fourth row is an
+additional replay at $q=10^{-8}$. The code skips the gross share calculation for this case and returns null for sales.
 
-The **analytical existence proofs** use separate parameters. Exact halving
-in lines 1951–1966 uses $K=4\times10^{-18}$, $T=40$, $M=2\times10^{19}$
-and $H_i^-<10^{20}$. Arbitrarily large loss at 90% coverage in lines
-1972–1996 uses $K=10^{-17}$, $T=200$, $M=10^{20}$ and
+The **analytical existence proofs** use separate parameters. The exact halving
+in [Theorem F.3](../paper/paper.pdf#page=37) uses $K=4\times10^{-18}$, $T=40$, $M=2\times10^{19}$
+and $H_i^-<10^{20}$. For arbitrarily large loss at 90% coverage,
+[Theorem F.4](../paper/paper.pdf#page=38) uses $K=10^{-17}$, $T=200$, $M=10^{20}$ and
 $H_i^-<3\times10^{24}$. The latter theorem fixes resources as the target
 severity varies. Both budgets are conservative sufficient conditions.
 
 ## Two sessions with rolling limits
 
-The replay uses the interval-checked $\mathsf C_1$ schedule in lines
-2332–2378. Five pairs run concurrently through the first 19 legs.
+The replay uses the interval-checked $\mathsf C_1$ schedule in
+[Theorem S2.1](../paper/paper.pdf#page=62). Five pairs run concurrently through the first 19 legs.
 Assets 0–4 are targets and 5–9 are compensators. The five compensators
 then transfer 0.04 dollars each in a directed cycle, one edge at a time.
 The first close occurs at $t=20$. Its row appears twice so that
@@ -86,11 +86,11 @@ It gives $M\approx11.261626$ and $G\approx0.828795$. The **exact root**
 has closed ledgers, $M<11.261627$, $G<0.84$, gross share rates below
 0.133 and cumulative sales below two shares per asset.
 
-The **analytical matching theorem** in lines 716–733 and 2083–2134 uses
-a different schedule. Together with the obstruction in lines 1152–1162
-it puts the largest possible number of two-time lower closes between
+[Theorem 4.3](../paper/paper.pdf#page=12) and [Appendix F.3](../paper/paper.pdf#page=41) give an analytical schedule based on a matching.
+Together with the obstruction in [Corollary B.7](../paper/paper.pdf#page=24), this construction
+puts the largest possible number of two-time lower closes between
 five and nine for the ten-asset complete market without a fixed budget.
-The maximum remains open.
+The exact maximum remains open under [bound (S4.2)](../paper/paper.pdf#page=66).
 
 ## Reproduction
 
@@ -102,10 +102,10 @@ python -B video/global_paths.py --check-interval
 
 The numerical checks compare 64- and 96-node quadrature, the published
 trial values, sampled net rates, both sessions' bands and terminal balances.
-The optional flag also runs the [rational checker](../checks/rolling.py)
-from line 2376 with assertions enabled and its certificate held in memory.
+The optional flag runs the [rational-grid checker](../paper/verify_rolling.py)
+from [Supplement S2.2](../paper/paper.pdf#page=63) with assertions enabled and the certificate held in memory.
 The checker brackets the root and bounds the entire schedule. The replay
 comparison allows $10^{-13}$ rounding tolerance for amounts and prices at
 the 19 pair endpoints and for the five final compensator prices.
-The paper's other checker is linked to a historical commit at line 2367.
-The full film check also runs the [pinned first implementation](support/certify_five_targets.py) via [witness.py](witness.py).
+The manuscript also uses a [direct interval implementation](../paper/certify_five_targets.py).
+For the film, [witness.py](witness.py) runs the [animation copy](support/certify_five_targets.py) to generate the numerical labels.

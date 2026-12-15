@@ -439,7 +439,7 @@ def ep5(c,j,u):
 
 
 def unequal(eps):
-    # Exact leg propagator of checks/manuscript.py, check_heterogeneous_calendar.
+    # Exact leg propagator of paper/verify_manuscript.py, check_heterogeneous_calendar.
     r=np.array([2.,.5])
     b=np.mean(np.exp(-r))
     y=np.zeros(2)
@@ -641,7 +641,7 @@ TAGS=[
 ['One closed path   ·   §3','Analytical result   ·   §3','Full coverage   ·   Second order','Order size and impact   ·   Bucci et al. (2019)','Half coverage   ·   §5'],
 ['Obizhaeva & Wang (2013)','Two clocks   ·   §6','Constant paired rate   ·   §6','Analytical result   ·   §6','Numerical replay   ·   Two assets'],
 ['Execution cost and risk   ·   Almgren & Chriss (2001)','Sequential orders   ·   p = K = 1','Analytical lower bound   ·   §7','Numerical replay   ·   §7','Distance certificate   ·   §7'],
-['Tokyo evidence   ·   Kim & Rhee (1997)','Interval-checked example   ·   Theorem F.12','Analytical result   ·   Corollary B.7','Open question   ·   §8','This paper   ·   §8']]
+['Tokyo evidence   ·   Kim & Rhee (1997)','Interval-checked example   ·   Theorem S2.1','Analytical result   ·   Corollary B.7','Open question   ·   §S4','This paper   ·   §8']]
 FINAL=['§1    /    Start with the question','§1    /    Explore the nine transfers','§2    /    Dollars and shares','§3    /    Try both orders','§4    /    Explore the bound and rolling limits','§5    /    Test a trading network','§6    /    Compare the two clocks','§7    /    Step through the transfers','§8    /    Explore the open questions']
 def tag(i,j,u):
     if j==0 and i in (1,4,6,7,8) and u>=.39:

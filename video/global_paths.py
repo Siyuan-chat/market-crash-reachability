@@ -1,4 +1,4 @@
-"""Ten-asset samples for Frozen preprint, normalized prices S/F in calendar time.
+"""Ten-asset samples for the final manuscript, normalized prices S/F in calendar time.
 
 Use halving(), severe(q) or rolling(). Each row in prices corresponds to t.
 The radial trials are numerical reconstructions. The rolling illustration
@@ -92,7 +92,7 @@ def _radial(q, order):
             return np.r_[residual, np.diff(ledger[:n])]
 
         # Integrate (a0-u_i)/(2*x_i), using u_i/x_i = x'_i + rho*(x_i-1).
-        # The paper explicitly omits the q=1e-8 quadrature.
+        # Additional replay only. Skip gross-share quadrature for q=1e-8.
         sales = None if q == 1e-8 else (
             (dw*(gross/x - rho*(x-1))).sum(axis=(0, 1)) + 1 - x[-1, -1]) / 2
         t = np.r_[0., np.cumsum(dt)[:-1]][:, None] + dt[:, None]*u
@@ -238,7 +238,7 @@ def _check_interval(path):
     from fractions import Fraction
     from pathlib import Path
 
-    src = Path(__file__).resolve().parents[1] / "checks"
+    src = Path(__file__).resolve().parents[1] / "paper"
     stream = io.StringIO()
 
     def output(filename, mode, encoding):
@@ -248,7 +248,7 @@ def _check_interval(path):
             raise ValueError("Unexpected checker output")
         return nullcontext(stream)
 
-    module = runpy.run_path(str(src / "rolling.py"),
+    module = runpy.run_path(str(src / "verify_rolling.py"),
                             init_globals={"open": output})
     if not module["verify"]():
         raise ArithmeticError("Rational certificate failed")

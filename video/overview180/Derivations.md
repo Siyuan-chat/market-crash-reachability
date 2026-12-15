@@ -1,6 +1,6 @@
 # When Can Markets Crash Without News?
 
-The [frozen manuscript](../../paper/paper.tex) supplies the results. Dollar amounts use the normalization in the paper. Each sale finances a purchase of the same dollar amount. Paired turnover counts one side of each transfer. The [numerical record](model-checks.json) lists all quantities before display rounding.
+The [final manuscript](../../paper/paper.tex) supplies the results. Dollar amounts use the normalization in the paper. Each sale finances a purchase of the same dollar amount. Paired turnover counts one side of each transfer. The [numerical record](model-checks.json) lists all quantities before display rounding.
 
 ## 00:00 • The boundary
 
@@ -8,7 +8,7 @@ Ten assets start at their common benchmark. In the complete network with power e
 
 ## 00:16 • The trading clock
 
-The manuscript discusses information revelation and liquidity recovery in the introduction and literature appendix. Its question here concerns the losses accessible under balanced dollar flows.
+The manuscript discusses information revelation and liquidity recovery in the introduction and Appendix A. Its question here concerns the losses accessible under balanced dollar flows.
 
 For $p=K=1$ and $F=\eta=1$, let $X$ denote net dollar purchases, $A$ cumulative gross dollars and $P$ the price. In the activity-driven baseline,
 
@@ -66,7 +66,7 @@ With $p=0,K=2$ and rolling ±25% limits, [paired_cycles.py](../paired_cycles.py)
 
 Choose amplitude so $B_0+88J=D_1+D_2$, where $D_1,D_2$ fund the two final sales. The target closes at $3/4$ and $9/16$. Its dollar ledger closes, as does its partner's. The time axis allocates screen space by stage. Five disjoint pairs give five double closes. If all ten closed at $3/4$ the first day, the next ceiling would be $15/16<1$. Recovery would then prevent the aggregate decrease required for another universal lower close. Thus $5\le k^*\le9$.
 
-This footage is a numerical replay of the analytical pairing construction in §8. The manuscript also supplies a separate interval-verified nine-excursion witness with index loss above 16%. Its index result is specific to that witness.
+This footage is a numerical replay of the analytical pairing construction in §4.2 and Appendix F.3. The manuscript also supplies a separate interval-verified nine-excursion witness with index loss above 16%. Its index result is specific to that witness.
 
 ## 02:34 • Distance to crisis
 

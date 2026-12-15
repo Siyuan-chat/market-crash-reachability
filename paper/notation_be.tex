@@ -1,0 +1,64 @@
+\symbolgroup{B.1--B.3\quad Price floors and the cost of a descent}{be1}
+\symbolrow{\mathcal R(S),\, b}{The ratio $g(S)/[\kappa S(F-S)]$ compares selling pressure with recovery below $F$. A price $b$ with $\mathcal R(b)\leq 1$ blocks descent from $F$.}
+\symbolrow{r,\, r_x}{The largest root of $D_-$ below $F$ is a floor in price units. In the power law $r$ denotes the normalized floor. The double root at critical recovery is $r_x=(1-p)/(2-p)$.}
+\symbolrow{f_-(x),\,d_-(x)}{The seller's normalized price drift per dollar is $f_-(x)=K(1-x)-x^{p-1}$. The downward displacement is $d_-(x)=-f_-(x)$.}
+\symbolrow{K_c(p),\,\nu,\,\mathcal E}{For $p<1$, $K_c(p)$ is the least $K$ with a positive floor. With $\nu=2-p>0$, the aggregate coordinate is $\mathcal E=(\sum_i x_i^\nu-N)/\nu$.}
+\symbolrow{G(z)}{The coordinate $\Phi(Fe^z)$ as a function of log return $z$ (also denoted by $q$ in C.2). Its concavity for $e(S)\geq2$ bounds the mean return under a common activity clock.}
+\symbolrow{P_i,\,B_i,\,b_i}{Cumulative gross dollar purchases and sales, with $b_i=B_i(T)$. At closure, $b_i=P_i(T)=A_i(T)/2$.}
+\symbolrow{U,\,R_{\max},\,I,\,c_I}{$U$ caps the target prices. $R_{\max}$ bounds $R$ on $[F,U]$. On the full price interval $I$, $c_I=\max_I(R/\Phi)$ bounds the recovery clock per dollar after scaling by $\kappa$.}
+\symbolrow{s,\,m(s),\,h(s)}{A target price above the floor and the corresponding lower bounds on dollars and shares sold. At $s=s_\delta$ these are $m_\delta$ and $h_\delta$.}
+\symbolrow{c_r,\,\beta,\,\epsilon}{Near the floor, $D_-(S)\sim c_r(S-r)^\beta$. The coefficient and order of vanishing determine how sales diverge. $\epsilon$ bounds the relative approximation error.}
+\symbolgroup{S1.1--S1.3\quad Time, trading rates and variation}{be2}
+\symbolrow{T',\,\lambda,\,\tau}{Rescaling the horizon to $T'$ multiplies rates by $\lambda=T/T'$ and moves an event at $\tau$ to $\tau/\lambda$.}
+\symbolrow{\widetilde S_i,\,\widetilde X_i,\,\widetilde A_i,\,\dot{\widetilde z}_e}{Tildes denote the rescaled price, ledgers and edge rate. The totals $\widetilde M,\widetilde H_i^-$ stay unchanged, while $\widetilde r_i^{\rm gross}(t)=\lambda r_i^{\rm gross}(\lambda t)$.}
+\symbolrow{b,\,w,\,r}{In the normalized $p=0$ turnover estimate, $b$ is one node's dollar sales at closure, $w=(x^2-1)/2$ and $r=x(x-1)$ is the recovery term before multiplication by $K$.}
+\symbolrow{h(S),\,d,\,U_I,\,\mathsf L_I}{The impact per signed dollar is $h(S)=g(S)/S$. The interval $I=[F-d,F+d]$ has upper endpoint $U_I$ and $\mathsf L_I=\sup_I|h'|$ bounds impact sensitivity.}
+\symbolrow{C_I,\,B_I,\,\bar S}{$C_I=\sup_I\{g(S)+\kappa S|S-F|\}$ bounds price speed per unit of share rate. $B_I$ multiplies $(vT)^2$ in the mean loss bound derived from the mean price $\bar S$.}
+\symbolrow{y_i,\,w_i,\,y,\,w,\,b}{In the rate proofs $y_i=S_i-F$ and $w_i=y_i/F$. The Taylor variables $y,w$ are relative price changes, with $|y|\leq b=vC_IT/F$ or $|w|\leq 1/2$.}
+\symbolrow{s_0,\,s_1,\,\tau,\,G_-(S)}{A fall from $s_0$ to $s_1$ takes time $\tau$. Selling alone gives downward displacement $G_-(S)=S D_-(S)$ per share.}
+\symbolrow{J,\,q,\,\lambda}{For successive lower closes, $J$ is the target set, $q=1-\ell$ the price ratio and $\lambda=-\log q$ the loss per session. For a market cut, $J$ denotes either side.}
+\symbolrow{\varphi(x),\,v_{\rm necessary},\,v_5^*}{For $p=0$, $K=2$, the second-session fall in $\varphi(x)=\arctan(2x-1)$ divided by session length gives a lower bound on the cap. $v_5^*$ is the infimum of feasible common caps for five of ten assets.}
+\symbolrow{Z,\,\operatorname{Var}^-(Z),\,t_*}{Negative variation sums decreases of a path $Z$ of finite variation, such as the net dollar or share ledger. $t_*$ is the last visit to $F$ before a close below $F$.}
+\symbolrow{m,\,z,\,c_i,\,C}{The timed triangles use $m$ transfers of $z=FvT/(4m)$ dollars each. The transformed price falls by $c_i z^2$ to leading order, and $Cz^2$ bounds each log loss from below.}
+\symbolrow{\varepsilon,\,C_1,\,C_2}{For $0<vT<\varepsilon$, the construction gives full-coverage loss at least $C_1(vT)^2$ and turnover at most $C_2vT$.}
+\symbolgroup{C.1--C.2\quad Finite-activity errors and triangular trades}{be3}
+\symbolrow{g_i,\,\kappa_i,\,D_i}{With asset-specific impact law $g_i$ and recovery coefficient $\kappa_i$, node $i$ has dollar scale $D_i=F^2/g_i(F)$. Its leading log loss is $\kappa_i\mathcal P_i/D_i$.}
+\symbolrow{a_*,\,a_i^*}{The local coordinate interval has radius $a_*$. The test requires total incident dollars $a_i^*=A_i(T)<a_*$ at each node.}
+\symbolrow{c,\,c_1,\,\ell(y),\,c_\ell}{On this interval $c$ bounds $|\widetilde R'|$ and $c_1$ bounds $|\widetilde R''|/2$. The loss map $\ell(y)=\log(F/\Phi^{-1}(y))$ has $|\ell''|/2\leq c_\ell$.}
+\symbolrow{E_i^{\rm area},\,\widehat L_i,\,\varepsilon_i}{$E_i^{\rm area}$ bounds the error in replacing $J_i(T)$ by $\kappa\mathcal P_i$. The resulting log loss estimate $\widehat L_i=\kappa\mathcal P_i/D_F$ has absolute error at most $\varepsilon_i$.}
+\symbolrow{\mathbf l,\,\widehat{\mathbf L},\,\boldsymbol\varepsilon,\,C_L}{$\mathbf l$ is a loss vector. Applying $\mathcal C_\alpha$ to the componentwise bounds $\widehat{\mathbf L}\pm\boldsymbol\varepsilon$ brackets the crisis score. For $M<a_*$, the score error is at most $C_L M^3$.}
+\symbolrow{a,\,b,\,c,\,\sigma_j,\,m_i}{The triangle vertices are $a,b,c$. At one vertex $\sigma_j$ is the sign of its $j$th incident leg, positive for a purchase. $m_i$ counts triangles containing vertex $i$.}
+\symbolrow{X_i^{\rm rev},\,\mathcal P_i^{\rm rev}}{The ledger and signed area after reversing the order of transfers while keeping each direction. Closure gives $\mathcal P_i^{\rm rev}=-\mathcal P_i$.}
+\symbolgroup{C.3 and S1.4\quad Two assets on a common clock}{be4}
+\symbolrow{A,\,\sigma_i,\,\varepsilon(p,K)}{$A$ is total shared activity, equal to paired turnover. The signed rates $\sigma_i=du_i/da$ are opposite. For $1<p<2$, $A<\varepsilon(p,K)$ rules out positive mean loss at closure.}
+\symbolrow{r(w),\,b(w),\,J}{With $r(w)=x^{1-p}(x-1)$, $b(w)=w-r(w)$ measures the nonlinear correction. $J=\int_0^A(w_1^2+w_2^2)\,da$ measures the size of both price excursions.}
+\symbolrow{c,\,\mathsf L,\,C}{Local constants for $1<p<2$ give $b(w)\geq cw^2$, $|r(w)|\leq\mathsf L|w|$ and $\log x(w)\geq w-Cw^2$.}
+\symbolrow{r,\,f_\pm(x;p),\,x_\pm}{In the finite reversal proof $r=p-1$. The buyer $(+)$ and seller $(-)$ drifts are $f_\pm(x;p)=\pm x^r-K(x-1)$. Their attracting prices are $x_+>1$ and $x_-<1$.}
+\symbolrow{\phi_\pm(a;y),\,x_*,\,\gamma}{Starting at normalized price $y$, the respective flows give the price after activity $a$. At a stable equilibrium $x_*$ the local decay rate is $\gamma=-f'(x_*)$.}
+\symbolrow{\gamma_\pm,\,\Delta_\pm(z)}{At $p=3/2$, $\gamma_\pm=-f_\pm'(x_\pm)$. After two opposite legs of size $z$ the gaps are $\Delta_-=x_1(2z)-x_-$ and $\Delta_+=x_+-x_2(2z)$.}
+\symbolrow{A(z),\,B(z)}{The comparison gaps $\phi_-(z;x_+)-x_-$ and $x_+-\phi_+(z;1)$ bound $\Delta_-$ from above and $\Delta_+$ from below, respectively.}
+\symbolrow{z_K,\,\varepsilon(K)}{A fixed leg size $z_K$ gives positive mean loss at half coverage throughout $[3/2,3/2+\varepsilon(K))$ for the specified $K$.}
+\symbolgroup{D.1\quad Capacity of components and small graphs}{be5}
+\symbolrow{G_j,\,\gamma_j,\,w_j,\,m}{Component $G_j$ has capacity $\gamma_j=\Gamma_1(G_j)$ and receives turnover share $w_j$. For $m$ identical disjoint copies, capacity scales as $m^{-2}$.}
+\symbolrow{P_3,\,K_3,\,C_4,\,K_4}{A three-vertex path, a triangle, a four-vertex cycle and the complete graph on four vertices, respectively.}
+\symbolrow{a,b,c,\,u,d,l,\,\gamma_0}{On the path $a$--$b$--$c$, the six legs have sizes $u,u,d,l,l,d$. With $d=3l/2$ and $u=\sqrt{13}\,l/2$, the common area after normalization is $\gamma_0=(5+\sqrt{13})^{-2}$.}
+\symbolrow{q,\,b_i,\,v,\,q_i}{In the upper bound, $q$ is a proposed minimum area, $b_i=V_i(1)/2$ the node's sales and $v$ its activity clock. At a leaf $q_i=-\min U_i$ measures the deepest ledger deficit.}
+\symbolrow{l_j,\,t,\,\varepsilon}{$l_j$ is the activity duration of a positive ledger excursion. The product $t=b_a b_c$ is at most $1/16$. In the discretization estimate $\varepsilon$ is the relative tolerance on capacity.}
+\symbolgroup{D.2\quad Bounds on critical turnover}{be6}
+\symbolrow{B_M,\,L_M,\,U_M}{$B_M$ is the turnover cap. $L_M$ is the largest applicable lower bound and $U_M$ the turnover of a verified reaching path, or $+\infty$ if none is known.}
+\symbolrow{C_{\rm quad},\,P,\,\gamma}{For small closed histories $|L_i(T)|\leq C_{\rm quad} M^2$. A cover by $P$ two-edge paths uses $10P$ legs of size $z$ and gives each asset a loss of at least $\gamma z^2$, with $\gamma=\kappa/(2D_F)$.}
+\symbolgroup{E.1--E.2\quad Remaining activity and the loss envelope}{be7}
+\symbolrow{[l_i,u_i],\,v_i,\,\tau,\,a_i(\overline{M})}{The interval contains all future prices under budget $\overline{M}$. With $\tau=T-t$ left and share rate cap $v_i$, future incident dollars are at most $a_i(\overline{M})=\min(\overline{M},u_iv_i\tau)$, or $\overline{M}$ without a cap.}
+\symbolrow{R_i^+,\,c_i}{The maxima of $[R]_+$ and $R/\Phi$ on $[l_i,u_i]$ bound positive recovery and the speed of the recovery clock. The ratio equals one at $F$ by continuity.}
+\symbolrow{a,\,b,\,\lambda(b),\,\lambda_i(s)}{Future node activity totals $a=\Delta A_i$. At intermediate activity $b$ or time $s$, the relative recovery clock measures the increase in $\Lambda_i$ since the current state.}
+\symbolrow{h,\,U_i(a)}{With closure, $\min(\xi_i+b,a-b)$ bounds the ledger and peaks at $h=(\xi_i+a)/2$. $U_i(a)$ is the least of three upper bounds on the signed recovery increment $I_i$.}
+\symbolrow{Y_i^-(\overline{M}),\,\widehat L_i^+(\overline{M})}{The lower bound $\max\{\Phi(l_i),-j_i-U_i(a_i(\overline{M}))\}$ on the terminal coordinate gives the upper log loss $\widehat L_i^+(\overline{M})$ after inversion.}
+\symbolrow{\widehat{\mathbf L}^+(\overline{M}),\,\mathcal U_\alpha(\overline{M})}{Applying the crisis score to the vector of node upper bounds gives the upper loss envelope for closed continuations.}
+\symbolrow{d_i^+,\,b_i^{\rm rec}}{The positive deficit $[d_i^\delta(t)]_+$ requires at least $b_i^{\rm rec}$ dollars of activity above $F$. For a positive deficit this is $d_i^+/(\kappa R_i^+)$, infinite if $R_i^+=0$.}
+\symbolrow{\sigma_i,\,m_i,\,h_i}{From $\sigma_i=\min(F,S_i(t))$ to $s_\delta$, required sales are at least $m_i$ dollars and $h_i$ shares. Both vanish if $\sigma_i\leq s_\delta$ and are infinite for an intervening barrier.}
+\symbolrow{B_i^f,\,P_i^f,\,H_i^{-,f}}{Future gross dollar sales, dollar purchases and share sales. Closing the ledger requires $B_i^f-P_i^f=\xi_i$.}
+\symbolrow{J,\,a_i^{\rm req}}{Each node in the terminal target set $J$ needs at least $\max\{|\xi_i|,2m_i-\xi_i,m_i+b_i^{\rm rec}\}$ future incident dollars for closure, descent and recovery.}
+\symbolrow{e_{(j)},\,\mathcal L(\overline{M})}{Among eligible nodes, $e_{(j)}$ is the $j$th smallest excess $a_i^{\rm req}-|\xi_i|$. The first $k$ excesses enter the lower bound $\mathcal L(\overline{M})$ on reaching turnover within the budget.}
+\symbolgroup{S1.5\quad Distance along the triangle}{be8}
+\symbolrow{y_{\rm in},\,y_{\rm out},\,\sigma}{For $p=K=1$, these are the values of $y=x-1$ before and after a leg. The direction is $\sigma=+1$ for buying and $-1$ for selling.}
+\symbolrow{M_w,\,M_{\rm ex}}{The known continuation costs $M_w$. The supremum of excluded budgets in $[0,M_w]$ is $M_{\rm ex}$, taken as zero if the tests exclude none. These give upper and lower distance bounds.}

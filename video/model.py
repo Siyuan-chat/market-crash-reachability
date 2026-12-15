@@ -1,4 +1,4 @@
-"""Frozen preprint film data.  All dollar quantities are in units of D_F.
+"""Final manuscript film data.  All dollar quantities are in units of D_F.
 
 The p = K = 1 witness follows the exact scalar flow.  Array values and
 conditional bounds are floating-point evaluations.  See model_notes.md.
@@ -12,8 +12,8 @@ import runpy
 import numpy as np
 
 
-SOURCE = Path(__file__).resolve().parents[1] / "checks"
-_reference = runpy.run_path(str(SOURCE / "manuscript.py"))
+SOURCE = Path(__file__).resolve().parents[1] / "paper"
+_reference = runpy.run_path(str(SOURCE / "verify_manuscript.py"))
 EDGES = tuple(_reference["EDGES"])
 Z = 0.02
 DELTA = 0.0002

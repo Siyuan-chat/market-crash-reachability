@@ -2,13 +2,13 @@
 
 EP06 · §6 · Robustness of the mechanism
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L858)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L531)
 
 ## 00:00 · A price above its benchmark
 
 Obizhaeva and Wang studied how liquidity recovers after a trade. Here a price rises above its benchmark. What happens when trading stops?
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=0#series) · [Obizhaeva & Wang (2013)](https://doi.org/10.1016/j.finmar.2012.09.001) (Cited in the paper) · [Large (2007)](https://doi.org/10.1016/j.finmar.2006.09.001) (Cited in the paper) · [Alfonsi, Fruth & Schied (2010)](https://doi.org/10.1080/14697680802595700) (Further reading)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=0#series) · [Obizhaeva & Wang (2013)](https://doi.org/10.1016/j.finmar.2012.09.001) (Cited in the paper) · [Large (2007)](https://doi.org/10.1016/j.finmar.2006.09.001) (Cited in the paper) · [Alfonsi, Fruth & Schied (2010)](https://doi.org/10.1080/14697680802595700) (Cited in the paper)
 
 ## 00:11 · Two clocks during the pause
 
@@ -42,4 +42,4 @@ Obizhaeva and Wang study how the recovery of liquidity affects execution. Large 
 
 The baseline clock measures gross trading in each asset. With a common calendar rate, the paper’s nine-transfer sequence on each triangle cancels the calendar moment in the quadratic term.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L860) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L889) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L896)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L533) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L564) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L571)

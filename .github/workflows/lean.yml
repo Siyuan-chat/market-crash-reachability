@@ -1,4 +1,4 @@
-name: Lean checks for the frozen preprint
+name: Lean checks for the final manuscript
 on:
   push:
     branches: [main]
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python checks/freeze.py
+      - run: python checks/release.py
       - name: Install fixed Lean toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -36,7 +36,7 @@ jobs:
           "$RUNNER_TEMP/lean-archive-tools/bin/leantar" --version | tee "$RUNNER_TEMP/leantar-version.txt"
           grep -Eq '^leantar 0[.]1[.]15([[:space:]]|$)' "$RUNNER_TEMP/leantar-version.txt"
           echo "$RUNNER_TEMP/lean-archive-tools/bin" >> "$GITHUB_PATH"
-      - name: Build the frozen proof modules
+      - name: Build the proof modules
         working-directory: formal
         run: |
           set -euo pipefail

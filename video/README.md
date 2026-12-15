@@ -1,34 +1,34 @@
 # When Can Markets Crash Without News?
 
-[Play by chapter](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Download the film · 3:08](When-Can-Markets-Crash-Without-News.mp4?raw=1) · [English captions](English.srt) · [Narration script](Narration.md) · [Voice master](voice.flac) · [Blender scene](Ten-assets.blend) · [Poster](Cover.png) · [Preview](Preview.gif) · [Checks](verification.json)
+[Website overview · 3:00](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Download the film · 3:08](When-Can-Markets-Crash-Without-News.mp4?raw=1) · [English captions](English.srt) · [Narration script](Narration.md) · [Voice master](voice.flac) · [Blender scene](Ten-assets.blend) · [Poster](Cover.png) · [Preview](Preview.gif) · [Checks](verification.json)
 
 A paired trade moves two prices. Which combination of price changes cancels its direct effect? The film derives a bound for all N assets, then uses the same quantity to construct large losses. It also shows how paired price cycles can produce two consecutive lower closes.
 
-[Derivations and timestamps](Derivations.md) · [LaTeX source](Equations.tex) · [Typeset equations](Equations.pdf) · [Original three-asset checks](model_notes.md) · [Ten-asset trial and interval evidence](global_notes.md)
+[Derivations and timestamps](Derivations.md) · [LaTeX source](Equations.tex) · [Typeset equations](Equations.pdf) · [Three-asset checks](model_notes.md) · [Ten-asset trial and interval evidence](global_notes.md)
 
 The film runs 3 minutes 8 seconds, including English narration and captions. It uses a black field, Segoe UI text and pdfLaTeX equations set with Latin Modern Sans and mathematical symbols. Graphic labels round only after numerical evaluation. The curves show how trade order, the execution schedule and the price limits determine which losses a path can reach.
 
 ## Scientific source and reading guide
 
-The only scientific input is the [frozen English manuscript](../paper/paper.tex). The [scientific manifest](../SHA256SUMS) pins the complete TeX.
+The [final manuscript](../paper/paper.pdf) gives the model and proofs. The [supplement](../paper/supplement.tex) covers the numerical trials and interval calculations. See the [notation guide](../paper/guide.pdf), [source files](../paper/README.md) and [checksums](../SHA256SUMS).
 
 | Time | Argument | Evidence |
 | --- | --- | --- |
 | 00:00 | Can every price fall under fixed fundamentals? | Each sale funds an equal purchase. Every asset must finish with a closed dollar ledger. |
-| 00:05 | Trading activity drives recovery. | A pause freezes the price. Buying and selling B for 20¢ each produces a 3.3% decline from the exact price equation. |
+| 00:05 | Trading activity drives recovery. | The price stays fixed during a pause. Buying and selling B for 20¢ each produces a 3.3% decline from the exact price equation. |
 | 00:21 | Reversing the order reverses the signed area. | [Overlapping-order replay](flow_curves.py) for A, B and C. At 2¢ per trade the forward loss for B is 2.4 log basis points. |
-| 00:41 | Equal dollars can correspond to unequal share counts. | [Dissipation and the share round trip](../paper/paper.tex#L481-L518) from the benchmark. |
-| 00:48 | The aggregate cannot cross one from above. | [Power-law proof](../paper/paper.tex#L1123-L1133) for p below two. |
+| 00:41 | Equal dollars can correspond to unequal share counts. | [Corollary 2.4 on share round trips](../paper/paper.pdf#page=5) from the benchmark. |
+| 00:48 | The aggregate cannot cross one from above. | [Theorem B.4](../paper/paper.pdf#page=23) for p below two. |
 | 01:04 | The common log loss is bounded. | [Analytical ceiling](bounds.py). Ten prices at 30% of their initial levels give a sum of squares below one. |
-| 01:19 | Halve all ten prices by rotating the high component and equalizing cumulative recovery. | [Analytical construction](../paper/paper.tex#L1949-L1967) and [numerical replay](global_paths.py) with different parameters. |
-| 01:44 | Nine prices can approach zero. | The analytical family sends the terminal direction of each target toward zero. The replay uses 0.01. |
-| 01:53 | Price cycles fund two final sales. | [Paired construction](paired_cycles.py) with a floating-point replay. The amplitude solves the closure equation. |
-| 02:09 | Five of ten assets can close at both lower limits. All ten cannot. | Analytical bounds and a [separate interval certificate](global_notes.md) for five targets and a geometric index decline above 16%. |
-| 02:23 | Turnover scales with the square root of a small target when area capacity is positive and session constraints stay slack. | The triangular envelope bounds ledger area by squared half-activity. Two-asset exceptions are shown separately. |
-| 02:40 | Exactly 2¢ remain after eight transfers. | [Sequential orders](model.py) with a target of two log basis points per asset. B loses 3.8 log basis points at completion. |
+| 01:19 | Halve all ten prices by rotating the high component and equalizing cumulative recovery. | [Theorem F.3](../paper/paper.pdf#page=37) and [numerical replay](global_paths.py) with different parameters. |
+| 01:44 | Nine prices can approach zero. | The family in [Theorem F.4](../paper/paper.pdf#page=38) sends the terminal direction of each target toward zero. The replay uses 0.01. |
+| 01:53 | Price cycles fund two final sales. | [Paired construction](paired_cycles.py) with a floating-point replay. The amplitude solves the closure equation in [Appendix F.3](../paper/paper.pdf#page=41). |
+| 02:09 | Five of ten assets can close at both lower limits. All ten cannot. | [Corollary 4.4](../paper/paper.pdf#page=12) bounds the count. [Theorem S2.1](../paper/paper.pdf#page=62) gives a [separate interval certificate](global_notes.md) for five targets and a geometric index decline above 16%. |
+| 02:23 | Turnover scales with the square root of a small target when area capacity is positive and session constraints stay slack. | See [Theorem 5.5](../paper/paper.pdf#page=14) and [Corollary 5.6 for two assets](../paper/paper.pdf#page=15). |
+| 02:40 | Exactly 2¢ remain after eight transfers. | [Sequential orders](model.py) with a target of two log basis points per asset in [Table S1](../paper/paper.pdf#page=61). B loses 3.8 log basis points at completion. |
 | 02:58 | Three questions about reachability. | Which losses are possible, how much trading do they require and how much remains? |
 
-[Read the transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) · [Follow the derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html)
+[Read the 3:08 transcript](Narration.md) · [Follow the derivations](Derivations.md) · [Website overview and transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html)
 
 ## Reproduce the edit
 
@@ -94,8 +94,8 @@ Synthesis preserves the cue windows by adjusting the speech rate before generati
 
 ## Evidence
 
-[verify.py](verify.py) checks all video timestamps, speech in each caption window, waveform alignment to the voice master, true peaks, loudness, background luma, typography, the caption manuscript and each asset. It compares 39 decoded frames with fresh model renders, tests three transfer sizes against the paper’s [independent integrator](../checks/manuscript.py), and reruns the manuscript and integrity checks. See the [results and hashes](verification.json).
+[verify.py](verify.py) checks all video timestamps, speech in each caption window, waveform alignment to the voice master, true peaks, loudness, background luma, typography, the caption manuscript and each asset. It compares 39 decoded frames with fresh model renders, tests three transfer sizes against the paper’s [independent integrator](../paper/verify_manuscript.py), and reruns the manuscript, [construction](../paper/verify_global_constructions.py) and [release](../checks/release.py) checks. See the [results and hashes](verification.json).
 
-The paper’s [first interval program](support/certify_five_targets.py) differs only in its description and console banner from the [historical source cited on line 2367](https://github.com/Siyuan-chat/market-crash-reachability/blob/c6776fc05221fdb3e591ecf4dff841d0bc303966/verification/activity_driven/certify_five_targets.py). [witness.py](witness.py) verifies its digest and runs a copy under build. The [rational-grid checker](../checks/rolling.py) runs with its output held in memory. These two checks cover the specified rolling construction. Their agreement is internal evidence. The general mathematical claims rely on the proofs in the manuscript.
+[Supplement S2.2](../paper/paper.pdf#page=63) describes two checks of the five-target schedule. The [interval program](../paper/certify_five_targets.py) evaluates the price primitives directly. The [rational-grid checker](../paper/verify_rolling.py) brackets their inverses on a separate grid. To generate animation labels, [witness.py](witness.py) checks the digest of the [film copy](support/certify_five_targets.py) and runs it under `build/`. These calculations apply to the specified schedule. The general bounds follow from the proofs in the manuscript.
 
 [Project status](STATUS.md) · [License scope](../NOTICE.md)

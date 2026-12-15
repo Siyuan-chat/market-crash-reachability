@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the frozen preprint for mathematical results. Historical archive DOIs are listed in docs/VERSIONS.md."
+message: "Please cite the final manuscript of 16 December 2026 for mathematical results."
 type: software
 title: "When Can Markets Crash Without News? — Reproducibility Software"
 authors:
@@ -16,5 +16,5 @@ preferred-citation:
       given-names: Siyuan
   year: 2026
   month: 12
-  url: "https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.pdf"
-  notes: "Frozen preprint, 14 December 2026."
+  url: "https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.pdf"
+  notes: "Final manuscript, 16 December 2026"

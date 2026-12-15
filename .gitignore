@@ -4,6 +4,7 @@ __pycache__/
 build/
 formal/.lake/
 independent_c1_certificate.json
+five_target_certificate.json
 *.aux
 *.log
 *.out

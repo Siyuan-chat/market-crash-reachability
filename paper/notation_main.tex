@@ -1,0 +1,73 @@
+\symbolgroup{Reading conventions}{main1}
+\symbolrow{i,j,e,\ t,s,u,\ T}{Indices $i,j$ denote assets unless they count trades or stages. The edge index is $e$. Time runs from $0$ to $T$, with $s,u$ also used for intermediate times or integration variables.}
+\symbolrow{d,\ \Delta,\ \dot f,\ f',\ \partial}{A path increment, a finite change, a time derivative, an ordinary derivative and a partial derivative, respectively. A dot uses the clock specified in the calculation.}
+\symbolrow{\mathbf X,\ |dX_i|,\ \oint}{Bold type collects components. The bars on a signed increment denote its variation. The integral with a circle runs around a closed curve.}
+\symbolrow{\#,\ \lfloor x\rfloor,\ \lceil x\rceil,\ x_+}{Cardinality, rounding down, rounding up and positive part $\max(x,0)$. An empty feasible set has infimum $+\infty$.}
+\symbolrow{\ell^r,\ \|\cdot\|_\infty,\ L^1,\ L^\infty}{Vector norm of order $r$, maximum or uniform norm, integrable functions and essentially bounded functions. The qualifier a.e.\ means almost everywhere.}
+\symbolrow{C^k,\ O(h^r),\ \Theta(h^r)}{Continuous derivatives through order $k$. As $h$ tends to zero the magnitude is bounded above by a constant times $h^r$ for $O$, and bounded above and below by positive multiples for $\Theta$.}
+\symbolrow{\log,\ \exp,\ e^x,\ \mathbb R}{Natural logarithm, exponential (also written $e^x$) and the real numbers. Integration variables such as $v$ in $\Phi$ range over the displayed limits.}
+\symbolrow{\inf,\ \sup,\ \min,\ \max}{Greatest lower bound and least upper bound, then the least and greatest attained values. An optimal cost can be an infimum without being attained.}
+\symbolrow{f^{-1},\ f\sim g,\ O_N(z^3)}{An inverse function on the stated branch, a ratio $f/g$ tending to one, and a remainder bounded by a constant times $z^3$ with the constant allowed to depend on $N$.}
+\symbolgroup{Section 2\quad Trading network, clocks and positions}{main2}
+\symbolrow{G,\ N,\ E^\to}{Trading graph, number of assets and set of directed edges. Each allowed link can be used in either direction.}
+\symbolrow{B,\ B_{ie},\ |B|}{Incidence matrix, its entry at node $i$ and edge $e$, and its entrywise absolute value. A buyer has sign $+1$, a seller $-1$ and a nonparticipant $0$.}
+\symbolrow{z,\ z_e(t),\ dz_e}{An execution, cumulative dollars sent along edge $e$, and its nonnegative increment. In an equal-size sequence, scalar $z$ denotes dollars per leg.}
+\symbolrow{X_i,\ A_i}{Net dollars bought and gross dollars traded at $i$, both initially zero. In vector form $X=Bz$ and $A=|B|z$. Dollar closure means $X_i(T)=0$ for every $i$.}
+\symbolrow{m,\ M,\ M[z],\ Z_e(m)}{Running paired turnover $\sum_e z_e$, its terminal value $\tfrac12\sum_i A_i(T)$, that value for a specified execution and the edge ledger on the turnover clock. Each transfer counts once in $M$.}
+\symbolrow{\mathsf C_0,\ \mathsf C_1}{The first class permits simultaneous buying and selling at a node. The second requires $|dX_i|=dA_i$ along the execution. Both allow changes of direction.}
+\symbolrow{\theta_i,\ H_i,\ H_i^{\rm init}}{Shares held, with $d\theta_i=dX_i/S_i$. Both $H_i$ and $H_i^{\rm init}$ denote initial holdings. A share round trip restores these holdings.}
+\symbolrow{H_i^+,\ H_i^-,\ \Delta\theta_i}{Gross shares purchased and sold, and their difference $H_i^+-H_i^-=\theta_i(T)-\theta_i(0)$. Sales are counted even when offset by simultaneous purchases.}
+\symbolrow{r_i^{\rm gross},\ v,\ v_i}{Gross share rate $\dot A_i/S_i$ and its common or asset-specific upper bound, in shares per unit time.}
+\symbolgroup{Section 2 and Appendix A\quad Prices, units and wealth}{main3}
+\symbolrow{F,\ S_i(t),\ S}{Common benchmark and initial price, current price of asset $i$, and a generic positive price, all in dollars per share.}
+\symbolrow{g(S),\ g_p(S),\ \eta,\ p}{Response per signed share, its power form $\eta(S/F)^p$, response at the benchmark and exponent. The response per signed dollar is $g(S)/S$.}
+\symbolrow{e(S),\ \kappa,\ D_F,\ K}{Elasticity $Sg'(S)/g(S)$, recovery per gross dollar, dollar scale $F^2/g(F)$ and dimensionless recovery strength $\kappa D_F$.}
+\symbolrow{x_i,\ u_i,\ a_i}{Normalized price $S_i/F$, signed dollars $X_i/D_F$ and gross activity $A_i/D_F$.}
+\symbolrow{\Phi(S),\ \Psi(S)}{Price coordinates measured in dollars and shares. Both vanish at $F$ and have derivatives $S/g(S)$ and $1/g(S)$, respectively. Recovery separates them from actual trade ledgers.}
+\symbolrow{w_p(x),\ w_i,\ r_p(w)}{Normalized coordinate $\Phi(Fx)/D_F$ for the power law, its value at $x_i$, and the recovery function satisfying $r_p(w_p(x))=x^{1-p}(x-1)$.}
+\symbolrow{E(S),\ \mathcal E}{Stored cost $\Phi(S)-F\Psi(S)\geq0$ and aggregate price coordinate $\sum_i\Phi(S_i)$. In normalized units the latter is $\sum_i w_p(x_i)$.}
+\symbolrow{C(t),\ W_F,\ W_S,\ \widetilde W}{Cash, wealth at benchmark prices, wealth at current prices and adjusted wealth $W_F+\sum_i E(S_i)$. Only the last of these includes the storage term explicitly.}
+\symbolrow{S-F,\ (S-F)\,d\theta}{Price displacement and incremental cost relative to trading at $F$. In Appendix A the asset index is suppressed. The work splits into $dE$ and a nonnegative dissipation term.}
+\symbolgroup{Section 2 and Appendix A\quad Terminal losses}{main4}
+\symbolrow{L_i,\ \bar L,\ \exp(-\bar L)}{Log loss $\log(F/S_i)$, cross-sectional mean log loss and equal-weight geometric price relative. Positive $L_i$ denotes a fall.}
+\symbolrow{\alpha,\ k,\ Q_\alpha}{Required fraction in $(0,1]$, required count $\lceil\alpha N\rceil$ and the $k$th largest component, counting ties with multiplicity.}
+\symbolrow{\mathcal C_\alpha,\ \delta,\ s_\delta}{Minimum of the mean and $Q_\alpha$ for losses or another specified vector, positive target depth and corresponding price $Fe^{-\delta}$. The subscript in $\mathcal C_1$ means full coverage.}
+\symbolrow{w_i,\ I_w(T)}{In the index comparison, $w_i$ are fixed positive weights summing to one and $I_w(T)=\sum_i w_i S_i(T)/F$ is an arithmetic price relative.}
+\symbolgroup{Section 3\quad Recovery and path geometry}{main5}
+\symbolrow{y_i,\ R(S),\ \widetilde R(y)}{Dollar coordinate $\Phi(S_i)$, recovery term $S(S-F)/g(S)$ and its expression $R(\Phi^{-1}(y))$ in that coordinate.}
+\symbolrow{\Lambda_i,\ J_i}{Cumulative damping $\kappa\int(R/\Phi)\,dA_i$, with ratio $1$ at $F$, and signed recovery integral $\kappa\int R(S_i)\,dA_i=X_i-y_i$. At closure the price coordinate is $-J_i(T)$.}
+\symbolrow{\mathcal P_i,\ \mathcal P,\ a}{Signed area $\int X_i\,dA_i$ in dollars squared. In the reversal example in Appendix A, $a$ is local dollar activity and $\mathcal P$ omits the node index.}
+\symbolrow{M_*,\ c,\ c_1,\ C_L}{A sufficiently small turnover cutoff and uniform bounds for linear growth, the quadratic Taylor remainder and the cubic error in log loss. Appendix C gives explicit choices.}
+\symbolrow{a,b,c,\ d,\ \sigma_j}{Along a two-edge path $a$--$b$--$c$, $d$ counts trades incident to the chosen node. Its $j$th sign is $+1$ for a buy and $-1$ for a sale.}
+\symbolrow{P,\ \omega_i}{Number of two-edge paths used to cover the graph and the integer coefficient of $z^2$ in node $i$'s area. The construction costs $10Pz$ in paired turnover.}
+\symbolgroup{Section 4\quad Descent, common scale and rolling bands}{main6}
+\symbolrow{D_-(S),\ m_\delta,\ h_\delta}{Downward speed per dollar under pure sales, $g(S)/S-\kappa(F-S)$, and necessary dollar and share sales to reach $s_\delta$ from $F$ along an unobstructed descent.}
+\symbolrow{K_c(p),\ S_{\min}}{Threshold for a positive scalar floor when $0\leq p<1$, and the common positive lower price bound used for small paths in Section~5.}
+\symbolrow{\nu,\ \rho,\ Y_i}{Exponent $2-p$, common scale $(\sum_i x_i^\nu)^{1/\nu}$ and shape weights $x_i^\nu/\rho^\nu$ summing to one.}
+\symbolrow{a_0,\ \widetilde\kappa,\ \mathcal S_\nu(Y)}{Common normalized activity rate, effective recovery rate $Ka_0$ and source $\sum_i Y_i^{(\nu-1)/\nu}$ in the radial equation of Section~4 and Appendix F.}
+\symbolrow{M_0,\ H_0,\ v_0,\ H_*}{Uniform limits on paired turnover, per-asset gross share sales and gross share rate. The relaxed construction uses sales bound $H_*$ before sequential approximation.}
+\symbolrow{d,\ D,\ s_{i,d-1},\ s,\ \ell}{Session index and count, preceding close (also $s$), and fractional band width. The next band is $[(1-\ell)s,(1+\ell)s]$.}
+\symbolrow{m,\ k_N^*}{Size $\lfloor N/2\rfloor$ of the matching in the two-session result, and the maximum number of assets that can close at the lower limit in both sessions on the complete graph.}
+\symbolgroup{Section 5\quad Turnover minimization and graph capacity}{main7}
+\symbolrow{\mathcal A,\ M_{\rm crit}(\alpha,\delta;\mathcal A)}{Admissible executions with closed ledgers before a turnover cap is applied, and the infimum of turnover needed to reach the specified crisis within this set.}
+\symbolrow{\mathcal Z_G,\ Z_e(s),\ s}{Closed unit-turnover histories on $G$, cumulative amount on edge $e$ and normalized turnover $s=m/M\in[0,1]$ for $M>0$. Thus $\sum_e Z_e(s)=s$.}
+\symbolrow{U,\ V,\ p_i[Z],\ \mathbf p[Z]}{Unit signed ledgers $BZ$, gross activities $|B|Z$, node area $\int_0^1 U_i\,dV_i$ and vector of all node areas. Scaling to $M$ gives $\mathcal P_i=M^2p_i[Z]$.}
+\symbolrow{\Gamma_\alpha(G),\ \Gamma_{\alpha,n}(G)}{Maximum of $\mathcal C_\alpha(\mathbf p[Z])$ over unit histories and over the ordered $n$-cell approximation, respectively. The gap is at most $1/n$.}
+\symbolrow{n,\ j,\ s_j,\ w_{je},\ w_j}{Number of equal cells, cell index and left endpoint, amount assigned to edge $e$ in that cell and vector of the cell's edge amounts.}
+\symbolrow{\Delta V_{ij},\ U_{i,\rm in},\ w}{Activity increment at $i$ in cell $j$, signed ledger just before one ordered leg and the amount of that leg.}
+\symbolrow{N_{\geq3},\ n_2,\ K_2}{Number of vertices in components of size at least three, number of two-vertex components and the complete two-vertex graph.}
+\symbolrow{V_\alpha(M),\ a,\ x,\ b}{Supremal crisis at exactly $M$, coefficient $a=\kappa\Gamma_\alpha/D_F$ and leading turnover $x=\sqrt{\delta/a}$ when $a>0$. A fixed $b$ brackets the threshold by $x\pm bx^2$.}
+\symbolrow{y,\ z}{For two assets at $p=1$, the normalized closing prices are $1+y$ and $1-y$. Each of the two opposite transfers in the example has normalized size $z$.}
+\symbolgroup{Section 6\quad Calendar recovery}{main8}
+\symbolrow{\mu,\ \mu_i,\ B_\mu}{Common or asset-specific recovery rate per unit calendar time and a uniform constant in the common-rate bound $\mathcal C_\alpha(T)\leq B_\mu M^2$.}
+\symbolrow{Q,\ q_i[Z],\ p_{\min},\ q_{\max}}{Paired dollars per unit time over the last $M/Q$ time units, calendar moment $\int_0^1 U_i(s)\,ds$, smallest node area and largest absolute calendar moment.}
+\symbolrow{\sigma_{ij},\ y_i,\ X,\ A}{In the triangle, $\sigma_{ij}$ is the incidence sign on leg $j$, zero when idle. In the unequal-rate example $y_i=S_i-1$, $dX=dX_1=-dX_2$ and $dA=|dX|$.}
+\symbolrow{\tau,\ r_i,\ b,\ \epsilon,\ c_i}{Spacing between trade starts, retention $e^{-\mu_i\tau}$, coefficient $r_1<b<r_2$, size scale of the three trades and average of $e^{-\mu_i(T-t)}$ on the final interval.}
+\symbolgroup{Section 7\quad Current state and remaining cost}{main9}
+\symbolrow{q,\ q_0,\ q_u[z],\ q_T}{Current, initial, intermediate and terminal states. The state includes prices, signed ledgers, holdings, remaining allowances and any applicable session data.}
+\symbolrow{\xi_i,\ y_i,\ j_i}{Current values $X_i(t)$, $\Phi(S_i(t))$ and $J_i(t)=\xi_i-y_i$.}
+\symbolrow{\mathcal K_{\alpha,\delta},\ \mathcal F(t,q)}{Terminal states satisfying closure and the crisis target under the resource rules, and feasible continuations from $(t,q)$ before imposing the target.}
+\symbolrow{z_{t:u},\ M_{t:u}[z],\ M_f,\ \overline{M}}{Execution from $t$ to $u$, its paired turnover, total future paired turnover through $T$ and the proposed remaining budget.}
+\symbolrow{\mathfrak D_{\alpha,\delta}(t,q),\ \mathfrak D}{Infimum of $M_f$ over continuations reaching $\mathcal K_{\alpha,\delta}$. The Bellman identity suppresses the target subscripts.}
+\symbolrow{j_\delta^*,\ d_i^\delta(t),\ I_i}{Required recovery $-\Phi(s_\delta)$, signed shortfall $j_\delta^*-j_i$ and future increment $\kappa\int_t^T R(S_i)\,dA_i$. Under closure, $I_i\geq d_i^\delta(t)$ reaches the node target.}
+\symbolrow{\widehat L_i^+(\overline{M}),\ \mathcal U_\alpha(\overline{M})}{Upper bounds for each terminal log loss and for the joint crisis criterion at budget $\overline{M}$. Appendix E derives them from the remaining resources.}

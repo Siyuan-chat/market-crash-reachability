@@ -2,11 +2,11 @@
 
 [Research page](https://siyuan-chat.github.io/market-crash-reachability/) · [Overview](../video/STATUS.md) · [Series production](../video/series/README.md) · [Prior work](../docs/RELATED_WORK.md)
 
-Use a current checkout for the site. The [frozen tag](https://github.com/Siyuan-chat/market-crash-reachability/tree/frozen-2026-12-14) reproduces the preprint. Run from the repository root in a fresh Python 3.11 environment with assertions enabled. Keep this environment separate from the film tools. The site and the renderer pin different Markdown libraries.
+The site serves the [final manuscript](../paper/paper.pdf), [notation guide](../paper/guide.pdf) and [source ZIP](../paper/source.zip). Run from the repository root in a fresh Python 3.11 environment with assertions enabled. Keep this environment separate from the film tools. The site and the renderer pin different Markdown libraries.
 
 ~~~sh
 python -m pip install numpy==2.4.6 scipy==1.17.1 markdown-it-py==3.0.0 mdit-py-plugins==0.4.2 latex2mathml==3.77.0 av==18.1.1
-python checks/freeze.py
+python checks/release.py
 python checks/links.py
 node --check site/app.js
 node --check site/experiments.js
@@ -22,11 +22,11 @@ Open `build/pages/index.html` and `build/acceptance/README.html`. The preview re
 
 ## What the build verifies
 
-- [The builder](build.py) checks the PDF against the frozen manifest, TeX against the production record, and the original media against [their hashes](../video/verification.json). It checks the [3:00 release](../video/overview180/verification.json), all seven chapter buttons, 49 caption cues and all 14 return links in the [reading pages](reading.py). Equations use native MathML.
+- [The builder](build.py) checks the PDF against the release manifest, TeX against the production record, and the original media against [their hashes](../video/verification.json). It checks the [3:00 release](../video/overview180/verification.json), all seven chapter buttons, 49 caption cues and all 14 return links in the [reading pages](reading.py). Equations use native MathML.
 - [The series validator](../video/series/verify_series.py) checks episode order, IDs, citations against the TeX, the timed scripts, both caption formats, file hashes, stream and container metadata. It reads finished MP4 files. See the [production guide](../video/series/README.md) for full decoding, independent frame comparisons and narration checks.
 - [The experiments](experiments.py) evaluate the overlapping schedule with [flow_curves.py](../video/flow_curves.py) and the sequential schedule with [model.py](../video/model.py). The build compares endpoints and signed areas against the overview, checks positivity and the dollar ledgers, and embeds 541 samples for each of 24 prices. The two horizontal axes refer to normalized execution time and completed paired turnover. The simple returns shown here differ from the paper’s log losses.
 - [The browser logic](experiments.js) uses the aggregate bound and the connected-component criterion. Only the paper preset displays a constructive region. The separate distance example uses all ten prefixes of the fixed sequential path, with lower bounds rounded down. [Python](test_experiments.py) and [JavaScript](test_experiments.js) tests check the numerical values, boundary cases and graph presets.
-- [Site regressions](test_site.py) check the generated file set, relative links, query strings, fragments, source roles, shot times, share card and citation. The project subtree currently contains 61 files, including the nine films and their caption tracks. Extra files fail the build. The [workflow](../.github/workflows/pages.yml) uploads only `build/pages`. Source files, voice weights, previews, tests and rendering intermediates stay outside it.
+- [Site regressions](test_site.py) check the generated file set, relative links, query strings, fragments, source roles, shot times, share card and citation. The project subtree currently contains 63 files, including the nine films and their caption tracks. Extra files fail the build. The [workflow](../.github/workflows/pages.yml) uploads only `build/pages`. Film production sources, voice weights, previews, tests and rendering intermediates stay outside it.
 
 ## Playback and accessibility
 

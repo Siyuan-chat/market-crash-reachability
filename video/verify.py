@@ -14,7 +14,7 @@ import model, global_paths, bounds, flow_curves
 REPO=ROOT.parent
 SOURCE=REPO/"paper"
 from witness import run_first, FIRST, SHA_FIRST
-SHA_TEX="549458c532e9626904b199b48603169d42aa48526b6743d9370243a3eefaefb4"
+SHA_TEX="6033569ed1bfbce1204ffb3c5df76f23d7f4b7fabc9d1d58fd6f04b9cc22fa17"
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -30,7 +30,7 @@ def execute(args):
 def repo_checks():
     assert sha(SOURCE/"paper.tex")==SHA_TEX
     checks={}
-    for rel in ["checks/freeze.py","checks/manuscript.py","checks/construction.py"]:
+    for rel in ["checks/release.py","paper/verify_manuscript.py","paper/verify_global_constructions.py"]:
         result=execute([sys.executable,"-B",rel])
         print(rel,result[-1],flush=True)
         checks[rel]=result

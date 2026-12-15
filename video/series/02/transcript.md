@@ -2,7 +2,7 @@
 
 EP02 · §2 · Market dynamics and dissipation
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L424)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L72)
 
 ## 00:00 · Buying B
 
@@ -42,4 +42,4 @@ Gatheral relates the shape of impact and its decay to the expected cost of a rou
 
 Equal purchases and sales in dollars can change share holdings. If traders start at the benchmark and restore their holdings, the model rules out a cash profit.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L427) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L484) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L504)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L77) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L134) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L155)

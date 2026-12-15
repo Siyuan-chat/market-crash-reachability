@@ -172,7 +172,7 @@ def check(html: str, check_pages: bool) -> None:
             start, end = lines.groups()
             if not 1 <= int(start) <= int(end or start) <= len(target.read_text("utf-8").splitlines()):
                 raise ValueError(f"Invalid source range {url}")
-        if u.fragment.startswith("page=") and not 1 <= int(u.fragment[5:]) <= 71:
+        if u.fragment.startswith("page=") and not 1 <= int(u.fragment[5:]) <= (10 if u.path.endswith("guide.pdf") else 70):
             raise ValueError(f"Invalid PDF page {url}")
     if stale:
         message = "Rebuild Pages to resolve " + ", ".join(sorted(stale))

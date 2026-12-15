@@ -2,7 +2,7 @@
 
 EP07 · §7 · Distance from the current state to crisis
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=07#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L914)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=07#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L593)
 
 ## 00:00 · The target set
 
@@ -42,4 +42,4 @@ Almgren and Chriss weigh the expected cost and risk of completing a specified tr
 
 We start from a given market state and ask how much more trading is needed to reach a target while balancing every dollar ledger.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L917) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L984) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1003)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L596) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L643) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/supplement.tex#L350)

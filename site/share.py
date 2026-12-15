@@ -64,8 +64,8 @@ def render():
         stroke(icon, color, 4)
         for x, y in icon:
             dot(x, y, 2, color)
-    label(123, 84, "FROZEN PREPRINT", 23, MINT, "consola")
-    label(1140, 84, "14 December 2026", 23, SOFT, "consola", "rs")
+    label(123, 84, "FINAL MANUSCRIPT", 23, MINT, "consola")
+    label(1140, 84, "16 December 2026", 23, SOFT, "consola", "rs")
     stroke([(60, 121), (1140, 121)], GRID, 1.5)
 
     label(57, 238, "When Can", 74)

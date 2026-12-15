@@ -2,7 +2,7 @@
 
 EP05 · §5 · Variational capacity and critical turnover
 
-[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=05#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L736)
+[Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=05#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L417)
 
 ## 00:00 · Doubling each transfer
 
@@ -42,4 +42,4 @@ Bucci and coauthors measure how average market impact varies with order size.
 
 In the homogeneous activity-driven model, suppose area capacity is positive and no intermediate price equality or session rule binds. The minimum paired turnover then scales with the square root of a small target log loss.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L751) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L781) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L839)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L482) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L434) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L466) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L512)

@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 B=ROOT/'build/series'
 SITE='https://siyuan-chat.github.io/market-crash-reachability/'
-PAPER='https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex'
+PAPER='https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/'
 def read(p):
     return json.loads(p.read_text(encoding='utf8'))
 def write(p,v):
@@ -22,7 +22,7 @@ def transcript(ep,t,refs,lines):
     loc=lines[ep['paper_label']]
     url=SITE+'?episode='+e
     out=['# '+ep['title'],f"EP{e} · {ep['section']} · {ep['section_title']}",
-         f"[Watch this episode]({url}#series) · [Read the paper]({PAPER}#L{loc})"]
+         f"[Watch this episode]({url}#series) · [Read the paper]({PAPER}{loc})"]
     for j,shot in enumerate(ep['shots']):
         f=t['starts'][j]
         sec=round(f/24,3)
@@ -34,19 +34,22 @@ def transcript(ep,t,refs,lines):
             urls.append(f"[{r['short']}]({r['url']}) ({r['role']})")
         out.append(' · '.join(urls))
     out.extend(['### Earlier work',ep['earlier_work'],'### In this paper',ep['in_this_paper']])
-    out.append(' · '.join(f"[Source {n+1}]({PAPER}#L{lines[k]})" for n,k in enumerate(ep['evidence_labels'])))
+    out.append(' · '.join(f"[Source {n+1}]({PAPER}{lines[k]})" for n,k in enumerate(ep['evidence_labels'])))
     return '\n\n'.join(out)+'\n'
 def references():
-    tex=(ROOT/'paper/paper.tex').read_text('utf8').splitlines()
-    labels={k:i for i,s in enumerate(tex,1) for k in re.findall(r'\\label\{([^}]+)\}',s)}
+    tex={f'{file}#L{n}':line
+         for file in ('paper.tex','supplement.tex')
+         for n,line in enumerate((ROOT/'paper'/file).read_text('utf8').splitlines(),1)}
+    labels={k:i for i,s in tex.items() for k in re.findall(r'\\label\{([^}]+)\}',s)}
     refs=read(HERE/'references.json')
     assert len(refs)==len({r['id'] for r in refs})
     for r in refs:
         assert all(r.get(k) for k in 'id authors year short title venue url evidence_location episode_ids role claim connection'.split())
-        lines=[i for i,s in enumerate(tex,1) if any(r['bibkey'] in t.split(',') for t in re.findall(r'\\cite\{([^}]+)\}',s))]
+        lines=[i for i,s in tex.items() if any(r['bibkey'] in t.split(',') for t in re.findall(r'\\cite\{([^}]+)\}',s))]
+        assert r['connection_line'] in tex
         assert r['url'].startswith('https://')
-        assert lines==r['paper_locations'] and bool(lines)==r['cited_in_frozen_text'],(r['id'],lines)
-        if r['id'] in ('AlfonsiFruthSchied2010','KimRhee1997','BucciEtAl2019'):
+        assert lines==r['paper_locations'] and bool(lines)==r['cited_in_paper'],(r['id'],lines)
+        if r['id'] in ('KimRhee1997','BucciEtAl2019'):
             assert not lines and r['role']=='Further reading'
     return {r['id']:r for r in refs},labels
 def captions(ep,t,script):
@@ -144,7 +147,7 @@ def validate(seal=False,deep=False,only=None,compare=False):
     for i,ep in enumerate(eps):
         e=ep['id']
         if only and e!=only:continue
-        assert ep['paper_page']==[20,1,2,4,8,11,14,16,19][i]
+        assert ep['paper_page']==[21,1,3,6,9,12,16,18,20][i]
         assert ep['paper_label']==['app:scope','sec:intro','sec:model','sec:path','sec:examples','sec:unified','sec:robustness-summary','sec:distance','sec:discussion'][i]
         assert all(k in lines for k in ep['evidence_labels'])
         assert set(ep['source_refs'])=={s for shot in ep['shots'] for s in shot['source_refs']}<=set(refs)

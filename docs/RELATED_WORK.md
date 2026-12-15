@@ -1,12 +1,12 @@
 # Where this paper fits
 
-[Watch the prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [Read Appendix A](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1034-L1072) · [Frozen preprint](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.pdf) · [Results and evidence](RESULTS_AND_EVIDENCE.md)
+[Watch the prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [Final manuscript R03 · 16 December 2026](../paper/paper.pdf) · [Introduction](../paper/paper.tex#L44-L70) · [Results and evidence](RESULTS_AND_EVIDENCE.md)
 
 Why study crashes without news when earlier work already explains how prices can move without a headline? Here the fundamental benchmarks stay fixed. A specified group funds each purchase with an equal sale. Gross trading by the group drives recovery in each asset. At the end, the group must balance purchases and sales in dollars separately for every asset.
 
 These restrictions let us ask which closing prices are possible, how much trading they require and how far a given state lies from a target. A feasible path establishes possibility. Estimating its probability would also require a model of how traders choose paths.
 
-The episode links follow the films’ questions. **Cited in the paper** links to the actual citation in the frozen text or appendices. **Further reading** marks works in the TeX bibliography database that do not appear in the preprint’s printed reference list. **Exchange rules** marks institutional background. [Source records](../video/series/references.json) include both the citation locations and the links between films and sources.
+The sixteen readings below follow the questions in the films. **Cited in the paper** links to passages in the manuscript or supplement. **Further reading** identifies two entries in the [bibliography database](../paper/references.bib) that are absent from the printed list. **Exchange rules** links to the institutional context for the hypothetical rolling bands. The [source records](../video/series/references.json) connect the readings to individual episodes.
 
 ## What can a trade reveal?
 
@@ -20,9 +20,9 @@ David Romer (1993). [Rational Asset-Price Movements Without News](https://eml.be
 
 Romer shows how trading itself can reveal information and move prices without outside news.
 
-**In this paper** · With fundamental benchmarks fixed, can one group lower all closing prices while balancing every asset’s dollar ledger? [§1 · Reachability](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L418-L422) · [Triangle construction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1551-L1559)
+**In this paper** · With fundamental benchmarks fixed, can one group lower all closing prices while balancing every asset’s dollar ledger? [§1 · Reachability](../paper/paper.tex#L44-L56) · [Triangle construction](../paper/paper.tex#L945-L960)
 
-**Cited in the paper** · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Endogenous crashes](../paper/paper.tex#L47)
 
 [EP00 · Prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [EP01](https://siyuan-chat.github.io/market-crash-reachability/?episode=01#series)
 
@@ -36,9 +36,9 @@ Gerard Gennotte and Hayne Leland (1990). [Market Liquidity, Hedging, and Crashes
 
 In Gennotte and Leland’s model, investors learn from prices. Even a small amount of hedging can then lead to an abrupt price break.
 
-**In this paper** · The paper fixes the trading rules and asks which prices a group can reach. How traders choose a path remains open. [§1 · Scope](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420-L422) · [§8 · Path choice](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1022-L1025)
+**In this paper** · The paper fixes the trading rules and asks which prices a group can reach. How traders choose a path remains open. [§1 · Scope](../paper/paper.tex#L44-L56) · [§8 · Path choice](../paper/paper.tex#L660-L667)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Endogenous crashes](../paper/paper.tex#L47)
 
 [EP00 · Prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series)
 
@@ -52,9 +52,9 @@ Jennifer Huang and Jiang Wang (2009). [Liquidity and Market Crashes](https://doi
 
 Huang and Wang show how costly market participation can keep traders with matching needs from trading at the same time, creating an order imbalance.
 
-**In this paper** · Each sale funds a simultaneous purchase of equal value. Even with that restriction, reversing the order of nine transfers can change every closing price. [Order reversal](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1575-L1582) · [§2 · Paired execution](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L426-L433) · [§3 · Triangle](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L577-L590)
+**In this paper** · Each sale funds a simultaneous purchase of equal value. Even with that restriction, reversing the order of nine transfers can change every closing price. [Order reversal](../paper/paper.tex#L966-L971) · [§2 · Paired execution](../paper/paper.tex#L74-L86) · [§3 · Triangle](../paper/paper.tex#L233-L238)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Endogenous crashes](../paper/paper.tex#L47)
 
 [EP01](https://siyuan-chat.github.io/market-crash-reachability/?episode=01#series)
 
@@ -72,9 +72,9 @@ Gur Huberman and Werner Stanzl (2004). [Price Manipulation and Quasi-Arbitrage](
 
 Huberman and Stanzl show that ruling out quasi-arbitrage requires linear impact in their model with permanent, time-independent price impact.
 
-**In this paper** · Here impact can fade. The cost bound applies to each admissible path from the benchmark that restores the group’s share holdings. [§2 · Share round trips](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L504-L518)
+**In this paper** · Here impact can fade. The cost bound applies to each admissible path from the benchmark that restores the group’s share holdings. [§2 · Share round trips](../paper/paper.tex#L155-L169)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Share round trips](../paper/paper.tex#L51)
 
 [EP02](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series)
 
@@ -88,9 +88,9 @@ Jim Gatheral (2010). [No-dynamic-arbitrage and market impact](https://doi.org/10
 
 Gatheral relates the shape of market impact and its decay to the requirement that a round trip have nonnegative expected cost.
 
-**In this paper** · Equal purchases and sales in dollars can change share holdings. Starting at the benchmark with no external cash flows, restoring the original holdings cannot generate a cash profit. [§2 · Dissipation](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L504-L518) · [Appendix A · Financial interpretation](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1050-L1059)
+**In this paper** · Equal purchases and sales in dollars can change share holdings. Starting at the benchmark with no external cash flows, restoring the original holdings cannot generate a cash profit. [§2 · Dissipation](../paper/paper.tex#L155-L169) · [Appendix A.1 · Financial interpretation](../paper/paper.tex#L695-L711)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Share round trips](../paper/paper.tex#L51)
 
 [EP00 · Prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [EP02](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series)
 
@@ -104,9 +104,9 @@ Aurélien Alfonsi and Alexander Schied (2010). [Optimal Trade Execution and Abse
 
 Alfonsi and Schied study manipulation and optimal execution in a limit order book with nonlinear impact and exponential recovery.
 
-**In this paper** · The paper keeps separate accounts of cash, shares and trading in dollars. Balancing the dollar accounts alone can leave the group with fewer shares. [Appendix A · Financial interpretation](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1050-L1059) · [§2 · Cost bound](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L504-L518)
+**In this paper** · The paper keeps separate accounts of cash, shares and trading in dollars. Balancing the dollar accounts alone can leave the group with fewer shares. [Appendix A.1 · Financial interpretation](../paper/paper.tex#L695-L711) · [§2 · Cost bound](../paper/paper.tex#L155-L169)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Liquidity recovery](../paper/paper.tex#L49)
 
 [EP02](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series)
 
@@ -124,9 +124,9 @@ A. A. Agrachev and R. V. Gamkrelidze (1979). [The exponential representation of 
 
 Agrachev and Gamkrelidze developed tools for studying how the order of successive flows affects their composition.
 
-**In this paper** · For small closed transfers, a signed area gives the leading term of each log loss, and reversal flips the area exactly. Sections 3 and 5 derive the expansion and its implications for turnover. [§3 · Log loss and remainder](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L554-L564) · [Exact reversal identity](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1575-L1582) · [§5 · Critical turnover](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793-L805)
+**In this paper** · For small closed transfers, a signed area gives the leading term of each log loss, and reversal flips the area exactly. Sections 3 and 5 derive the expansion and its implications for turnover. [§3 · Log loss and remainder](../paper/paper.tex#L210-L229) · [Exact reversal identity](../paper/paper.tex#L966-L971) · [§5 · Critical turnover](../paper/paper.tex#L482-L499)
 
-**Cited in the paper** · [§3 · Ordered flows](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L575)
+**Cited in the paper** · [§3 · Ordered flows](../paper/paper.tex#L231)
 
 [EP03](https://siyuan-chat.github.io/market-crash-reachability/?episode=03#series) · [EP05](https://siyuan-chat.github.io/market-crash-reachability/?episode=05#series)
 
@@ -144,9 +144,9 @@ Rama Cont and Eric Schaanning (2017). [Fire sales, indirect contagion and system
 
 Cont and Schaanning study how leverage or capital constraints can force sales and transmit losses through common holdings.
 
-**In this paper** · An edge here records which sale funds which purchase. How far can all ten prices fall, and how many assets can close at a lower limit twice? [§4 · Loss paths](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L673) · [§4 · Aggregate bound](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L636-L640) · [Exact halving](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1951-L1960) · [§4 · Rolling limits](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L716-L734)
+**In this paper** · An edge here records which sale funds which purchase. How far can all ten prices fall, and how many assets can close at a lower limit twice? [§4 · Loss paths](../paper/paper.tex#L342-L354) · [§4 · Aggregate bound](../paper/paper.tex#L305-L309) · [Exact halving](../paper/paper.tex#L1266-L1276) · [§4 · Rolling limits](../paper/paper.tex#L398-L415)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Endogenous crashes](../paper/paper.tex#L47)
 
 [EP04](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) · [EP08](https://siyuan-chat.github.io/market-crash-reachability/?episode=08#series)
 
@@ -160,9 +160,9 @@ Michael Schneider and Fabrizio Lillo (2019). [Cross-impact and no-dynamic-arbitr
 
 Schneider and Lillo derive restrictions on how trading in one asset can affect another asset’s price under no dynamic arbitrage.
 
-**In this paper** · Here a transfer links two assets through its funding. Each price responds to that asset’s own signed and gross flows. [§2 · Trading graph](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L426-L433) · [§4 · Aggregate bound](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L636-L640)
+**In this paper** · Here a transfer links two assets through its funding. Each price responds to that asset’s own signed and gross flows. [§2 · Trading graph](../paper/paper.tex#L74-L86) · [§4 · Aggregate bound](../paper/paper.tex#L305-L309)
 
-**Cited in the paper** · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045)
+**Cited in the paper** · [§1 · Share round trips](../paper/paper.tex#L51)
 
 [EP04](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series)
 
@@ -180,7 +180,7 @@ Frédéric Bucci, Michael Benzaquen, Fabrizio Lillo and Jean-Philippe Bouchaud (
 
 Bucci and coauthors find a transition from a linear to a square-root relationship between order size and market impact in US equity data.
 
-**In this paper** · With positive area capacity and no binding intermediate price equalities or session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover. [§5 · Small-target asymptotics](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793-L805) · [§3 · Area expansion](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L547-L564)
+**In this paper** · With positive area capacity and no binding intermediate price equalities or session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover. [§5 · Small-target asymptotics](../paper/paper.tex#L482-L499) · [§3 · Area expansion](../paper/paper.tex#L210-L229)
 
 **Further reading**
 
@@ -200,9 +200,9 @@ Anna A. Obizhaeva and Jiang Wang (2013). [Optimal trading strategy and supply/de
 
 Obizhaeva and Wang show how the speed at which liquidity recovers after a trade affects the optimal execution schedule and its cost.
 
-**In this paper** · Each asset’s recovery clock advances with the group’s gross dollar volume in that asset. Section 6 adds calendar time to test what changes during a pause. [§6 · Two clocks](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L859-L862) · [§2 · Baseline dynamics](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L426-L433)
+**In this paper** · Each asset’s recovery clock advances with the group’s gross dollar volume in that asset. Section 6 adds calendar time to test what changes during a pause. [§6 · Two clocks](../paper/paper.tex#L531-L537) · [§2 · Baseline dynamics](../paper/paper.tex#L74-L86)
 
-**Cited in the paper** · [§1 · Introduction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L420) · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045) · [Appendix A · Activity-dependent resilience](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1072)
+**Cited in the paper** · [§1 · Liquidity recovery](../paper/paper.tex#L49) · [Appendix A.1 · Activity-dependent resilience](../paper/paper.tex#L717)
 
 [EP00 · Prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [EP06](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series)
 
@@ -216,9 +216,9 @@ Jeremy Large (2007). [Measuring the resiliency of an electronic limit order book
 
 Large estimates how quickly and how often an electronic order book on the London Stock Exchange replenishes after a large trade.
 
-**In this paper** · The paper assumes a recovery clock tied to the specified group’s trading. Identifying that clock in market data would require separate evidence. [Appendix A · Clock assumption](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1072) · [§6 · Calendar recovery](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L858-L862)
+**In this paper** · The paper assumes a recovery clock tied to the specified group’s trading. Identifying that clock in market data would require separate evidence. [Appendix A.1 · Clock assumption](../paper/paper.tex#L716-L717) · [§6 · Calendar recovery](../paper/paper.tex#L531-L537)
 
-**Cited in the paper** · [Appendix A · Related work](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1045) · [Appendix A · Activity-dependent resilience](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1072)
+**Cited in the paper** · [§1 · Liquidity recovery](../paper/paper.tex#L49) · [Appendix A.1 · Activity-dependent resilience](../paper/paper.tex#L717)
 
 [EP06](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series)
 
@@ -232,9 +232,9 @@ Aurélien Alfonsi, Antje Fruth and Alexander Schied (2010). [Optimal execution s
 
 Alfonsi, Fruth and Schied compare recovery of order book volume with recovery of the bid–ask spread in a book of general shape.
 
-**In this paper** · Here the recovering quantity is a price’s deviation from a fixed benchmark. The two clocks determine when that deviation shrinks. [§6 · Recovery law](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L860-L862) · [§6 · Unequal recovery rates](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L896-L898)
+**In this paper** · Here the recovering quantity is a price’s deviation from a fixed benchmark. The two clocks determine when that deviation shrinks. [§6 · Recovery law](../paper/paper.tex#L531-L537) · [§6.1 · Unequal recovery rates](../paper/paper.tex#L571-L580)
 
-**Further reading**
+**Cited in the paper** · [§1 · Liquidity recovery](../paper/paper.tex#L49)
 
 [EP06](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series)
 
@@ -252,13 +252,13 @@ Robert Almgren and Neil Chriss (2001). [Optimal execution of portfolio transacti
 
 Almgren and Chriss weigh the expected execution cost and volatility risk of completing a specified trade.
 
-**In this paper** · The distance is the infimum of the extra paired turnover needed to reach a target from a given state and close every dollar ledger. Two cents is exact for one particular state. [§7 · Distance](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L917-L929) · [§7 · Two-cent example](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L991-L1020)
+**In this paper** · The distance is the infimum of the extra paired turnover needed to reach a target from a given state and close every dollar ledger. Two cents is exact for one particular state. [§7 · Distance](../paper/paper.tex#L593-L608) · [§S1.5 · Two-cent example](../paper/supplement.tex#L338-L368)
 
-**Cited in the paper** · [Appendix B · Bounded gross share rates](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1296)
+**Cited in the paper** · [§S1.1.2 · Bounded share rates](../paper/supplement.tex#L74)
 
 [EP07](https://siyuan-chat.github.io/market-crash-reachability/?episode=07#series)
 
-_Source note._ Publisher’s abstract, first paragraph. The issue archive labels this issue Winter 2000. The frozen bibliography uses 2001. [Publisher’s issue archive](https://www.risk.net/journal-of-risk/volume-3-number-2-winter-2000).
+_Source note._ Publisher’s abstract, first paragraph. The issue archive labels this issue Winter 2000. The manuscript bibliography uses 2001. [Publisher’s issue archive](https://www.risk.net/journal-of-risk/volume-3-number-2-winter-2000).
 
 ## What do two lower closes tell us?
 
@@ -272,7 +272,7 @@ Kenneth A. Kim and S. Ghon Rhee (1997). [Price Limit Performance: Evidence from 
 
 Kim and Rhee report evidence of volatility spillovers, delayed price discovery and trading interference around historical Tokyo Stock Exchange price limits.
 
-**In this paper** · In a hypothetical ten-asset market with rolling ±25% limits, five assets can close at the lower limit twice. The exact maximum remains open. [§4 · Breadth bounds](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L727-L734) · [Open question · Five to nine](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L2518-L2523) · [§8 · Scope of conclusions](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1022-L1025)
+**In this paper** · In a hypothetical ten-asset market with rolling ±25% limits, five assets can close at the lower limit twice. The exact maximum remains open. [§4 · Breadth bounds](../paper/paper.tex#L408-L415) · [§S4 · Five to nine](../paper/supplement.tex#L511-L521) · [§8 · Scope of conclusions](../paper/paper.tex#L660-L667)
 
 **Further reading**
 
@@ -288,10 +288,10 @@ Japan Exchange Group (accessed 2026). [Daily Price Limits](https://www.jpx.co.jp
 
 JPX describes daily limits in absolute yen, generally set from a base price such as the previous close.
 
-**In this paper** · The paper applies a hypothetical percentage band around each preceding close. The ten-asset example is a stress scenario, independent of the exchange’s rule table. [§4 · Pair construction](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L716-L725) · [Ten-asset scenario](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L2518-L2523)
+**In this paper** · The paper applies a hypothetical percentage band around each preceding close. The ten-asset example is a stress scenario, independent of the exchange’s rule table. [§4 · Pair construction](../paper/paper.tex#L398-L406) · [§S4 · Ten-asset scenario](../paper/supplement.tex#L511-L521)
 
-**Exchange rules** · [§4 · Rolling bands](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L734) · [Appendix B · Rolling price limits](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L1336)
+**Exchange rules** · [§4 · Rolling bands](../paper/paper.tex#L415) · [§S1.1.3 · Rolling price limits](../paper/supplement.tex#L112)
 
 [EP08](https://siyuan-chat.github.io/market-crash-reachability/?episode=08#series)
 
-_Source note._ JPX rules page, opening paragraph and price table. The year records access in October 2026 as stated in the frozen bibliography.
+_Source note._ JPX rules page, opening paragraph and price table. The year records access in October 2026 as stated in the manuscript bibliography.

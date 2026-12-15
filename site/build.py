@@ -26,11 +26,17 @@ from verify_series import validate, references, PAPER, SITE, read, sha
 OVERVIEW = VIDEO / 'overview180'
 CHAPTERS = [0, 16, 43, 70, 102, 140, 154]
 
+PAPER_PAGES = read(HERE/'paper-pages.json')
+
+def pdf_url(key):
+    return 'paper.pdf#page=' + str(PAPER_PAGES[key])
+
 def overview(page):
     # The series and the interactive price curves still use the original report.
     report = read(VIDEO/'verification.json')
-    digest = sha(ROOT/'paper/paper.pdf')
-    assert digest + '  paper/paper.pdf' in (ROOT/'SHA256SUMS').read_text('utf8').splitlines()
+    hashes = (ROOT/'SHA256SUMS').read_text('utf8').splitlines()
+    for doc in ('paper.pdf','guide.pdf','source.zip'):
+        assert sha(ROOT/'paper'/doc) + '  paper/' + doc in hashes
     assert sha(ROOT/'paper/paper.tex') == report['repository']['scientific_source_sha256']
     for name in (FILM,'Cover.png','English.srt','timing.json','Narration.md'):
         assert sha(VIDEO/name) == report['assets'][name]['sha256'],name
@@ -79,16 +85,16 @@ def cite(r):
     return link(r['url'],r['short'])+('' if r['role']=='Cited in the paper' else ' · '+escape(r['role']))
 
 def source_page(refs):
-    source=['<p>Each entry distinguishes a source’s own result from the question pursued in this paper. The film links reflect the editorial order. The TeX links locate the citations in the frozen text.</p>']
+    source=['<p>Each entry distinguishes a source’s own result from the question pursued in this paper. The film links reflect the editorial order. The TeX links locate the citations in the manuscript and supplement.</p>']
     for k,r in refs.items():
-        loc=' · '.join(link(PAPER+f'#L{n}',f'Line {n}') for n in r['paper_locations'])
+        loc=' · '.join(link(PAPER+n,n.replace('#L',' · line ')) for n in r['paper_locations'])
         eps=' · '.join(link(route(e),'EP'+e) for e in r['episode_ids'])
         source.append(f"""<section id="{k}"><h2>{escape(r['short'])}</h2>
 <p>{escape(r['role'])} · {eps}</p>
 <p>{escape(r['authors'])}. <i>{link(r['url'],r['title'])}.</i> {escape(r['venue'])}.</p>
-<p>{escape(r['claim'])}</p><p><b>Connection to the paper</b> · {escape(r['connection'])} {link(PAPER+'#L'+str(r['connection_line']),'Read the passage')}.</p>
+<p>{escape(r['claim'])}</p><p><b>Connection to the paper</b> · {escape(r['connection'])} {link(PAPER+r['connection_line'],'Read the passage')}.</p>
 <p>{escape(r['evidence_location'])}</p>""")
-        if loc:source.append('<p>Citations in the frozen text · '+loc+'</p>')
+        if loc:source.append('<p>Citations in the manuscript and supplement · '+loc+'</p>')
         source.append('</section>')
     return shell('sources.html','Where this paper fits',''.join(source))
 
@@ -112,7 +118,9 @@ def episode(el,refs,labels):
     detail='episode-'+e+'.html'
     pdf=link('paper.pdf#page='+str(el['paper_page']),('Appendix A' if e=='00' else el['section'])+' · PDF')
     if e=='00':pdf+=' · '+link('paper.pdf#page=1','§1 · PDF')
-    proof=link(PAPER+'#L'+str(labels[el['paper_label']]),'Frozen TeX')
+    if e=='08':
+        pdf+=' · '+link('paper.pdf#page=12','§4.2 · PDF')+' · '+link('paper.pdf#page=62','Theorem S2.1 · PDF')
+    proof=link(PAPER+labels[el['paper_label']],'LaTeX')
     download=f'<a download href="{media}">Download MP4</a>'
     transcript=link(detail,'Transcript')
     query='?'+el['experiment_query'] if 'experiment_query' in el else ''
@@ -123,7 +131,7 @@ def episode(el,refs,labels):
     deriv=link('derivations.html#'+anchor,'Derivation') if anchor.startswith('t') else link('sources.html' if e=='00' else '#robustness','Source guide' if e=='00' else 'Derivation')
     sources=' · '.join(cite(refs[k]) for k in el['source_refs'])
     cites=link('sources.html#'+el['source_refs'][0],'Source notes')
-    evidence=link(PAPER+'#L'+str(labels[el['evidence_labels'][0]]),'Paper evidence')
+    evidence=link(pdf_url(el['evidence_labels'][0]),'Paper evidence')
     extra=link('#limits','Rolling bands') if e=='04' else ''
     directory=f"""<div><a data-episode="{e}" href="{url}" data-video="{media}" data-poster="{poster}"
     data-track="{track}" data-length="{duration}" data-title="{text} · {title}"
@@ -147,7 +155,7 @@ def episode(el,refs,labels):
 <p>{escape(speech)}</p>""")
         if articles:article.append('<p>'+articles+'</p>')
     article.append('<h2>In this paper</h2><p>'+escape(el['in_this_paper'])+'</p><p>'+
-                   ' · '.join(link(PAPER+'#L'+str(labels[k]),'TeX line '+str(labels[k])) for k in el['evidence_labels'])+'</p>')
+                   ' · '.join(link(PAPER+labels[k],labels[k].replace('#L',' · line ')) for k in el['evidence_labels'])+'</p>')
     keybox=f'<div class="film-key" id="key-{e}" hidden>{key}<p>{escape(el["key_result"])}</p></div>'
     return directory,notes,keybox,shell(detail,el['title'],''.join(article))
 
@@ -159,13 +167,13 @@ def main():
     refs,labels=references()
     md=(ROOT/'README.md').read_text('utf8')
     bib=md.split('~~~bibtex\n')[1].split('\n~~~')[0]
-    assert 'Ye2026MarketCrash' in bib and 'frozen-2026-12-14/paper/paper.pdf' in bib
+    assert 'Ye2026MarketCrash' in bib and 'main/paper/paper.pdf' in bib
     prior=md.split('## Where this paper fits\n')[1].split('[Explore the sources')[0].strip()
     for k in eps[0]['source_refs']:
         r=refs[k]
         assert f"[{r['short'].replace('&','and')}]({r['url']})" in prior
     pages={'sources.html':source_page(refs),'english.vtt':vtt,'paper.bib':bib+'\n'}
-    raw=[OVERVIEW/FILM,OVERVIEW/'Cover.png',ROOT/'paper/paper.pdf',
+    raw=[OVERVIEW/FILM,OVERVIEW/'Cover.png',ROOT/'paper/paper.pdf',ROOT/'paper/guide.pdf',ROOT/'paper/source.zip',
          *(HERE/p for p in ['app.js','screen.css','mark.svg','experiments.css','experiments.js','share.png'])]
     files={p.name:p for p in raw}
     directory=[]
@@ -185,7 +193,8 @@ def main():
         if k.isdigit():
             assert any(ep['id']==k for ep in eps)
             return link(route(k),v)
-        return link(PAPER+'#L'+str(labels[k]),v)
+        assert k in labels,k
+        return link(pdf_url(k),v)
     page=re.sub(r'\[\[([^|]+)\|(.+?)\]\]',expand,page)
     captions={'english.vtt':vtt,**{k:p.read_text('utf8') for k,p in files.items() if k.endswith('.vtt')}}
     offline=json.dumps(captions,ensure_ascii=False).replace('<',r'\u003c')

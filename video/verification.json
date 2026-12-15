@@ -2277,10 +2277,10 @@
     }
   },
   "repository": {
-    "checks/freeze.py": [
-      "PASS 24 frozen files"
+    "checks/release.py": [
+      "PASS 40 release files, 24 matching source files"
     ],
-    "checks/manuscript.py": [
+    "paper/verify_manuscript.py": [
       "PASS final source, cross-references, citations, 71 statement blocks and 61 proofs",
       "PASS: exact rational comparisons for pair construction, resource bounds, Appendix C error constants",
       "PASS exact area, chronological reversal and scalar double-root identities",
@@ -2293,11 +2293,11 @@
       "PASS 342 completed-prefix budget-envelope and residual-resource regressions",
       "PASS quartic, prefix, and improved exclusion-budget regressions"
     ],
-    "checks/construction.py": [
+    "paper/verify_global_constructions.py": [
       "PASS: exact-rational sharp endpoints, stage gaps,",
       "       fixed-h contraction bounds and uniform C0 resource envelopes",
-      "Scope: analytic alternative witnesses, NOT cached numerical roots"
+      "Scope: analytic constructions I and II in Appendix F"
     ],
-    "scientific_source_sha256": "549458c532e9626904b199b48603169d42aa48526b6743d9370243a3eefaefb4"
+    "scientific_source_sha256": "6033569ed1bfbce1204ffb3c5df76f23d7f4b7fabc9d1d58fd6f04b9cc22fa17"
   }
 }

@@ -1,12 +1,12 @@
 # The paper in nine short films
 
-[Series directory](https://siyuan-chat.github.io/market-crash-reachability/#series) · [Film manifest](manifest.json) · [Prior work](../../docs/RELATED_WORK.md) · [Media report](verification.json) · [Original overview](../README.md)
+[Series directory](https://siyuan-chat.github.io/market-crash-reachability/#series) · [Film manifest](manifest.json) · [Prior work](../../docs/RELATED_WORK.md) · [Media report](verification.json) · [3:08 overview](../README.md)
 
-The prologue and eight section films accompany the [frozen English preprint](../../paper/paper.pdf). Each has five scenes, an English voice track, a poster, selectable WebVTT captions, an editing SRT and a timed transcript. Each finished film runs **60 seconds at 24 fps** (1,440 frames). The nine films total 12,960 frames. The original 3:08 overview remains a separate production.
+The prologue and eight section films accompany the [final manuscript](../../paper/paper.pdf). Each has five scenes, an English voice track, a poster, selectable WebVTT captions, an editing SRT and a timed transcript. Each finished film runs **60 seconds at 24 fps** (1,440 frames). The nine films total 12,960 frames. The [3:08 overview](../README.md) is a separate production.
 
 ## Verify the supplied films
 
-Run all commands from the repository root in **PowerShell 7 on Windows** with Python 3.11, assertions enabled and a checkout containing the actual MP4 files. Use the current presentation revision for the series. The dated scientific tag predates these films.
+Run all commands from the repository root in **PowerShell 7 on Windows** with Python 3.11, assertions enabled and a checkout containing the actual MP4 files.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -14,7 +14,7 @@ $env:PYTHONUTF8 = '1'
 python -m venv build/series-check
 $check = 'build/series-check/Scripts/python.exe'
 & $check -m pip install numpy==2.4.6 av==18.1.1 pillow==13.0.0
-& $check -B checks/freeze.py
+& $check -B checks/release.py
 & $check -B video/series/verify_series.py
 ```
 
@@ -24,7 +24,7 @@ The default [verifier](verify_series.py) decodes all nine files from a clean che
 & $check -B video/series/verify_series.py --quick
 ```
 
-Quick mode skips frame and audio decoding. Both modes check the ordered IDs, section labels, paper pages, source assignments and citation locations in the frozen TeX. They also check six files per episode against the manifest, plus the manifest, reference list, overview and paper against the saved report. External URLs still need a separate live check.
+Quick mode skips frame and audio decoding. Both modes check the ordered IDs, section labels, paper pages, source assignments and citation locations in the [manuscript source](../../paper/paper.tex). They also check six files per episode against the manifest, plus the manifest, reference list, overview and paper against the saved report. External URLs still need a separate live check.
 
 ## Storyboard and scientific inputs
 
@@ -32,15 +32,15 @@ Quick mode skips frame and audio decoding. Both modes check the ordered IDs, sec
 
 | Film | Section and sequence | Basis for the picture |
 | --- | --- | --- |
-| [00](00/transcript.md) | Prologue · Information, hedging, liquidity, round trips, fixed benchmarks | Conceptual illustrations of Romer, Gennotte and Leland, Obizhaeva and Wang, and Gatheral lead to the paper’s question. |
-| [01](01/transcript.md) | §1 · Nine orders, reversed timing, three terminal returns, separate ten-asset result | [Overlapping order model](../flow_curves.py), 20¢ per transfer. The arrows retain their directions. |
-| [02](02/transcript.md) | §2 · Buy, pause, sell, compare shares and dollars, restore holdings | The exact price flow at p = K = 1 and the [share round-trip identity](../../paper/paper.tex#L481-L518). |
-| [03](03/transcript.md) | §3 · Sequential orders, B’s activity clock, signed area, reversal, log loss | [Sequential model](../model.py), 2¢ per transfer. The leading loss is 4 log bp and the computed loss is about 3.77 log bp. |
-| [04](04/transcript.md) | §4 · Paired trades, cancellation, aggregate floor, halving, nine targets | [Aggregate theorem](../../paper/paper.tex#L1123-L1133) and [global path replays](../global_paths.py). The analytical and numerical parameters appear separately. |
-| [05](05/transcript.md) | §5 · Double the amounts, scale area, test graphs, compare turnover exponents | [Capacity and turnover results](../../paper/paper.tex#L751-L848). The earlier order-size illustration is conceptual. |
-| [06](06/transcript.md) | §6 · Price gap, pause, timed triangle, common recovery, unequal rates | [Hybrid model](../../paper/paper.tex#L858-L913). The two-rate example in [art.py](art.py) uses the exact leg update from [the manuscript checks](../../checks/manuscript.py). |
-| [07](07/transcript.md) | §7 · Target, eighth balance, closure bound, completion, exact distance | [Distance calculation](../model.py#L82-L128). A sequential 2¢ transfer from B to C meets the necessary bound. |
-| [08](08/transcript.md) | §8 · Hypothetical bands, five pairs, exclusion, open breadth, three questions | [Rolling-band evidence](../global_notes.md). The columns replay the interval-checked example with nine excursions per pair. The maximum remains between five and nine. |
+| [00](00/transcript.md) | Prologue · Information, hedging, liquidity, round trips, fixed benchmarks | Conceptual illustrations of Romer, Gennotte and Leland, Obizhaeva and Wang, and Gatheral lead to the question in the [introduction](../../paper/paper.pdf#page=1). |
+| [01](01/transcript.md) | §1 · Nine orders, reversed timing, three terminal returns, separate ten-asset result | [Overlapping order model](../flow_curves.py), 20¢ per transfer. The arrows retain their directions. See the [opening question](../../paper/paper.pdf#page=1). |
+| [02](02/transcript.md) | §2 · Buy, pause, sell, compare shares and dollars, restore holdings | The exact price flow at p = K = 1 and the [share round-trip result in Corollary 2.4](../../paper/paper.pdf#page=5). |
+| [03](03/transcript.md) | §3 · Sequential orders, B’s activity clock, signed area, reversal, log loss | [Sequential model](../model.py), 2¢ per transfer. For the order in [equation (3.7)](../../paper/paper.pdf#page=7), B’s leading loss is 4 log bp and the computed loss is about 3.77 log bp. |
+| [04](04/transcript.md) | §4 · Paired trades, cancellation, aggregate floor, halving, nine targets | [Theorem B.4](../../paper/paper.pdf#page=23) and [global path replays](../global_paths.py). The analytical and numerical parameters appear separately. |
+| [05](05/transcript.md) | §5 · Double the amounts, scale area, test graphs, compare turnover exponents | [Capacity criterion](../../paper/paper.pdf#page=14) and [turnover exponents](../../paper/paper.pdf#page=15). The order-size illustration is conceptual. |
+| [06](06/transcript.md) | §6 · Price gap, pause, timed triangle, common recovery, unequal rates | [Hybrid model](../../paper/paper.pdf#page=16). The two-rate example in [art.py](art.py) uses the exact leg update from [the manuscript checks](../../paper/verify_manuscript.py). |
+| [07](07/transcript.md) | §7 · Target, eighth balance, closure bound, completion, exact distance | [Distance calculation](../model.py#L82-L128). A sequential 2¢ transfer from B to C attains the lower bound in [Table S1](../../paper/paper.pdf#page=61). |
+| [08](08/transcript.md) | [§8](../../paper/paper.pdf#page=20) and [§4.2](../../paper/paper.pdf#page=12) · Hypothetical bands, five pairs, exclusion, open breadth, three questions | [Rolling-band evidence](../global_notes.md). The columns replay the interval-checked example with nine excursions per pair. [Bound (S4.2)](../../paper/paper.pdf#page=66) places the maximum between five and nine. |
 
 ## Rebuild the films
 
