@@ -155,8 +155,45 @@
   const format = (price, cents) => signed((price - 1) * (cents === 20 ? 100 : 10000), 2)
     + (cents === 20 ? "%" : " bp");
 
+  function drawReturns(curves, cents, ticks, paths) {
+    const unit = cents === 20 ? "%" : "bp";
+    const factor = cents === 20 ? 100 : 10000;
+    const step = cents === 20 ? 5 : 50;
+    const max = Math.max(...curves.flat().map(p => Math.abs(p - 1) * factor));
+    const scale = step * Math.ceil(max / step);
+    const suffix = unit === "%" ? unit : " " + unit;
+    ticks[0].textContent = "+" + scale + suffix;
+    ticks[1].textContent = "0" + suffix;
+    ticks[2].textContent = "−" + scale + suffix;
+    curves.forEach((prices, i) => {
+      const points = prices.map((p, j) => j + "," + (-(p - 1) * factor * 100 / scale).toFixed(3));
+      paths[i].setAttribute("points", points.join(" "));
+    });
+  }
+
+  function preview(pair) {
+    const chart = document.getElementById("demo");
+    const buttons = chart.querySelectorAll("[data-asset]");
+    const labels = chart.querySelectorAll(".val b");
+    const link = chart.querySelector("#run");
+    function plot(index) {
+      const asset = buttons[index].dataset.asset;
+      buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+      const curves = pair.map(side => side[index]);
+      drawReturns(curves, 20, chart.querySelectorAll(".graph small"), chart.querySelectorAll("polyline"));
+      curves.forEach((prices, i) => { labels[i].textContent = format(prices.at(-1), 20); });
+      chart.querySelector("svg").setAttribute("aria-label", "Asset " + asset + " simple returns over execution time");
+      link.href = "?schedule=overlap&cents=20&asset=" + asset + "#trades";
+    }
+    buttons.forEach((button, i) => { button.onclick = () => plot(i); });
+    const asset = new URLSearchParams(location.search).get("asset");
+    const index = ["A", "B", "C"].indexOf(asset);
+    plot(index < 0 ? 1 : index);
+  }
+
   function trades(root) {
     const data = values("price-data");
+    preview(data.overlap[20]);
     const body = root.querySelector("tbody");
     const cursor = byId("cursor");
     const paths = root.querySelectorAll("polyline");
@@ -198,18 +235,7 @@
         for (const [j, side] of pair.entries()) body.rows[i].cells[1 + j].textContent = format(side[i].at(-1), cents);
       });
       curves = pair.map(side => side[asset]);
-      const factor = cents === 20 ? 100 : 10000;
-      const step = cents === 20 ? 5 : 50;
-      const max = Math.max(...curves.flat().map(p => Math.abs(p - 1) * factor));
-      const scale = step * Math.ceil(max / step);
-      const suffix = unit === "%" ? unit : " " + unit;
-      ticks[0].textContent = "+" + scale + suffix;
-      ticks[1].textContent = "0" + suffix;
-      ticks[2].textContent = "−" + scale + suffix;
-      curves.forEach((prices, i) => {
-        const points = prices.map((p, j) => j + "," + (-(p - 1) * factor * 100 / scale).toFixed(3));
-        paths[i].setAttribute("points", points.join(" "));
-      });
+      drawReturns(curves, cents, ticks, paths);
       text("selected", selected + " · Simple return (" + unit + ")");
       body.parentElement.setAttribute("aria-label",
         (sequential ? "Sequential" : "Overlapping") + " " + cents +

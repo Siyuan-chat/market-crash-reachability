@@ -108,22 +108,46 @@ def layouts(browser, base):
         width_check(p)
         assert not downloads, downloads
         assert p.locator(".actions a").last.bounding_box()["y"]<h
-        assert p.locator(".mobile").is_visible()==(w<891)
-        assert p.locator(".rx-trades tbody tr").count()==3
-        p.locator("#trades").screenshot(path=REPORT/f"trades-{w}.png")
+        assert p.is_visible("#demo") and not p.is_visible("#study") and not p.is_visible("video")
+        assert p.locator(".movies a[data-episode]").count()==9
+        assert p.locator(".drawer[open]").count()==0
+        chart=p.locator("#demo svg").bounding_box()
+        assert chart["y"]+chart["height"] <= h
+        words,height=p.evaluate("""() => [document.body.innerText.match(/[A-Za-z]+(?:[-’'][A-Za-z]+)*/g).length,
+                                           document.documentElement.scrollHeight]""")
+        assert words<240 and height < (3000 if w<=390 else 2000), (w,words,height)
+        results.setdefault("landing",{})[w]=dict(words=words,height=height,plot_bottom=round(chart["y"]+chart["height"]))
+        if w in (1440,390):
+            p.screenshot(path=REPORT/f"landing-{w}.png", full_page=True)
         p.keyboard.press("Tab")
         assert p.locator(".skip").evaluate("e=>e===document.activeElement && getComputedStyle(e).outlineStyle!=='none'")
+        for asset,expected in [("A",["−3.58%","+0.12%"]),("C",["−0.12%","+3.58%"]),("B",["−1.69%","+1.69%"])]:
+            p.click(f"[data-asset='{asset}']")
+            assert p.locator("#demo .val b").all_text_contents()==expected
+            assert p.locator("#run").get_attribute("href").endswith("asset="+asset+"#trades")
+            assert p.locator("#demo polyline").evaluate_all("ls=>ls.every(l=>l.points.length===541)")
+        p.click("[data-asset='C']")
+        paths=p.locator("#demo polyline").evaluate_all("ls=>ls.map(l=>l.getAttribute('points'))")
+        p.click("#run")
+        assert p.get_by_role("radio",name="Plot asset C").is_checked()
+        assert p.locator("#trades polyline").evaluate_all("ls=>ls.map(l=>l.getAttribute('points'))")==paths
+        p.goto(base+"#experiments")
+        assert p.is_visible("#experiments[open]")
+        p.click("#experiments a[href='#trades']")
+        assert p.locator(".rx-trades tbody tr").count()==3
+        p.locator("#trades").screenshot(path=REPORT/f"trades-{w}.png")
         if w<=390:
-            p.locator(".mobile summary").tap()
-            p.locator(".mobile a[href='#experiments']").tap()
-            assert not p.locator(".mobile").get_attribute("open")
             p.locator('[data-method=sequential]').tap()
             p.locator('[data-cents="2"]').tap()
             p.locator(".rx-trades tbody label").nth(2).tap()
             assert p.inner_text("#rx-forward").strip()=="−3.47 bp"
         for target in ['#results','#bound','#framework','#distance','#open','#resources']:
+            p.goto(base+target)
+            assert p.is_visible(target)
+            width_check(p)
             if w in (1440,390):
                 p.locator(target).screenshot(path=REPORT/(target[1:]+f"-{w}.png"))
+        p.goto(base+"#framework")
         for row in p.locator("details.theory summary").all():
             row.click()
         width_check(p)
@@ -133,6 +157,7 @@ def layouts(browser, base):
         assert p.locator(".film-key:visible").count()==1
         if w in (1440,390):
             capture(p,"player-"+str(w))
+            p.goto(base+"#prior-work")
             p.locator("#prior-work").screenshot(path=REPORT/f"prior-{w}.png")
         for item in ["derivations","transcript","sources","episode-03"]:
             p.goto(base+item+".html")
@@ -149,7 +174,7 @@ def layouts(browser, base):
 
 def experiments(browser,base):
     p=fresh(browser)
-    p.goto(base)
+    p.goto(base+"#trades")
     assert p.get_by_role("radio",name="Plot asset B").is_checked()
     cases=[("overlap",20,"3.58 1.69 0.12"),("overlap",2,"3.48 2.40 2.91"),
            ("sequential",20,"4.01 2.56 0.39"),("sequential",2,"4.07 3.77 3.47")]
@@ -185,7 +210,7 @@ def experiments(browser,base):
     assert p.inner_text("#rx-mode").endswith("Sequential orders")
     p.locator("#trades").screenshot(path=REPORT/"sequential-B.png")
     results["replay"]="EP03 to B, sequential 2-cent orders"
-    p.goto(base)
+    p.goto(base+"#bound")
     print("Checked 12 settings, 24 paths, endpoints, keys and axes",flush=True)
     for n,elasticity,target,word in [(10,0,50,"Reached"),(10,0,60,"Unresolved"),(10,0,70,"Excluded"),
                   (4,0,50,"Not excluded"),(4,0,51,"Excluded"),(10,1,90,"Not excluded"),
@@ -235,6 +260,7 @@ def experiments(browser,base):
     p.locator("#rx-edges input").press("Space")
     assert p.inner_text("#rx-sign").startswith("No edges")
     results["networks"]="5 presets, partial and full, empty graph"
+    p.goto(base+"#distance")
     assert p.input_value("#rx-leg")=="8"
     p.press("#rx-leg","Home")
     for i,low in enumerate([2.8282,5.9536,5.9536,4.7887,4.7887,2.8183,2.9319,2.9319,2,0]):
@@ -245,8 +271,9 @@ def experiments(browser,base):
     p.click("#rx-prev")
     assert p.inner_text("#rx-remaining").endswith("2¢")
     results["distance_prefixes"]=10
+    p.goto(base+"#cite")
     with p.expect_download() as download:
-        p.click('a[download][href="paper.bib"]')
+        p.click('#resources a[download][href="paper.bib"]')
     assert download.value.path().read_bytes()==(DIST/"paper.bib").read_bytes()
     # Check both the success and blocked paths without writing to the system clipboard.
     p.evaluate("""()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>{window.copied=s}}})""")
@@ -304,10 +331,17 @@ def playback(browser, host):
     assert p.is_visible("#caption-box")
     p.click("#prev")
     select("00")
+    p.click("#directory")
+    assert p.is_visible("#episodes") and not p.is_visible("video")
     p.click("[data-episode='03']")
+    ready(0,True)
+    video.evaluate("v=>v.pause()")
     select("03")
     p.go_back()
+    assert p.is_visible("#episodes") and not p.is_visible("video")
+    p.go_back()
     select("00")
+    p.go_forward()
     p.go_forward()
     select("03")
     p.reload()
@@ -322,9 +356,17 @@ def playback(browser, host):
         ready(t,True)
         video.evaluate("v=>v.pause()")
         assert p.url.endswith(f"?t={t}#film")
+    p.click("#close")
+    assert p.is_visible("#watch") and not p.is_visible("video")
     p.click("#watch")
     ready(0,True)
-    video.evaluate("v=>v.pause()")
+    p.keyboard.press("Escape")
+    assert not p.is_visible("video") and video.evaluate("v=>v.paused")
+    for fragment in ("halving","limits"):
+        p.click(f"#findings a[href='#{fragment}']")
+        assert p.is_visible("#"+fragment+" details[open]")
+        p.go_back()
+        assert p.is_visible("#findings")
     results["overview_buttons"]=9
     print("Checked history, #watch, chapter jumps and priority",flush=True)
     for source in ["transcript","derivations"]:
@@ -373,8 +415,9 @@ def playback(browser, host):
     missing.close()
     static=fresh(browser,scripts=False)
     static.goto(base)
-    assert static.locator("video").count()==1 and static.locator(".catalog a[download]").count()==9
+    assert static.locator("video").count()==1 and static.locator(".movies a[download]").count()==9
     assert static.locator(".rx-trades tbody tr").count()==3
+    assert static.is_visible("#demo polyline") and static.is_visible("video") and static.is_visible("#trades")
     assert static.locator("a[href='paper.pdf']").first.is_visible()
     static.close()
     results["fallbacks"]=["offline captions","missing film","disabled JavaScript"]

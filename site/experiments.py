@@ -85,6 +85,36 @@ def polyline(kind, coords):
     return f'<polyline class="rx-{kind}" points="{points}" vector-effect="non-scaling-stroke"/>'
 
 
+def default_paths(pair):
+    """The static homepage and full experiment both start on asset B."""
+    scale = math.ceil(max(abs(p - 1) for side in pair for p in side[1]) * 20) * 5
+    paths = "".join(polyline(kind, ((j, -(p - 1) * 10000 / scale) for j, p in enumerate(side[1])))
+                    for kind, side in zip(("f", "r"), pair))
+    return scale, paths
+
+
+def preview(data):
+    pair = data["overlap"]["20"]
+    scale, paths = default_paths(pair)
+    fwd, rev = [signed(100 * (side[1][-1] - 1), "%") for side in pair]
+    return f"""
+    <div class="val" aria-live="polite" aria-atomic="true">
+      <span class="mint">Forward <b>{fwd}</b></span><span class="reverse">Reverse <b>{rev}</b></span>
+    </div>
+    <div class="plot">
+      <div class="graph">
+        <small>+{scale}%</small><small>0%</small><small>−{scale}%</small>
+        <svg viewBox="0 -100 540 200" preserveAspectRatio="none" role="img"
+             aria-label="Asset B simple returns over execution time">
+          <path stroke="#2a3c44" fill="none" d="M0 -100H540 M0 100H540 M135 -100V100 M270 -100V100 M405 -100V100" vector-effect="non-scaling-stroke"/>
+          <path stroke="#768891" fill="none" d="M0 0H540" vector-effect="non-scaling-stroke"/>
+          <g stroke-width="2.6" fill="none" stroke-linejoin="round">{paths}</g>
+        </svg>
+      </div>
+      <div class="axis"><span>0%</span>Execution time<span>100%</span></div>
+    </div>"""
+
+
 def trades(data):
     pair = data["overlap"]["20"]
     rows = []
@@ -94,9 +124,7 @@ def trades(data):
         rows.append(f"""<tr><th scope="row"><label><input type="radio" name="rx-asset"
           value="{i}" aria-label="Plot asset {name}"{checked} hidden data-rx>{name}</label></th>
           <td class="rx-f">{fwd}</td><td class="rx-r">{rev}</td><td>0¢</td></tr>""")
-    scale = math.ceil(max(abs(p - 1) for side in pair for p in side[1]) * 20) * 5
-    paths = "".join(polyline(kind, ((j, -(p - 1) * 10000 / scale) for j, p in enumerate(side[1])))
-                    for kind, side in zip(("f", "r"), pair))
+    scale, paths = default_paths(pair)
     directions = ", ".join(f"{ASSETS[a]}→{ASSETS[b]}" for a, b in EDGES)
     return f"""
 <div class="rx rx-trades">
@@ -326,5 +354,6 @@ def distance_block(rows):
 
 
 def blocks(report):
-    return {"trades": trades(trajectories(report)), "bound": bound(),
+    data = trajectories(report)
+    return {"preview": preview(data), "trades": trades(data), "bound": bound(),
             "network": network(), "distance": distance_block(prefixes())}

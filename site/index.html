@@ -29,38 +29,102 @@
   <link rel="stylesheet" href="experiments.css">
   <script defer src="experiments.js"></script>
   <script defer src="app.js"></script>
-  <noscript><style>.chapters {display:none} .cinema {display:block}</style></noscript>
+  <noscript><style>
+    #demo .tabs, .chapters, #close { display:none }
+    #study, #film, .cinema { display:block }
+  </style></noscript>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the paper</a>
-<header class="wrap">
-  <a class="identity" href="index.html"><img src="mark.svg" width="34" height="34" alt="">Market reachability</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a href="index.html" class="brand"><img src="mark.svg" width="34" height="34" alt="">Market reachability</a>
   <nav aria-label="Main sections">
-    <a href="#film">Film</a><a href="#results">Results</a><a href="#experiments">Experiments</a>
-    <a href="#open">Open problems</a><a href="#resources">Resources</a>
-    <a class="git" href="https://github.com/Siyuan-chat/market-crash-reachability">GitHub ↗</a>
+    <a href="#films">Films ↓</a><a href="#findings">Findings</a>
+    <a href="#explore">Explore</a><a href="{{repo}}">GitHub ↗</a>
   </nav>
-  <details class="mobile"><summary>Menu</summary><nav aria-label="Sections">
-    <a href="#film">Film</a><a href="#episodes">Watch by section</a><a href="#results">Results</a>
-    <a href="#experiments">Experiments</a><a href="#prior-work">Prior work</a><a href="#open">Open problems</a>
-    <a href="#resources">Resources</a><a href="https://github.com/Siyuan-chat/market-crash-reachability">GitHub ↗</a>
-  </nav></details>
 </header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="title">
-    <div>
-      <p class="eyebrow"><span></span> Mathematical finance &nbsp; / &nbsp; Frozen preprint</p>
-      <h1 id="title">When Can <br>Markets Crash <br><em>Without News?</em></h1>
-      <p class="lede">In a ten-asset model, <strong>all ten prices can fall by half</strong> while fundamentals stay fixed and the trading group ends with zero net purchases in dollars for each asset.</p>
-      <a class="evidence" href="#halving">Ten-asset construction · No price bands ↓</a>
-      <p class="mechanism">Each purchase is funded by an equal sale. Each price recovers toward its fixed benchmark only as the group trades that asset.</p>
-      <p class="promise">Which losses are possible? How much trading do they require? How much more would it take from the current state?</p>
-      <p class="author">Siyuan Ye · Independent Researcher · 14 December 2026 &nbsp; <a href="#cite">Cite</a></p>
-      <div class="actions"><a class="primary" href="paper.pdf">Read the paper ↗</a><a href="#episodes">Watch by section ↓</a></div>
-      <a id="watch" href="#film">▶ &nbsp; Watch overview · 3:08</a>
+ <div id="landing">
+  <section class="hero" aria-labelledby="title">
+   <div class="intro">
+    <p class="eyebrow">Ten assets · No price bands</p>
+    <h1 id="title">When Can <br>Markets Crash <br><em>Without News?</em></h1>
+    <p class="lede">In this model, <strong>all ten prices can fall by half.</strong> Fundamentals stay fixed. For each asset, the group buys and sells equal dollar amounts.</p>
+    <div class="actions">
+      <a class="play" id="watch" href="#film"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0 12 7 1 14Z"/></svg>Watch overview <small>3:08</small></a>
+      <a href="paper.pdf">Read the paper ↗</a>
     </div>
-    <div id="trades">{{trades}}</div>
+   </div>
+   <figure id="demo">
+    <p class="eyebrow">3 assets · 9 overlapping trades · 20¢ each</p>
+    <div class="top">
+      <h2 class="chartTitle">Order changes returns</h2>
+      <div class="tabs" aria-label="Choose an asset" role="group">
+        <button type="button" data-asset="A" aria-pressed="false">A</button>
+        <button type="button" data-asset="B" aria-pressed="true">B</button>
+        <button type="button" data-asset="C" aria-pressed="false">C</button>
+      </div>
+      <noscript>Asset B</noscript>
+    </div>
+    {{preview}}
+    <figcaption>Later trades in an asset weaken earlier price impacts. When trading stops, prices stop moving.
+      <a id="run" href="?schedule=overlap&amp;cents=20&amp;asset=B#trades">Full experiment ↗</a>
+    </figcaption>
+   </figure>
   </section>
+  <section id="findings" class="section">
+    <div class="row"><h2>How far can prices fall?</h2><small>Three model results</small></div>
+    <div class="tri">
+      <a href="#halving"><strong>50%</strong>
+        <p>All ten can fall this far together. A 70% fall in all ten is impossible in the same model.</p>
+        <span class="tag">Construction &amp; bound ↗</span></a>
+      <a href="derivations.html#t104"><strong>9 of 10</strong>
+        <p>In a separate construction, nine prices can come arbitrarily close to zero.</p>
+        <span class="tag">Analytical construction ↗</span></a>
+      <a href="#limits"><strong class="gold">5 of 10</strong>
+        <p>Five assets can close at the lower limit twice under rolling ±25% bands. Whether six can remains open.</p>
+        <span class="tag">Interval-verified example ↗</span></a>
+    </div>
+  </section>
+  <section class="section" id="films">
+    <div class="row"><h2 id="episodes">Watch by section</h2><small>9 films · 1 min each</small></div>
+    <div class="movies">{{directory}}</div>
+  </section>
+  <section class="section library" id="explore">
+    <div>
+      <h2>Where this paper fits</h2>
+      <p>Earlier work studies information, impact and liquidity recovery. This paper asks which losses balanced trades can cause and how much additional trading would reach a crisis.</p>
+      <div class="textlinks"><a href="#prior-work">Earlier research ↗</a><a href="derivations.html">Derivations ↗</a></div>
+    </div>
+    <div>
+      <details class="drawer" id="experiments">
+        <summary>Four experiments</summary>
+        <div class="textlinks">
+          <a href="#trades">Trade order ↗</a><a href="#bound">Common loss ↗</a>
+          <a href="#network">Trading networks ↗</a><a href="#distance">Distance to crisis ↗</a>
+        </div>
+      </details>
+      <details class="drawer">
+        <summary>Proofs and open questions</summary>
+        <div class="textlinks">
+          <a href="#results">Results ↗</a><a href="#framework">Mathematics ↗</a>
+          <a href="#open">Open questions ↗</a><a href="{{repo}}/blob/main/REPRODUCE.md">Reproduce ↗</a>
+        </div>
+      </details>
+      <details class="drawer">
+        <summary>Cite this paper</summary>
+        <div class="textlinks"><a href="paper.bib" download>BibTeX ↗</a><a href="#cite">Citation details ↗</a></div>
+      </details>
+    </div>
+  </section>
+ </div>
+ <div id="study">
+  <nav aria-label="Study navigation" class="wrap jump">
+    <a href="#main">← Overview</a><a href="#experiments">Experiments</a><a href="#results">Results</a>
+    <a href="#framework">Mathematics</a><a href="#prior-work">Prior work</a>
+    <a href="#open">Open problems</a><a href="#resources">Resources</a>
+  </nav>
+  <section class="wrap band" id="trades">{{trades}}</section>
   <section id="results" class="wrap band">
     <div class="heading"><h2>Key findings</h2><a href="{{repo}}/blob/main/docs/RESULTS_AND_EVIDENCE.md">Results and evidence ↗</a></div>
     <p class="scope">The model asks what trading can produce under stated constraints. It does not estimate the probability of a crash.</p>
@@ -92,42 +156,6 @@
     </div>
     <p class="note">A [[thm:two|separate interval-checked path]] with nine excursions per pair and a final cycle of five 4¢ transfers among compensators lowers the equal-weight geometric price index by more than 16%. The 88-cycle illustration uses a different schedule.</p>
   </section>
-  <section id="film" class="band cinema-band">
-   <div id="series" class="wrap">
-    <p class="eyebrow">Research films &nbsp; / &nbsp; 1080p · English</p>
-    <div class="heading"><h2>Watch by section</h2><a href="?t=0#film" id="overview">Overview · 3:08</a></div>
-    <div class="cinema">
-     <div>
-      <p id="screen-title" aria-live="polite">When Can Markets Crash Without News?</p>
-      <video controls playsinline preload="none" width="1920" height="1080" poster="Cover.png" aria-label="When Can Markets Crash Without News?">
-       <source src="When-Can-Markets-Crash-Without-News.mp4" type="video/mp4">
-       <track kind="captions" src="english.vtt" srclang="en" label="English">
-       <a href="When-Can-Markets-Crash-Without-News.mp4">Download the MP4</a>
-      </video>
-      <div hidden id="caption-box" lang="en"></div>
-      <p id="media-status" role="status" hidden>Playback is unavailable here. Try the download or read the transcript below.</p>
-      <div id="original-links" class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="transcript.html">Transcript</a><a href="derivations.html">Derivations</a><a href="english.vtt" download>English captions</a></div>
-      <div id="switches" hidden><button id="prev" type="button">← Previous</button><button id="below" type="button" aria-pressed="false" aria-controls="caption-box">CC below video</button><a id="permalink" href="#series">Episode link</a><button id="copy-link" type="button">Copy link</button><button id="next" type="button">Next →</button></div>
-      <p id="copy-feedback" role="status"></p>
-      {{keys}}
-     </div>
-     <div class="chapters" aria-label="Overview chapters">
-          <button data-time="0"><time>00:00</time>Paired trades and recovery</button>
-          <button data-time="21"><time>00:21</time>Order and signed area</button>
-          <button data-time="41"><time>00:41</time>Dollars and shares</button>
-          <button data-time="48"><time>00:48</time>The N-asset bound</button>
-          <button data-time="79"><time>01:19</time>Halving ten prices</button>
-          <button data-time="113"><time>01:53</time>Two lower closes</button>
-          <button data-time="143"><time>02:23</time>Critical turnover</button>
-          <button data-time="160"><time>02:40</time>Distance to crisis</button>
-          <button data-time="178"><time>02:58</time>Three questions</button>
-     </div>
-     {{notes}}
-    </div>
-    <h3 class="catalog-title" id="episodes">The paper in nine short films</h3>
-    <div class="catalog">{{directory}}</div>
-   </div>
-  </section>
   <section id="prior-work" class="wrap band">
     <div class="heading"><h2>Where this paper fits</h2>[[00|Watch the prologue ↗]]</div>
     <div class="prior">{{prior}}</div>
@@ -139,7 +167,6 @@
     </figure>
     <div class="links">[[app:scope|Read the related work in Appendix A]]<a href="sources.html">Explore the sources</a><a href="paper.pdf#page=20">Appendix A · PDF</a></div>
   </section>
-  <nav id="experiments" aria-label="Interactive experiments" class="wrap jump"><b>Experiments</b><a href="#trades">Trade order</a><a href="#bound">Common decline</a><a href="#network">Networks</a><a href="#distance">Distance</a></nav>
   <section class="wrap band" id="bound">{{bound}}<div class="links">[[04|Watch EP04]]</div></section>
   <section class="wrap band" id="framework">
     <div class="heading"><h2>Mathematical framework</h2><a href="derivations.html">Overview derivations ↗</a></div>
@@ -207,7 +234,50 @@
     <div class="links"><a href="paper.pdf">Paper PDF</a>[[sec:intro|Frozen LaTeX]]<a href="{{repo}}/blob/main/REPRODUCE.md">Reproduce</a><a href="{{repo}}/tree/main/formal">Lean checks</a><a href="{{repo}}/blob/main/docs/STATUS.md">Research status</a><a href="{{repo}}/blob/main/docs/VERSIONS.md">Earlier editions, translations and DOIs</a><a href="{{repo}}/blob/main/LICENSE">Software license</a><a href="{{repo}}/blob/main/NOTICE.md">Rights</a></div>
   </section>
   <footer class="wrap band" id="about"><div><h2>About the author</h2><p>Siyuan Ye is an independent researcher. This project studies how trading paths, price impact and recovery constrain market-wide losses.</p></div><div class="links"><a href="https://github.com/Siyuan-chat">GitHub profile ↗</a><a href="{{repo}}/issues">Discussion ↗</a><a href="#main">Back to top ↑</a></div></footer>
+ </div>
+  <section id="film" class="band cinema-band">
+   <div id="series" class="wrap">
+    <div class="player-bar">
+      <a href="?t=0#film" id="overview">Overview · 3:08</a>
+      <a href="#episodes" id="directory">All films</a>
+      <button type="button" id="close" autofocus>Close ×</button>
+    </div>
+    <div class="cinema">
+     <div>
+      <p id="screen-title" aria-live="polite">When Can Markets Crash Without News?</p>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="Cover.png" aria-label="When Can Markets Crash Without News?">
+       <source src="When-Can-Markets-Crash-Without-News.mp4" type="video/mp4">
+       <track kind="captions" src="english.vtt" srclang="en" label="English">
+       <a href="When-Can-Markets-Crash-Without-News.mp4">Download the MP4</a>
+      </video>
+      <div hidden id="caption-box" lang="en"></div>
+      <p id="media-status" role="status" hidden>Playback is unavailable here. Try the download or read the transcript below.</p>
+      <div id="original-links" class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="transcript.html">Transcript</a><a href="derivations.html">Derivations</a><a href="english.vtt" download>English captions</a></div>
+      <div id="switches" hidden><button id="prev" type="button">← Previous</button><button id="below" type="button" aria-pressed="false" aria-controls="caption-box">CC below video</button><a id="permalink" href="#series">Episode link</a><button id="copy-link" type="button">Copy link</button><button id="next" type="button">Next →</button></div>
+      <p id="copy-feedback" role="status"></p>
+      {{keys}}
+     </div>
+     <div class="chapters" aria-label="Overview chapters">
+          <button data-time="0"><time>00:00</time>Paired trades and recovery</button>
+          <button data-time="21"><time>00:21</time>Order and signed area</button>
+          <button data-time="41"><time>00:41</time>Dollars and shares</button>
+          <button data-time="48"><time>00:48</time>The N-asset bound</button>
+          <button data-time="79"><time>01:19</time>Halving ten prices</button>
+          <button data-time="113"><time>01:53</time>Two lower closes</button>
+          <button data-time="143"><time>02:23</time>Critical turnover</button>
+          <button data-time="160"><time>02:40</time>Distance to crisis</button>
+          <button data-time="178"><time>02:58</time>Three questions</button>
+     </div>
+     {{notes}}
+    </div>
+   </div>
+  </section>
 </main>
+<footer class="credit">
+  <a href="#about">Siyuan Ye · Independent Researcher</a>
+  <a href="#cite">Frozen preprint · 14 December 2026</a>
+</footer>
+<dialog id="player" aria-labelledby="screen-title"></dialog>
 <script type="application/json" id="offline-captions">{{offline}}</script>
 </body>
 </html>

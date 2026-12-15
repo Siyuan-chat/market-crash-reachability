@@ -21,13 +21,17 @@ class Experiments(unittest.TestCase):
         return json.loads(self.page[block].split(tag)[1].split("</script>")[0])
 
     def test_static_content(self):
-        self.assertEqual(set(self.page), {"trades", "bound", "network", "distance"})
+        self.assertEqual(set(self.page), {"preview", "trades", "bound", "network", "distance"})
         self.assertIn("−1.69%", self.page["trades"])
         self.assertIn("+3.58%", self.page["trades"])
         self.assertIn("68.3772234%", self.page["bound"])
         self.assertIn("Positive second-order capacity", self.page["network"])
         self.assertIn("Exact remaining turnover · 2¢", self.page["distance"])
-        self.assertEqual(sum(m.count("<polyline ") for m in self.page.values()), 4)
+        self.assertEqual(sum(m.count("<polyline ") for m in self.page.values()), 6)
+        self.assertIn("−1.69%", self.page["preview"])
+        self.assertIn("+1.69%", self.page["preview"])
+        self.assertEqual(re.findall(r"<polyline [^>]+>", self.page["preview"]),
+                         re.findall(r"<polyline [^>]+>", self.page["trades"]))
         ids = re.findall(r' id="([^"]*)"', "".join(self.page.values()))
         self.assertEqual(len(set(ids)), len(ids))
         encoded = ex.json_data("x", "</script><script>")

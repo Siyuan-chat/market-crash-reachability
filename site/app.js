@@ -10,7 +10,11 @@
     return "data:text/vtt;charset=utf-8," + encodeURIComponent(data[path]);
   }
   if (location.protocol === "file:") $("video track").src = trackUrl(initial.track);
-  let selectedQuery = null;
+  const player = $("#player");
+  const study = $("#study");
+  const landing = $("#landing");
+  player.append($("#film"));
+  let currentURL;
   const cards = [...document.querySelectorAll("a[data-episode]")];
   const options = new Map(cards.map(el => [el.dataset.episode, el.dataset]));
   const chapters = [...document.querySelectorAll("[data-time]")];
@@ -80,7 +84,6 @@
     $("#media-status").hidden = true;
     $("#copy-feedback").textContent = "";
     active = id;
-    selectedQuery = location.search;
     $(".chapters").hidden = $("#original-links").hidden = !showFilm;
     $("#switches").hidden = showFilm;
     $("#prev").disabled = selected <= 0;
@@ -125,31 +128,74 @@
     });
     markChapter();
   }
-  function visit(id,sec=0,play=false) {
-    const u = urlFor(id,sec);
-    if (u.href !== location.href) history.pushState(null,"",u);
-    select(id,sec,play);
-    if (innerWidth <= 890) video.scrollIntoView({block:"center"});
-    else $("#series").scrollIntoView({block:"start"});
+  function showPlayer(id, sec, play) {
+    if (!player.open) player.showModal();
+    select(id, sec, play);
+    player.scrollTop = 0;
     if (!play) video.focus({preventScroll:true});
   }
-  function reveal() {
-    const destination = document.getElementById(location.hash.slice(1));
-    if (!destination) return;
-    const panel = destination.closest("details.theory") ||
-      (destination.id === "halving" ? destination.querySelector("details") : null);
-    if (panel && !panel.open) {
-      panel.open = true;
-      destination.scrollIntoView();
+  function visit(id, sec=0, play=false) {
+    const u = urlFor(id, sec);
+    if (u.href !== location.href) {
+      // Carry the original reading position across chapter and episode changes.
+      const back = player.open ? history.state?.back : {url:location.href, y:scrollY};
+      history.pushState({back}, "", u);
     }
+    currentURL = location.href;
+    showPlayer(id, sec, play);
+  }
+  function dismiss() {
+    video.pause();
+    if (player.open) player.close();
+  }
+  function closePlayer() {
+    const back = history.state?.back;
+    const fallback = new URL(active === null ? "#main" : "#episodes", location.href);
+    fallback.search = "";
+    history.replaceState(null, "", back?.url || fallback);
+    restore();
+    if (back) window.scrollTo(0, back.y);
+  }
+  $("#close").onclick = closePlayer;
+  player.addEventListener("cancel", e => { e.preventDefault(); closePlayer(); });
+  player.addEventListener("click", e => {
+    if (e.target === player) closePlayer();
+  });
+
+  function reveal(hash, scroll) {
+    const target = document.getElementById(hash.slice(1));
+    const section = target?.closest("#study > section, #study > footer");
+    landing.hidden = Boolean(section);
+    study.classList.toggle("active", Boolean(section));
+    for (const child of study.children) {
+      if (child.tagName !== "NAV") child.hidden = child !== section;
+    }
+    if (!target || !scroll) return;
+    const panel = target.closest("details") || target.closest(".findings > div")?.querySelector("details");
+    if (panel) panel.open = true;
+    // Keep navigation above the experiment visible for section-level links.
+    const destination = target === section ? study : target;
+    destination.scrollIntoView({block:"start"});
+    if (destination !== study && !destination.closest("#study")) return;
+    destination.setAttribute("tabindex", "-1");
+    destination.focus({preventScroll:true});
   }
   function restore() {
+    if (currentURL === location.href) return;
+    currentURL = location.href;
     const query = new URLSearchParams(location.search);
-    const id = choose(query.get("episode"));
-    const meta = options.get(id) || initial;
-    const sec = validTime(query.get(id === null ? "t" : "at"),meta.length);
-    select(id,sec,false);
-    reveal();
+    if (["#film", "#series", "#watch"].includes(location.hash) ||
+        (!location.hash && (query.has("episode") || query.has("t")))) {
+      const id = choose(query.get("episode"));
+      const meta = options.get(id) || initial;
+      const sec = validTime(query.get(id === null ? "t" : "at"), meta.length);
+      const back = history.state?.back;
+      reveal(back ? new URL(back.url).hash : "", false);
+      showPlayer(id, sec, false);
+    } else {
+      dismiss();
+      reveal(location.hash, true);
+    }
   }
   function intercept(e) {
     return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
@@ -157,7 +203,6 @@
   document.addEventListener("click",e => {
     const link = e.target.closest("a");
     if (!link || !intercept(e)) return;
-    if (link.closest(".mobile")) $(".mobile").open = false;
     const url = new URL(link.href);
     const id = choose(url.searchParams.get("episode"));
     if (link.id === "watch" || link.id === "overview" || link.getAttribute("href") === "#film") {
@@ -165,7 +210,13 @@
       visit(null,0,link.id === "watch");
     } else if (link.id !== "permalink" && id !== null && url.hash === "#series" && url.origin === location.origin) {
       e.preventDefault();
-      visit(id,validTime(url.searchParams.get('at'),options.get(id).length));
+      visit(id, validTime(url.searchParams.get("at"), options.get(id).length), true);
+    } else if (link.getAttribute("href")?.startsWith("#")) {
+      e.preventDefault();
+      if (player.open) url.search = "";
+      if (url.href !== location.href) history.pushState(null, "", url);
+      currentURL = undefined;
+      restore();
     }
   });
   chapters.forEach(b => b.addEventListener("click",() => visit(null,Number(b.dataset.time),true)));
@@ -191,7 +242,7 @@
   }
   $("#copy-bib").onclick = () => copy($("#bib").textContent,$("#bib-status"),"Select the BibTeX below or download the file.");
   $("#copy-link").onclick = () => copy($("#permalink").href,$("#copy-feedback"),"Use the episode link to copy the address.");
-  window.addEventListener("popstate",() => { if (location.search !== selectedQuery) restore(); });
-  window.addEventListener("hashchange",reveal);
+  window.addEventListener("popstate", restore);
+  window.addEventListener("hashchange", restore);
   restore();
 })();

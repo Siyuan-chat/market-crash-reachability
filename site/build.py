@@ -79,6 +79,13 @@ def source_page(refs):
         source.append('</section>')
     return shell('sources.html','Where this paper fits',''.join(source))
 
+FILM_LABELS = (
+    "Earlier research", "The central question", "Dollars and shares",
+    "Order and signed area", "Market-wide losses", "Critical turnover",
+    "Two recovery clocks", "Distance to crisis", "Two lower closes",
+)
+
+
 def episode(el,refs,labels):
     e=el['id']
     url=route(e)
@@ -105,10 +112,10 @@ def episode(el,refs,labels):
     cites=link('sources.html#'+el['source_refs'][0],'Source notes')
     evidence=link(PAPER+'#L'+str(labels[el['evidence_labels'][0]]),'Paper evidence')
     extra=link('#limits','Rolling bands') if e=='04' else ''
-    directory=f"""<div><a class="episode" data-episode="{e}" href="{url}" data-video="{media}" data-poster="{poster}" data-track="{track}" data-length="{duration}" data-title="{text} · {title}">
-<img loading="lazy" width="960" height="540" src="{poster}" alt="">
-<span><small>{text}</small><b>{title}</b></span></a>
-<noscript><div class="links">{link(media,'Play MP4')}{download}{transcript}{link(track,'Captions')}{pdf}{proof}</div></noscript></div>"""
+    directory=f"""<div><a data-episode="{e}" href="{url}" data-video="{media}" data-poster="{poster}"
+    data-track="{track}" data-length="{duration}" data-title="{text} · {title}"
+    title="{text} · {title}"><em>EP{e}</em>{FILM_LABELS[int(e)]}</a>
+<noscript><p>{title}</p><div class="links">{link(media,'Play MP4')}{download}{transcript}{link(track,'Captions')}{pdf}{proof}</div></noscript></div>"""
     key=convert(el['key_equation'],display='block')
     assert '<math ' in key and '<merror' not in key
     notes=f"""<aside id="notes-{e}" class="filmnotes" hidden>
