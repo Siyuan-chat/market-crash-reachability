@@ -23,24 +23,37 @@ REPO = 'https://github.com/Siyuan-chat/market-crash-reachability'
 sys.path.insert(0, str(SERIES))
 from verify_series import validate, references, PAPER, SITE, read, sha
 
-ORIGINAL = [0, 5, 21, 41, 48, 64, 79, 104, 113, 129, 143, 160, 178]
-CHAPTERS = [0, 21, 41, 48, 79, 113, 143, 160, 178]
+OVERVIEW = VIDEO / 'overview180'
+CHAPTERS = [0, 16, 43, 70, 102, 140, 154]
 
 def overview(page):
+    # The series and the interactive price curves still use the original report.
     report = read(VIDEO/'verification.json')
     digest = sha(ROOT/'paper/paper.pdf')
     assert digest + '  paper/paper.pdf' in (ROOT/'SHA256SUMS').read_text('utf8').splitlines()
     assert sha(ROOT/'paper/paper.tex') == report['repository']['scientific_source_sha256']
     for name in (FILM,'Cover.png','English.srt','timing.json','Narration.md'):
         assert sha(VIDEO/name) == report['assets'][name]['sha256'],name
-    timings = read(VIDEO/'timing.json')
-    times = [int(v) for v in re.findall(r'data-time="(\d+)"',page)]
-    assert times == CHAPTERS and set(times) <= {r['start']/24 for r in timings}
-    assert [t['start']/24 for t in timings] == ORIGINAL and timings[-1]['end']==188*24
+
+    release = read(OVERVIEW/'verification.json')
+    assert release['status'] == 'PASS'
+    assert release['model_report'] == sha(OVERVIEW/'model-checks.json')
+    assert read(OVERVIEW/'model-checks.json')['paper_sha256'] == sha(ROOT/'paper/paper.tex')
+    for name, evidence in release['files'].items():
+        assert sha(OVERVIEW/name) == evidence['sha256'],name
+    timing = read(OVERVIEW/'timing.json')
+    assert timing['fps'] == 24 and timing['frames'] == release['video']['frames'] == 4320
+    assert timing['chapters'] == release['video']['chapters']
+    assert [c['start'] for c in timing['chapters']] == CHAPTERS
+    assert [int(v) for v in re.findall(r'data-time="(\d+)"',page)] == CHAPTERS
+    for c in timing['chapters']:
+        m, s = divmod(c['start'], 60)
+        assert f'<time>{m:02}:{s:02}</time>{c["title"]}</button>' in page
     assert '#film' in page and page.count('<video ')==1
-    captions = (VIDEO/'English.srt').read_text('utf8')
-    assert captions.count(' --> ')==report['captions']['cues']
-    vtt = 'WEBVTT\n\n'+re.sub(r'(\d\d:\d\d:\d\d),(\d{3})',r'\1.\2',captions)
+    captions = (OVERVIEW/'English.srt').read_text('utf8')
+    assert captions.count(' --> ') == len(timing['cues']) == release['audio']['cues'] == 49
+    vtt = (OVERVIEW/'English.vtt').read_text('utf8')
+    assert vtt.rstrip() == 'WEBVTT\n\n'+re.sub(r'(\d\d:\d\d:\d\d),(\d{3})',r'\1.\2',captions).rstrip()
     return report,vtt
 
 def link(url,title):
@@ -152,7 +165,7 @@ def main():
         r=refs[k]
         assert f"[{r['short'].replace('&','and')}]({r['url']})" in prior
     pages={'sources.html':source_page(refs),'english.vtt':vtt,'paper.bib':bib+'\n'}
-    raw=[VIDEO/FILM,VIDEO/'Cover.png',ROOT/'paper/paper.pdf',
+    raw=[OVERVIEW/FILM,OVERVIEW/'Cover.png',ROOT/'paper/paper.pdf',
          *(HERE/p for p in ['app.js','screen.css','mark.svg','experiments.css','experiments.js','share.png'])]
     files={p.name:p for p in raw}
     directory=[]
@@ -176,7 +189,7 @@ def main():
     page=re.sub(r'\[\[([^|]+)\|(.+?)\]\]',expand,page)
     captions={'english.vtt':vtt,**{k:p.read_text('utf8') for k,p in files.items() if k.endswith('.vtt')}}
     offline=json.dumps(captions,ensure_ascii=False).replace('<',r'\u003c')
-    patches=dict(keys='\n'.join(keys),offline=offline,**blocks(report),repo=REPO,bib=escape(bib),prior=MarkdownIt().render(prior),
+    patches=dict(revision=sha(OVERVIEW/FILM)[:8],keys='\n'.join(keys),offline=offline,**blocks(report),repo=REPO,bib=escape(bib),prior=MarkdownIt().render(prior),
                  directory='\n'.join(directory),notes='\n'.join(notes))
     for k,v in patches.items():
         assert '{{'+k+'}}' in page,k
@@ -198,7 +211,7 @@ def main():
     assert expected==actual,(expected-actual,actual-expected)
     for name in ('transcript.html','derivations.html'):
         text=(DIST/name).read_text('utf8')
-        assert [int(t) for t in re.findall(r'href="(?:\./|index.html)\?t=(\d+)#film"',text)]==ORIGINAL,name
+        assert [int(t) for t in re.findall(r'href="(?:\./|index.html)\?t=(\d+)#film"',text)]==CHAPTERS,name
         if name=='derivations.html':assert '<math ' in text and '<merror' not in text
     for name in sorted(x for x in expected if x.endswith('.html')):
         html=(DIST/name).read_text('utf8')
@@ -213,7 +226,7 @@ def main():
             if loc.fragment and path.endswith('.html'):
                 assert f'id="{loc.fragment}"' in (DIST/path).read_text('utf8'),(name,url)
     print(f'PASS {len(expected)} files, {CURVE_COUNT} model price paths, {len(CHAPTERS)} overview chapters, '
-          f'{len(eps)} episodes, {len(refs)} sources, 26 reading links, captions and checksums')
+          f'{len(eps)} episodes, {len(refs)} sources, {2*len(CHAPTERS)} reading links, captions and checksums')
 
 if __name__=='__main__':
     main()

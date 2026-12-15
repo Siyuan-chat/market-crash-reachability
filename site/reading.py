@@ -14,11 +14,17 @@ from mdit_py_plugins.footnote import footnote_plugin
 
 SITE = "https://siyuan-chat.github.io/market-crash-reachability/"
 BLOB = "https://github.com/Siyuan-chat/market-crash-reachability/blob/main/"
-CHAPTER = re.compile(r"^((\d+:[0-5]\d)(?:[–-]\d+:[0-5]\d)?)\s+(?:·\s+)?")
+CHAPTER = re.compile(r"^((\d+:[0-5]\d)(?:[–-]\d+:[0-5]\d)?)\s+(?:[·•]\s+)?")
+
+
+# Preserve fragment links from the nine episode notes and the 188-second edition.
+LEGACY = {5: 16, 21: 43, 41: 16, 48: 70, 64: 70, 79: 102, 104: 102,
+          113: 140, 129: 140, 143: 43, 160: 154, 178: 154}
 
 
 def mathml(tex: str, options: dict) -> str:
     """Allow a line break between separate, widely spaced equations."""
+    tex = tex.replace(r"\tfrac", r"\frac")
     if not options["display_mode"]:
         return convert(tex)
     parts = re.split(r"(?<=,)\s*\\qquad\b\s*|\s*\\quad\s*(?=\\Longrightarrow)", tex)
@@ -28,7 +34,7 @@ def mathml(tex: str, options: dict) -> str:
 def source_url(root: Path, href: str) -> str:
     if href.startswith("#") or urlsplit(href).scheme:
         return href
-    url = urljoin(BLOB + "video/", href)
+    url = urljoin(BLOB + "video/overview180/", href)
     if not url.startswith(BLOB):
         raise ValueError(f"Link outside repository: {href}")
     path = root / unquote(urlsplit(url[len(BLOB):]).path)
@@ -52,7 +58,9 @@ def chapter_link(heading: Token, inline: Token) -> int:
     first.content = first.content[match.end():]
     link = (f'<a class="cue" href="index.html?t={seconds}#film" '
             f'aria-label="Watch {stamp} in the film">{stamp}</a> ')
-    inline.children.insert(0, Token("html_inline", "", 0, content=link))
+    aliases = "".join(f'<span id="t{old}" aria-hidden="true"></span>'
+                      for old, new in LEGACY.items() if new == seconds)
+    inline.children.insert(0, Token("html_inline", "", 0, content=aliases + link))
     return seconds
 
 
@@ -75,13 +83,7 @@ def article(root: Path, source: str) -> str:
 
 
 def reading_page(root: Path, filename: str, label: str, companion: str) -> str:
-    source = (root / "video" / filename).read_text(encoding="utf-8")
-    # The archived overview notes stay byte-identical. State both hypotheses
-    # of Theorem 5.5 explicitly in the site's companion to the overview.
-    if filename == "Derivations.md":
-        source = source.replace("and no binding session rules, the [optimal small-target law]",
-                                "and no binding intermediate price equalities or session rules, "
-                                "the [optimal small-target law]")
+    source = (root / "video" / "overview180" / filename).read_text(encoding="utf-8")
     title = escape(source.splitlines()[0].removeprefix("# "))
     return f"""<!doctype html>
 <html lang="en">
@@ -113,7 +115,7 @@ def reading_page(root: Path, filename: str, label: str, companion: str) -> str:
 <footer class="wrap">
   <p>Siyuan Ye</p>
   <div class="links"><a href="#main">Back to top ↑</a>
-    <a href="{BLOB}video/{filename}">Markdown source ↗</a></div>
+    <a href="{BLOB}video/overview180/{filename}">Markdown source ↗</a></div>
 </footer>
 </body>
 </html>

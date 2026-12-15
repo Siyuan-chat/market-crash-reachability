@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="screen.css">
   <link rel="stylesheet" href="experiments.css">
   <script defer src="experiments.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v={{revision}}"></script>
   <noscript><style>
     #demo .tabs, .chapters, #close { display:none }
     #study, #film, .cinema { display:block }
@@ -51,7 +51,7 @@
     <h1 id="title">When Can <br>Markets Crash <br><em>Without News?</em></h1>
     <p class="lede">In this model, <strong>all ten prices can fall by half.</strong> Fundamentals stay fixed. For each asset, the group buys and sells equal dollar amounts.</p>
     <div class="actions">
-      <a class="play" id="watch" href="#film"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0 12 7 1 14Z"/></svg>Watch overview <small>3:08</small></a>
+      <a class="play" id="watch" href="#film"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0 12 7 1 14Z"/></svg>Watch overview <small>3:00</small></a>
       <a href="paper.pdf">Read the paper ↗</a>
     </div>
    </div>
@@ -78,7 +78,7 @@
       <a href="#halving"><strong>50%</strong>
         <p>All ten can fall this far together. A 70% fall in all ten is impossible in the same model.</p>
         <span class="tag">Construction &amp; bound ↗</span></a>
-      <a href="derivations.html#t104"><strong>9 of 10</strong>
+      <a href="derivations.html#t102"><strong>9 of 10</strong>
         <p>In a separate construction, nine prices can come arbitrarily close to zero.</p>
         <span class="tag">Analytical construction ↗</span></a>
       <a href="#limits"><strong class="gold">5 of 10</strong>
@@ -135,7 +135,7 @@
           <p>Complete graph, no bands, N = 10, p = 0, F = η = 1. The proof uses K = 4 × 10⁻¹⁸, T = 40 and M = 2 × 10¹⁹. This sufficient budget has no market calibration. The separate numerical replay uses K = 1/75 and M = 6,000.</p>
           <p>[[thm:tenhalf|Construction]] · [[thm:aggregate|Bound]]</p>
         </details>
-        <div class="links">[[04|Watch EP04]]<a href="derivations.html#t79">Derivation</a></div>
+        <div class="links">[[04|Watch EP04]]<a href="derivations.html#t102">Derivation</a></div>
       </div>
       <div><h3><b>90%</b> coverage</h3>
         <p>In a separate construction, nine of ten prices can approach zero while all prices stay positive.</p>
@@ -143,7 +143,7 @@
           <p>Coverage counts assets. The nine targets share a price ratio that tends to zero across paths. The tenth carries the remaining weight. Here p = 0, K = 10⁻¹⁷, T = 200 and M = 10²⁰.</p>
           <p>[[thm:nine|Nine-target proof]]</p>
         </details>
-        <div class="links">[[04|Watch EP04]]<a href="derivations.html#t104">Derivation</a></div>
+        <div class="links">[[04|Watch EP04]]<a href="derivations.html#t102">Derivation</a></div>
       </div>
       <div id="limits"><h3><b>5–9</b> assets</h3>
         <p>Five can close at the lower limit twice. Ten cannot. The exact maximum remains open.</p>
@@ -151,7 +151,7 @@
           <p>Complete graph, ten assets, p = 0 and K = 2. In each of two sessions of length 20, prices stay within ±25% of the previous close. Class C₁ requires one direction per asset at a time. Turnover, rates and inventories are finite, with no further fixed budget.</p>
           <p>[[thm:paired-limits|Paired construction]] · [[cor:breadth|Breadth]] · [[cor:at-most-n-minus-one|Exclusion]]</p>
         </details>
-        <div class="links">[[08|Watch EP08]]<a href="derivations.html#t129">Derivation</a></div>
+        <div class="links">[[08|Watch EP08]]<a href="derivations.html#t140">Derivation</a></div>
       </div>
     </div>
     <p class="note">A [[thm:two|separate interval-checked path]] with nine excursions per pair and a final cycle of five 4¢ transfers among compensators lowers the equal-weight geometric price index by more than 16%. The 88-cycle illustration uses a different schedule.</p>
@@ -175,7 +175,7 @@
       <p>Each purchase is funded by a simultaneous sale. For asset i, X is the group’s net purchases in dollars and A counts both purchases and sales. F is fixed. The impact response g is positive.</p>
       [[math|dS_i=\frac{g(S_i)}{S_i}\,dX_i-\kappa(S_i-F)\,dA_i]]
       <p>Buying B for 20¢ and selling it for 20¢ leaves its price about 3.3% lower at p = K = 1. The two legs exchange different numbers of shares. Starting at the benchmark without external cash flows, a round trip that restores the initial holdings cannot earn a cash profit.</p>
-      <div class="links">[[01|EP01 · Introduction]][[02|EP02 · Costs]][[eq:model|§2 · Dynamics]][[cor:dissipation|Dissipation]]<a href="derivations.html#t41">Share counts</a></div>
+      <div class="links">[[01|EP01 · Introduction]][[02|EP02 · Costs]][[eq:model|§2 · Dynamics]][[cor:dissipation|Dissipation]]<a href="derivations.html#t16">Share counts</a></div>
     </details>
     <details id="geometry" class="theory">
       <summary><b>Geometry of trading paths</b><span>Reversing a closed sequence flips its signed area exactly.</span></summary>
@@ -238,35 +238,33 @@
   <section id="film" class="band cinema-band">
    <div id="series" class="wrap">
     <div class="player-bar">
-      <a href="?t=0#film" id="overview">Overview · 3:08</a>
+      <a href="?t=0#film" id="overview">Overview · 3:00</a>
       <a href="#episodes" id="directory">All films</a>
       <button type="button" id="close" autofocus>Close ×</button>
     </div>
     <div class="cinema">
      <div>
       <p id="screen-title" aria-live="polite">When Can Markets Crash Without News?</p>
-      <video controls playsinline preload="none" width="1920" height="1080" poster="Cover.png" aria-label="When Can Markets Crash Without News?">
-       <source src="When-Can-Markets-Crash-Without-News.mp4" type="video/mp4">
-       <track kind="captions" src="english.vtt" srclang="en" label="English">
-       <a href="When-Can-Markets-Crash-Without-News.mp4">Download the MP4</a>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="Cover.png?v={{revision}}" aria-label="When Can Markets Crash Without News?">
+       <source src="When-Can-Markets-Crash-Without-News.mp4?v={{revision}}" type="video/mp4">
+       <track kind="captions" src="english.vtt?v={{revision}}" srclang="en" label="English">
+       <a href="When-Can-Markets-Crash-Without-News.mp4?v={{revision}}">Download the MP4</a>
       </video>
       <div hidden id="caption-box" lang="en"></div>
       <p id="media-status" role="status" hidden>Playback is unavailable here. Try the download or read the transcript below.</p>
-      <div id="original-links" class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="transcript.html">Transcript</a><a href="derivations.html">Derivations</a><a href="english.vtt" download>English captions</a></div>
+      <div id="original-links" class="links"><a href="When-Can-Markets-Crash-Without-News.mp4?v={{revision}}" download>Download MP4 ↓</a><a href="transcript.html">Transcript</a><a href="derivations.html">Derivations</a><a href="english.vtt?v={{revision}}" download>English captions</a></div>
       <div id="switches" hidden><button id="prev" type="button">← Previous</button><button id="below" type="button" aria-pressed="false" aria-controls="caption-box">CC below video</button><a id="permalink" href="#series">Episode link</a><button id="copy-link" type="button">Copy link</button><button id="next" type="button">Next →</button></div>
       <p id="copy-feedback" role="status"></p>
       {{keys}}
      </div>
      <div class="chapters" aria-label="Overview chapters">
-          <button data-time="0"><time>00:00</time>Paired trades and recovery</button>
-          <button data-time="21"><time>00:21</time>Order and signed area</button>
-          <button data-time="41"><time>00:41</time>Dollars and shares</button>
-          <button data-time="48"><time>00:48</time>The N-asset bound</button>
-          <button data-time="79"><time>01:19</time>Halving ten prices</button>
-          <button data-time="113"><time>01:53</time>Two lower closes</button>
-          <button data-time="143"><time>02:23</time>Critical turnover</button>
-          <button data-time="160"><time>02:40</time>Distance to crisis</button>
-          <button data-time="178"><time>02:58</time>Three questions</button>
+          <button data-time="0"><time>00:00</time>The boundary</button>
+          <button data-time="16"><time>00:16</time>The trading clock</button>
+          <button data-time="43"><time>00:43</time>Order and area</button>
+          <button data-time="70"><time>01:10</time>The aggregate bound</button>
+          <button data-time="102"><time>01:42</time>Constructing the loss</button>
+          <button data-time="140"><time>02:20</time>Two lower closes</button>
+          <button data-time="154"><time>02:34</time>Distance to crisis</button>
      </div>
      {{notes}}
     </div>

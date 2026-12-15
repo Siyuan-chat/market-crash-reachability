@@ -164,7 +164,7 @@ def trades(data):
   <p class="rx-note"><strong id="rx-mode">Numerical replay · Overlapping orders</strong><br>All three dollar balances close. In this example, reversing the order turns three losses into three gains. Share holdings can change.</p>
   <p id="rx-loss" class="rx-note" hidden data-rx></p>
   <div class="rx-row rx-sources">
-    <a href="derivations.html#t21">Trade order</a><a href="derivations.html#t41">Dollars and shares</a>
+    <a href="derivations.html#t43">Trade order</a><a href="derivations.html#t16">Dollars and shares</a>
     <a href="paper.pdf#page=35">Corollary C.4 · Sufficiently small sequential transfers</a>
   </div>
   <details><summary>Trades, units and model</summary>
@@ -235,7 +235,7 @@ def bound():
     <a href="{TEX}#L1123-L1132">Aggregate bound · TeX</a>
     <a href="paper.pdf#page=65">Paper · Eq. (G.12)</a>
     <a href="{TEX}#L2506-L2516">Full-coverage bounds · TeX</a>
-    <a href="derivations.html#t64">Derivation</a>
+    <a href="derivations.html#t70">Derivation</a>
   </div>
 </div>"""
 
@@ -287,7 +287,7 @@ def network():
   <div class="rx-row rx-sources">
     <a href="paper.pdf#page=12">Paper · Corollary 5.4</a>
     <a href="{TEX}#L781-L791">Topology criterion · TeX</a>
-    <a href="derivations.html#t143">Area and turnover</a>
+    <a href="derivations.html#t43">Area and turnover</a>
   </div>
 </div>"""
 
@@ -346,7 +346,7 @@ def distance_block(rows):
     <a href="paper.pdf#page=18">Paper · §7.3</a>
     <a href="paper.pdf#page=19">Eq. (7.8) and Table 2</a>
     <a href="{TEX}#L990-L1020">Distance bounds · TeX</a>
-    <a href="derivations.html#t160">Derivation</a>
+    <a href="derivations.html#t154">Derivation</a>
     <a href="{BLOB}main/video/model.py#L82-L128">Source</a>
   </div>
   {json_data("prefix-data", rows)}

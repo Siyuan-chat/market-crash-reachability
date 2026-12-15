@@ -3,11 +3,11 @@
   const $ = s => document.querySelector(s);
   const video = $("video");
   const initial = { video: $("video source").getAttribute("src"), poster: video.getAttribute("poster"),
-    track: $("video track").getAttribute("src"), title: video.getAttribute("aria-label"), length:188 };
+    track: $("video track").getAttribute("src"), title: video.getAttribute("aria-label"), length:180 };
   function trackUrl(path) {
     if (location.protocol !== "file:") return path;
     const data = JSON.parse($("#offline-captions").textContent);
-    return "data:text/vtt;charset=utf-8," + encodeURIComponent(data[path]);
+    return "data:text/vtt;charset=utf-8," + encodeURIComponent(data[path.split("?")[0]]);
   }
   if (location.protocol === "file:") $("video track").src = trackUrl(initial.track);
   const player = $("#player");
@@ -17,6 +17,9 @@
   let currentURL;
   const cards = [...document.querySelectorAll("a[data-episode]")];
   const options = new Map(cards.map(el => [el.dataset.episode, el.dataset]));
+  // Old overview links in the repository and in saved reading pages.
+  const legacyTimes = new Map([[5,16],[21,43],[41,43],[48,70],[64,91],[79,102],
+    [104,136],[113,140],[129,149],[143,63],[160,154],[178,176]]);
   const chapters = [...document.querySelectorAll("[data-time]")];
   let active = null, pending, generation = 0;
   const choose = id => options.has(id) ? id : null;
@@ -188,7 +191,12 @@
         (!location.hash && (query.has("episode") || query.has("t")))) {
       const id = choose(query.get("episode"));
       const meta = options.get(id) || initial;
-      const sec = validTime(query.get(id === null ? "t" : "at"), meta.length);
+      const requested = validTime(query.get(id === null ? "t" : "at"), meta.length);
+      const sec = id === null ? legacyTimes.get(requested) ?? requested : requested;
+      if (sec !== requested) {
+        history.replaceState(history.state, "", urlFor(null, sec));
+        currentURL = location.href;
+      }
       const back = history.state?.back;
       reveal(back ? new URL(back.url).hash : "", false);
       showPlayer(id, sec, false);

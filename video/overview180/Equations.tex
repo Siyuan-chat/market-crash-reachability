@@ -1,0 +1,73 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage[T1]{fontenc}
+\renewcommand{\familydefault}{\sfdefault}
+\SetSymbolFont{operators}{normal}{OT1}{lmss}{m}{n}
+\DeclareSymbolFont{sansletters}{OT1}{lmss}{m}{sl}
+\newcount\charindex
+\def\assignletters#1#2{%
+  \charindex=#1
+  \loop
+    \mathcode\charindex=\numexpr"7000+256*\symsansletters+\charindex\relax
+    \advance\charindex by1
+  \ifnum\charindex<#2 \repeat}
+\assignletters{65}{91}
+\assignletters{97}{123}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\cents}{\text{\textcent}}
+\pdfhorigin=0pt
+\pdfvorigin=0pt
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{empty}
+\newbox\equationbox
+\newcommand{\frameeq}[2]{%
+  \setbox\equationbox=\hbox{\kern4pt$\displaystyle #2$\kern4pt}%
+  \pdfpagewidth=\wd\equationbox
+  \pdfpageheight=\dimexpr\ht\equationbox+\dp\equationbox+8pt\relax
+  \shipout\vbox{\kern4pt\box\equationbox\kern4pt}%
+}
+\begin{document}
+\frameeq{clock}{\dd P=\dd X-(P-1)\,\dd A}
+\frameeq{freeze}{\dd A=\dd X=0\quad\Longrightarrow\quad\dd P=0}
+\frameeq{solution}{P_T=1-(1-e^{-0.20})^2}
+\frameeq{holding}{X_{\mathrm B}=0,\qquad\Delta\theta_{\mathrm B}=\int\frac{\dd X_{\mathrm B}}{P_{\mathrm B}}\ne 0}
+\frameeq{net}{X_i(T)=0\qquad (i=1,\ldots,N)}
+\frameeq{area}{L_{\mathrm B}=\int X_{\mathrm B}\,\dd A_{\mathrm B}+O(M^3)}
+\frameeq{stretch}{\int (2X)\,\dd(2A)=4\int X\,\dd A}
+\frameeq{crit}{M_{\rm crit}\sim\sqrt{\frac{\delta}{K\Gamma_\alpha}}}
+\frameeq{cond}{\delta\downarrow0,\quad \Gamma_\alpha>0}
+\frameeq{q}{Q=\sum_{i=1}^{N}x_i^{\,2-p}}
+\frameeq{normal}{x_i=\frac{S_i}{F},\quad p<2}
+\frameeq{law}{\dd x_i=x_i^{\,p-1}\dd u_i+K(1-x_i)\,\dd a_i}
+\frameeq{direct}{(2-p)\sum_i\dd u_i=0}
+\frameeq{recovery}{\dd Q=(2-p)K\sum_i x_i^{1-p}(1-x_i)\,\dd a_i}
+\frameeq{force}{Q=1\quad\Longrightarrow\quad x_i\le1\quad\Longrightarrow\quad\dd Q\ge0}
+\frameeq{floor}{Q\ge 1}
+\frameeq{target}{x_i(T)\le e^{-\delta}\quad\text{for all }i}
+\frameeq{ineq}{1\le Q(T)\le N e^{-(2-p)\delta}}
+\frameeq{limit}{\delta\le \frac{\log N}{2-p}}
+\frameeq{sum}{Q=\sum_{i=1}^{10}x_i^2}
+\frameeq{test}{Q\le 10(0.30)^2=0.90<1}
+\frameeq{possible}{Q=10(0.50)^2=2.50}
+\frameeq{radius}{R=\sqrt{Q}}
+\frameeq{weights}{x_i=R\sqrt{Y_i},\qquad \sum_i Y_i=1}
+\frameeq{radial}{\dot R=K a_0\left(\sum_i\sqrt{Y_i}-R\right)}
+\frameeq{recoveryweight}{\int_0^T x_i(t)\big(x_i(t)-1\big)\,\dd t}
+\frameeq{zero}{X_1(T)=\cdots=X_{10}(T),\qquad\sum_iX_i(T)=0}
+\frameeq{half}{R=\frac{\sqrt{10}}{2},\quad Y_i=\frac1{10}}
+\frameeq{proof}{K=4\times10^{-18},\quad M=2\times10^{19}}
+\frameeq{replay}{K=1/75,\quad M=6{,}000}
+\frameeq{nine}{0<x_i=qR\le q\sqrt{10}\longrightarrow 0}
+\frameeq{limitdown}{1\longrightarrow\frac{3}{4}\longrightarrow\frac{9}{16}}
+\frameeq{cycle}{B_0+88\,J(\epsilon)=D_1+D_2}
+\frameeq{bracket}{5\le k^*\le 9}
+\frameeq{crisis}{L_i\ge 2\ \text{bp},\qquad X_i(T)=0}
+\frameeq{distance}{\mathfrak D(t,q)=\inf\{M_f:q_T\in\mathcal K\}}
+\frameeq{obligation}{\mathfrak D_8\ge\frac12\sum_i|X_i|=2\cents}
+\frameeq{met}{2\cents\le\mathfrak D_8\le2\cents}
+\frameeq{settled}{\mathfrak D_8=2\cents,\qquad\mathfrak D_9=0}
+\frameeq{numeric}{p=K=1}
+\frameeq{roll}{p=0,\quad K=2}
+\frameeq{standard}{N=10,\quad p=0}
+\end{document}

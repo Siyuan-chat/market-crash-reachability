@@ -349,9 +349,15 @@ def playback(browser, host):
     p.click("#overview")
     assert "?t=0#film" in p.url and p.is_visible(".chapters") and video.evaluate("v=>v.paused")
     p.goto(base+"?episode=0&t=79#film")
-    ready(79)
-    assert p.locator("[data-time='79']").get_attribute("aria-current")=="time"
-    for t in [0,21,41,48,79,113,143,160,178]:
+    ready(102)
+    assert p.locator("[data-time='102']").get_attribute("aria-current")=="time"
+    assert video.evaluate("v=>v.duration===180")
+    for old, new in ((21,43), (48,70), (79,102), (113,140), (143,63), (160,154)):
+        p.goto(base+f"?t={old}#film")
+        ready(new)
+        assert p.url.endswith(f"?t={new}#film")
+    results["legacy_readme_links"]=6
+    for t in [0,16,43,70,102,140,154]:
         p.click(f"[data-time='{t}']")
         ready(t,True)
         video.evaluate("v=>v.pause()")
@@ -367,18 +373,18 @@ def playback(browser, host):
         assert p.is_visible("#"+fragment+" details[open]")
         p.go_back()
         assert p.is_visible("#findings")
-    results["overview_buttons"]=9
+    results["overview_buttons"]=7
     print("Checked history, #watch, chapter jumps and priority",flush=True)
     for source in ["transcript","derivations"]:
         p.goto(base+source+".html")
         links=p.locator("a.cue").evaluate_all("ls=>ls.map(a=>a.href)")
-        assert len(links)==13
+        assert len(links)==7
         for link in links:
             p.goto(link)
             second=int(link.split("?t=")[-1].split("#")[0])
             if second:ready(second)
             else:assert video.evaluate("v=>v.paused && v.currentTime===0")
-    results["overview_reading_links"]=26
+    results["overview_reading_links"]=14
     for ep in episodes:
         e=ep["id"]
         p.goto(base+"episode-"+e+".html")
@@ -397,7 +403,7 @@ def playback(browser, host):
     video.press("Space")
     ready(0,True)
     p.goto(host+"/slow"+PROJECT+"?t=79#film")
-    ready(79)
+    ready(102)
     results["slow_seeks"]=True
     p.goto((DIST/"index.html").as_uri()+"?episode=02#series")
     p.click("#next")

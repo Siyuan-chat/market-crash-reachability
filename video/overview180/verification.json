@@ -1,0 +1,676 @@
+{
+  "audio": {
+    "codec": "AAC 48 kHz mono",
+    "voice": {
+      "af_heart": 0.65,
+      "af_sarah": 0.35
+    },
+    "cues": 49,
+    "words": 398,
+    "minimum_envelope_correlation": 0.9552871393462765,
+    "max_lag_ms": 0.0,
+    "loudness_lufs": -17.6,
+    "peak_dbtp": -1.92,
+    "max_chars_per_second": 15.816743932369784,
+    "speech_rms_db": [
+      -19.35607147216797,
+      -16.795351028442383
+    ]
+  },
+  "video": {
+    "format": "H.264 1920x1080 BT.709 24 fps, faststart",
+    "frames": 4320,
+    "duration": 180,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The boundary"
+      },
+      {
+        "start": 16,
+        "title": "The trading clock"
+      },
+      {
+        "start": 43,
+        "title": "Order and area"
+      },
+      {
+        "start": 70,
+        "title": "The aggregate bound"
+      },
+      {
+        "start": 102,
+        "title": "Constructing the loss"
+      },
+      {
+        "start": 140,
+        "title": "Two lower closes"
+      },
+      {
+        "start": 154,
+        "title": "Distance to crisis"
+      }
+    ],
+    "reference_frames": [
+      34,
+      57,
+      138,
+      188,
+      204,
+      288,
+      293,
+      303,
+      362,
+      452,
+      479,
+      495,
+      559,
+      588,
+      624,
+      637,
+      680,
+      683,
+      742,
+      744,
+      803,
+      854,
+      864,
+      876,
+      970,
+      978,
+      1084,
+      1104,
+      1180,
+      1216,
+      1260,
+      1285,
+      1320,
+      1326,
+      1328,
+      1392,
+      1412,
+      1471,
+      1488,
+      1555,
+      1569,
+      1632,
+      1637,
+      1649,
+      1717,
+      1749,
+      1797,
+      1830,
+      1883,
+      1899,
+      1969,
+      1979,
+      2055,
+      2060,
+      2152,
+      2155,
+      2161,
+      2236,
+      2256,
+      2260,
+      2316,
+      2327,
+      2402,
+      2403,
+      2424,
+      2481,
+      2491,
+      2553,
+      2567,
+      2624,
+      2628,
+      2709,
+      2751,
+      2784,
+      2793,
+      2837,
+      2872,
+      2904,
+      2976,
+      2984,
+      3066,
+      3099,
+      3127,
+      3206,
+      3216,
+      3311,
+      3342,
+      3408,
+      3409,
+      3524,
+      3528,
+      3643,
+      3672,
+      3677,
+      3740,
+      3757,
+      3819,
+      3847,
+      3945,
+      3946,
+      4042,
+      4054,
+      4128,
+      4169,
+      4193,
+      4277,
+      4286,
+      4288
+    ],
+    "max_mean_absolute_luma_error": 0.3005652129650116,
+    "formulas": {
+      "standard": {
+        "frame": 57,
+        "box": [
+          864,
+          268,
+          1099,
+          299
+        ],
+        "correlation": 0.9998899425483482
+      },
+      "net": {
+        "frame": 204,
+        "box": [
+          184,
+          266,
+          617,
+          302
+        ],
+        "correlation": 0.9998811492123219
+      },
+      "clock": {
+        "frame": 624,
+        "box": [
+          543,
+          828,
+          975,
+          873
+        ],
+        "correlation": 0.9999209360516816
+      },
+      "numeric": {
+        "frame": 624,
+        "box": [
+          1470,
+          834,
+          1631,
+          867
+        ],
+        "correlation": 0.9998473811091309
+      },
+      "freeze": {
+        "frame": 680,
+        "box": [
+          476,
+          834,
+          1043,
+          866
+        ],
+        "correlation": 0.9999215642638833
+      },
+      "solution": {
+        "frame": 970,
+        "box": [
+          535,
+          824,
+          973,
+          877
+        ],
+        "correlation": 0.9995841416871948
+      },
+      "holding": {
+        "frame": 1084,
+        "box": [
+          643,
+          642,
+          1277,
+          749
+        ],
+        "correlation": 0.9999284066758068
+      },
+      "area": {
+        "frame": 1471,
+        "box": [
+          1254,
+          298,
+          1744,
+          385
+        ],
+        "correlation": 0.9999205670361707
+      },
+      "stretch": {
+        "frame": 1569,
+        "box": [
+          1262,
+          383,
+          1735,
+          465
+        ],
+        "correlation": 0.999914736002383
+      },
+      "crit": {
+        "frame": 1632,
+        "box": [
+          1350,
+          612,
+          1645,
+          736
+        ],
+        "correlation": 0.9996271073861999
+      },
+      "cond": {
+        "frame": 1649,
+        "box": [
+          1396,
+          765,
+          1601,
+          795
+        ],
+        "correlation": 0.999861645181319
+      },
+      "floor": {
+        "frame": 2152,
+        "box": [
+          1222,
+          644,
+          1429,
+          718
+        ],
+        "correlation": 0.9997792062870681
+      },
+      "normal": {
+        "frame": 1969,
+        "box": [
+          1172,
+          255,
+          1477,
+          349
+        ],
+        "correlation": 0.999904999979725
+      },
+      "q": {
+        "frame": 1883,
+        "box": [
+          1166,
+          385,
+          1483,
+          537
+        ],
+        "correlation": 0.9996979220295
+      },
+      "law": {
+        "frame": 1883,
+        "box": [
+          1021,
+          630,
+          1629,
+          687
+        ],
+        "correlation": 0.9999205579009017
+      },
+      "direct": {
+        "frame": 1969,
+        "box": [
+          1114,
+          599,
+          1536,
+          701
+        ],
+        "correlation": 0.9999295241875368
+      },
+      "recovery": {
+        "frame": 2055,
+        "box": [
+          1006,
+          287,
+          1645,
+          371
+        ],
+        "correlation": 0.9999161087764813
+      },
+      "force": {
+        "frame": 2055,
+        "box": [
+          942,
+          506,
+          1707,
+          547
+        ],
+        "correlation": 0.9999019218007736
+      },
+      "target": {
+        "frame": 2256,
+        "box": [
+          1136,
+          380,
+          1514,
+          428
+        ],
+        "correlation": 0.9999138538929623
+      },
+      "ineq": {
+        "frame": 2256,
+        "box": [
+          1074,
+          520,
+          1577,
+          583
+        ],
+        "correlation": 0.9999173683736069
+      },
+      "limit": {
+        "frame": 2256,
+        "box": [
+          1192,
+          644,
+          1457,
+          789
+        ],
+        "correlation": 0.9996693235060514
+      },
+      "sum": {
+        "frame": 2402,
+        "box": [
+          1418,
+          299,
+          1605,
+          411
+        ],
+        "correlation": 0.9999116700223384
+      },
+      "test": {
+        "frame": 2402,
+        "box": [
+          1250,
+          504,
+          1773,
+          559
+        ],
+        "correlation": 0.9997941172264352
+      },
+      "possible": {
+        "frame": 2481,
+        "box": [
+          1294,
+          504,
+          1729,
+          559
+        ],
+        "correlation": 0.9995083828626337
+      },
+      "replay": {
+        "frame": 2567,
+        "box": [
+          1400,
+          238,
+          1715,
+          270
+        ],
+        "correlation": 0.9998240881666417
+      },
+      "radius": {
+        "frame": 2567,
+        "box": [
+          1117,
+          344,
+          1395,
+          422
+        ],
+        "correlation": 0.9997385818543647
+      },
+      "weights": {
+        "frame": 2904,
+        "box": [
+          1036,
+          792,
+          1484,
+          878
+        ],
+        "correlation": 0.999902550054531
+      },
+      "radial": {
+        "frame": 2784,
+        "box": [
+          1062,
+          779,
+          1463,
+          881
+        ],
+        "correlation": 0.9995735469472341
+      },
+      "recoveryweight": {
+        "frame": 2976,
+        "box": [
+          1068,
+          792,
+          1451,
+          878
+        ],
+        "correlation": 0.9998899261081904
+      },
+      "half": {
+        "frame": 3127,
+        "box": [
+          1022,
+          334,
+          1499,
+          458
+        ],
+        "correlation": 0.9995979021599916
+      },
+      "zero": {
+        "frame": 3206,
+        "box": [
+          481,
+          259,
+          1437,
+          359
+        ],
+        "correlation": 0.9999330632152942
+      },
+      "proof": {
+        "frame": 3206,
+        "box": [
+          1162,
+          814,
+          1619,
+          851
+        ],
+        "correlation": 0.999877105813131
+      },
+      "nine": {
+        "frame": 3311,
+        "box": [
+          1292,
+          360,
+          1791,
+          409
+        ],
+        "correlation": 0.9996157056140599
+      },
+      "roll": {
+        "frame": 3524,
+        "box": [
+          1416,
+          282,
+          1649,
+          315
+        ],
+        "correlation": 0.9998403597848632
+      },
+      "cycle": {
+        "frame": 3524,
+        "box": [
+          1344,
+          786,
+          1721,
+          825
+        ],
+        "correlation": 0.999865237337141
+      },
+      "limitdown": {
+        "frame": 3672,
+        "box": [
+          1376,
+          240,
+          1688,
+          339
+        ],
+        "correlation": 0.9999335263311024
+      },
+      "bracket": {
+        "frame": 3672,
+        "box": [
+          1412,
+          713,
+          1652,
+          759
+        ],
+        "correlation": 0.9997902676404868
+      },
+      "distance": {
+        "frame": 3757,
+        "box": [
+          650,
+          760,
+          1204,
+          808
+        ],
+        "correlation": 0.9999099281662225
+      },
+      "crisis": {
+        "frame": 3945,
+        "box": [
+          702,
+          674,
+          1218,
+          723
+        ],
+        "correlation": 0.9999011489295179
+      },
+      "obligation": {
+        "frame": 4042,
+        "box": [
+          737,
+          623,
+          1183,
+          747
+        ],
+        "correlation": 0.9999305624034502
+      },
+      "met": {
+        "frame": 4193,
+        "box": [
+          786,
+          760,
+          1133,
+          812
+        ],
+        "correlation": 0.9995459921488231
+      },
+      "settled": {
+        "frame": 4288,
+        "box": [
+          739,
+          662,
+          1181,
+          707
+        ],
+        "correlation": 0.9998983597265362
+      }
+    },
+    "gif": {
+      "size": [
+        720,
+        339
+      ],
+      "frames": 112,
+      "ms": 10780
+    }
+  },
+  "model_report": "96b80cff4b864bdb75a6bcfcaad61d88bc4ff627184defd4f9dc1dcc800b6491",
+  "files": {
+    "audit.py": {
+      "bytes": 7457,
+      "sha256": "bd1710eb6de8b6c424b1c916607cb4d3df7bf4a5cfa62cd64c6932747de436e2"
+    },
+    "Cover.png": {
+      "bytes": 113319,
+      "sha256": "639b2086faa926f931baf702f3eebe992599472baeebec18d876baadaad44bd6"
+    },
+    "cues.txt": {
+      "bytes": 2454,
+      "sha256": "f867c008bc2499db3e3b711dd22badcc54f1953ef7a6a4756dff4db644e17e0b"
+    },
+    "Derivations.md": {
+      "bytes": 7652,
+      "sha256": "a44e7b32d3bf5b23c2de90b91bb6cc6e943253e620c3341a42be3ccf1401466b"
+    },
+    "English.srt": {
+      "bytes": 3943,
+      "sha256": "ef8b84ac72add27c7d1c07ce89a5edd8dbc70cdcfa6eb40def2815c64e0fdc6a"
+    },
+    "English.vtt": {
+      "bytes": 3951,
+      "sha256": "058ed9792b025918ce670084e1dcfc18aee928ac762d864bdb3fd72a805b0dbf"
+    },
+    "Equations.pdf": {
+      "bytes": 121220,
+      "sha256": "e1d4330e30fd91d09ed99f5c4883fc320bb0a1479f7a873fb3ca50c90533855b"
+    },
+    "Equations.tex": {
+      "bytes": 3166,
+      "sha256": "858f52eafd7712f87edfde3165c8b76b54adce4067813a07ef8b1e85b4ba2580"
+    },
+    "inspect_frames.py": {
+      "bytes": 659,
+      "sha256": "6df26f197d7cd73a460b13f015f0a15a6b313e291134282cbf7b83d03a88ddd4"
+    },
+    "make.py": {
+      "bytes": 6397,
+      "sha256": "07a76790b4d332e9a062117ce162b25dfb836db1cbf5b99b6d041f2ce8f752fc"
+    },
+    "Narration.md": {
+      "bytes": 2534,
+      "sha256": "d43ff392e06b109134fe4edce8b4a963e87842635da44d4afdd27f01b0aad01d"
+    },
+    "numbers180.py": {
+      "bytes": 4206,
+      "sha256": "03132fb4029ad41b7c634be1b6d364cc3b67c39ad5423d2ce6deab078181f6f0"
+    },
+    "plates.py": {
+      "bytes": 1622,
+      "sha256": "c770be214e94d6f451e65e16ef947b14c22084440f1a2bf52fef9662487ba603"
+    },
+    "Preview.gif": {
+      "bytes": 1851652,
+      "sha256": "3fd982768f51bdc43c9f27aa3edebbdf6c7101ae95b9040fe87ae8031048b91f"
+    },
+    "PRODUCTION.md": {
+      "bytes": 5246,
+      "sha256": "29965a38de54837f729059bcc875af76d1ead244aa5ec4a957e2c343684c3e45"
+    },
+    "scenes.py": {
+      "bytes": 27068,
+      "sha256": "91771c1b0991fb0a60f431fbd9ba6302aaa9b4605d157ac0f03918c4ab34aad6"
+    },
+    "voice.flac": {
+      "bytes": 7133634,
+      "sha256": "ee3322466a2245965b0aacb9c3c2a1a57b02c807e0d9ac04695205b6cb0d8d0f"
+    },
+    "voice.py": {
+      "bytes": 5697,
+      "sha256": "db59e4e871c5beb5030f4be0b26da806866cb2bfcc9ff0cb5332718defa44fb9"
+    },
+    "When-Can-Markets-Crash-Without-News.mp4": {
+      "bytes": 15215030,
+      "sha256": "b87d8018106dad3fc189a4a8e9dfc7c997d24e55c64364b79720e5b974b5f272"
+    }
+  },
+  "status": "PASS"
+}

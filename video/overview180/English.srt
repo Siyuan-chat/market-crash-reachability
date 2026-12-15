@@ -1,0 +1,218 @@
+1
+00:00:00,042 --> 00:00:04,708
+Can all ten prices fall by half,
+with no change in fundamentals?
+
+2
+00:00:04,792 --> 00:00:06,708
+In this model, they can.
+
+3
+00:00:06,792 --> 00:00:10,250
+For each asset, dollars
+bought equal dollars sold.
+
+4
+00:00:10,333 --> 00:00:14,125
+Yet a seventy percent fall
+in all ten is impossible.
+
+5
+00:00:14,208 --> 00:00:15,958
+What sets the limit?
+
+6
+00:00:16,042 --> 00:00:21,625
+Earlier work studied how trading reveals
+information and how liquidity recovers.
+
+7
+00:00:21,708 --> 00:00:24,875
+Here, each sale funds an equal purchase.
+
+8
+00:00:24,958 --> 00:00:27,042
+Buy twenty cents of B.
+
+9
+00:00:27,125 --> 00:00:29,542
+Pause. The price holds still.
+
+10
+00:00:29,625 --> 00:00:32,375
+Trading activity drives recovery.
+
+11
+00:00:32,458 --> 00:00:34,500
+Now sell twenty cents.
+
+12
+00:00:34,583 --> 00:00:38,458
+Above the benchmark, recovery
+adds to the selling pressure.
+
+13
+00:00:38,542 --> 00:00:42,958
+The dollars balance. The price falls by 3.3%.
+
+14
+00:00:43,042 --> 00:00:47,292
+Equal dollar amounts can buy and
+sell different numbers of shares.
+
+15
+00:00:47,375 --> 00:00:51,000
+Take these nine transfers.
+All three prices fall.
+
+16
+00:00:51,083 --> 00:00:53,917
+Reverse the order, and all three rise.
+
+17
+00:00:54,000 --> 00:00:56,542
+Every dollar balance still closes.
+
+18
+00:00:56,625 --> 00:00:59,375
+Subtract the gold area from the green.
+
+19
+00:00:59,458 --> 00:01:03,125
+For small trades, this signed
+area gives the leading loss.
+
+20
+00:01:03,208 --> 00:01:06,417
+Double both axes. The area quadruples.
+
+21
+00:01:06,500 --> 00:01:09,958
+So four times the loss takes
+about twice the trading.
+
+22
+00:01:10,042 --> 00:01:13,083
+How far can prices fall together?
+
+23
+00:01:13,167 --> 00:01:16,625
+Divide each price by its fixed benchmark.
+
+24
+00:01:16,708 --> 00:01:20,208
+Raise each ratio to this power, then add.
+
+25
+00:01:20,292 --> 00:01:23,792
+The dollars bought and sold cancel in pairs.
+
+26
+00:01:23,875 --> 00:01:27,792
+At a sum of one, no price
+exceeds its benchmark.
+
+27
+00:01:27,875 --> 00:01:31,458
+Recovery keeps the sum from falling further.
+
+28
+00:01:31,542 --> 00:01:34,833
+That bounds the loss shared by every asset.
+
+29
+00:01:34,917 --> 00:01:38,125
+For ten assets, take the sum of squares.
+
+30
+00:01:38,208 --> 00:01:41,958
+A seventy percent drop would
+put this sum below one.
+
+31
+00:01:42,042 --> 00:01:44,750
+Can we actually reach one half?
+
+32
+00:01:44,833 --> 00:01:47,917
+The square root of the sum is a radius.
+
+33
+00:01:48,000 --> 00:01:50,708
+Each price also has a weight.
+
+34
+00:01:50,792 --> 00:01:55,000
+Concentrate the weights.
+The sum of their square roots falls.
+
+35
+00:01:55,083 --> 00:01:57,708
+This lets the radius shrink.
+
+36
+00:01:57,792 --> 00:02:01,583
+Rotate the largest weight
+through all ten assets.
+
+37
+00:02:01,667 --> 00:02:07,042
+Adjust the timing until their cumulative
+recovery contributions match.
+
+38
+00:02:07,125 --> 00:02:11,167
+Now restore equal weights.
+Every price has halved.
+
+39
+00:02:11,250 --> 00:02:15,917
+Equal dollar balances sum
+to zero. Each must be zero.
+
+40
+00:02:16,000 --> 00:02:19,958
+On a different path,
+nine prices can approach zero.
+
+41
+00:02:20,042 --> 00:02:24,042
+Now set daily price limits of 25%.
+
+42
+00:02:24,125 --> 00:02:29,542
+Above the benchmark, price cycles build
+up a balance for two final sales.
+
+43
+00:02:29,625 --> 00:02:33,958
+Five assets can close at their
+lower limit twice in a row.
+
+44
+00:02:34,042 --> 00:02:37,625
+How much more trading
+would reach a target loss?
+
+45
+00:02:37,708 --> 00:02:42,875
+Return to three assets. Each must
+lose at least two basis points.
+
+46
+00:02:42,958 --> 00:02:45,792
+Execute one order at a time.
+
+47
+00:02:45,875 --> 00:02:51,000
+After eight transfers, closing the
+balances takes at least two cents.
+
+48
+00:02:51,083 --> 00:02:56,375
+Moving two cents from B to C
+also reaches every loss target.
+
+49
+00:02:56,458 --> 00:02:59,958
+That gives us an exact distance to crisis.

@@ -123,11 +123,13 @@ def destination(owner, url):
     pairs = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True) if parsed.query else []
     query = dict(pairs)
     fragment = unquote(parsed.fragment)
+    if name in {FILM, "Cover.png", "app.js", "english.vtt"} and pairs == [("v", "b87d8018")]:
+        return name, query, fragment
     if pairs:
         if name != "index.html" or len(query) != len(pairs):
             raise ValueError(f"Invalid query {url}")
         if set(query) == {"t"} and fragment == "film":
-            if not query["t"].isdigit() or not 0 <= int(query["t"]) < 188:
+            if not query["t"].isdigit() or not 0 <= int(query["t"]) < 180:
                 raise ValueError(f"Bad overview time {url}")
         elif set(query) == {"schedule", "cents", "asset"} and fragment == "trades":
             if (query["schedule"] not in ("overlap","sequential") or query["cents"] not in ("2","20")
@@ -160,7 +162,7 @@ class URLTests(unittest.TestCase):
     def test_bad_links(self):
         for link in ("", "#", "/paper.pdf", "../escape", "%2e%2e/escape", "paper.pdf#page=0",
                      "paper.pdf#page=72", "?episode=9#series", "?episode=00&episode=01#series",
-                     "?episode=03&at=-1#series", "?at=2#series", "?t=188#film", "?t=0#series"):
+                     "?episode=03&at=-1#series", "?at=2#series", "?t=180#film", "?t=188#film", "?t=0#series"):
             with self.subTest(link=link), self.assertRaises(ValueError):
                 destination("index.html", link)
 
@@ -249,14 +251,21 @@ class PublishedSite(unittest.TestCase):
 
     def test_overview_and_experiments(self):
         self.assertEqual(self.home.tags["video"], 1)
-        self.assertEqual(self.home.times, [0, 21, 41, 48, 79, 113, 143, 160, 178])
-        self.assertEqual(digest(SITE / FILM), digest(ROOT / "video" / FILM))
-        timings = json.loads(read(ROOT / "video" / "timing.json"))
-        self.assertEqual(len(timings), 13)
+        self.assertEqual(self.home.times, [0, 16, 43, 70, 102, 140, 154])
+        folder = ROOT / "video" / "overview180"
+        self.assertEqual(digest(SITE / FILM), "b87d8018106dad3fc189a4a8e9dfc7c997d24e55c64364b79720e5b974b5f272")
+        for asset in (FILM, "Cover.png", "app.js", "english.vtt"):
+            self.assertIn(asset + "?v=b87d8018", self.home.urls)
+        for asset in (FILM, "Cover.png", "English.vtt"):
+            self.assertEqual(digest(SITE / (asset if asset != "English.vtt" else "english.vtt")),
+                             digest(folder / asset))
+        timings = json.loads(read(folder / "timing.json"))
+        self.assertEqual(timings["frames"] / timings["fps"], 180)
         for name in ("transcript.html", "derivations.html"):
             times = [int(q["t"]) for url in self.pages[name].urls
                      if (q := dict(parse_qsl(urlsplit(url).query))) and "t" in q]
-            self.assertEqual(times, [row["start"] // 24 for row in timings])
+            self.assertEqual(times, [row["start"] for row in timings["chapters"]])
+            self.assertEqual(times, self.home.times)
         prices = json.loads(self.home.scripts["price-data"])
         self.assertEqual(set(prices), {"sequential", "overlap"})
         for trials in prices.values():
@@ -377,7 +386,7 @@ class PublishedSite(unittest.TestCase):
         self.assertEqual(self.files, expected)
 
     def test_series_clarifications(self):
-        self.assertIn("no binding intermediate price equalities or session rules",
+        self.assertIn("no binding session constraints or intermediate price equalities",
                       self.pages["derivations.html"].text)
         notes = [(url, title) for url, title in self.home.links
                  if title in ("Source notes", "Paper evidence")]

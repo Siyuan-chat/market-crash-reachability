@@ -1,0 +1,484 @@
+{
+  "fps": 24,
+  "frames": 4320,
+  "rate": 24000,
+  "style": {
+    "af_heart": 0.65,
+    "af_sarah": 0.35
+  },
+  "speed": 1.0,
+  "voice_sha": "ee3322466a2245965b0aacb9c3c2a1a57b02c807e0d9ac04695205b6cb0d8d0f",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "The boundary"
+    },
+    {
+      "start": 16,
+      "title": "The trading clock"
+    },
+    {
+      "start": 43,
+      "title": "Order and area"
+    },
+    {
+      "start": 70,
+      "title": "The aggregate bound"
+    },
+    {
+      "start": 102,
+      "title": "Constructing the loss"
+    },
+    {
+      "start": 140,
+      "title": "Two lower closes"
+    },
+    {
+      "start": 154,
+      "title": "Distance to crisis"
+    }
+  ],
+  "cues": [
+    {
+      "text": "Can all ten prices fall by half, with no change in fundamentals?",
+      "shot": 0,
+      "part": 0,
+      "frame": 0,
+      "end": 114,
+      "in_sample": 5262,
+      "out_sample": 103316
+    },
+    {
+      "text": "In this model, they can.",
+      "shot": 0,
+      "part": 1,
+      "frame": 114,
+      "end": 162,
+      "in_sample": 118970,
+      "out_sample": 151910
+    },
+    {
+      "text": "For each asset, dollars bought equal dollars sold.",
+      "shot": 0,
+      "part": 2,
+      "frame": 162,
+      "end": 247,
+      "in_sample": 166733,
+      "out_sample": 237391
+    },
+    {
+      "text": "Yet a seventy percent fall in all ten is impossible.",
+      "shot": 0,
+      "part": 3,
+      "frame": 247,
+      "end": 340,
+      "in_sample": 252172,
+      "out_sample": 329500
+    },
+    {
+      "text": "What sets the limit?",
+      "shot": 0,
+      "part": 4,
+      "frame": 340,
+      "end": 384,
+      "in_sample": 344961,
+      "out_sample": 373927
+    },
+    {
+      "text": "Earlier work studied how trading reveals information and how liquidity recovers.",
+      "shot": 1,
+      "part": 0,
+      "frame": 384,
+      "end": 520,
+      "in_sample": 390040,
+      "out_sample": 507736
+    },
+    {
+      "text": "Here, each sale funds an equal purchase.",
+      "shot": 1,
+      "part": 1,
+      "frame": 520,
+      "end": 598,
+      "in_sample": 526156,
+      "out_sample": 585501
+    },
+    {
+      "text": "Buy twenty cents of B.",
+      "shot": 1,
+      "part": 2,
+      "frame": 598,
+      "end": 650,
+      "in_sample": 603807,
+      "out_sample": 638210
+    },
+    {
+      "text": "Pause. The price holds still.",
+      "shot": 1,
+      "part": 3,
+      "frame": 650,
+      "end": 710,
+      "in_sample": 656200,
+      "out_sample": 697413
+    },
+    {
+      "text": "Trading activity drives recovery.",
+      "shot": 1,
+      "part": 4,
+      "frame": 710,
+      "end": 778,
+      "in_sample": 716166,
+      "out_sample": 765481
+    },
+    {
+      "text": "Now sell twenty cents.",
+      "shot": 1,
+      "part": 5,
+      "frame": 778,
+      "end": 829,
+      "in_sample": 783901,
+      "out_sample": 817020
+    },
+    {
+      "text": "Above the benchmark, recovery adds to the selling pressure.",
+      "shot": 1,
+      "part": 6,
+      "frame": 829,
+      "end": 924,
+      "in_sample": 835111,
+      "out_sample": 911593
+    },
+    {
+      "text": "The dollars balance. The price falls by 3.3%.",
+      "shot": 1,
+      "part": 7,
+      "frame": 924,
+      "end": 1032,
+      "in_sample": 930152,
+      "out_sample": 1019511
+    },
+    {
+      "text": "Equal dollar amounts can buy and sell different numbers of shares.",
+      "shot": 2,
+      "part": 0,
+      "frame": 1032,
+      "end": 1136,
+      "in_sample": 1036961,
+      "out_sample": 1125929
+    },
+    {
+      "text": "Take these nine transfers. All three prices fall.",
+      "shot": 2,
+      "part": 1,
+      "frame": 1136,
+      "end": 1225,
+      "in_sample": 1140694,
+      "out_sample": 1215471
+    },
+    {
+      "text": "Reverse the order, and all three rise.",
+      "shot": 2,
+      "part": 2,
+      "frame": 1225,
+      "end": 1295,
+      "in_sample": 1229929,
+      "out_sample": 1284993
+    },
+    {
+      "text": "Every dollar balance still closes.",
+      "shot": 2,
+      "part": 3,
+      "frame": 1295,
+      "end": 1358,
+      "in_sample": 1300173,
+      "out_sample": 1347497
+    },
+    {
+      "text": "Subtract the gold area from the green.",
+      "shot": 2,
+      "part": 4,
+      "frame": 1358,
+      "end": 1426,
+      "in_sample": 1363138,
+      "out_sample": 1415569
+    },
+    {
+      "text": "For small trades, this signed area gives the leading loss.",
+      "shot": 2,
+      "part": 5,
+      "frame": 1426,
+      "end": 1516,
+      "in_sample": 1430907,
+      "out_sample": 1506036
+    },
+    {
+      "text": "Double both axes. The area quadruples.",
+      "shot": 2,
+      "part": 6,
+      "frame": 1516,
+      "end": 1595,
+      "in_sample": 1520806,
+      "out_sample": 1585243
+    },
+    {
+      "text": "So four times the loss takes about twice the trading.",
+      "shot": 2,
+      "part": 7,
+      "frame": 1595,
+      "end": 1680,
+      "in_sample": 1600010,
+      "out_sample": 1669827
+    },
+    {
+      "text": "How far can prices fall together?",
+      "shot": 3,
+      "part": 0,
+      "frame": 1680,
+      "end": 1755,
+      "in_sample": 1688653,
+      "out_sample": 1737431
+    },
+    {
+      "text": "Divide each price by its fixed benchmark.",
+      "shot": 3,
+      "part": 1,
+      "frame": 1755,
+      "end": 1840,
+      "in_sample": 1763793,
+      "out_sample": 1822148
+    },
+    {
+      "text": "Raise each ratio to this power, then add.",
+      "shot": 3,
+      "part": 2,
+      "frame": 1840,
+      "end": 1926,
+      "in_sample": 1848663,
+      "out_sample": 1908411
+    },
+    {
+      "text": "The dollars bought and sold cancel in pairs.",
+      "shot": 3,
+      "part": 3,
+      "frame": 1926,
+      "end": 2012,
+      "in_sample": 1934707,
+      "out_sample": 1994322
+    },
+    {
+      "text": "At a sum of one, no price exceeds its benchmark.",
+      "shot": 3,
+      "part": 4,
+      "frame": 2012,
+      "end": 2108,
+      "in_sample": 2020806,
+      "out_sample": 2090121
+    },
+    {
+      "text": "Recovery keeps the sum from falling further.",
+      "shot": 3,
+      "part": 5,
+      "frame": 2108,
+      "end": 2196,
+      "in_sample": 2116873,
+      "out_sample": 2177985
+    },
+    {
+      "text": "That bounds the loss shared by every asset.",
+      "shot": 3,
+      "part": 6,
+      "frame": 2196,
+      "end": 2277,
+      "in_sample": 2204673,
+      "out_sample": 2259390
+    },
+    {
+      "text": "For ten assets, take the sum of squares.",
+      "shot": 3,
+      "part": 7,
+      "frame": 2277,
+      "end": 2356,
+      "in_sample": 2285767,
+      "out_sample": 2338200
+    },
+    {
+      "text": "A seventy percent drop would put this sum below one.",
+      "shot": 3,
+      "part": 8,
+      "frame": 2356,
+      "end": 2448,
+      "in_sample": 2364822,
+      "out_sample": 2430088
+    },
+    {
+      "text": "Can we actually reach one half?",
+      "shot": 4,
+      "part": 0,
+      "frame": 2448,
+      "end": 2515,
+      "in_sample": 2456366,
+      "out_sample": 2498013
+    },
+    {
+      "text": "The square root of the sum is a radius.",
+      "shot": 4,
+      "part": 1,
+      "frame": 2515,
+      "end": 2591,
+      "in_sample": 2523350,
+      "out_sample": 2574046
+    },
+    {
+      "text": "Each price also has a weight.",
+      "shot": 4,
+      "part": 2,
+      "frame": 2591,
+      "end": 2658,
+      "in_sample": 2598987,
+      "out_sample": 2641785
+    },
+    {
+      "text": "Concentrate the weights. The sum of their square roots falls.",
+      "shot": 4,
+      "part": 3,
+      "frame": 2658,
+      "end": 2761,
+      "in_sample": 2666451,
+      "out_sample": 2743841
+    },
+    {
+      "text": "This lets the radius shrink.",
+      "shot": 4,
+      "part": 4,
+      "frame": 2761,
+      "end": 2826,
+      "in_sample": 2769520,
+      "out_sample": 2808702
+    },
+    {
+      "text": "Rotate the largest weight through all ten assets.",
+      "shot": 4,
+      "part": 5,
+      "frame": 2826,
+      "end": 2919,
+      "in_sample": 2834399,
+      "out_sample": 2901948
+    },
+    {
+      "text": "Adjust the timing until their cumulative recovery contributions match.",
+      "shot": 4,
+      "part": 6,
+      "frame": 2919,
+      "end": 3050,
+      "in_sample": 2927463,
+      "out_sample": 3032819
+    },
+    {
+      "text": "Now restore equal weights. Every price has halved.",
+      "shot": 4,
+      "part": 7,
+      "frame": 3050,
+      "end": 3149,
+      "in_sample": 3057937,
+      "out_sample": 3132885
+    },
+    {
+      "text": "Equal dollar balances sum to zero. Each must be zero.",
+      "shot": 4,
+      "part": 8,
+      "frame": 3149,
+      "end": 3263,
+      "in_sample": 3157435,
+      "out_sample": 3245875
+    },
+    {
+      "text": "On a different path, nine prices can approach zero.",
+      "shot": 4,
+      "part": 9,
+      "frame": 3263,
+      "end": 3360,
+      "in_sample": 3271518,
+      "out_sample": 3342705
+    },
+    {
+      "text": "Now set daily price limits of 25%.",
+      "shot": 5,
+      "part": 0,
+      "frame": 3360,
+      "end": 3458,
+      "in_sample": 3369200,
+      "out_sample": 3439321
+    },
+    {
+      "text": "Above the benchmark, price cycles build up a balance for two final sales.",
+      "shot": 5,
+      "part": 1,
+      "frame": 3458,
+      "end": 3590,
+      "in_sample": 3467056,
+      "out_sample": 3571614
+    },
+    {
+      "text": "Five assets can close at their lower limit twice in a row.",
+      "shot": 5,
+      "part": 2,
+      "frame": 3590,
+      "end": 3696,
+      "in_sample": 3599057,
+      "out_sample": 3677613
+    },
+    {
+      "text": "How much more trading would reach a target loss?",
+      "shot": 6,
+      "part": 0,
+      "frame": 3696,
+      "end": 3784,
+      "in_sample": 3705367,
+      "out_sample": 3764981
+    },
+    {
+      "text": "Return to three assets. Each must lose at least two basis points.",
+      "shot": 6,
+      "part": 1,
+      "frame": 3784,
+      "end": 3910,
+      "in_sample": 3793723,
+      "out_sample": 3890260
+    },
+    {
+      "text": "Execute one order at a time.",
+      "shot": 6,
+      "part": 2,
+      "frame": 3910,
+      "end": 3980,
+      "in_sample": 3919556,
+      "out_sample": 3960597
+    },
+    {
+      "text": "After eight transfers, closing the balances takes at least two cents.",
+      "shot": 6,
+      "part": 3,
+      "frame": 3980,
+      "end": 4105,
+      "in_sample": 3989417,
+      "out_sample": 4085880
+    },
+    {
+      "text": "Moving two cents from B to C also reaches every loss target.",
+      "shot": 6,
+      "part": 4,
+      "frame": 4105,
+      "end": 4234,
+      "in_sample": 4114656,
+      "out_sample": 4214396
+    },
+    {
+      "text": "That gives us an exact distance to crisis.",
+      "shot": 6,
+      "part": 5,
+      "frame": 4234,
+      "end": 4320,
+      "in_sample": 4243384,
+      "out_sample": 4300948
+    }
+  ]
+}
