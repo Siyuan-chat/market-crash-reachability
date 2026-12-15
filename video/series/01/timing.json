@@ -1,0 +1,133 @@
+{
+  "starts": [
+    0,
+    267,
+    541,
+    830,
+    1144
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Romer showed how trading can reveal information.",
+      "frame": 0,
+      "end": 95,
+      "begin_sample": 3769,
+      "end_sample": 85771
+    },
+    {
+      "scene": 0,
+      "text": "Here, three assets have fixed benchmarks.",
+      "frame": 95,
+      "end": 169,
+      "begin_sample": 98802,
+      "end_sample": 159693
+    },
+    {
+      "scene": 0,
+      "text": "A group funds each purchase with an equal sale.",
+      "frame": 169,
+      "end": 267,
+      "begin_sample": 174465,
+      "end_sample": 253619
+    },
+    {
+      "scene": 1,
+      "text": "Follow the dollars over nine transfers.",
+      "frame": 267,
+      "end": 350,
+      "begin_sample": 270990,
+      "end_sample": 340233
+    },
+    {
+      "scene": 1,
+      "text": "For every asset, the group ends up buying exactly as many dollars as it sells.",
+      "frame": 350,
+      "end": 480,
+      "begin_sample": 353604,
+      "end_sample": 471175
+    },
+    {
+      "scene": 1,
+      "text": "Where do the prices finish?",
+      "frame": 480,
+      "end": 541,
+      "begin_sample": 485571,
+      "end_sample": 527359
+    },
+    {
+      "scene": 2,
+      "text": "In this example, all three prices fall.",
+      "frame": 541,
+      "end": 619,
+      "begin_sample": 544628,
+      "end_sample": 610119
+    },
+    {
+      "scene": 2,
+      "text": "Reverse the order of the same transfers, keeping every arrow pointed the same way.",
+      "frame": 619,
+      "end": 761,
+      "begin_sample": 623054,
+      "end_sample": 751074
+    },
+    {
+      "scene": 2,
+      "text": "Now all three prices rise.",
+      "frame": 761,
+      "end": 830,
+      "begin_sample": 766323,
+      "end_sample": 816968
+    },
+    {
+      "scene": 3,
+      "text": "Later trading lets earlier price changes fade.",
+      "frame": 830,
+      "end": 927,
+      "begin_sample": 833795,
+      "end_sample": 917709
+    },
+    {
+      "scene": 3,
+      "text": "The final balances leave out that history.",
+      "frame": 927,
+      "end": 1011,
+      "begin_sample": 930689,
+      "end_sample": 1001970
+    },
+    {
+      "scene": 3,
+      "text": "In a separate ten-asset construction, every price can even fall by half.",
+      "frame": 1011,
+      "end": 1144,
+      "begin_sample": 1016643,
+      "end_sample": 1130185
+    },
+    {
+      "scene": 4,
+      "text": "Which losses can trading produce under fixed rules?",
+      "frame": 1144,
+      "end": 1239,
+      "begin_sample": 1147491,
+      "end_sample": 1230453
+    },
+    {
+      "scene": 4,
+      "text": "This is a question of reachability.",
+      "frame": 1239,
+      "end": 1317,
+      "begin_sample": 1243044,
+      "end_sample": 1307099
+    },
+    {
+      "scene": 4,
+      "text": "A forecast would also need a model of how traders choose their paths.",
+      "frame": 1317,
+      "end": 1440,
+      "begin_sample": 1322373,
+      "end_sample": 1426847
+    }
+  ],
+  "master_sha256": "f270310394af8db310788e38a10b704d0065186e77f7a4dba584321e262fbeb4"
+}

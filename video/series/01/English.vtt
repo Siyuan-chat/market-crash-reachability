@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.083 --> 00:00:03.875
+Romer showed how trading can reveal information.
+
+2
+00:00:04.042 --> 00:00:06.958
+Here, three assets have fixed benchmarks.
+
+3
+00:00:07.125 --> 00:00:11.042
+A group funds each purchase with an equal sale.
+
+4
+00:00:11.208 --> 00:00:14.500
+Follow the dollars over nine transfers.
+
+5
+00:00:14.667 --> 00:00:19.917
+For every asset, the group ends up buying
+exactly as many dollars as it sells.
+
+6
+00:00:20.083 --> 00:00:22.458
+Where do the prices finish?
+
+7
+00:00:22.625 --> 00:00:25.708
+In this example, all three prices fall.
+
+8
+00:00:25.875 --> 00:00:31.625
+Reverse the order of the same transfers,
+keeping every arrow pointed the same way.
+
+9
+00:00:31.792 --> 00:00:34.500
+Now all three prices rise.
+
+10
+00:00:34.667 --> 00:00:38.542
+Later trading lets earlier price changes fade.
+
+11
+00:00:38.708 --> 00:00:42.042
+The final balances leave out that history.
+
+12
+00:00:42.208 --> 00:00:47.583
+In a separate ten-asset construction,
+every price can even fall by half.
+
+13
+00:00:47.750 --> 00:00:51.542
+Which losses can trading
+produce under fixed rules?
+
+14
+00:00:51.708 --> 00:00:54.792
+This is a question of reachability.
+
+15
+00:00:54.958 --> 00:00:59.917
+A forecast would also need a model
+of how traders choose their paths.

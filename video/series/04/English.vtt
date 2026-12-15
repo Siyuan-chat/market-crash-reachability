@@ -1,0 +1,64 @@
+WEBVTT
+
+1
+00:00:00.083 --> 00:00:03.375
+Can all ten prices fall by half?
+
+2
+00:00:03.542 --> 00:00:09.292
+In this model, yes. What about a
+seventy percent decline in every asset?
+
+3
+00:00:09.458 --> 00:00:13.083
+Divide each price by its starting value.
+
+4
+00:00:13.250 --> 00:00:16.542
+Square those ratios and add them up.
+
+5
+00:00:16.708 --> 00:00:22.208
+In this example, the direct effects
+of paired trades cancel in that sum.
+
+6
+00:00:22.375 --> 00:00:26.042
+At one, every price ratio is at most one.
+
+7
+00:00:26.208 --> 00:00:30.250
+Recovery keeps the sum from
+falling through that floor.
+
+8
+00:00:30.417 --> 00:00:35.542
+Ten prices at thirty percent
+would give just 0.9.
+
+9
+00:00:35.708 --> 00:00:39.667
+Rotate the largest weight among the ten assets.
+
+10
+00:00:39.833 --> 00:00:43.958
+Choose switching times to
+balance the dollar ledgers.
+
+11
+00:00:44.125 --> 00:00:47.333
+All ten prices finish at half.
+
+12
+00:00:47.500 --> 00:00:51.875
+In a different construction,
+nine prices can approach zero.
+
+13
+00:00:52.042 --> 00:00:55.333
+The tenth carries the remaining weight.
+
+14
+00:00:55.500 --> 00:00:59.917
+The bound limits what can
+happen to every asset together.

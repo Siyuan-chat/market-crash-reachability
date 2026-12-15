@@ -1,19 +1,44 @@
 # Research homepage
 
-[Open the site](https://siyuan-chat.github.io/market-crash-reachability/) · [Film](../video/README.md) · [Paper](../paper/paper.pdf)
+[Research page](https://siyuan-chat.github.io/market-crash-reachability/) · [Overview](../video/README.md) · [Series production](../video/series/README.md) · [Prior work](../docs/RELATED_WORK.md)
 
-Run from the repository root with Python 3.11. The [build](build.py) uses NumPy and SciPy and requires assertions.
+Use a current checkout for the site. The [frozen tag](https://github.com/Siyuan-chat/market-crash-reachability/tree/frozen-2026-12-14) reproduces the preprint. Run from the repository root in a fresh Python 3.11 environment with assertions enabled. Keep this environment separate from the film tools. The site and the renderer pin different Markdown libraries.
 
 ~~~sh
-python -m pip install numpy==2.4.6 scipy==1.17.1 markdown-it-py==3.0.0 mdit-py-plugins==0.4.2 latex2mathml==3.77.0
-python site/build.py
-python -m http.server 8000 --directory build/pages --bind 127.0.0.1
+python -m pip install numpy==2.4.6 scipy==1.17.1 markdown-it-py==3.0.0 mdit-py-plugins==0.4.2 latex2mathml==3.77.0 av==18.1.1
+python checks/freeze.py
+python checks/links.py
+node --check site/app.js
+node --check site/experiments.js
+node --check site/test_experiments.js
+node site/test_experiments.js
+python -B site/build.py
+python -B site/test_experiments.py
+python -B site/test_site.py
+python -B site/preview_readme.py --check-pages
 ~~~
 
-Open the printed local address. Select an asset and an order size. Hover over a path for the forward and reverse changes at the same fraction of execution time. The displayed endpoint changes are simple returns in percent or basis points. The small-turnover expansion in the paper uses log loss. Both schedules start at one and finish with closed dollar ledgers.
+Open `build/pages/index.html` and `build/acceptance/README.html`. The preview renders Markdown and MathML locally, substitutes the checked-in overview for the GitHub attachment and links to the local films. GitHub supplies its own math renderer, player and live workflow badges. For a simple HTTP preview run `python -m http.server 8000 --directory build/pages --bind 127.0.0.1`. Use a server with byte ranges for testing media seeks.
 
-The build evaluates [the same overlapping orders as the film](../video/flow_curves.py), checks endpoints and signed areas against [the production report](../video/verification.json), then embeds 541 samples per curve. It verifies the MP4, poster, paper and captions before copying them. The film has visible captions and an optional text track. A chapter link such as [the aggregate bound](https://siyuan-chat.github.io/market-crash-reachability/?t=48#film) cues the player. Press play to listen.
+## What the build verifies
 
-The [reading pages](reading.py) turn the current transcript and derivations into standalone HTML. Native MathML keeps the equations readable without JavaScript. Both texts link to all 13 scene starts. The build checks those links against the actual frame times.
+- [The builder](build.py) checks the PDF against the frozen manifest, TeX against the production record, and the original media against [their hashes](../video/verification.json). It verifies all nine chapter buttons, the 13 scene times and all 26 return links in the [reading pages](reading.py). Equations use native MathML.
+- [The series validator](../video/series/verify_series.py) checks episode order, IDs, citations against the TeX, the timed scripts, both caption formats, file hashes, stream and container metadata. It reads finished MP4 files. See the [production guide](../video/series/README.md) for full decoding, independent frame comparisons and narration checks.
+- [The experiments](experiments.py) evaluate the overlapping schedule with [flow_curves.py](../video/flow_curves.py) and the sequential schedule with [model.py](../video/model.py). The build compares endpoints and signed areas against the overview, checks positivity and the dollar ledgers, and embeds 541 samples for each of 24 prices. The two horizontal axes refer to normalized execution time and completed paired turnover. The simple returns shown here differ from the paper’s log losses.
+- [The browser logic](experiments.js) uses the aggregate bound and the connected-component criterion. Only the paper preset displays a constructive region. The separate distance example uses all ten prefixes of the fixed sequential path, with lower bounds rounded down. [Python](test_experiments.py) and [JavaScript](test_experiments.js) tests check the numerical values, boundary cases and graph presets.
+- [Site regressions](test_site.py) check the generated file set, relative links, query strings, fragments, source roles, shot times, share card and citation. The project subtree currently contains 61 files, including the nine films and their caption tracks. Extra files fail the build. The [workflow](../.github/workflows/pages.yml) uploads only `build/pages`. Source files, voice weights, previews, tests and rendering intermediates stay outside it.
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes only the eleven generated or copied files in build/pages.
+## Playback and accessibility
+
+[Overview at 01:19](https://siyuan-chat.github.io/market-crash-reachability/?t=79#film) · [Prologue](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) · [Sources](https://siyuan-chat.github.io/market-crash-reachability/sources.html)
+
+Follow a chapter to the overview or an episode to the series. A valid two-digit episode takes precedence over the overview time. The optional `at` parameter seeks within an episode. Incoming links cue the film silently. Use Play or the space bar on the player to listen. The overview retains its visible captions. Each short film has a native subtitle track and a **CC below video** option that keeps text clear of the plots. Opening that option hides the native overlay. Offline previews read the same WebVTT from the page. Without JavaScript the default results and overview remain available, with direct film, text, subtitle and paper links.
+
+For optional end-to-end regression, install Google Chrome and run the following commands in the site environment. The [test](test_browser.py) uses an isolated headless Chrome session and an ephemeral loopback server with byte ranges, then shuts both down. It tests all four experiments, five widths, keyboard and simulated touch, media seeks, history, delayed and missing media and a script-free page. It checks clipboard payloads through a stub to preserve the host clipboard. It writes local screenshots and `browser.json` under `build/acceptance`.
+
+~~~sh
+python -m pip install playwright==1.56.0
+python -B site/test_browser.py
+~~~
+
+To regenerate the [share card](share.png) run `python -B site/share.py` with Pillow 13.0.0 on Windows with Segoe UI and Consolas. The plotted data come from the overlapping 20-cent example for B. The artwork is drawn locally, with no third-party chart service.

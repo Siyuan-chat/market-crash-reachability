@@ -1,0 +1,125 @@
+{
+  "starts": [
+    0,
+    322,
+    629,
+    908,
+    1125
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Give ten assets hypothetical daily price limits.",
+      "frame": 0,
+      "end": 99,
+      "begin_sample": 3100,
+      "end_sample": 91409
+    },
+    {
+      "scene": 0,
+      "text": "Each band extends 25% either way from the previous close.",
+      "frame": 99,
+      "end": 222,
+      "begin_sample": 102131,
+      "end_sample": 214335
+    },
+    {
+      "scene": 0,
+      "text": "How many can close at the lower limit twice in a row?",
+      "frame": 222,
+      "end": 322,
+      "begin_sample": 226759,
+      "end_sample": 310347
+    },
+    {
+      "scene": 1,
+      "text": "Form five pairs.",
+      "frame": 322,
+      "end": 373,
+      "begin_sample": 325926,
+      "end_sample": 363388
+    },
+    {
+      "scene": 1,
+      "text": "In each pair, one price closes at 75% of its starting level.",
+      "frame": 373,
+      "end": 504,
+      "begin_sample": 375965,
+      "end_sample": 496741
+    },
+    {
+      "scene": 1,
+      "text": "The next close is at 56.25%. That gives five.",
+      "frame": 504,
+      "end": 629,
+      "begin_sample": 508781,
+      "end_sample": 617295
+    },
+    {
+      "scene": 2,
+      "text": "Could all ten do it?",
+      "frame": 629,
+      "end": 680,
+      "begin_sample": 633574,
+      "end_sample": 668800
+    },
+    {
+      "scene": 2,
+      "text": "If all ten hit the first floor, even the next ceiling lies below the benchmark.",
+      "frame": 680,
+      "end": 813,
+      "begin_sample": 682926,
+      "end_sample": 805835
+    },
+    {
+      "scene": 2,
+      "text": "Recovery rules out a second fall for everyone.",
+      "frame": 813,
+      "end": 908,
+      "begin_sample": 817774,
+      "end_sample": 896313
+    },
+    {
+      "scene": 3,
+      "text": "Five is achievable. Ten is impossible.",
+      "frame": 908,
+      "end": 996,
+      "begin_sample": 911013,
+      "end_sample": 988625
+    },
+    {
+      "scene": 3,
+      "text": "Whether six, seven, eight or nine can do it remains open in the paper.",
+      "frame": 996,
+      "end": 1125,
+      "begin_sample": 1000737,
+      "end_sample": 1113402
+    },
+    {
+      "scene": 4,
+      "text": "A path proves possibility. A bound can rule a target out.",
+      "frame": 1125,
+      "end": 1235,
+      "begin_sample": 1128118,
+      "end_sample": 1227365
+    },
+    {
+      "scene": 4,
+      "text": "Distance measures the trading still needed.",
+      "frame": 1235,
+      "end": 1315,
+      "begin_sample": 1238037,
+      "end_sample": 1307563
+    },
+    {
+      "scene": 4,
+      "text": "A forecast would also need to explain why traders choose those paths.",
+      "frame": 1315,
+      "end": 1440,
+      "begin_sample": 1319677,
+      "end_sample": 1428549
+    }
+  ],
+  "master_sha256": "91ce96c2938808cb8a06a36fb3e4991dd2eac5ccc2b3cce532fd59f6b0a68eaa"
+}

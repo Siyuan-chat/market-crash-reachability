@@ -1,0 +1,68 @@
+WEBVTT
+
+1
+00:00:00.083 --> 00:00:05.250
+Obizhaeva and Wang studied how
+liquidity recovers after a trade.
+
+2
+00:00:05.417 --> 00:00:08.667
+Here a price rises above its benchmark.
+
+3
+00:00:08.833 --> 00:00:11.417
+What happens when trading stops?
+
+4
+00:00:11.583 --> 00:00:14.667
+With activity alone, the price stands still.
+
+5
+00:00:14.833 --> 00:00:18.542
+Add a calendar clock, and the
+gap shrinks during the pause.
+
+6
+00:00:18.708 --> 00:00:22.667
+Does the possibility of a
+market-wide loss survive?
+
+7
+00:00:22.833 --> 00:00:26.417
+Give every asset the same
+calendar recovery rate.
+
+8
+00:00:26.583 --> 00:00:30.667
+Suppose every asset belongs
+to a trading triangle.
+
+9
+00:00:30.833 --> 00:00:35.667
+Nine timed transfers can cancel
+a first-order timing effect.
+
+10
+00:00:35.833 --> 00:00:41.042
+The signed areas stay positive.
+Losses on all assets remain possible.
+
+11
+00:00:41.208 --> 00:00:46.500
+Minimum turnover still has the order
+of the square root of a small target.
+
+12
+00:00:46.667 --> 00:00:50.167
+Different recovery rates
+can change that conclusion.
+
+13
+00:00:50.333 --> 00:00:55.167
+In this two-asset example, unequal
+clocks give a first-order effect.
+
+14
+00:00:55.333 --> 00:00:59.917
+Both losses are now proportional
+to turnover at leading order.

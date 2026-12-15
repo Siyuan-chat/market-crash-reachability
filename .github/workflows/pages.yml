@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'README.md'
+      - 'docs/RELATED_WORK.md'
+      - 'CITATION.cff'
       - 'video/**'
       - 'paper/paper.pdf'
       - 'paper/paper.tex'
@@ -30,10 +33,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install numpy==2.4.6 scipy==1.17.1 markdown-it-py==3.0.0 mdit-py-plugins==0.4.2 latex2mathml==3.77.0
+      - run: python -m pip install numpy==2.4.6 scipy==1.17.1 markdown-it-py==3.0.0 mdit-py-plugins==0.4.2 latex2mathml==3.77.0 av==18.1.1
       - run: node --check site/app.js
+      - run: node --check site/experiments.js
+      - run: node --check site/test_experiments.js
+      - run: node site/test_experiments.js
       - run: python checks/freeze.py
       - run: python site/build.py
+      - run: python site/test_experiments.py
+      - run: python site/test_site.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/pages

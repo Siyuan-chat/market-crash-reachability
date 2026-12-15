@@ -1,0 +1,109 @@
+{
+  "starts": [
+    0,
+    246,
+    487,
+    833,
+    1092
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Start with a price of one. Buy twenty cents of asset B.",
+      "frame": 0,
+      "end": 125,
+      "begin_sample": 9076,
+      "end_sample": 102780
+    },
+    {
+      "scene": 0,
+      "text": "The price rises to about 1.18.",
+      "frame": 125,
+      "end": 246,
+      "begin_sample": 135000,
+      "end_sample": 218795
+    },
+    {
+      "scene": 1,
+      "text": "Now pause. Time passes, but the price stays still.",
+      "frame": 246,
+      "end": 364,
+      "begin_sample": 255287,
+      "end_sample": 341263
+    },
+    {
+      "scene": 1,
+      "text": "In this model, recovery runs on trading activity.",
+      "frame": 364,
+      "end": 487,
+      "begin_sample": 374000,
+      "end_sample": 459019
+    },
+    {
+      "scene": 2,
+      "text": "Sell twenty cents of B.",
+      "frame": 487,
+      "end": 567,
+      "begin_sample": 496100,
+      "end_sample": 544721
+    },
+    {
+      "scene": 2,
+      "text": "During the sale, recovery pulls the price toward its benchmark.",
+      "frame": 567,
+      "end": 696,
+      "begin_sample": 576387,
+      "end_sample": 673017
+    },
+    {
+      "scene": 2,
+      "text": "Part of the earlier rise has faded by the time the sale ends.",
+      "frame": 696,
+      "end": 833,
+      "begin_sample": 706000,
+      "end_sample": 805839
+    },
+    {
+      "scene": 3,
+      "text": "The dollar balance is zero. The price is about 3.3% lower.",
+      "frame": 833,
+      "end": 989,
+      "begin_sample": 842206,
+      "end_sample": 966461
+    },
+    {
+      "scene": 3,
+      "text": "Does that give the traders a free profit?",
+      "frame": 989,
+      "end": 1092,
+      "begin_sample": 999000,
+      "end_sample": 1064283
+    },
+    {
+      "scene": 4,
+      "text": "The same dollars bought and sold different share counts.",
+      "frame": 1092,
+      "end": 1205,
+      "begin_sample": 1101144,
+      "end_sample": 1182612
+    },
+    {
+      "scene": 4,
+      "text": "Now suppose the group restores its shares.",
+      "frame": 1205,
+      "end": 1300,
+      "begin_sample": 1214443,
+      "end_sample": 1276880
+    },
+    {
+      "scene": 4,
+      "text": "Starting at the benchmark, that round trip cannot earn a cash profit.",
+      "frame": 1300,
+      "end": 1440,
+      "begin_sample": 1310000,
+      "end_sample": 1412341
+    }
+  ],
+  "master_sha256": "c79c60abdea1ac1108c73957fcee9f8ad3e7efdef83fd297e868a14298acfd9d"
+}

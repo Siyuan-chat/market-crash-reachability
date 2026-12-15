@@ -1,0 +1,125 @@
+{
+  "starts": [
+    0,
+    262,
+    554,
+    840,
+    1124
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Here is the target for three assets.",
+      "frame": 0,
+      "end": 80,
+      "begin_sample": 5110,
+      "end_sample": 67488
+    },
+    {
+      "scene": 0,
+      "text": "Each must lose at least two log basis points.",
+      "frame": 80,
+      "end": 167,
+      "begin_sample": 84949,
+      "end_sample": 154883
+    },
+    {
+      "scene": 0,
+      "text": "Every dollar balance must return to zero.",
+      "frame": 167,
+      "end": 262,
+      "begin_sample": 173770,
+      "end_sample": 245426
+    },
+    {
+      "scene": 1,
+      "text": "Eight transfers have already cleared, one at a time.",
+      "frame": 262,
+      "end": 361,
+      "begin_sample": 267099,
+      "end_sample": 348517
+    },
+    {
+      "scene": 1,
+      "text": "Asset A is balanced. B has two cents of net purchases.",
+      "frame": 361,
+      "end": 479,
+      "begin_sample": 366195,
+      "end_sample": 466280
+    },
+    {
+      "scene": 1,
+      "text": "C has two cents of net sales.",
+      "frame": 479,
+      "end": 554,
+      "begin_sample": 485756,
+      "end_sample": 537459
+    },
+    {
+      "scene": 2,
+      "text": "Transferring one cent can reduce the total absolute imbalance by at most two cents.",
+      "frame": 554,
+      "end": 710,
+      "begin_sample": 559216,
+      "end_sample": 697229
+    },
+    {
+      "scene": 2,
+      "text": "Four cents of imbalance therefore require at least two cents of trading.",
+      "frame": 710,
+      "end": 840,
+      "begin_sample": 716841,
+      "end_sample": 823250
+    },
+    {
+      "scene": 3,
+      "text": "Sell two cents of B and buy two cents of C.",
+      "frame": 840,
+      "end": 935,
+      "begin_sample": 845020,
+      "end_sample": 922710
+    },
+    {
+      "scene": 3,
+      "text": "That single transfer closes both balances.",
+      "frame": 935,
+      "end": 1031,
+      "begin_sample": 940119,
+      "end_sample": 1018468
+    },
+    {
+      "scene": 3,
+      "text": "All three losses now exceed the target.",
+      "frame": 1031,
+      "end": 1124,
+      "begin_sample": 1037742,
+      "end_sample": 1107493
+    },
+    {
+      "scene": 4,
+      "text": "The necessary amount and the cost of a working solution agree.",
+      "frame": 1124,
+      "end": 1239,
+      "begin_sample": 1128947,
+      "end_sample": 1226887
+    },
+    {
+      "scene": 4,
+      "text": "Just before that last trade, the distance was exactly two cents.",
+      "frame": 1239,
+      "end": 1358,
+      "begin_sample": 1244096,
+      "end_sample": 1345522
+    },
+    {
+      "scene": 4,
+      "text": "After it, the distance is zero.",
+      "frame": 1358,
+      "end": 1440,
+      "begin_sample": 1364773,
+      "end_sample": 1423419
+    }
+  ],
+  "master_sha256": "c26b6006f9edfce24f6a2f78d73bd01e313f9af7ffc89d204b2726c7079b3df0"
+}

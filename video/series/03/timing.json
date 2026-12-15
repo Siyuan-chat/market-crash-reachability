@@ -1,0 +1,125 @@
+{
+  "starts": [
+    0,
+    242,
+    527,
+    814,
+    1147
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Here are nine transfers between three assets, executed one at a time.",
+      "frame": 0,
+      "end": 136,
+      "begin_sample": 4232,
+      "end_sample": 125638
+    },
+    {
+      "scene": 0,
+      "text": "Each moves two cents. Watch what happens to asset B.",
+      "frame": 136,
+      "end": 242,
+      "begin_sample": 141855,
+      "end_sample": 227665
+    },
+    {
+      "scene": 1,
+      "text": "Move right whenever B trades.",
+      "frame": 242,
+      "end": 313,
+      "begin_sample": 246310,
+      "end_sample": 302447
+    },
+    {
+      "scene": 1,
+      "text": "Move up for a purchase and down for a sale.",
+      "frame": 313,
+      "end": 398,
+      "begin_sample": 317601,
+      "end_sample": 386734
+    },
+    {
+      "scene": 1,
+      "text": "This curve tracks net purchases against B’s own trading activity.",
+      "frame": 398,
+      "end": 527,
+      "begin_sample": 403931,
+      "end_sample": 512480
+    },
+    {
+      "scene": 2,
+      "text": "The balance returns to zero.",
+      "frame": 527,
+      "end": 597,
+      "begin_sample": 531119,
+      "end_sample": 586914
+    },
+    {
+      "scene": 2,
+      "text": "Count the area above zero as positive and the area below as negative.",
+      "frame": 597,
+      "end": 732,
+      "begin_sample": 601106,
+      "end_sample": 721948
+    },
+    {
+      "scene": 2,
+      "text": "Here the positive part is larger.",
+      "frame": 732,
+      "end": 814,
+      "begin_sample": 737926,
+      "end_sample": 799492
+    },
+    {
+      "scene": 3,
+      "text": "Reverse the order without changing the direction of any transfer.",
+      "frame": 814,
+      "end": 933,
+      "begin_sample": 818144,
+      "end_sample": 922855
+    },
+    {
+      "scene": 3,
+      "text": "The signed area changes sign exactly.",
+      "frame": 933,
+      "end": 1018,
+      "begin_sample": 937212,
+      "end_sample": 1007689
+    },
+    {
+      "scene": 3,
+      "text": "At low turnover, that area gives the leading term in the log loss.",
+      "frame": 1018,
+      "end": 1147,
+      "begin_sample": 1024129,
+      "end_sample": 1131995
+    },
+    {
+      "scene": 4,
+      "text": "The area predicts a loss of four log basis points.",
+      "frame": 1147,
+      "end": 1251,
+      "begin_sample": 1151263,
+      "end_sample": 1240564
+    },
+    {
+      "scene": 4,
+      "text": "The price equation gives about 3.77.",
+      "frame": 1251,
+      "end": 1351,
+      "begin_sample": 1255160,
+      "end_sample": 1340815
+    },
+    {
+      "scene": 4,
+      "text": "The gap shrinks as the trades get smaller.",
+      "frame": 1351,
+      "end": 1440,
+      "begin_sample": 1357076,
+      "end_sample": 1425124
+    }
+  ],
+  "master_sha256": "cd7f4b7eed9ddb3bc1aa751ce16f751996ecc0653ec2ce5df2e0e2e9b96d786a"
+}

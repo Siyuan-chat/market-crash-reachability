@@ -1,0 +1,125 @@
+{
+  "starts": [
+    0,
+    225,
+    535,
+    855,
+    1138
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Can all ten prices fall by half?",
+      "frame": 0,
+      "end": 83,
+      "begin_sample": 6077,
+      "end_sample": 68121
+    },
+    {
+      "scene": 0,
+      "text": "In this model, yes. What about a seventy percent decline in every asset?",
+      "frame": 83,
+      "end": 225,
+      "begin_sample": 90644,
+      "end_sample": 206287
+    },
+    {
+      "scene": 1,
+      "text": "Divide each price by its starting value.",
+      "frame": 225,
+      "end": 316,
+      "begin_sample": 231204,
+      "end_sample": 300812
+    },
+    {
+      "scene": 1,
+      "text": "Square those ratios and add them up.",
+      "frame": 316,
+      "end": 399,
+      "begin_sample": 321938,
+      "end_sample": 384462
+    },
+    {
+      "scene": 1,
+      "text": "In this example, the direct effects of paired trades cancel in that sum.",
+      "frame": 399,
+      "end": 535,
+      "begin_sample": 406780,
+      "end_sample": 515953
+    },
+    {
+      "scene": 2,
+      "text": "At one, every price ratio is at most one.",
+      "frame": 535,
+      "end": 627,
+      "begin_sample": 540930,
+      "end_sample": 612483
+    },
+    {
+      "scene": 2,
+      "text": "Recovery keeps the sum from falling through that floor.",
+      "frame": 627,
+      "end": 728,
+      "begin_sample": 633138,
+      "end_sample": 712973
+    },
+    {
+      "scene": 2,
+      "text": "Ten prices at thirty percent would give just 0.9.",
+      "frame": 728,
+      "end": 855,
+      "begin_sample": 735659,
+      "end_sample": 836248
+    },
+    {
+      "scene": 3,
+      "text": "Rotate the largest weight among the ten assets.",
+      "frame": 855,
+      "end": 954,
+      "begin_sample": 860900,
+      "end_sample": 939554
+    },
+    {
+      "scene": 3,
+      "text": "Choose switching times to balance the dollar ledgers.",
+      "frame": 954,
+      "end": 1057,
+      "begin_sample": 960044,
+      "end_sample": 1042203
+    },
+    {
+      "scene": 3,
+      "text": "All ten prices finish at half.",
+      "frame": 1057,
+      "end": 1138,
+      "begin_sample": 1064580,
+      "end_sample": 1119443
+    },
+    {
+      "scene": 4,
+      "text": "In a different construction, nine prices can approach zero.",
+      "frame": 1138,
+      "end": 1247,
+      "begin_sample": 1144118,
+      "end_sample": 1232021
+    },
+    {
+      "scene": 4,
+      "text": "The tenth carries the remaining weight.",
+      "frame": 1247,
+      "end": 1330,
+      "begin_sample": 1253037,
+      "end_sample": 1315221
+    },
+    {
+      "scene": 4,
+      "text": "The bound limits what can happen to every asset together.",
+      "frame": 1330,
+      "end": 1440,
+      "begin_sample": 1337663,
+      "end_sample": 1421239
+    }
+  ],
+  "master_sha256": "036b9e37ad205064e4bd082f75bef6632dbe49c0620fa898b774b60338ebc8df"
+}

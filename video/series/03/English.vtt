@@ -1,0 +1,64 @@
+WEBVTT
+
+1
+00:00:00.083 --> 00:00:05.583
+Here are nine transfers between three
+assets, executed one at a time.
+
+2
+00:00:05.750 --> 00:00:10.000
+Each moves two cents. Watch
+what happens to asset B.
+
+3
+00:00:10.167 --> 00:00:12.958
+Move right whenever B trades.
+
+4
+00:00:13.125 --> 00:00:16.500
+Move up for a purchase and down for a sale.
+
+5
+00:00:16.667 --> 00:00:21.875
+This curve tracks net purchases
+against B’s own trading activity.
+
+6
+00:00:22.042 --> 00:00:24.792
+The balance returns to zero.
+
+7
+00:00:24.958 --> 00:00:30.417
+Count the area above zero as positive
+and the area below as negative.
+
+8
+00:00:30.583 --> 00:00:33.833
+Here the positive part is larger.
+
+9
+00:00:34.000 --> 00:00:38.792
+Reverse the order without changing
+the direction of any transfer.
+
+10
+00:00:38.958 --> 00:00:42.333
+The signed area changes sign exactly.
+
+11
+00:00:42.500 --> 00:00:47.708
+At low turnover, that area gives
+the leading term in the log loss.
+
+12
+00:00:47.875 --> 00:00:52.042
+The area predicts a loss
+of four log basis points.
+
+13
+00:00:52.208 --> 00:00:56.208
+The price equation gives about 3.77.
+
+14
+00:00:56.375 --> 00:00:59.917
+The gap shrinks as the trades get smaller.

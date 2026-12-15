@@ -1,0 +1,63 @@
+WEBVTT
+
+1
+00:00:00.083 --> 00:00:03.250
+Here is the target for three assets.
+
+2
+00:00:03.417 --> 00:00:06.875
+Each must lose at least two log basis points.
+
+3
+00:00:07.042 --> 00:00:10.833
+Every dollar balance must return to zero.
+
+4
+00:00:11.000 --> 00:00:14.958
+Eight transfers have already
+cleared, one at a time.
+
+5
+00:00:15.125 --> 00:00:19.875
+Asset A is balanced. B has
+two cents of net purchases.
+
+6
+00:00:20.042 --> 00:00:23.000
+C has two cents of net sales.
+
+7
+00:00:23.167 --> 00:00:29.500
+Transferring one cent can reduce the total
+absolute imbalance by at most two cents.
+
+8
+00:00:29.667 --> 00:00:34.917
+Four cents of imbalance therefore
+require at least two cents of trading.
+
+9
+00:00:35.083 --> 00:00:38.875
+Sell two cents of B and buy two cents of C.
+
+10
+00:00:39.042 --> 00:00:42.875
+That single transfer closes both balances.
+
+11
+00:00:43.042 --> 00:00:46.750
+All three losses now exceed the target.
+
+12
+00:00:46.917 --> 00:00:51.542
+The necessary amount and the cost
+of a working solution agree.
+
+13
+00:00:51.708 --> 00:00:56.500
+Just before that last trade, the
+distance was exactly two cents.
+
+14
+00:00:56.667 --> 00:00:59.917
+After it, the distance is zero.

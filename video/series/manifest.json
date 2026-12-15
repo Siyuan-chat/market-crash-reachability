@@ -1,0 +1,578 @@
+[
+  {
+    "id": "00",
+    "section": "Prologue",
+    "section_title": "Prior work",
+    "title": "Why can prices move without news?",
+    "paper_label": "app:scope",
+    "paper_page": 20,
+    "evidence_labels": [
+      "sec:intro",
+      "app:scope"
+    ],
+    "source_refs": [
+      "Romer1993",
+      "GennotteLeland1990",
+      "ObizhaevaWang2013",
+      "Gatheral2010"
+    ],
+    "experiment_anchor": "prior-work",
+    "derivation_anchor": "prior-work",
+    "earlier_work": "Trading can reveal information, and hedging can amplify price changes. Execution models ask how liquidity recovers and how a round trip can avoid negative expected costs.",
+    "in_this_paper": "We fix benchmarks, pair each sale with a purchase and close every dollar ledger. What price losses can those conditions produce?",
+    "mp4": "00/film.mp4",
+    "poster": "00/poster.jpg",
+    "captions": "00/English.vtt",
+    "srt": "00/English.srt",
+    "transcript": "00/transcript.md",
+    "timing": "00/timing.json",
+    "shots": [
+      {
+        "heading": "What a trade reveals",
+        "source_refs": [
+          "Romer1993"
+        ]
+      },
+      {
+        "heading": "Hedging and inference",
+        "source_refs": [
+          "GennotteLeland1990"
+        ]
+      },
+      {
+        "heading": "Liquidity replenishment",
+        "source_refs": [
+          "ObizhaevaWang2013"
+        ]
+      },
+      {
+        "heading": "Round-trip costs",
+        "source_refs": [
+          "Gatheral2010"
+        ]
+      },
+      {
+        "heading": "The closed-dollar question",
+        "source_refs": []
+      }
+    ],
+    "sha256": "30768385eaf0ef201964e61aa952dd944d18ae0bcff9f7b7b72f1e7b84422f70",
+    "file_hashes": {
+      "mp4": "30768385eaf0ef201964e61aa952dd944d18ae0bcff9f7b7b72f1e7b84422f70",
+      "poster": "85f73b65b51f16eae83cfb9e12beaa0202c76b9260fecf7fb8d7b283821b5322",
+      "captions": "d7316492cd5de0c694b78ceb99d41f80a770c59752099472b6b425230201dfb8",
+      "srt": "ab3214a76ecbb9fe1adde6bfebd007aee9b935b7ef070ed877af5fd5475297b4",
+      "timing": "a30b565e9531d21ed5ba969ef84c33d3d454b80e1897badae0dc7891bb50e2ca",
+      "transcript": "cc0d93b419e4f914b26b067f969012d181876048bf977f23f8976e34f2693338"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "01",
+    "section": "§1",
+    "section_title": "Introduction",
+    "title": "Can every price fall without news?",
+    "paper_label": "sec:intro",
+    "paper_page": 1,
+    "evidence_labels": [
+      "sec:intro",
+      "thm:triangle"
+    ],
+    "source_refs": [
+      "Romer1993",
+      "HuangWang2009"
+    ],
+    "experiment_anchor": "trades",
+    "derivation_anchor": "t0",
+    "earlier_work": "Huang and Wang show how costly market participation can keep traders with matching needs from trading at the same time.",
+    "in_this_paper": "Each sale funds a simultaneous purchase of equal value. Even with that restriction, the sequence of transfers can change every closing price.",
+    "mp4": "01/film.mp4",
+    "poster": "01/poster.jpg",
+    "captions": "01/English.vtt",
+    "srt": "01/English.srt",
+    "transcript": "01/transcript.md",
+    "timing": "01/timing.json",
+    "shots": [
+      {
+        "heading": "A fixed benchmark",
+        "source_refs": [
+          "Romer1993",
+          "HuangWang2009"
+        ]
+      },
+      {
+        "heading": "Nine overlapping orders",
+        "source_refs": []
+      },
+      {
+        "heading": "The same arrows in reverse",
+        "source_refs": []
+      },
+      {
+        "heading": "From three assets to ten",
+        "source_refs": []
+      },
+      {
+        "heading": "Reachability",
+        "source_refs": []
+      }
+    ],
+    "sha256": "11562d58765b3a7e166a0338906460813e238be62b3d26898537589a45b21788",
+    "file_hashes": {
+      "mp4": "11562d58765b3a7e166a0338906460813e238be62b3d26898537589a45b21788",
+      "poster": "303bdc8d8b1f76685cf26a77380e62f7cda521be9a4a4337214be7d6f02f36b1",
+      "captions": "9061fe79d1fbeb1e1d672938ef0d918c4547e4317d8bc0deabd9e1c54bd1a0f8",
+      "srt": "9a0a318671a476700f98abd8391a132122f6c40aa651cdffcd7c06dc7f8c844c",
+      "timing": "d825411fae697768f120393d0dd31780bdf934947af5f6460d9e255aa315cae7",
+      "transcript": "7f966c234b0693fad9e8a16d488ac0be61e4bb87b75a8703a3b7c9d5af3f5d6a"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "02",
+    "section": "§2",
+    "section_title": "Market dynamics and dissipation",
+    "title": "Why can equal purchases and sales leave a loss?",
+    "paper_label": "sec:model",
+    "paper_page": 2,
+    "evidence_labels": [
+      "eq:model",
+      "eq:phi",
+      "cor:dissipation"
+    ],
+    "source_refs": [
+      "Gatheral2010",
+      "HubermanStanzl2004",
+      "AlfonsiSchied2010"
+    ],
+    "experiment_anchor": "activity",
+    "derivation_anchor": "t41",
+    "earlier_work": "Gatheral relates the shape of impact and its decay to the expected cost of a round trip.",
+    "in_this_paper": "Equal purchases and sales in dollars can change share holdings. If traders start at the benchmark and restore their holdings, the model rules out a cash profit.",
+    "mp4": "02/film.mp4",
+    "poster": "02/poster.jpg",
+    "captions": "02/English.vtt",
+    "srt": "02/English.srt",
+    "transcript": "02/transcript.md",
+    "timing": "02/timing.json",
+    "shots": [
+      {
+        "heading": "Buying B",
+        "source_refs": []
+      },
+      {
+        "heading": "The trading clock stops",
+        "source_refs": []
+      },
+      {
+        "heading": "Selling B",
+        "source_refs": []
+      },
+      {
+        "heading": "Cash and shares",
+        "source_refs": [
+          "Gatheral2010",
+          "HubermanStanzl2004",
+          "AlfonsiSchied2010"
+        ]
+      },
+      {
+        "heading": "Restoring holdings",
+        "source_refs": []
+      }
+    ],
+    "sha256": "32d5fd86eeebdb52011982846d9a6cac5eba5a78836fc06fe63453020435e72a",
+    "file_hashes": {
+      "mp4": "32d5fd86eeebdb52011982846d9a6cac5eba5a78836fc06fe63453020435e72a",
+      "poster": "54f2277e35a3a274697939df1fc72d9a54546e5617a7ac2b45aaa886937cc800",
+      "captions": "02c5e854ddd5f448073ef6322aac3bef5a81ce9bc214a02c4041ec8ccdfc3f9c",
+      "srt": "e082d0ed005e0a3ee2cd121cc002750ce9c2b96864a54aa9090ef7079ca37f09",
+      "timing": "5c7f74d1ebce286df0a6ae714a793fe2686ed87ba15a448a96473988e891d193",
+      "transcript": "c5671fd49f6c58c50ce076c00f0e4f4caffe8631363c18ccd62559afcdad7aeb"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "03",
+    "section": "§3",
+    "section_title": "Path geometry and existence of loss paths",
+    "title": "What changes when trades run in reverse?",
+    "paper_label": "sec:path",
+    "paper_page": 4,
+    "evidence_labels": [
+      "thm:area",
+      "thm:topology",
+      "cor:reversal"
+    ],
+    "source_refs": [
+      "AgrachevGamkrelidze1979"
+    ],
+    "experiment_anchor": "trades",
+    "derivation_anchor": "t21",
+    "earlier_work": "Agrachev and Gamkrelidze developed tools for studying how the order of successive flows affects their composition.",
+    "in_this_paper": "For small closed transfers, a signed area gives the leading term of each log loss. Reversing the order flips the area exactly.",
+    "mp4": "03/film.mp4",
+    "poster": "03/poster.jpg",
+    "captions": "03/English.vtt",
+    "srt": "03/English.srt",
+    "transcript": "03/transcript.md",
+    "timing": "03/timing.json",
+    "shots": [
+      {
+        "heading": "A sequential schedule",
+        "source_refs": []
+      },
+      {
+        "heading": "B’s activity clock",
+        "source_refs": []
+      },
+      {
+        "heading": "Adding signed areas",
+        "source_refs": []
+      },
+      {
+        "heading": "Reversing time",
+        "source_refs": [
+          "AgrachevGamkrelidze1979"
+        ]
+      },
+      {
+        "heading": "Area and exact loss",
+        "source_refs": []
+      }
+    ],
+    "sha256": "29736648083a7f7154427e668cea586f8f247e37bf61f8dc8d15d5be063642a2",
+    "file_hashes": {
+      "mp4": "29736648083a7f7154427e668cea586f8f247e37bf61f8dc8d15d5be063642a2",
+      "poster": "2ac0d9f54424ccd8644e8fd2689274373a8246355830e63c40a55814af102961",
+      "captions": "0d7ef9afe33f670cce7d5c10112bbd9f6c691d4b194c98769a2c70725e9b6324",
+      "srt": "41c1b83ad41bd237b92bfaf19b36ddcb2cc5e61f3d1a54953849087596e357f5",
+      "timing": "9697ea432d4b74c3703a9355f8860fd07f7e1775791dd263c22c15055fac84d1",
+      "transcript": "3087cf902a726f29a4681660b5f2c53510494fd25adfe5fe6fea743242324b45"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "04",
+    "section": "§4",
+    "section_title": "Global reachability and structural bounds",
+    "title": "How far can all ten prices fall?",
+    "paper_label": "sec:examples",
+    "paper_page": 8,
+    "evidence_labels": [
+      "thm:aggregate",
+      "thm:tenhalf",
+      "thm:nine",
+      "cor:breadth"
+    ],
+    "source_refs": [
+      "ContSchaanning2017",
+      "SchneiderLillo2019"
+    ],
+    "experiment_anchor": "bound",
+    "derivation_anchor": "t64",
+    "earlier_work": "Cont and Schaanning study how forced sales can transmit losses through common holdings.",
+    "in_this_paper": "An edge here records which sale funds which purchase. We ask how far all ten prices can fall under that rule.",
+    "mp4": "04/film.mp4",
+    "poster": "04/poster.jpg",
+    "captions": "04/English.vtt",
+    "srt": "04/English.srt",
+    "transcript": "04/transcript.md",
+    "timing": "04/timing.json",
+    "shots": [
+      {
+        "heading": "From fire sales to paired transfers",
+        "source_refs": [
+          "ContSchaanning2017",
+          "SchneiderLillo2019"
+        ]
+      },
+      {
+        "heading": "Cancellation in the sum",
+        "source_refs": []
+      },
+      {
+        "heading": "The aggregate floor",
+        "source_refs": []
+      },
+      {
+        "heading": "A common loss",
+        "source_refs": []
+      },
+      {
+        "heading": "Nine targets",
+        "source_refs": []
+      }
+    ],
+    "sha256": "32922f8cd517cca83c7b6f208bee59c6c97dc084a5d320e8a5400bb35118ae58",
+    "file_hashes": {
+      "mp4": "32922f8cd517cca83c7b6f208bee59c6c97dc084a5d320e8a5400bb35118ae58",
+      "poster": "c15b34bc5cb7d796d96515704640ff35d914678277a31acd3f7fa4f1ce1ed233",
+      "captions": "e97ebd9056de83b6cdc407e986ad4d4b38780accf83363c55467e315a4b61894",
+      "srt": "1e801accb8bb1b02f7077c7731e6952b93d461e62aeb4bdead91fcedf9b9cece",
+      "timing": "d43a3f35c73434cff21b8f6c4d03126a105fff8eb6ccf6c7bc4d82cf21dac1fa",
+      "transcript": "606cffc39ae6ccea87048cd260385acb4bea21c3332ee031a9a4a78e3295d835"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "05",
+    "section": "§5",
+    "section_title": "Variational capacity and critical turnover",
+    "title": "How much trading does a loss require?",
+    "paper_label": "sec:unified",
+    "paper_page": 11,
+    "evidence_labels": [
+      "def:capacity",
+      "cor:topology-capacity",
+      "thm:exact-critical",
+      "cor:degenerate"
+    ],
+    "source_refs": [
+      "AgrachevGamkrelidze1979",
+      "BucciEtAl2019"
+    ],
+    "experiment_anchor": "network",
+    "derivation_anchor": "t143",
+    "earlier_work": "Bucci and coauthors measure how average market impact varies with order size.",
+    "in_this_paper": "Here we fix a small loss target and solve for the least turnover needed to reach it. The two square roots describe different relationships.",
+    "mp4": "05/film.mp4",
+    "poster": "05/poster.jpg",
+    "captions": "05/English.vtt",
+    "srt": "05/English.srt",
+    "transcript": "05/transcript.md",
+    "timing": "05/timing.json",
+    "shots": [
+      {
+        "heading": "Doubling each transfer",
+        "source_refs": []
+      },
+      {
+        "heading": "Area scales quadratically",
+        "source_refs": []
+      },
+      {
+        "heading": "Which networks work?",
+        "source_refs": []
+      },
+      {
+        "heading": "Two square roots",
+        "source_refs": [
+          "AgrachevGamkrelidze1979",
+          "BucciEtAl2019"
+        ]
+      },
+      {
+        "heading": "Two-asset exceptions",
+        "source_refs": []
+      }
+    ],
+    "sha256": "0e7a9515bd687cdfb328c83409d97ab914db21df936f8cd2d146c77bb7782820",
+    "file_hashes": {
+      "mp4": "0e7a9515bd687cdfb328c83409d97ab914db21df936f8cd2d146c77bb7782820",
+      "poster": "0bb3deef3a08b44c1fd4de2e1e8686277689d84f11a02d670ebb30f42c02b6f0",
+      "captions": "836f78b6bc16a083c1efdfe1fe686ee72f781a0a8bdef513d043ea58a39f6714",
+      "srt": "5e6cdbb4e1e8071aadad9283fa552ea99c4c6df12fcb13f2c22589d006854015",
+      "timing": "12f44a22e9c967117d08929997b682dadef324ea20b80d16b184e317c064c23a",
+      "transcript": "065eac4312060a781964ec24b88a37baf813b3b9c50c2adbfa22899f46ff1c13"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "06",
+    "section": "§6",
+    "section_title": "Robustness of the mechanism",
+    "title": "What if prices recover while trading stops?",
+    "paper_label": "sec:robustness-summary",
+    "paper_page": 14,
+    "evidence_labels": [
+      "eq:hybrid",
+      "cor:hybrid-triangles",
+      "sec:hetero-calendar"
+    ],
+    "source_refs": [
+      "ObizhaevaWang2013",
+      "Large2007Resiliency",
+      "AlfonsiFruthSchied2010"
+    ],
+    "experiment_anchor": "network",
+    "derivation_anchor": "robustness",
+    "earlier_work": "Obizhaeva and Wang study how the recovery of liquidity affects execution. Large measures how an electronic order book recovers after a shock.",
+    "in_this_paper": "Each asset has its own clock, driven by the group’s gross trading in that asset. Adding recovery in calendar time lets us test what changes during a pause.",
+    "mp4": "06/film.mp4",
+    "poster": "06/poster.jpg",
+    "captions": "06/English.vtt",
+    "srt": "06/English.srt",
+    "transcript": "06/transcript.md",
+    "timing": "06/timing.json",
+    "shots": [
+      {
+        "heading": "A price above its benchmark",
+        "source_refs": [
+          "ObizhaevaWang2013",
+          "Large2007Resiliency",
+          "AlfonsiFruthSchied2010"
+        ]
+      },
+      {
+        "heading": "Two clocks during the pause",
+        "source_refs": []
+      },
+      {
+        "heading": "A vanishing calendar moment",
+        "source_refs": []
+      },
+      {
+        "heading": "Common recovery rates",
+        "source_refs": []
+      },
+      {
+        "heading": "Two unequal clocks",
+        "source_refs": []
+      }
+    ],
+    "sha256": "14483f5b67855406693cc5bf66dcb5e333e80605b21ff42596746f632ffc169f",
+    "file_hashes": {
+      "mp4": "14483f5b67855406693cc5bf66dcb5e333e80605b21ff42596746f632ffc169f",
+      "poster": "770bb0ea00986cd1cf20e6d92d7c3383bbe5349cfab5de36d3de2828681c84d0",
+      "captions": "268c8fc114c9ce231c2d64882672c075869094754064840fc7324f26ba69efe0",
+      "srt": "c10462f56820b4503899b866027a0eb3a9822fea903159c5c7f136aff206db31",
+      "timing": "84322d3090e1170712988ab2773f3fd22a5997e5c163b6737a94f1a61619b272",
+      "transcript": "0e0d5515eecbb2e19fc40f12ec7c6b39391b8d84283a4c45b4fbaa2c779b6c26"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "07",
+    "section": "§7",
+    "section_title": "Distance from the current state to crisis",
+    "title": "Why are exactly two cents enough?",
+    "paper_label": "sec:distance",
+    "paper_page": 16,
+    "evidence_labels": [
+      "def:distance",
+      "thm:budget",
+      "tab:distance"
+    ],
+    "source_refs": [
+      "AlmgrenChriss2001"
+    ],
+    "experiment_anchor": "distance",
+    "derivation_anchor": "t160",
+    "earlier_work": "Almgren and Chriss weigh the expected cost and risk of completing a specified trade.",
+    "in_this_paper": "We start from a given market state and ask how much more trading is needed to reach a target while balancing every dollar ledger.",
+    "mp4": "07/film.mp4",
+    "poster": "07/poster.jpg",
+    "captions": "07/English.vtt",
+    "srt": "07/English.srt",
+    "transcript": "07/transcript.md",
+    "timing": "07/timing.json",
+    "shots": [
+      {
+        "heading": "The target set",
+        "source_refs": [
+          "AlmgrenChriss2001"
+        ]
+      },
+      {
+        "heading": "After eight transfers",
+        "source_refs": []
+      },
+      {
+        "heading": "A necessary budget",
+        "source_refs": []
+      },
+      {
+        "heading": "Completing the path",
+        "source_refs": []
+      },
+      {
+        "heading": "An exact distance",
+        "source_refs": []
+      }
+    ],
+    "sha256": "f0720ef15536ac63716b112fe39c3cf4278b2aee40c024c9170b9c588c949cd6",
+    "file_hashes": {
+      "mp4": "f0720ef15536ac63716b112fe39c3cf4278b2aee40c024c9170b9c588c949cd6",
+      "poster": "5d0e12f30308ad1a91f581bfc6006ac468d6f5ad4a960e25e62fe7fc5a190e51",
+      "captions": "c7148fea142f5b1174d9c18b320fb344cae4b291c34be3735366549bf03ab944",
+      "srt": "e58157f56d6cc2ceabb9de601ac3a565db19a87ad2179a9e5d3fec681256cc63",
+      "timing": "4a7801229b111257b7f6808b0c94922b453e46f1bba7b05d3ec09feafd5ac756",
+      "transcript": "080aed62e14263b646f3948aa15e305d4bbbd5ad9f1751a33591d9504fd36271"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  },
+  {
+    "id": "08",
+    "section": "§8",
+    "section_title": "Conclusion",
+    "title": "What can the model tell us about a crash?",
+    "paper_label": "sec:discussion",
+    "paper_page": 19,
+    "evidence_labels": [
+      "sec:discussion",
+      "eq:open-all-bracket",
+      "eq:open-coverage-bracket"
+    ],
+    "source_refs": [
+      "KimRhee1997",
+      "JPX2026",
+      "ContSchaanning2017"
+    ],
+    "experiment_anchor": "open",
+    "derivation_anchor": "t129",
+    "earlier_work": "Kim and Rhee examine price limits on the Tokyo Stock Exchange.",
+    "in_this_paper": "In a hypothetical market with rolling 25% limits, five assets can close at the lower limit twice. The exact maximum remains open in the paper.",
+    "mp4": "08/film.mp4",
+    "poster": "08/poster.jpg",
+    "captions": "08/English.vtt",
+    "srt": "08/English.srt",
+    "transcript": "08/transcript.md",
+    "timing": "08/timing.json",
+    "shots": [
+      {
+        "heading": "A hypothetical price band",
+        "source_refs": [
+          "KimRhee1997",
+          "JPX2026",
+          "ContSchaanning2017"
+        ]
+      },
+      {
+        "heading": "Five independent pairs",
+        "source_refs": []
+      },
+      {
+        "heading": "Why ten cannot follow",
+        "source_refs": []
+      },
+      {
+        "heading": "The gap between five and nine",
+        "source_refs": []
+      },
+      {
+        "heading": "Three kinds of answers",
+        "source_refs": []
+      }
+    ],
+    "sha256": "15905a34d84bf8a9dc7bdd6140a1da1a2556fe9a3857890a9d451f369f14b4d0",
+    "file_hashes": {
+      "mp4": "15905a34d84bf8a9dc7bdd6140a1da1a2556fe9a3857890a9d451f369f14b4d0",
+      "poster": "1d827461658093b8d75721931c6ac05e19f2c65e4a4d3ad3713f4e81d6fb17f9",
+      "captions": "b2854672b98d1ff001c98ac99ab9aedac91f6827aa1639a9488fc7773f0ea1fb",
+      "srt": "daf5625f3bb33e8707250a2cdf6dddd8dbbad69d44fc8fb3f68517685764a052",
+      "timing": "28b96f76d670b9fa202fd8aa5191c8148076e8b8059d5304f25ef4b7b1cb8cbf",
+      "transcript": "8beb2507b97eeb3815bdc2a28695e894759cb5e94461409cd8458601230ef96e"
+    },
+    "duration_seconds": 60.0,
+    "frame_count": 1440
+  }
+]

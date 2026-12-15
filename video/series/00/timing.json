@@ -1,0 +1,109 @@
+{
+  "starts": [
+    0,
+    257,
+    512,
+    814,
+    1082
+  ],
+  "frames": 1440,
+  "cues": [
+    {
+      "scene": 0,
+      "text": "Can prices move without a headline?",
+      "frame": 0,
+      "end": 89,
+      "begin_sample": 8125,
+      "end_sample": 69107
+    },
+    {
+      "scene": 0,
+      "text": "David Romer showed how trading can reveal information that other investors lack.",
+      "frame": 89,
+      "end": 257,
+      "begin_sample": 99000,
+      "end_sample": 232006
+    },
+    {
+      "scene": 1,
+      "text": "Suppose investors learn from prices.",
+      "frame": 257,
+      "end": 356,
+      "begin_sample": 265233,
+      "end_sample": 335843
+    },
+    {
+      "scene": 1,
+      "text": "Gennotte and Leland showed how modest hedging can then trigger a sharp price break.",
+      "frame": 356,
+      "end": 512,
+      "begin_sample": 365729,
+      "end_sample": 488181
+    },
+    {
+      "scene": 2,
+      "text": "What happens after a trade?",
+      "frame": 512,
+      "end": 589,
+      "begin_sample": 520396,
+      "end_sample": 568445
+    },
+    {
+      "scene": 2,
+      "text": "Obizhaeva and Wang studied how liquidity recovers.",
+      "frame": 589,
+      "end": 714,
+      "begin_sample": 597295,
+      "end_sample": 693691
+    },
+    {
+      "scene": 2,
+      "text": "That recovery shapes the cost of trading.",
+      "frame": 714,
+      "end": 814,
+      "begin_sample": 723997,
+      "end_sample": 789526
+    },
+    {
+      "scene": 3,
+      "text": "Gatheral studied trading costs on a round trip.",
+      "frame": 814,
+      "end": 920,
+      "begin_sample": 822282,
+      "end_sample": 899722
+    },
+    {
+      "scene": 3,
+      "text": "Which combinations of impact and decay keep the expected cost nonnegative?",
+      "frame": 920,
+      "end": 1082,
+      "begin_sample": 929730,
+      "end_sample": 1058177
+    },
+    {
+      "scene": 4,
+      "text": "Now hold fundamentals fixed. Each sale funds an equal purchase.",
+      "frame": 1082,
+      "end": 1218,
+      "begin_sample": 1090339,
+      "end_sample": 1197583
+    },
+    {
+      "scene": 4,
+      "text": "The group balances every asset in dollars.",
+      "frame": 1218,
+      "end": 1318,
+      "begin_sample": 1226357,
+      "end_sample": 1297541
+    },
+    {
+      "scene": 4,
+      "text": "Can every price still fall? How much trading would it take?",
+      "frame": 1318,
+      "end": 1440,
+      "begin_sample": 1327879,
+      "end_sample": 1415815
+    }
+  ],
+  "master_sha256": "332edb14c24b08d23224655f9308024940074889cd1e6a8a7db969eea0eb4fb4"
+}

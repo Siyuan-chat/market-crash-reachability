@@ -1,0 +1,151 @@
+.rx { container-type:inline-size; min-width:0; font-variant-numeric:tabular-nums }
+.rx [hidden] { display:none!important }
+.rx p { margin:0; line-height:1.5; max-width:81ch; color:#bdcdd6 }
+.rx :is(h2,h3,p)+p, .rx .rx-panel+p { margin-top:.75em }
+.rx .eyebrow { color:var(--mint); margin-bottom:6px }
+.rx strong, .rx label { color:#eef6f8 }
+.rx button, .rx select, .rx input { font:inherit; margin:0; accent-color:var(--mint); cursor:pointer }
+.rx :is(button,input[type=number],select) {
+  color:inherit; background:#0c171d; border:1px solid #425862; border-radius:7px; padding:7px 12px
+}
+.rx input[type=number] { cursor:text; max-width:100%; width:6.2em }
+.rx select { max-width:100% }
+.rx :is(button,input[type=number],select):hover:not(:disabled) { border-color:var(--mint) }
+.rx button:disabled { cursor:default; opacity:.55 }
+.rx button:focus-visible, .rx input:focus-visible, .rx select:focus-visible {
+  outline:3px solid var(--gold); outline-offset:3px; position:relative; z-index:1
+}
+.rx-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px }
+.rx-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 5%; align-items:center }
+.rx-panel, .rx-trades {
+  background:linear-gradient(145deg,#111e25,#0d161c 72%); border:1px solid var(--line); border-radius:14px
+}
+.rx-panel { padding:clamp(12px,3cqi,32px); margin:22px 0 }
+.rx-sources { margin-top:1em; gap:6px 20px; font-size:15px }
+.rx .rx-sources a { color:var(--mint); text-underline-offset:3px }
+.rx table { width:100%; font-size:15px; line-height:1.3; border-collapse:collapse; table-layout:auto }
+.rx :is(th,td) { border:0; border-bottom:1px solid var(--line); padding:7px 4px; text-align:right; white-space:nowrap }
+.rx tr th:first-child { text-align:left }
+.rx th { font-weight:600 }
+.rx td { font-family:var(--mono); letter-spacing:-.025em }
+.rx-f { color:var(--mint) }
+.rx-r { color:var(--gold) }
+.rx-key::before { content:""; display:inline-block; width:1.35em; border-top:2px solid currentColor; vertical-align:.27em; margin-right:.4em }
+.rx-r .rx-key::before, .rx-r.rx-key::before { border-top-style:dashed }
+.rx-trades { padding:clamp(11px,1.5vw,22px) }
+.rx-trades h2 { font-size:clamp(20px,4.7cqi,26px); margin:0; line-height:1.15; letter-spacing:-.033em }
+.rx-trades .eyebrow { font-size:11px; margin-bottom:4px }
+.rx-switches { justify-content:space-between; gap:8px; margin:14px 0 8px }
+.rx-switches [role=group] { display:flex; padding:3px; gap:2px; border-radius:8px; border:1px solid #354953 }
+.rx-switches button { padding:5px 12px; font-size:14px; line-height:1.35; font-weight:600; border:0; border-radius:5px; background:none }
+.rx-switches button:hover { box-shadow:inset 0 0 0 1px var(--mint) }
+.rx-switches button[aria-pressed=true] { background:var(--mint); color:#071716 }
+.rx-trades table { font-size:14px }
+.rx-trades :is(td,th) { padding-top:5px; padding-bottom:5px }
+.rx-trades tbody tr:has(input:checked) { background:#65e5c30c }
+.rx-trades tbody tr:has(input:not([hidden])):hover { background:#65e5c317; cursor:pointer }
+.rx-trades th label { display:flex; align-items:center; gap:8px; cursor:pointer }
+.rx-trades th input { width:15px; height:15px }
+.rx-readout { display:flex; justify-content:space-between; align-items:baseline; gap:3px 10px; margin-top:12px; font:14px/1.4 var(--mono) }
+#rx-selected { font:600 14px/1.35 "Segoe UI",system-ui,sans-serif }
+#rx-position { color:var(--soft) }
+.rx-ticks { display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px; font:12px/1.2 var(--mono); color:#adc1cb; margin:16px 4px 0 0 }
+.rx-y { display:flex; flex-direction:column; justify-content:space-between; text-align:right; margin:-.55em 0; white-space:nowrap }
+.rx-x { grid-column:2; display:flex; justify-content:space-between; text-align:center; gap:4px }
+.rx-x span:nth-child(2) { font-family:"Segoe UI",system-ui,sans-serif }
+.rx-plot {
+  position:relative; height:clamp(120px,25cqi,148px); border-block:1px solid #30414a;
+  background:linear-gradient(#445963,#445963) center / 100% 1px no-repeat,
+    repeating-linear-gradient(to right,#233039 0 1px,transparent 1px 25%)
+}
+.rx-plot svg { display:block; width:100%; height:100%; overflow:visible }
+.rx-plot polyline { fill:none; stroke:currentColor; stroke-width:2.25; stroke-linejoin:round }
+.rx-plot polyline.rx-r { stroke-dasharray:7 5 }
+.rx-plot line { stroke:#dceef5; stroke-width:1.2 }
+#rx-cursor, #rx-target { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:crosshair; touch-action:pan-y }
+.rx-plot:focus-within, .rx-rule:focus-within { outline:2px solid var(--gold); outline-offset:5px }
+.rx-trades .rx-note { font-size:14px; line-height:1.4; margin-top:12px }
+.rx-trades .rx-sources { font-size:13px; margin-top:8px; gap:3px 16px }
+.rx-trades details { font-size:14px; margin-top:6px }
+.rx-trades summary { cursor:pointer; color:#ccdae0; padding-block:3px }
+.rx-trades details p { margin-top:.6em }
+.rx-fields { align-items:end; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line) }
+.rx-fields label { display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:15px }
+#rx-d { width:8em }
+#rx-reset { margin-left:auto; font-size:15px }
+#rx-invalid { color:var(--gold) }
+.rx-metrics, .rx-scale { justify-content:space-between }
+.rx-metrics strong { font-size:clamp(18px,2.4cqi,24px); color:var(--mint) }
+.rx-rule {
+  display:flex; height:40px; align-items:center; position:relative; margin:13px 8px 0; --known:50%;
+  --pattern:repeating-linear-gradient(120deg,#465d69 0 4px,#283942 4px 8px)
+}
+.rx-legend { --pattern:repeating-linear-gradient(120deg,#465d69 0 4px,#283942 4px 8px); margin:14px 0; font-size:14px }
+.rx-rule:has(#rx-known[hidden]) { --known:0% }
+.rx-rule div { height:15px }
+#rx-known { width:var(--known); background:var(--mint) }
+#rx-possible { width:calc(var(--ceiling) - var(--known)); background:var(--pattern) }
+#rx-excluded { flex:1; height:0; border-top:4px dotted var(--gold) }
+#rx-marker { position:absolute; width:4px; height:28px; background:white; transform:translateX(-50%); box-shadow:0 0 0 1px #080e12 }
+#rx-marker::before { content:""; position:absolute; top:-5px; left:-5px; width:14px; height:14px; border-radius:50%; background:white }
+.rx-legend span::before { content:""; display:inline-block; width:1.65em; height:10px; vertical-align:middle; margin-right:7px; background:var(--mint) }
+#rx-possible-label::before { background:var(--pattern) }
+.rx-legend span:last-child::before { height:0; border-top:4px dotted var(--gold); background:none }
+.rx-scale { color:var(--soft); font:13px var(--mono) }
+#rx-preset { margin-top:16px; padding-top:16px; border-top:1px solid var(--line) }
+#rx-graph svg { display:block; max-width:260px; width:100%; margin:auto }
+#rx-graph path { stroke:var(--mint); stroke-width:3; fill:none }
+#rx-graph circle { stroke:#90b9bc; fill:#142930; stroke-width:1.5 }
+#rx-graph text { text-anchor:middle; dominant-baseline:central; font:600 19px var(--mono); fill:white }
+.rx-coverage, #rx-edges { gap:6px 12px; margin-block:14px }
+#rx-k, #rx-leg { flex:1; min-width:70px; height:36px }
+#rx-edges label { display:flex; gap:6px; align-items:center; cursor:pointer; padding:5px 3px }
+#rx-edges input { width:16px; height:16px }
+.rx-steps { margin-bottom:24px; gap:10px 12px }
+#rx-step { margin-right:12px }
+.rx-bracket { justify-content:space-between; gap:8px 14px; font-size:14px }
+.rx-bracket b { display:block; font:600 clamp(18px,2.3cqi,24px)/1.45 var(--mono) }
+.rx-distance .rx-plot { height:140px }
+#rx-remaining { margin-top:1em }
+#rx-proof { margin-top:.4em; min-height:4.5em }
+@container (max-width:780px) {
+  .rx-grid { grid-template-columns:minmax(0,1fr) }
+  .rx-network .rx-grid { gap:10px }
+  #rx-graph svg { max-width:200px }
+  .rx-fields label { flex-direction:column; align-items:start }
+  #rx-reset { margin-left:0 }
+}
+@container (max-width:520px) {
+  .rx-steps strong { width:100% }
+  .rx-steps button { padding:6px 8px }
+  .rx-fields { gap:10px }
+  .rx-fields label { font-size:14px }
+  .rx-coverage { gap:5px }
+  .rx-legend { flex-direction:column; align-items:start; gap:4px }
+  .rx table { font-size:13px }
+  .rx :is(td,th) { padding-inline:2px }
+  .rx-switches button { padding-inline:8px }
+  .rx-readout { font-size:13px; gap:3px 6px }
+  .rx-ticks { gap:6px; font-size:11px }
+  .rx-bracket { font-size:13px }
+}
+@container (max-width:398px) {
+  .rx-switches button { font-size:13px; padding-inline:7px }
+  .rx-readout { display:grid; grid-template-columns:auto auto }
+  #rx-position, #rx-reverse { text-align:right }
+  .rx-trades thead .rx-key::before { display:none }
+  .rx-trades th label { gap:4px }
+  .rx-trades th input { width:13px; height:13px }
+  .rx-steps { gap:8px }
+  .rx-steps button { font-size:14px }
+  .rx-bracket { gap:8px; font-size:12px }
+  .rx-bracket .rx-key::before { width:1.1em }
+}
+@container (max-width:319px) {
+  .rx-switches { justify-content:start }
+  .rx-switches [role=group] { flex:1 }
+  .rx-switches button { flex:1 }
+  .rx table { font-size:12px }
+  .rx-bracket { display:grid; grid-template-columns:1fr 1.2fr }
+  #rx-k, #rx-leg { min-width:40px; width:40px }
+}

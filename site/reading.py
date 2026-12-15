@@ -50,7 +50,7 @@ def chapter_link(heading: Token, inline: Token) -> int:
     seconds = minutes * 60 + remainder
     heading.attrSet("id", f"t{seconds}")
     first.content = first.content[match.end():]
-    link = (f'<a class="cue" href="./?t={seconds}#film" '
+    link = (f'<a class="cue" href="index.html?t={seconds}#film" '
             f'aria-label="Watch {stamp} in the film">{stamp}</a> ')
     inline.children.insert(0, Token("html_inline", "", 0, content=link))
     return seconds
@@ -92,9 +92,9 @@ def reading_page(root: Path, filename: str, label: str, companion: str) -> str:
 <body>
 <a class="skip" href="#main">Skip to the {label.lower()}</a>
 <header class="wrap">
-  <a class="identity" href="./"><img src="mark.svg" width="34" height="34" alt="">Market reachability</a>
+  <a class="identity" href="index.html"><img src="mark.svg" width="34" height="34" alt="">Market reachability</a>
   <nav aria-label="Related material">
-    <a href="./#film">Film</a>
+    <a href="index.html#film">Film</a>
     <a href="{companion.lower()}.html">{companion}</a>
     <a href="paper.pdf">Paper PDF</a>
   </nav>

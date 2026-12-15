@@ -1,0 +1,407 @@
+"""Offline regression checks. Run python -B site/test_site.py after site/build.py."""
+from collections import Counter
+from functools import lru_cache
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+import math
+from pathlib import Path
+import re
+import struct
+import unittest
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "build" / "pages"
+SERIES = ROOT / "video" / "series"
+BASE = "https://siyuan-chat.github.io/market-crash-reachability/"
+REPO = "https://github.com/Siyuan-chat/market-crash-reachability"
+TITLE = "When Can Markets Crash Without News?"
+FILM = "When-Can-Markets-Crash-Without-News.mp4"
+IDS = [f"{n:02}" for n in range(9)]
+PAGES = [20, 1, 2, 4, 8, 11, 14, 16, 19]
+FURTHER = {"AlfonsiFruthSchied2010", "BucciEtAl2019", "KimRhee1997"}
+TEX = REPO + "/blob/frozen-2026-12-14/paper/paper.tex#L"
+BIB = """@unpublished{Ye2026MarketCrash,
+  author = {Ye, Siyuan},
+  title  = {When Can Markets Crash Without News?},
+  year   = {2026},
+  month  = dec,
+  note   = {Frozen preprint, 14 December 2026},
+  url    = {https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.pdf}
+}"""
+
+
+@lru_cache(maxsize=128)
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def unique(items):
+    return len(items) == len(set(items))
+
+
+class Page(HTMLParser):
+    """Keep visible link text separate from JSON, markup and code."""
+    def __init__(self, html):
+        super().__init__()
+        self.ids, self.urls, self.links, self.times = [], [], [], []
+        self.meta, self.scripts, self.tags = {}, {}, Counter()
+        self.catalog, self.sections, self._section = [], {}, None
+        self.words, self._link, self._script = [], None, None
+        self.feed(html)
+        self.close()
+        self.text = " ".join("".join(self.words).split())
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags[tag] += 1
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "section" and a.get("id"):
+            self._section = a["id"]
+            self.sections[self._section] = []
+        if tag == "a" and self._section:
+            self.sections[self._section].append(a.get("href"))
+        if tag == "a" and "data-episode" in a:
+            self.catalog.append(a)
+        if tag == "meta":
+            self.meta[a.get("name") or a.get("property")] = a.get("content")
+        if "data-time" in a:
+            self.times.append(int(a["data-time"]))
+        for key in ("href", "src", "poster", "data-video", "data-poster", "data-track"):
+            if key in a:
+                self.urls.append(a[key] or "")
+        if tag == "a" and "href" in a:
+            self._link = (a["href"], [])
+        if tag == "img" and self._link:
+            self._link[1].append(a.get("alt", ""))
+        if tag == "script":
+            self._script = a.get("id", "")
+            self.scripts[self._script] = ""
+        if tag in ("p", "li", "div", "td", "section", "br", "h1", "h2", "h3"):
+            self.words.append(" ")
+
+    def handle_data(self, data):
+        if self._script is not None:
+            self.scripts[self._script] += data
+        else:
+            self.words.append(data)
+            if self._link:
+                self._link[1].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self._section = None
+        if tag == "script":
+            self._script = None
+        if tag == "a" and self._link:
+            href, words = self._link
+            self.links.append((href, " ".join("".join(words).split())))
+            self._link = None
+
+
+def destination(owner, url):
+    """Resolve like a browser under the project subpath, before checking file existence."""
+    if not url.strip() or url == "#" or "\\" in url:
+        raise ValueError(f"Empty or malformed link {url!r}")
+    parsed = urlsplit(urljoin(BASE + owner, url))
+    if parsed.scheme != "https":
+        raise ValueError(f"Unexpected scheme in {url}")
+    base = urlsplit(BASE)
+    if parsed.netloc != base.netloc:
+        return None
+    path = unquote(parsed.path)
+    if not path.startswith(base.path) or ".." in path.split("/") or "\\" in path:
+        raise ValueError(f"Outside the project {url}")
+    name = path[len(base.path):] or "index.html"
+    pairs = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True) if parsed.query else []
+    query = dict(pairs)
+    fragment = unquote(parsed.fragment)
+    if pairs:
+        if name != "index.html" or len(query) != len(pairs):
+            raise ValueError(f"Invalid query {url}")
+        if set(query) == {"t"} and fragment == "film":
+            if not query["t"].isdigit() or not 0 <= int(query["t"]) < 188:
+                raise ValueError(f"Bad overview time {url}")
+        elif set(query) in ({"episode"}, {"episode", "at"}) and fragment == "series":
+            if query["episode"] not in IDS or ("at" in query and
+                    not re.fullmatch(r"\d+(?:\.\d+)?", query["at"])):
+                raise ValueError(f"Invalid episode {url}")
+        else:
+            raise ValueError(f"Unknown player link {url}")
+    if name.endswith(".pdf") and fragment and not re.fullmatch(r"page=(?:[1-9]|[1-6]\d|7[01])", fragment):
+        raise ValueError(f"Bad PDF fragment {url}")
+    return name, query, fragment
+
+
+class URLTests(unittest.TestCase):
+    def test_subpath_and_fragments(self):
+        self.assertEqual(destination("episode-03.html", "index.html?episode=03&at=1.25#series"),
+                         ("index.html", {"episode": "03", "at": "1.25"}, "series"))
+        self.assertEqual(destination("transcript.html", "./?t=79#film"),
+                         ("index.html", {"t": "79"}, "film"))
+        self.assertEqual(destination("index.html", "paper.pdf#page=71"), ("paper.pdf", {}, "page=71"))
+        self.assertEqual(destination("nested/page.html", "../series/05/English.vtt"),
+                         ("series/05/English.vtt", {}, ""))
+        self.assertEqual(destination("index.html", "#cite"), ("index.html", {}, "cite"))
+        self.assertEqual(Page('<a href="?episode=01&amp;at=2#series">Go</a>').urls,
+                         ["?episode=01&at=2#series"])
+
+    def test_bad_links(self):
+        for link in ("", "#", "/paper.pdf", "../escape", "%2e%2e/escape", "paper.pdf#page=0",
+                     "paper.pdf#page=72", "?episode=9#series", "?episode=00&episode=01#series",
+                     "?episode=03&at=-1#series", "?at=2#series", "?t=188#film", "?t=0#series"):
+            with self.subTest(link=link), self.assertRaises(ValueError):
+                destination("index.html", link)
+
+
+class PublishedSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not (SITE / "index.html").is_file():
+            raise FileNotFoundError("Run python site/build.py before testing the generated site")
+        cls.files = {p.relative_to(SITE).as_posix() for p in SITE.rglob("*") if p.is_file()}
+        cls.pages = {name: Page(read(SITE / name)) for name in cls.files if name.endswith(".html")}
+        cls.home = cls.pages["index.html"]
+        cls.entries = json.loads(read(SERIES / "manifest.json"))
+        cls.refs = json.loads(read(SERIES / "references.json"))
+        cls.readme = read(ROOT / "README.md")
+        cls.tex = read(ROOT / "paper" / "paper.tex")
+        cls.durations = {r["id"]: r["duration_seconds"] for r in cls.entries}
+
+    def check_repo_link(self, url):
+        parts = urlsplit(url)
+        path = unquote(parts.path)
+        if parts.scheme:
+            match = re.match(re.escape(REPO) + r"/(?:blob|tree)/(?:main|frozen-2026-12-14)/", url)
+            if not match:
+                return
+            path = unquote(urlsplit(url[match.end():]).path)
+        target = (ROOT / (path or "README.md")).resolve()
+        self.assertTrue(target.is_relative_to(ROOT) and target.exists(), url)
+        anchor = unquote(parts.fragment)
+        if not anchor:
+            return
+        if target.suffix == ".pdf":
+            destination("index.html", "paper.pdf#" + anchor)
+        elif target.suffix == ".md":
+            source = read(target)
+            headings = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                        for h in re.findall(r"^#+ (.+)$", source, re.M)}
+            self.assertTrue(anchor in headings or f'id="{anchor}"' in source, url)
+        else:
+            lines = re.fullmatch(r"L(\d+)(?:-L(\d+))?", anchor)
+            self.assertIsNotNone(lines, url)
+            start, end = lines.groups()
+            self.assertTrue(1 <= int(start) <= int(end or start) <= len(read(target).splitlines()), url)
+
+    def check_target(self, owner, url):
+        target = destination(owner, url)
+        if target is None:
+            self.check_repo_link(url)
+            return
+        name, query, fragment = target
+        self.assertIn(name, self.files, url)
+        if "at" in query:
+            self.assertLess(float(query["at"]), self.durations[query["episode"]], url)
+        if fragment and not name.endswith(".pdf"):
+            self.assertIn(fragment, self.pages[name].ids, url)
+
+    def test_all_html_links(self):
+        for name, page in self.pages.items():
+            duplicates = [key for key, count in Counter(page.ids).items() if count > 1]
+            self.assertFalse(duplicates, (name, duplicates))
+            self.assertTrue(all(page.ids), name)
+            for url in page.urls:
+                with self.subTest(page=name, url=url):
+                    self.check_target(name, url)
+        self.assertTrue({"film", "series", "prior-work", "trades", "activity", "bound", "network",
+                         "distance", "framework", "open", "resources", "cite"} <= set(self.home.ids))
+
+    def test_metadata_and_citation(self):
+        self.assertEqual(read(SITE / "paper.bib").strip(), BIB)
+        self.assertEqual(self.readme.count(BIB), 1)
+        self.assertEqual("".join(self.home.words).count(BIB), 1)
+        self.assertIn("paper.bib", self.home.urls)
+        self.assertIn(BASE, self.home.urls)
+        for key, expected in {
+            "citation_title": TITLE, "citation_author": "Siyuan Ye",
+            "citation_publication_date": "2026/12/14", "citation_pdf_url": BASE + "paper.pdf",
+            "og:title": TITLE, "og:url": BASE, "og:image": BASE + "share.png",
+            "twitter:card": "summary_large_image", "twitter:image": BASE + "share.png",
+        }.items():
+            self.assertEqual(self.home.meta[key], expected)
+        for key in ("description", "og:image:alt", "twitter:image:alt"):
+            self.assertTrue(self.home.meta[key].strip())
+        self.assertEqual(struct.unpack(">II", (SITE / "share.png").read_bytes()[16:24]), (1200, 630))
+        self.assertEqual(digest(SITE / "paper.pdf"),
+                         "ff9f102dd8c0435ef9a7ac231633b462a9ecf32bb13bb8da683af74bf47e803a")
+
+    def test_overview_and_experiments(self):
+        self.assertEqual(self.home.tags["video"], 1)
+        self.assertEqual(self.home.times, [0, 21, 41, 48, 79, 113, 143, 160, 178])
+        self.assertEqual(digest(SITE / FILM), digest(ROOT / "video" / FILM))
+        timings = json.loads(read(ROOT / "video" / "timing.json"))
+        self.assertEqual(len(timings), 13)
+        for name in ("transcript.html", "derivations.html"):
+            times = [int(q["t"]) for url in self.pages[name].urls
+                     if (q := dict(parse_qsl(urlsplit(url).query))) and "t" in q]
+            self.assertEqual(times, [row["start"] // 24 for row in timings])
+        prices = json.loads(self.home.scripts["price-data"])
+        self.assertEqual(set(prices), {"sequential", "overlap"})
+        for trials in prices.values():
+            self.assertEqual(set(trials), {"2", "20"})
+            for orders in trials.values():
+                self.assertEqual(len(orders), 2)
+                for curves in orders:
+                    self.assertEqual(len(curves), 3)
+                    for curve in curves:
+                        self.assertEqual(len(curve), 541)
+                        self.assertEqual(curve[0], 1)
+                        self.assertTrue(all(math.isfinite(x) and x > 0 for x in curve))
+        self.assertEqual(len(json.loads(self.home.scripts["prefix-data"])), 10)
+
+    def test_readme_and_prologue(self):
+        for url in re.findall(r"\]\(([^)\s]*)\)", self.readme):
+            with self.subTest(url=url):
+                self.assertTrue(url.strip())
+                if url.startswith(BASE):
+                    self.check_target("index.html", url)
+                else:
+                    self.check_repo_link(url)
+        self.assertEqual(self.readme.count("https://github.com/user-attachments/assets/"), 1)
+        self.assertIn("docs/RELATED_WORK.md", self.readme)
+        self.assertIn("docs/RESULTS_AND_EVIDENCE.md", self.readme)
+        evidence = read(ROOT / "docs" / "RESULTS_AND_EVIDENCE.md")
+        for key in ("Area", "Aggregate", "Endpoint", "Distance"):
+            self.assertIn(f"formal/Final/{key}.lean", self.readme)
+            self.assertIn(f"formal/Final/{key}.lean", evidence)
+        for workflow in ("paper", "lean", "pages"):
+            url = f"{REPO}/actions/workflows/{workflow}.yml"
+            self.assertIn(f"]({url}/badge.svg)]({url})", self.readme)
+            self.assertTrue((ROOT / ".github" / "workflows" / f"{workflow}.yml").is_file())
+        self.assertEqual(re.findall(r"\?episode=(\d\d)#series", self.readme), IDS)
+        prologue = {"Romer1993", "GennotteLeland1990", "ObizhaevaWang2013", "Gatheral2010"}
+        self.assertEqual(set(self.entries[0]["source_refs"]), prologue)
+        for ref in self.refs:
+            if ref["id"] in prologue:
+                label = ref["short"].replace("&", "and")
+                self.assertIn(f"[{label}]({ref['url']})", self.readme)
+                self.assertIn((ref["url"], label), self.home.links)
+
+    def test_source_attribution(self):
+        source = self.pages["sources.html"]
+        guide = read(ROOT / "docs" / "RELATED_WORK.md")
+        ids = [ref["id"] for ref in self.refs]
+        self.assertTrue(unique(ids))
+        self.assertEqual(len(ids), 16)
+        self.assertEqual({r["id"] for r in self.refs if not r["cited_in_frozen_text"]}, FURTHER)
+        for r in self.refs:
+            key = r["id"]
+            with self.subTest(key=key):
+                self.assertEqual(key, r["bibkey"])
+                self.assertRegex(self.tex, r"(?m)^@\w+\{" + re.escape(key) + ",")
+                locations = [i for i, line in enumerate(self.tex.splitlines(), 1) if any(
+                    key in keys.split(",") for keys in re.findall(r"\\cite\{([^}]+)\}", line))]
+                self.assertEqual(locations, r["paper_locations"])
+                self.assertEqual(bool(locations), r["cited_in_frozen_text"])
+                role = "Exchange rules" if key == "JPX2026" else (
+                    "Further reading" if key in FURTHER else "Cited in the paper")
+                self.assertEqual(r["role"], role)
+                self.assertEqual(r["episode_ids"], [e["id"] for e in self.entries if key in e["source_refs"]])
+                self.assertTrue(r["episode_ids"])
+                links = source.sections[key]
+                self.assertIn(r["url"], links)
+                for n in locations + [r["connection_line"]]:
+                    self.assertIn(TEX + str(n), links)
+                for number in r["episode_ids"]:
+                    self.assertIn(f"index.html?episode={number}#series", links)
+                self.assertEqual(guide.count(f'id="{key}"'), 1)
+                for field in ("short", "title", "authors", "venue", "evidence_location", "claim", "connection"):
+                    self.assertTrue(r[field].strip())
+                    self.assertIn(r[field], guide)
+                    self.assertIn(r[field], source.text)
+                self.assertIn(r["url"], guide)
+
+    def test_episode_directory_and_media(self):
+        self.assertEqual([e["id"] for e in self.entries], IDS)
+        self.assertEqual([e["section"] for e in self.entries], ["Prologue"] + [f"§{i}" for i in range(1, 9)])
+        self.assertEqual([e["paper_page"] for e in self.entries], PAGES)
+        self.assertEqual([card["data-episode"] for card in self.home.catalog], IDS)
+        expected = {"index.html", "sources.html", "transcript.html", "derivations.html",
+                    FILM, "Cover.png", "english.vtt", "app.js", "screen.css", "reading.css",
+                    "experiments.css", "experiments.js", "mark.svg", "paper.pdf", "paper.bib", "share.png"}
+        for e, card in zip(self.entries, self.home.catalog):
+            number = e["id"]
+            with self.subTest(episode=number):
+                self.assertEqual(card["href"], f"index.html?episode={number}#series")
+                self.assertIn(e["title"], self.home.text)
+                self.assertIn(e["earlier_work"], self.home.text)
+                self.assertIn(e["in_this_paper"], self.home.text)
+                self.assertIn(f"[{e['title']}]({BASE}?episode={number}#series)", self.readme)
+                row = next(line for line in self.readme.splitlines() if f"?episode={number}#series" in line)
+                self.assertIn(f"paper/paper.pdf#page={e['paper_page']}", row)
+                self.assertIn(BASE + "#" + e["experiment_anchor"], row)
+                self.assertEqual(float(card["data-length"]), round(e["duration_seconds"]))
+                self.assertTrue(50 <= e["duration_seconds"] <= 70)
+                self.assertEqual(e["frame_count"], round(24 * e["duration_seconds"]))
+                self.assertEqual(e["sha256"], e["file_hashes"]["mp4"])
+                for k, filename in {"mp4": "film.mp4", "poster": "poster.jpg",
+                                    "captions": "English.vtt", "srt": "English.srt"}.items():
+                    path = f"series/{number}/{filename}"
+                    expected.add(path)
+                    self.assertEqual(path, "series/" + e[k])
+                    self.assertIn(path, self.home.urls)
+                    self.assertEqual(digest(SITE / path), e["file_hashes"][k])
+                for attr, key in (("video", "mp4"), ("poster", "poster"), ("track", "captions")):
+                    self.assertEqual(card[f"data-{attr}"], "series/" + e[key])
+                transcript = f"episode-{number}.html"
+                expected.add(transcript)
+                self.assertIn(transcript, self.home.urls)
+        self.assertEqual(self.files, expected)
+
+    def test_timed_evidence(self):
+        refs = {r["id"]: r for r in self.refs}
+        labels = {name: i for i, line in enumerate(self.tex.splitlines(), 1)
+                  for name in re.findall(r"\\label\{([^}]+)\}", line)}
+        for e in self.entries:
+            number = e["id"]
+            with self.subTest(episode=number):
+                transcript = self.pages[f"episode-{number}.html"]
+                timing = json.loads(read(SERIES / e["timing"]))
+                self.assertEqual(timing["frames"], e["frame_count"])
+                self.assertTrue(unique(e["source_refs"]))
+                self.assertTrue(e["source_refs"])
+                self.assertEqual(set(e["source_refs"]), {k for shot in e["shots"] for k in shot["source_refs"]})
+                self.assertEqual(len(e["shots"]), 5)
+                self.assertEqual(len(timing["starts"]), 5)
+                self.assertEqual(timing["starts"], sorted(set(timing["starts"])))
+                self.assertEqual(timing["starts"][0], 0)
+                times = []
+                for url in transcript.urls:
+                    query = dict(parse_qsl(urlsplit(url).query))
+                    if "at" in query:
+                        self.assertEqual(query["episode"], number)
+                        times.append(float(query["at"]))
+                self.assertEqual(len(times), 5)
+                for i, shot in enumerate(e["shots"]):
+                    self.assertAlmostEqual(times[i], timing["starts"][i] / 24, delta=.001)
+                    self.assertIn(shot["heading"], transcript.text)
+                    for key in shot["source_refs"]:
+                        self.assertIn(refs[key]["url"], transcript.urls)
+                        self.assertIn("sources.html#" + key, transcript.urls)
+                for key in [e["paper_label"], *e["evidence_labels"]]:
+                    self.assertIn(key, labels)
+                    self.assertIn(TEX + str(labels[key]), transcript.urls)
+                self.assertIn(f"paper.pdf#page={e['paper_page']}", transcript.urls)
+                self.assertIn("index.html#" + e["experiment_anchor"], transcript.urls)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
