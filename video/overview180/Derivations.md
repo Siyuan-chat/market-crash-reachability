@@ -54,13 +54,29 @@ Concentration lowers the sum of square roots. Rotating the high weight allows re
 
 $$u_i(T)=\tfrac12(x_i(T)^2-1)+K a_0\int_0^T x_i(t)(x_i(t)-1)\,dt.$$
 
-The proof partitions by integrated excess contribution, smooths the switches, corrects the cut times, and tunes the low weight. The pairing lemma supplies admissible bilateral flows. At $R(T)=\sqrt{10}/2$ and uniform weights every price is $1/2$. Equal balances summing to zero vanish individually.
+The proof partitions by integrated excess contribution, smooths the switches, corrects the cut times, and tunes the low weight. The pairing lemma supplies admissible bilateral flows. Theorem F.3 permits simultaneous purchases and sales at the same asset. Sequential executions approach these prices at the same turnover, as [Remark F.9](../../paper/paper.pdf#page=41) explains. At $R(T)=\sqrt{10}/2$ and uniform weights every price is $1/2$. Equal balances summing to zero vanish individually.
 
 **Analytical existence** uses $K=4\times10^{-18},T=40,M=2\times10^{19}$. **Numerical replay** uses the [radial solver](../global_paths.py) at $K=1/75,M=6000$. The wheel follows the radius and relative weights of the same samples as the Blender layers. Its numbered markers label the assets. The interval strip follows the calibrated switch times. Animation time expands fast changes in direction.
 
 The nine-target family has a distinct path. Each target has $Y_i=q^2$ at the end, so $0<x_i=qR\le q\sqrt{10}\to0$ as $q\downarrow0$. The displayed floating-point example uses $q=0.01$. The final price is positive. See §4 and the construction proofs.
 
-## 02:20 • Two lower closes
+## 02:20 • Why p = 1 matters
+
+Keep ten assets on a complete network and require closed dollar ledgers. For 90% coverage, the mean log loss and at least nine individual log losses must reach the target $\delta$. Work in units $F=\eta=1$ with price impact $g_p(s)=s^p$ per share and $p\ge0$.
+
+To push one price from 1 down to $x=e^{-\delta}$, the seller must work against recovery below the benchmark. Even ignoring that resistance, a price drop of magnitude $|ds|$ needs at least $s^{-p}|ds|$ shares. The [gross-sales bound](../../paper/paper.pdf#page=11) is
+
+$$H_i^-\ge \int_{e^{-\delta}}^1 s^{-p}\,ds.$$
+
+The [animated curves](../threshold.py) plot the right side as the target gets deeper. They are lower bounds on shares sold per target asset. The horizontal axis is log loss.
+
+- For $0\le p<1$, the bound tends to $1/(1-p)$. For $p=1/2$, this limit is two shares.
+- At $p=1$, the bound is $\log(1/x)=\delta$. Each halving adds $\log 2$ shares. A fixed finite cap eventually fails.
+- For $p>1$, the bound is $(e^{(p-1)\delta}-1)/(p-1)$, which grows exponentially in $\delta$.
+
+A finite lower bound alone cannot establish feasibility. The rotation and compensating asset supply the other direction. Theorem 4.1 proves that a single choice of positive recovery strength $K$, horizon and finite turnover, gross-sales and share-rate limits can support arbitrarily deep losses at 90% coverage exactly for $0\le p<1$. These choices can depend on $p$ and remain fixed as depth increases. Stronger recovery can create a floor. Corollary 4.2 obtains the same threshold for a no-short inventory budget using a separate wealth inequality.
+
+## 02:40 • Two lower closes
 
 With $p=0,K=2$ and rolling ±25% limits, [paired_cycles.py](../paired_cycles.py) buys the target up to 1.10. A small excursion above that level followed by a sale brings the price back to 1.10 with positive net purchases $J$. The inset magnifies the first three cycles using their actual price samples.
 
@@ -68,10 +84,22 @@ Choose amplitude so $B_0+88J=D_1+D_2$, where $D_1,D_2$ fund the two final sales.
 
 This footage is a numerical replay of the analytical pairing construction in §4.2 and Appendix F.3. The manuscript also supplies a separate interval-verified nine-excursion witness with index loss above 16%. Its index result is specific to that witness.
 
-## 02:34 • Distance to crisis
+## 02:54 • Distance to crisis
 
 The opening line in this scene represents the minimization over feasible continuations. Here the target has full coverage, log loss of at least 2 bp on each asset, and final dollar closure. The remaining distance is the infimum of further paired turnover reaching that set under the model and constraints of §7.
 
 Return to three assets at $p=K=1$, now with sequential 2¢ orders. After eight transfers the balances are $(0,+2,-2)$ cents. One cent transferred reduces absolute imbalance by at most two cents. Hence the necessary remaining turnover is at least $\tfrac12\sum_i|X_i|=2$ cents. Selling B to buy C for exactly 2¢ closes all ledgers and yields terminal log losses of about 4.07, 3.77 and 3.47 bp. The sufficient and necessary amounts agree. Distance after eight trades is 2¢ and after nine is zero.
 
 The 3.77 bp loss for B comes from sequential execution. The earlier 2.40 bp loss comes from overlapping orders. Distance measures conditional reachability in units of turnover.
+
+### Same prices, different distances in EP07
+
+The second half of EP07 is a new [model illustration](../contrast.py) of [§7](../../paper/paper.pdf#page=18). The two prefixes share a deadline, the same 2 log bp target for all three assets, $p=K=1$, positive remaining time and no binding resource caps. Prices start at one. Paired turnover is measured in normalized dollars.
+
+The left market waits. In the right market, $A$ funds a purchase of $B$ for $h=0.60$. The two prices become $e^{-h}$ and $2-e^{-h}$. Reverse the transfer for exactly $r=\log(2-e^{-h})$ dollars. The price of $B$ becomes $(2-e^{-h})e^{-r}=1$. Their sum remains two, so $A$ also returns to one. The third asset never traded. Both snapshots therefore have identical prices at the same time.
+
+The left market can execute the nine-trade path in Table S1 for 18¢. The right market has balances $(-(h-r),h-r,0)$. Closure alone requires at least $h-r$ dollars, about 22.76¢. A mirrored two-trade block followed by the nine transfers proves the right distance is finite. Hence
+
+$$\mathfrak D_{\mathrm L}\le 0.18 < 0.22 < h-r\le \mathfrak D_{\mathrm R}.$$
+
+These are separated bounds. The exact 2¢ result earlier in the episode belongs to a different state.

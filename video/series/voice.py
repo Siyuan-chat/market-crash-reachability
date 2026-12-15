@@ -18,7 +18,7 @@ def score():
     EspeakWrapper.set_library(espeakng_loader.get_library_path())
     lines=[s for ep in load(HERE/'script.json') for scene in ep for s in scene]
     def spoken(s):
-        for token,value in [('3.3%','three point three percent'),('3.77','three point seven seven'),
+        for token,value in [('exponent p ', 'exponent pee '),('of B to buy C.', 'of Bee to buy See.'),('3.3%','three point three percent'),('3.77','three point seven seven'),
             ('0.9','zero point nine'),('1.18','one point one eight'),('56.25%','fifty six and a quarter percent'),('25%','twenty five percent'),
             ('75%','seventy five percent'),
             ('Obizhaeva','Obee zhayeva'),('Gennotte','Zhenott'),('B’s',"Bee's"),('Asset A is','Asset Ay is')]:

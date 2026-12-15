@@ -1,63 +1,64 @@
 WEBVTT
 
 1
-00:00:00.083 --> 00:00:03.250
-Here is the target for three assets.
+00:00:00.083 --> 00:00:04.458
+All three assets must lose at
+least two log basis points.
 
 2
-00:00:03.417 --> 00:00:06.875
-Each must lose at least two log basis points.
+00:00:04.625 --> 00:00:08.875
+After eight trades, two
+dollar balances remain open.
 
 3
-00:00:07.042 --> 00:00:10.833
-Every dollar balance must return to zero.
+00:00:09.042 --> 00:00:12.583
+The absolute balances add up to four cents.
 
 4
-00:00:11.000 --> 00:00:14.958
-Eight transfers have already
-cleared, one at a time.
+00:00:12.750 --> 00:00:17.375
+Each cent transferred clears at
+most two cents of imbalance.
 
 5
-00:00:15.125 --> 00:00:19.875
-Asset A is balanced. B has
-two cents of net purchases.
+00:00:17.542 --> 00:00:20.583
+Sell two cents of B to buy C.
 
 6
-00:00:20.042 --> 00:00:23.000
-C has two cents of net sales.
+00:00:20.750 --> 00:00:25.333
+All three losses meet the target
+and every balance closes.
 
 7
-00:00:23.167 --> 00:00:29.500
-Transferring one cent can reduce the total
-absolute imbalance by at most two cents.
+00:00:25.500 --> 00:00:28.750
+The distance was exactly two cents.
 
 8
-00:00:29.667 --> 00:00:34.917
-Four cents of imbalance therefore
-require at least two cents of trading.
+00:00:28.917 --> 00:00:32.875
+Can identical prices hide different distances?
 
 9
-00:00:35.083 --> 00:00:38.875
-Sell two cents of B and buy two cents of C.
+00:00:33.042 --> 00:00:36.208
+Compare two markets at the same time.
 
 10
-00:00:39.042 --> 00:00:42.875
-That single transfer closes both balances.
+00:00:36.375 --> 00:00:43.667
+The first waits. The second trades sixty cents,
+then reverses just enough to restore every price.
 
 11
-00:00:43.042 --> 00:00:46.750
-All three losses now exceed the target.
+00:00:43.833 --> 00:00:47.958
+In the first market, nine
+trades of two cents suffice.
 
 12
-00:00:46.917 --> 00:00:51.542
-The necessary amount and the cost
-of a working solution agree.
+00:00:48.125 --> 00:00:51.250
+So eighteen cents is an upper bound.
 
 13
-00:00:51.708 --> 00:00:56.500
-Just before that last trade, the
-distance was exactly two cents.
+00:00:51.417 --> 00:00:56.500
+In the second, settling the balances
+alone takes over twenty-two cents.
 
 14
 00:00:56.667 --> 00:00:59.917
-After it, the distance is zero.
+Same prices. Different distances.

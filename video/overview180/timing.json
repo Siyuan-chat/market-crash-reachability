@@ -1,13 +1,13 @@
 {
   "fps": 24,
-  "frames": 4320,
+  "frames": 4800,
   "rate": 24000,
   "style": {
     "af_heart": 0.65,
     "af_sarah": 0.35
   },
   "speed": 1.0,
-  "voice_sha": "ee3322466a2245965b0aacb9c3c2a1a57b02c807e0d9ac04695205b6cb0d8d0f",
+  "voice_sha": "83f6be9035319d95d9275111131449885bccb1866ca8966ad708f03a94241dad",
   "chapters": [
     {
       "start": 0,
@@ -31,10 +31,14 @@
     },
     {
       "start": 140,
+      "title": "Why p = 1 matters"
+    },
+    {
+      "start": 160,
       "title": "Two lower closes"
     },
     {
-      "start": 154,
+      "start": 174,
       "title": "Distance to crisis"
     }
   ],
@@ -400,85 +404,130 @@
       "out_sample": 3342705
     },
     {
-      "text": "Now set daily price limits of 25%.",
+      "text": "How many shares must be sold?",
       "shot": 5,
       "part": 0,
       "frame": 3360,
-      "end": 3458,
-      "in_sample": 3369200,
-      "out_sample": 3439321
+      "end": 3413,
+      "in_sample": 3364668,
+      "out_sample": 3403522
+    },
+    {
+      "text": "The impact exponent p sets this lower bound.",
+      "shot": 5,
+      "part": 1,
+      "frame": 3413,
+      "end": 3496,
+      "in_sample": 3417781,
+      "out_sample": 3486294
+    },
+    {
+      "text": "Below one, the integral stays finite as prices approach zero.",
+      "shot": 5,
+      "part": 2,
+      "frame": 3496,
+      "end": 3605,
+      "in_sample": 3500734,
+      "out_sample": 3595390
+    },
+    {
+      "text": "At one, it grows logarithmically. Above one, even faster.",
+      "shot": 5,
+      "part": 3,
+      "frame": 3605,
+      "end": 3708,
+      "in_sample": 3609678,
+      "out_sample": 3698501
+    },
+    {
+      "text": "Only below one can suitable recovery make this possible with fixed resources.",
+      "shot": 5,
+      "part": 4,
+      "frame": 3708,
+      "end": 3840,
+      "in_sample": 3712752,
+      "out_sample": 3830353
+    },
+    {
+      "text": "Now set daily price limits of 25%.",
+      "shot": 6,
+      "part": 0,
+      "frame": 3840,
+      "end": 3938,
+      "in_sample": 3849200,
+      "out_sample": 3919321
     },
     {
       "text": "Above the benchmark, price cycles build up a balance for two final sales.",
-      "shot": 5,
+      "shot": 6,
       "part": 1,
-      "frame": 3458,
-      "end": 3590,
-      "in_sample": 3467056,
-      "out_sample": 3571614
+      "frame": 3938,
+      "end": 4070,
+      "in_sample": 3947056,
+      "out_sample": 4051614
     },
     {
       "text": "Five assets can close at their lower limit twice in a row.",
-      "shot": 5,
+      "shot": 6,
       "part": 2,
-      "frame": 3590,
-      "end": 3696,
-      "in_sample": 3599057,
-      "out_sample": 3677613
+      "frame": 4070,
+      "end": 4176,
+      "in_sample": 4079057,
+      "out_sample": 4157613
     },
     {
       "text": "How much more trading would reach a target loss?",
-      "shot": 6,
+      "shot": 7,
       "part": 0,
-      "frame": 3696,
-      "end": 3784,
-      "in_sample": 3705367,
-      "out_sample": 3764981
+      "frame": 4176,
+      "end": 4264,
+      "in_sample": 4185367,
+      "out_sample": 4244981
     },
     {
       "text": "Return to three assets. Each must lose at least two basis points.",
-      "shot": 6,
+      "shot": 7,
       "part": 1,
-      "frame": 3784,
-      "end": 3910,
-      "in_sample": 3793723,
-      "out_sample": 3890260
+      "frame": 4264,
+      "end": 4390,
+      "in_sample": 4273723,
+      "out_sample": 4370260
     },
     {
       "text": "Execute one order at a time.",
-      "shot": 6,
+      "shot": 7,
       "part": 2,
-      "frame": 3910,
-      "end": 3980,
-      "in_sample": 3919556,
-      "out_sample": 3960597
+      "frame": 4390,
+      "end": 4460,
+      "in_sample": 4399556,
+      "out_sample": 4440597
     },
     {
       "text": "After eight transfers, closing the balances takes at least two cents.",
-      "shot": 6,
+      "shot": 7,
       "part": 3,
-      "frame": 3980,
-      "end": 4105,
-      "in_sample": 3989417,
-      "out_sample": 4085880
+      "frame": 4460,
+      "end": 4585,
+      "in_sample": 4469417,
+      "out_sample": 4565880
     },
     {
       "text": "Moving two cents from B to C also reaches every loss target.",
-      "shot": 6,
+      "shot": 7,
       "part": 4,
-      "frame": 4105,
-      "end": 4234,
-      "in_sample": 4114656,
-      "out_sample": 4214396
+      "frame": 4585,
+      "end": 4714,
+      "in_sample": 4594656,
+      "out_sample": 4694396
     },
     {
       "text": "That gives us an exact distance to crisis.",
-      "shot": 6,
+      "shot": 7,
       "part": 5,
-      "frame": 4234,
-      "end": 4320,
-      "in_sample": 4243384,
-      "out_sample": 4300948
+      "frame": 4714,
+      "end": 4800,
+      "in_sample": 4723384,
+      "out_sample": 4780948
     }
   ]
 }

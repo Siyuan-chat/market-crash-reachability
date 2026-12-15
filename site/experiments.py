@@ -344,7 +344,7 @@ def distance_block(rows):
     <a href="paper.pdf#page=18">Definition 7.1 · Distance to crisis</a>
     <a href="paper.pdf#page=19">Theorem 7.3 · Remaining budget</a>
     <a href="paper.pdf#page=61">§S1.5 · Eq. (S1.17) and Table S1</a>
-    <a href="derivations.html#t154">Derivation</a>
+    <a href="derivations.html#t174">Derivation</a>
     <a href="{BLOB}main/video/model.py#L82-L128">Source</a>
   </div>
   {json_data("prefix-data", rows)}

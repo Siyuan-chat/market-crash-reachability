@@ -176,43 +176,66 @@ On a different path,
 nine prices can approach zero.
 
 41
-00:02:20,042 --> 00:02:24,042
-Now set daily price limits of 25%.
+00:02:20,042 --> 00:02:22,167
+How many shares must be sold?
 
 42
-00:02:24,125 --> 00:02:29,542
+00:02:22,250 --> 00:02:25,625
+The impact exponent p sets this lower bound.
+
+43
+00:02:25,708 --> 00:02:30,167
+Below one, the integral stays
+finite as prices approach zero.
+
+44
+00:02:30,250 --> 00:02:34,458
+At one, it grows logarithmically.
+Above one, even faster.
+
+45
+00:02:34,542 --> 00:02:39,958
+Only below one can suitable recovery
+make this possible with fixed resources.
+
+46
+00:02:40,042 --> 00:02:44,042
+Now set daily price limits of 25%.
+
+47
+00:02:44,125 --> 00:02:49,542
 Above the benchmark, price cycles build
 up a balance for two final sales.
 
-43
-00:02:29,625 --> 00:02:33,958
+48
+00:02:49,625 --> 00:02:53,958
 Five assets can close at their
 lower limit twice in a row.
 
-44
-00:02:34,042 --> 00:02:37,625
+49
+00:02:54,042 --> 00:02:57,625
 How much more trading
 would reach a target loss?
 
-45
-00:02:37,708 --> 00:02:42,875
+50
+00:02:57,708 --> 00:03:02,875
 Return to three assets. Each must
 lose at least two basis points.
 
-46
-00:02:42,958 --> 00:02:45,792
+51
+00:03:02,958 --> 00:03:05,792
 Execute one order at a time.
 
-47
-00:02:45,875 --> 00:02:51,000
+52
+00:03:05,875 --> 00:03:11,000
 After eight transfers, closing the
 balances takes at least two cents.
 
-48
-00:02:51,083 --> 00:02:56,375
+53
+00:03:11,083 --> 00:03:16,375
 Moving two cents from B to C
 also reaches every loss target.
 
-49
-00:02:56,458 --> 00:02:59,958
+54
+00:03:16,458 --> 00:03:19,958
 That gives us an exact distance to crisis.

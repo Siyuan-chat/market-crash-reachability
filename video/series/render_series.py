@@ -45,7 +45,7 @@ def render(i,proof=False):
         if proc.wait():raise ValueError(e)
     with av.open(str(fn)) as f:
         assert f.streams.video[0].frames==t['frames']
-    draw(c,i,[1,2,2,3,3,2,1,1,3][i],[.83,.94,.96,.94,.48,.81,.85,.92,.94][i])
+    draw(c,i,[1,2,2,3,4,2,1,4,3][i],[.83,.94,.96,.94,.23,.81,.85,.95,.94][i])
     c.image().resize((960,540),Image.Resampling.LANCZOS).save(dest/'poster.jpg',quality=92)
     from colour import finish
     finish(fn,dest/'film.mp4')

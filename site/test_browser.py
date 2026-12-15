@@ -165,7 +165,7 @@ def layouts(browser, base):
         p.goto((REPORT/"README.html").as_uri())
         capture(p,"readme-"+str(w))
         width_check(p)
-        assert p.locator("video").count()==1 and p.locator("math").count()==34
+        assert p.locator("video").count()==1 and p.locator("math").count()==38
         assert p.locator('a[href*="episode="]').count()>=9
         assert p.locator("img").evaluate_all("t=>t.every(i=>i.naturalWidth>0 || i.loading==='lazy')")
         p.close()
@@ -298,7 +298,7 @@ def playback(browser, host):
         assert p.locator("a[data-episode][aria-current=true]").get_attribute("data-episode")==e
         assert p.is_visible("#notes-"+e) and not p.is_visible(".chapters")
         assert p.locator("video track").count()==1
-        assert video.get_attribute("src")==f"series/{e}/film.mp4"
+        assert video.get_attribute("src")==f"series/{e}/film.mp4?v={episodes[int(e)]['sha256'][:8]}"
         assert video.evaluate("v=>v.paused")
     for ep in episodes:
         e=ep["id"]
@@ -320,7 +320,7 @@ def playback(browser, host):
         assert p.locator("#notes-"+e+" .sources a").count()==len(ep["source_refs"])
         if e=="05":
             assert p.locator('#notes-05 a:text-is("Source notes")').get_attribute("href")=="sources.html#BucciEtAl2019"
-            assert p.locator('#notes-05 a:text-is("Paper evidence")').get_attribute("href").endswith("paper.tex#L793")
+            assert p.locator('#notes-05 a:text-is("Paper evidence")').get_attribute("href").endswith("paper.pdf#page=14")
     results["films"]=9
     print("Checked playback and captions for all nine episodes",flush=True)
     p.goto(base+"?episode=00&t=79#series")
@@ -351,17 +351,17 @@ def playback(browser, host):
     p.goto(base+"?episode=0&t=79#film")
     ready(102)
     assert p.locator("[data-time='102']").get_attribute("aria-current")=="time"
-    assert video.evaluate("v=>v.duration===180")
-    for old, new in ((21,43), (48,70), (79,102), (113,140), (143,63), (160,154)):
+    assert video.evaluate("v=>v.duration===200")
+    for old, new in ((21,43), (48,70), (79,102), (113,160), (143,63), (160,174), (140,160), (154,174)):
         p.goto(base+f"?t={old}#film")
         ready(new)
-        assert p.url.endswith(f"?t={new}#film")
-    results["legacy_readme_links"]=6
-    for t in [0,16,43,70,102,140,154]:
+        assert p.url.endswith(f"?t={new}" + ("&cut=200" if new==160 else "") + "#film")
+    results["legacy_readme_links"]=8
+    for t in [0,16,43,70,102,140,160,174]:
         p.click(f"[data-time='{t}']")
         ready(t,True)
         video.evaluate("v=>v.pause()")
-        assert p.url.endswith(f"?t={t}#film")
+        assert p.url.endswith(f"?t={t}" + ("&cut=200" if t in (140,160) else "") + "#film")
     p.click("#close")
     assert p.is_visible("#watch") and not p.is_visible("video")
     p.click("#watch")
@@ -373,18 +373,18 @@ def playback(browser, host):
         assert p.is_visible("#"+fragment+" details[open]")
         p.go_back()
         assert p.is_visible("#findings")
-    results["overview_buttons"]=7
+    results["overview_buttons"]=8
     print("Checked history, #watch, chapter jumps and priority",flush=True)
     for source in ["transcript","derivations"]:
         p.goto(base+source+".html")
         links=p.locator("a.cue").evaluate_all("ls=>ls.map(a=>a.href)")
-        assert len(links)==7
+        assert len(links)==8
         for link in links:
             p.goto(link)
-            second=int(link.split("?t=")[-1].split("#")[0])
+            second=int(link.split("?t=")[-1].split("#")[0].split("&")[0])
             if second:ready(second)
             else:assert video.evaluate("v=>v.paused && v.currentTime===0")
-    results["overview_reading_links"]=14
+    results["overview_reading_links"]=16
     for ep in episodes:
         e=ep["id"]
         p.goto(base+"episode-"+e+".html")

@@ -38,5 +38,7 @@
   "thm:tenhalf": 37,
   "thm:topology": 8,
   "thm:triangle": 28,
-  "thm:two": 62
+  "thm:two": 62,
+  "thm:critical": 11,
+  "cor:holdings": 11
 }

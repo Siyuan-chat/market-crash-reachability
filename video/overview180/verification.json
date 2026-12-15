@@ -5,22 +5,22 @@
       "af_heart": 0.65,
       "af_sarah": 0.35
     },
-    "cues": 49,
-    "words": 398,
-    "minimum_envelope_correlation": 0.9552871393462765,
+    "cues": 54,
+    "words": 443,
+    "minimum_envelope_correlation": 0.9555434844839362,
     "max_lag_ms": 0.0,
-    "loudness_lufs": -17.6,
-    "peak_dbtp": -1.92,
+    "loudness_lufs": -17.58,
+    "peak_dbtp": -1.91,
     "max_chars_per_second": 15.816743932369784,
     "speech_rms_db": [
-      -19.35607147216797,
+      -19.372915267944336,
       -16.795351028442383
     ]
   },
   "video": {
     "format": "H.264 1920x1080 BT.709 24 fps, faststart",
-    "frames": 4320,
-    "duration": 180,
+    "frames": 4800,
+    "duration": 200,
     "chapters": [
       {
         "start": 0,
@@ -44,10 +44,14 @@
       },
       {
         "start": 140,
+        "title": "Why p = 1 matters"
+      },
+      {
+        "start": 160,
         "title": "Two lower closes"
       },
       {
-        "start": 154,
+        "start": 174,
         "title": "Distance to crisis"
       }
     ],
@@ -139,27 +143,38 @@
       3216,
       3311,
       3342,
+      3386,
       3408,
-      3409,
-      3524,
+      3454,
       3528,
-      3643,
-      3672,
-      3677,
-      3740,
+      3550,
+      3634,
+      3646,
+      3656,
+      3688,
       3757,
-      3819,
-      3847,
-      3945,
-      3946,
-      4042,
-      4054,
-      4128,
-      4169,
-      4193,
-      4277,
-      4286,
-      4288
+      3774,
+      3888,
+      3889,
+      4004,
+      4008,
+      4123,
+      4152,
+      4157,
+      4220,
+      4237,
+      4299,
+      4327,
+      4425,
+      4426,
+      4522,
+      4534,
+      4608,
+      4649,
+      4673,
+      4757,
+      4766,
+      4768
     ],
     "max_mean_absolute_luma_error": 0.3005652129650116,
     "formulas": {
@@ -493,8 +508,68 @@
         ],
         "correlation": 0.9996157056140599
       },
+      "thresholdBound": {
+        "frame": 3454,
+        "box": [
+          1276,
+          306,
+          1689,
+          419
+        ],
+        "correlation": 0.9999213606790442
+      },
+      "thresholdPrice": {
+        "frame": 3454,
+        "box": [
+          1258,
+          592,
+          1707,
+          645
+        ],
+        "correlation": 0.99989113310905
+      },
+      "thresholdFinite": {
+        "frame": 3528,
+        "box": [
+          1304,
+          578,
+          1661,
+          684
+        ],
+        "correlation": 0.9995965788382495
+      },
+      "thresholdLog": {
+        "frame": 3656,
+        "box": [
+          1282,
+          568,
+          1683,
+          660
+        ],
+        "correlation": 0.999779770696801
+      },
+      "thresholdFast": {
+        "frame": 3688,
+        "box": [
+          1318,
+          743,
+          1647,
+          835
+        ],
+        "correlation": 0.9995604662256191
+      },
+      "thresholdIff": {
+        "frame": 3757,
+        "box": [
+          1344,
+          596,
+          1621,
+          656
+        ],
+        "correlation": 0.9996955981852546
+      },
       "roll": {
-        "frame": 3524,
+        "frame": 4004,
         "box": [
           1416,
           282,
@@ -504,7 +579,7 @@
         "correlation": 0.9998403597848632
       },
       "cycle": {
-        "frame": 3524,
+        "frame": 4004,
         "box": [
           1344,
           786,
@@ -514,7 +589,7 @@
         "correlation": 0.999865237337141
       },
       "limitdown": {
-        "frame": 3672,
+        "frame": 4123,
         "box": [
           1376,
           240,
@@ -524,7 +599,7 @@
         "correlation": 0.9999335263311024
       },
       "bracket": {
-        "frame": 3672,
+        "frame": 4152,
         "box": [
           1412,
           713,
@@ -534,7 +609,7 @@
         "correlation": 0.9997902676404868
       },
       "distance": {
-        "frame": 3757,
+        "frame": 4237,
         "box": [
           650,
           760,
@@ -544,27 +619,27 @@
         "correlation": 0.9999099281662225
       },
       "crisis": {
-        "frame": 3945,
+        "frame": 4327,
         "box": [
           702,
           674,
           1218,
           723
         ],
-        "correlation": 0.9999011489295179
+        "correlation": 0.9999020705264294
       },
       "obligation": {
-        "frame": 4042,
+        "frame": 4522,
         "box": [
           737,
           623,
           1183,
           747
         ],
-        "correlation": 0.9999305624034502
+        "correlation": 0.9999301472645047
       },
       "met": {
-        "frame": 4193,
+        "frame": 4673,
         "box": [
           786,
           760,
@@ -574,7 +649,7 @@
         "correlation": 0.9995459921488231
       },
       "settled": {
-        "frame": 4288,
+        "frame": 4768,
         "box": [
           739,
           662,
@@ -589,87 +664,87 @@
         720,
         339
       ],
-      "frames": 112,
-      "ms": 10780
+      "frames": 169,
+      "ms": 15910
     }
   },
-  "model_report": "8500b2a2b845077db0df630b080f005936ff63036bda1b36cb8e1d0a8822a7a8",
+  "model_report": "e28de9316c1ca002b473353eda1da40fa9e7b579a154d21679c0a2e1ca0ab0ae",
   "files": {
     "audit.py": {
-      "bytes": 7457,
-      "sha256": "bd1710eb6de8b6c424b1c916607cb4d3df7bf4a5cfa62cd64c6932747de436e2"
+      "bytes": 7485,
+      "sha256": "7eb7891b0c9dec64f746c76b1a60a1e80d1ed7da34d6496da617c4411cc38f7d"
     },
     "Cover.png": {
-      "bytes": 113319,
-      "sha256": "639b2086faa926f931baf702f3eebe992599472baeebec18d876baadaad44bd6"
+      "bytes": 114782,
+      "sha256": "b08eba0ceb211d756cf6a2708c55958f8382b14044c1c9337eef24093ec9376c"
     },
     "cues.txt": {
-      "bytes": 2454,
-      "sha256": "f867c008bc2499db3e3b711dd22badcc54f1953ef7a6a4756dff4db644e17e0b"
+      "bytes": 2752,
+      "sha256": "02f6c7c836f6ca9892fda2f26d371ff2a66042738c1c6f56815b23d22fb9879f"
     },
     "Derivations.md": {
-      "bytes": 7661,
-      "sha256": "90a5b3a6b6f14263d5334befc114e100f80f417d6e6f4808ad61b7afb698c77a"
+      "bytes": 10716,
+      "sha256": "4d4dd376fcd38f246664f07084186c45447325d8758e3cdcda3f6ea2267794e9"
     },
     "English.srt": {
-      "bytes": 3943,
-      "sha256": "ef8b84ac72add27c7d1c07ce89a5edd8dbc70cdcfa6eb40def2815c64e0fdc6a"
+      "bytes": 4386,
+      "sha256": "88990bfd9768218539f5e73f4051c89dbf43600ed7eaa16a8d89b8770059c5e1"
     },
     "English.vtt": {
-      "bytes": 3951,
-      "sha256": "058ed9792b025918ce670084e1dcfc18aee928ac762d864bdb3fd72a805b0dbf"
+      "bytes": 4394,
+      "sha256": "0649b10fc4ce33c237ad6209d2d19418f1bb49f6e256b4088eac676d8b80a925"
     },
     "Equations.pdf": {
-      "bytes": 121220,
-      "sha256": "e1d4330e30fd91d09ed99f5c4883fc320bb0a1479f7a873fb3ca50c90533855b"
+      "bytes": 130861,
+      "sha256": "caa8ff270cba754516bf9a36f818d57c17ca557e3a0ad748db8809d5ca8f33c2"
     },
     "Equations.tex": {
-      "bytes": 3166,
-      "sha256": "858f52eafd7712f87edfde3165c8b76b54adce4067813a07ef8b1e85b4ba2580"
+      "bytes": 3544,
+      "sha256": "a731d51e87d877e567e6d572d3f0ea59df68488b5d92875b2c075c4c7173b517"
     },
     "inspect_frames.py": {
       "bytes": 659,
       "sha256": "6df26f197d7cd73a460b13f015f0a15a6b313e291134282cbf7b83d03a88ddd4"
     },
     "make.py": {
-      "bytes": 6397,
-      "sha256": "07a76790b4d332e9a062117ce162b25dfb836db1cbf5b99b6d041f2ce8f752fc"
+      "bytes": 6499,
+      "sha256": "7b7897009e2e99f49744d68698f63ace68e1e220f7135b7aa8d5fa917214c2d3"
     },
     "Narration.md": {
-      "bytes": 2534,
-      "sha256": "d43ff392e06b109134fe4edce8b4a963e87842635da44d4afdd27f01b0aad01d"
+      "bytes": 2837,
+      "sha256": "b829a7fc715456b18a20cfc6178e01ec478e8f9e838caccc57cdb0ad115d66b7"
     },
     "numbers180.py": {
-      "bytes": 4206,
-      "sha256": "03132fb4029ad41b7c634be1b6d364cc3b67c39ad5423d2ce6deab078181f6f0"
+      "bytes": 4895,
+      "sha256": "6f9bbeef6a86ac3fc40349d1e859d1dc2695bf4c2880a5a297889d5ab7c69a06"
     },
     "plates.py": {
       "bytes": 1622,
       "sha256": "c770be214e94d6f451e65e16ef947b14c22084440f1a2bf52fef9662487ba603"
     },
     "Preview.gif": {
-      "bytes": 1851652,
-      "sha256": "3fd982768f51bdc43c9f27aa3edebbdf6c7101ae95b9040fe87ae8031048b91f"
+      "bytes": 2456097,
+      "sha256": "f8fc1a30cb6183f6ce2331739dcdba1278a947fc541001ad17e8a1ce0b3cf1d9"
     },
     "PRODUCTION.md": {
-      "bytes": 5250,
-      "sha256": "2c6aee9f264c16060dc3d0fb6255a302dea26fa423827dc7c98b0f5dc6d6d116"
+      "bytes": 5543,
+      "sha256": "5f942b2660225a4c0dcfb44c89c3bee38ede2cb8ca70edeea0ffdcd2d263979a"
     },
     "scenes.py": {
-      "bytes": 27068,
-      "sha256": "91771c1b0991fb0a60f431fbd9ba6302aaa9b4605d157ac0f03918c4ab34aad6"
+      "bytes": 27472,
+      "sha256": "e73df10c4438734491852433ff3bdd596d29c347c3c7b91a6e75ccff3c6ecd1e"
     },
     "voice.flac": {
-      "bytes": 7133634,
-      "sha256": "ee3322466a2245965b0aacb9c3c2a1a57b02c807e0d9ac04695205b6cb0d8d0f"
+      "bytes": 8026768,
+      "sha256": "83f6be9035319d95d9275111131449885bccb1866ca8966ad708f03a94241dad"
     },
     "voice.py": {
-      "bytes": 5697,
-      "sha256": "db59e4e871c5beb5030f4be0b26da806866cb2bfcc9ff0cb5332718defa44fb9"
+      "bytes": 5741,
+      "sha256": "4299942842ebbbd479c1761436d70fead7fefb6c3ef488b751c09671a06457f8"
     },
     "When-Can-Markets-Crash-Without-News.mp4": {
-      "bytes": 15215030,
-      "sha256": "b87d8018106dad3fc189a4a8e9dfc7c997d24e55c64364b79720e5b974b5f272"
+      "bytes": 17458101,
+      "sha256": "fb08363d625443def1545c2e8967107e2454b83127ba246a1b0a83429dc66cdf"
     }
   },
   "status": "PASS"

@@ -123,13 +123,17 @@ def destination(owner, url):
     pairs = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True) if parsed.query else []
     query = dict(pairs)
     fragment = unquote(parsed.fragment)
-    if name in {FILM, "Cover.png", "app.js", "english.vtt"} and pairs == [("v", "b87d8018")]:
+    if re.fullmatch(r"series/0[0-8]/(film\.mp4|poster\.jpg|English\.(srt|vtt))", name) and pairs:
+        if pairs != [("v", digest(SITE / name)[:8])]:
+            raise ValueError(f"Stale episode URL {url}")
+        return name, query, fragment
+    if name in {FILM, "Cover.png", "app.js", "english.vtt"} and pairs == [("v", "fb08363d")]:
         return name, query, fragment
     if pairs:
         if name != "index.html" or len(query) != len(pairs):
             raise ValueError(f"Invalid query {url}")
-        if set(query) == {"t"} and fragment == "film":
-            if not query["t"].isdigit() or not 0 <= int(query["t"]) < 180:
+        if (set(query) == {"t"} or (set(query) == {"t","cut"} and query["cut"] == "200" and query["t"] in {"140","160"})) and fragment == "film":
+            if not query["t"].isdigit() or not 0 <= int(query["t"]) < 200:
                 raise ValueError(f"Bad overview time {url}")
         elif set(query) == {"schedule", "cents", "asset"} and fragment == "trades":
             if (query["schedule"] not in ("overlap","sequential") or query["cents"] not in ("2","20")
@@ -163,7 +167,7 @@ class URLTests(unittest.TestCase):
     def test_bad_links(self):
         for link in ("", "#", "/paper.pdf", "../escape", "%2e%2e/escape", "paper.pdf#page=0",
                      "paper.pdf#page=71", "guide.pdf#page=11", "?episode=9#series", "?episode=00&episode=01#series",
-                     "?episode=03&at=-1#series", "?at=2#series", "?t=180#film", "?t=188#film", "?t=0#series"):
+                     "?episode=03&at=-1#series", "?at=2#series", "?t=200#film", "?t=160&cut=bad#film", "?t=0#series"):
             with self.subTest(link=link), self.assertRaises(ValueError):
                 destination("index.html", link)
 
@@ -256,20 +260,23 @@ class PublishedSite(unittest.TestCase):
             self.assertIn(name, self.home.urls)
             self.assertEqual(digest(SITE / name), digest(ROOT / 'paper' / name))
         self.assertIn('Final manuscript R03', self.home.text)
+        self.assertIn('paper.pdf#page=11', self.pages['episode-04.html'].urls)
+        self.assertIn('paper.pdf#page=61', self.pages['episode-07.html'].urls)
+        self.assertIn('paper.pdf#page=66', self.pages['episode-08.html'].urls)
         self.assertIn('paper.pdf#page=62', self.pages['episode-08.html'].urls)
 
     def test_overview_and_experiments(self):
         self.assertEqual(self.home.tags["video"], 1)
-        self.assertEqual(self.home.times, [0, 16, 43, 70, 102, 140, 154])
+        self.assertEqual(self.home.times, [0, 16, 43, 70, 102, 140, 160, 174])
         folder = ROOT / "video" / "overview180"
-        self.assertEqual(digest(SITE / FILM), "b87d8018106dad3fc189a4a8e9dfc7c997d24e55c64364b79720e5b974b5f272")
+        self.assertEqual(digest(SITE / FILM), "fb08363d625443def1545c2e8967107e2454b83127ba246a1b0a83429dc66cdf")
         for asset in (FILM, "Cover.png", "app.js", "english.vtt"):
-            self.assertIn(asset + "?v=b87d8018", self.home.urls)
+            self.assertIn(asset + "?v=fb08363d", self.home.urls)
         for asset in (FILM, "Cover.png", "English.vtt"):
             self.assertEqual(digest(SITE / (asset if asset != "English.vtt" else "english.vtt")),
                              digest(folder / asset))
         timings = json.loads(read(folder / "timing.json"))
-        self.assertEqual(timings["frames"] / timings["fps"], 180)
+        self.assertEqual(timings["frames"] / timings["fps"], 200)
         for name in ("transcript.html", "derivations.html"):
             times = [int(q["t"]) for url in self.pages[name].urls
                      if (q := dict(parse_qsl(urlsplit(url).query))) and "t" in q]
@@ -298,6 +305,10 @@ class PublishedSite(unittest.TestCase):
                 else:
                     self.check_repo_link(url)
         self.assertEqual(self.readme.count("https://github.com/user-attachments/assets/"), 1)
+        times = ["?t=" + str(t) + ("&cut=200" if t in (140, 160) else "") + "#film" for t in self.home.times]
+        self.assertEqual(re.findall(r"\?t=[^)]*#film", self.readme), times)
+        self.assertIn("3:20", self.readme)
+        self.assertIn(f"](video/overview180/Cover.png)]({BASE}#film)", self.readme)
         self.assertIn("docs/RELATED_WORK.md", self.readme)
         self.assertIn("docs/RESULTS_AND_EVIDENCE.md", self.readme)
         evidence = read(ROOT / "docs" / "RESULTS_AND_EVIDENCE.md")
@@ -356,7 +367,9 @@ class PublishedSite(unittest.TestCase):
         self.assertEqual([e["section"] for e in self.entries], ["Prologue"] + [f"§{i}" for i in range(1, 9)])
         self.assertEqual([e["paper_page"] for e in self.entries], PAGES)
         self.assertEqual([card["data-episode"] for card in self.home.catalog], IDS)
-        expected = {"index.html", "sources.html", "transcript.html", "derivations.html",
+        for code in ("threshold.py", "contrast.py"):
+            self.assertEqual(digest(SITE / (code + ".txt")), digest(ROOT / "video" / code))
+        expected = {"threshold.py.txt", "contrast.py.txt", "index.html", "sources.html", "transcript.html", "derivations.html",
                     FILM, "Cover.png", "english.vtt", "app.js", "screen.css", "reading.css",
                     "experiments.css", "experiments.js", "mark.svg", "paper.pdf", "guide.pdf", "source.zip", "paper.bib", "share.png"}
         for e, card in zip(self.entries, self.home.catalog):
@@ -385,10 +398,10 @@ class PublishedSite(unittest.TestCase):
                     path = f"series/{number}/{filename}"
                     expected.add(path)
                     self.assertEqual(path, "series/" + e[k])
-                    self.assertIn(path, self.home.urls)
+                    self.assertIn(path + "?v=" + e["file_hashes"][k][:8], self.home.urls)
                     self.assertEqual(digest(SITE / path), e["file_hashes"][k])
                 for attr, key in (("video", "mp4"), ("poster", "poster"), ("track", "captions")):
-                    self.assertEqual(card[f"data-{attr}"], "series/" + e[key])
+                    self.assertEqual(card[f"data-{attr}"], "series/" + e[key] + "?v=" + e["file_hashes"][key][:8])
                 transcript = f"episode-{number}.html"
                 expected.add(transcript)
                 self.assertIn(transcript, self.home.urls)

@@ -1,16 +1,18 @@
 # When Can Markets Crash Without News?
 
-## Research homepage · 3:00
+## Website overview · 3:20
 
-[Watch the overview](https://siyuan-chat.github.io/market-crash-reachability/#film) · [MP4](overview180/When-Can-Markets-Crash-Without-News.mp4) · [Transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) · [Derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html)
+[Chapter player](https://siyuan-chat.github.io/market-crash-reachability/#film) · [MP4](overview180/When-Can-Markets-Crash-Without-News.mp4) · [Transcript](overview180/Narration.md) · [Derivations](overview180/Derivations.md)
 
-Can ten prices fall by half? Why is a simultaneous 70% fall impossible in the same model? Seven chapters connect the trading clock and signed area to the aggregate bound, the construction, rolling limits and the remaining distance to a loss target.
+Can ten prices fall by half? Why is a simultaneous 70% fall impossible in the same model? Eight chapters connect the trading clock and signed area to the aggregate bound, the construction, rolling limits and the remaining distance to a loss target.
 
-The [production files](overview180/PRODUCTION.md) and [verification record](overview180/verification.json) preserve the reviewed cut. The MP4 has 4,320 frames at 24 fps and 49 English cues. For a fresh checkout, generate the Blender layers with [columns.py](series/columns.py) before rendering.
+The [production files](overview180/PRODUCTION.md) and [verification record](overview180/verification.json) preserve the reviewed cut. The MP4 has 4,800 frames at 24 fps and 54 English cues. For a fresh checkout, generate the Blender layers with [columns.py](series/columns.py) before rendering.
 
-The [nine one-minute films](series/README.md) accompany the [final manuscript](../paper/paper.pdf). The repository [README](../README.md#watch-the-film) embeds the 3:08 overview and links to the corresponding chapters in the website player.
+The [nine one-minute films](series/README.md) accompany the [final manuscript](../paper/paper.pdf). The player accepts the chapter times from both earlier editions.
 
-## Repository overview · 3:08
+The new section at 02:20 and EP04 use [the same integral](threshold.py). EP07 adds [two states at the same price](contrast.py), with separated bounds on further turnover. EP08 cites Theorem S2.1 and Eq. (S4.2).
+
+## Earlier companion film · 3:08
 
 The [188-second narrated film](When-Can-Markets-Crash-Without-News.mp4) opens with the trading clock, the sign of the area and the distinction between dollar closure and a share round trip. The aggregate bound and the constructions precede the turnover laws. The closing sequence returns to sequential execution and asks three questions about reachability.
 

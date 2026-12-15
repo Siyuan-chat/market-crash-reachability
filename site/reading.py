@@ -19,7 +19,7 @@ CHAPTER = re.compile(r"^((\d+:[0-5]\d)(?:[–-]\d+:[0-5]\d)?)\s+(?:[·•]\s+)?"
 
 # Preserve fragment links from the nine episode notes and the 188-second edition.
 LEGACY = {5: 16, 21: 43, 41: 16, 48: 70, 64: 70, 79: 102, 104: 102,
-          113: 140, 129: 140, 143: 43, 160: 154, 178: 154}
+          113: 160, 129: 160, 143: 43, 154: 174, 178: 174}
 
 
 def mathml(tex: str, options: dict) -> str:
@@ -40,6 +40,10 @@ def source_url(root: Path, href: str) -> str:
     path = root / unquote(urlsplit(url[len(BLOB):]).path)
     if not path.is_file():
         raise FileNotFoundError(path)
+    if path == root / "paper/paper.pdf":
+        return "paper.pdf#" + urlsplit(href).fragment
+    if path in (root/"video/threshold.py", root/"video/contrast.py"):
+        return path.name + ".txt"
     return url
 
 
@@ -56,7 +60,8 @@ def chapter_link(heading: Token, inline: Token) -> int:
     seconds = minutes * 60 + remainder
     heading.attrSet("id", f"t{seconds}")
     first.content = first.content[match.end():]
-    link = (f'<a class="cue" href="index.html?t={seconds}#film" '
+    version = "&amp;cut=200" if seconds in (140,160) else ""
+    link = (f'<a class="cue" href="index.html?t={seconds}{version}#film" '
             f'aria-label="Watch {stamp} in the film">{stamp}</a> ')
     aliases = "".join(f'<span id="t{old}" aria-hidden="true"></span>'
                       for old, new in LEGACY.items() if new == seconds)

@@ -311,19 +311,17 @@ def ep2(c,j,u):
 
 
 def ep4(c,j,u):
+    from threshold import draw as threshold_plot
     if j==0:
-        if u<.39:
-            concepts(c,['Capital constraint','Forced sales','Shared holdings'],u/.39)
-            txt(c,960,832,'Conceptual illustration   ·   Fire-sale transmission',33,MUTE)
-        else:
-            bars(c,1,265,245,.955)
-            for n,d,col in [(1,.5,CYAN),(2,.7,GOLD)]:
-                y=245+.955*(582-(1-d)*164)
-                c.line(260,y,1630,y,col,3,ease((u-.28*n)/.15),(14,10))
-                txt(c,1744,y,f'−{100*d:g}%',30,col,150,ease((u-.28*n)/.15))
-            txt(c,960,336,'Ten prices   ·   p = 0   ·   No price bands',43)
-            txt(c,960,437,'Each sale funds an equal purchase. Dashed lines mark targets.',33,MUTE)
-    elif j==1:
+        # The invariant, followed by the excluded common drop.
+        if u<.53: common(c,1,u/.53)
+        else: common(c,2,(u-.53)/.47)
+    elif j<3: common(c,j+2,u)
+    elif j==3: threshold_plot(c,np.interp(u,[0,.595,1],[0,.28,.58]),eq)
+    else: threshold_plot(c,np.interp(u,[0,.385,.56,1],[.58,.71,.84,1]),eq)
+
+def common(c,j,u):
+    if j==1:
         for n in range(10):
             x=260+158*n
             c.rect(x,290,65,128,CYAN,.8)
@@ -357,7 +355,7 @@ def ep4(c,j,u):
         txt(c,1437,558,'Equalize accumulated recovery.',37,WHITE,710,ease((u-.25)/.17))
         txt(c,634,656,'Numerical replay     K = 1/75     M = 6,000',32,MUTE)
         c.line(260,711,1660,711)
-        txt(c,559,812,'Analytical construction',39,GOLD)
+        txt(c,540,812,'Exact halving   ·   Simultaneous trades',33,GOLD,805)
         eq(c,1250,809,'half',43,WHITE,limit=780)
     else:
         bars(c,192+round(106*ramp(u,.01,.74)),100,219,.722)
@@ -515,19 +513,20 @@ def ep6(c,j,u):
                 txt(c,x,555+k*82,s,40,col,400,a)
         eq(c,960,827,'higher',43,LIGHT,ease((u-.46)/.2))
 def ep7(c,j,u):
+    from contrast import draw as compare
+    if j<2: last_trade(c,j+1,u)
+    elif j==2:
+        if u<.695: last_trade(c,3,u/.695)
+        else: last_trade(c,4,(u-.695)/.305)
+    elif j==3: compare(c,.53*u,eq)
+    else: compare(c,np.interp(u,[0,.46,1],[.53,.72,1]),eq)
+
+def last_trade(c,j,u):
     d=run()
-    if not j:
-        if u<.39:
-            concepts(c,['Given trade','Execution cost','Risk'],u/.39)
-            txt(c,960,828,'Conceptual illustration   ·   Optimal execution',32,MUTE)
-        else:
-            group(c,960,305,'Three assets   ·   Two conditions','At least two log basis points of loss on every asset',CYAN,1,1500)
-            eq(c,960,541,'target',60,WHITE)
-            for i,s in enumerate(LET):node(c,670+i*290,741,s,PALETTE[i])
-    elif j==1:
+    if j==1:
         p=min(480,round(480*ramp(u,.015,.33)))
         schedule(c,275,p/540)
-        txt(c,960,394,'Net purchases   ·   2¢ per transfer',36,LIGHT)
+        txt(c,960,394,'Target   ·   Lose 2 log bp in each asset and close all balances',36,LIGHT)
         c.line(265,610,1655,610,MUTE)
         for k,s in enumerate(LET):
             x=472+488*k
@@ -637,14 +636,14 @@ TAGS=[
 ['Romer (1993)   ·   Information','Nine transfers   ·   Overlapping','Numerical replay   ·   p = K = 1','A separate construction   ·   §4','This paper   ·   §1'],
 ['Numerical replay   ·   p = K = 1','Activity-driven recovery','Numerical replay   ·   p = K = 1','Earlier work   ·   Gatheral (2010)   ·   Round-trip costs','Share holdings restored   ·   §2'],
 ['Numerical replay   ·   §3','Sequential orders   ·   p = K = 1','Analytical result   ·   §3','Ordered flows   ·   Agrachev & Gamkrelidze (1979)','Numerical replay   ·   p = K = 1'],
-['Fire sales   ·   Cont & Schaanning (2017)','Analytical result   ·   p = 0','Analytical result   ·   No price bands','Numerical replay   ·   K = 1/75','Separate construction   ·   §4'],
+['Ten assets   ·   p = 0   ·   No bands','Complete network   ·   p = 0','Construction II   ·   p = 0','Share sales   ·   Theorem 4.1','Fixed resources   ·   Theorem 4.1'],
 ['One closed path   ·   §3','Analytical result   ·   §3','Full coverage   ·   Second order','Order size and impact   ·   Bucci et al. (2019)','Half coverage   ·   §5'],
 ['Obizhaeva & Wang (2013)','Two clocks   ·   §6','Constant paired rate   ·   §6','Analytical result   ·   §6','Numerical replay   ·   Two assets'],
-['Execution cost and risk   ·   Almgren & Chriss (2001)','Sequential orders   ·   p = K = 1','Analytical lower bound   ·   §7','Numerical replay   ·   §7','Distance certificate   ·   §7'],
-['Tokyo evidence   ·   Kim & Rhee (1997)','Interval-checked example   ·   Theorem S2.1','Analytical result   ·   Corollary B.7','Open question   ·   §S4','This paper   ·   §8']]
-FINAL=['§1    /    Start with the question','§1    /    Explore the nine transfers','§2    /    Dollars and shares','§3    /    Try both orders','§4    /    Explore the bound and rolling limits','§5    /    Test a trading network','§6    /    Compare the two clocks','§7    /    Step through the transfers','§8    /    Explore the open questions']
+['Sequential trades   ·   2¢ each','Necessary turnover   ·   §7','Exact distance   ·   Table S1','Model illustration   ·   §7','Model illustration   ·   §7'],
+['Tokyo evidence   ·   Kim & Rhee (1997)','Interval-checked example   ·   Theorem S2.1','Analytical result   ·   Corollary B.7','Open question   ·   Eq. (S4.2)','This paper   ·   §8']]
+FINAL=['§1    /    Start with the question','§1    /    Explore the nine transfers','§2    /    Dollars and shares','§3    /    Try both orders','§4    /    Recovery strength can depend on p','§5    /    Test a trading network','§6    /    Compare the two clocks','§7    /    Same prices, different turnover requirements','§S4    /    Explore the open questions']
 def tag(i,j,u):
-    if j==0 and i in (1,4,6,7,8) and u>=.39:
+    if j==0 and i in (1,6,8) and u>=.39:
         return {1:'Fixed benchmarks   ·   Paired transfers',4:'Paired transfers   ·   §4',6:'Activity-driven model   ·   §6',7:'Remaining turnover   ·   §7',8:'Hypothetical ±25% bands   ·   §4'}[i]
     if (i,j)==(3,3) and u>.45:return 'Signed area in this model   ·   §3'
     if (i,j)==(5,3) and u>.34:return 'Loss target and minimum turnover   ·   §5'

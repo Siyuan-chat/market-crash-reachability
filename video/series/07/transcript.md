@@ -1,38 +1,38 @@
-# Why are exactly two cents enough?
+# Can identical prices hide different distances?
 
 EP07 · §7 · Distance from the current state to crisis
 
 [Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=07#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L593)
 
-## 00:00 · The target set
+## 00:00 · The target after eight trades
 
-Here is the target for three assets. Each must lose at least two log basis points. Every dollar balance must return to zero.
+All three assets must lose at least two log basis points. After eight trades, two dollar balances remain open.
 
 [Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=0#series) · [Almgren & Chriss (2001)](https://doi.org/10.21314/JOR.2001.041) (Cited in the paper)
 
-## 00:10 · After eight transfers
+## 00:08 · A lower bound from open balances
 
-Eight transfers have already cleared, one at a time. Asset A is balanced. B has two cents of net purchases. C has two cents of net sales.
+The absolute balances add up to four cents. Each cent transferred clears at most two cents of imbalance.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=10.917#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=8.958#series)
 
-## 00:23 · A necessary budget
+## 00:17 · One trade closes the gap
 
-Transferring one cent can reduce the total absolute imbalance by at most two cents. Four cents of imbalance therefore require at least two cents of trading.
+Sell two cents of B to buy C. All three losses meet the target and every balance closes. The distance was exactly two cents.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=23.083#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=17.458#series)
 
-## 00:35 · Completing the path
+## 00:28 · Two histories, one set of prices
 
-Sell two cents of B and buy two cents of C. That single transfer closes both balances. All three losses now exceed the target.
+Can identical prices hide different distances? Compare two markets at the same time. The first waits. The second trades sixty cents, then reverses just enough to restore every price.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=35#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=28.833#series)
 
-## 00:46 · An exact distance
+## 00:43 · The two distances cannot coincide
 
-The necessary amount and the cost of a working solution agree. Just before that last trade, the distance was exactly two cents. After it, the distance is zero.
+In the first market, nine trades of two cents suffice. So eighteen cents is an upper bound. In the second, settling the balances alone takes over twenty-two cents. Same prices. Different distances.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=46.833#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=07&at=43.75#series)
 
 ### Earlier work
 
@@ -40,6 +40,6 @@ Almgren and Chriss weigh the expected cost and risk of completing a specified tr
 
 ### In this paper
 
-We start from a given market state and ask how much more trading is needed to reach a target while balancing every dollar ledger.
+Identical prices can conceal different distances to a loss target. Open dollar balances require future trades. The first example reproduces Table S1. The second illustrates the state dependence in §7.
 
 [Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L596) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L643) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/supplement.tex#L350)

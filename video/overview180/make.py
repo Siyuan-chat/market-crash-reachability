@@ -1,4 +1,4 @@
-"""Render the 180-second film at 24 fps. Segment files are private restart points."""
+"""Render the 200-second film at 24 fps. Segment files are private restart points."""
 import os, argparse, subprocess, time, datetime, concurrent.futures
 os.environ['OPENBLAS_NUM_THREADS']='1'
 from scenes import *
@@ -7,18 +7,18 @@ import av
 from PIL import Image
 FF=get_ffmpeg_exe()
 OUT=ROOT/'When-Can-Markets-Crash-Without-News.mp4'
-DUR=180
+DUR=200
 TIMES=[c['start'] for c in SCORE['chapters']]+[DUR]
 NAMES=[c['title'] for c in SCORE['chapters']]
-assert TIMES==[0,16,43,70,102,140,154,180]
+assert TIMES==[0,16,43,70,102,140,160,174,200]
 def identity():
     files=[ROOT/name for name in ['scenes.py','numbers180.py','make.py','timing.json','Equations.pdf','English.srt']]
-    return {p.name:digest(p) for p in files}
+    return {p.name:digest(p) for p in files+[ROOT.parent/'threshold.py']}
 def metadata(path,data):
     path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
 def render(j,pilot=False):
     a,b=TIMES[j]*24,TIMES[j+1]*24
-    if pilot:a,b=2710,2782
+    if pilot:a,b=3600,3672
     name='pilot' if pilot else f'shot-{j}'
     tmp=BUILD/(name+'.part.mp4')
     out=BUILD/(name+'.mp4')
@@ -80,7 +80,7 @@ def join():
         '-map','0:v','-map','1:a','-map_metadata','2','-map_chapters','2','-c:v','copy',
         '-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1',
         '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
-        '-af','highpass=f=55,loudnorm=I=-17:LRA=9:TP=-2,aresample=48000,apad=whole_dur=180,atrim=end=180',
+        '-af','highpass=f=55,loudnorm=I=-17:LRA=9:TP=-2,aresample=48000,apad=whole_dur=200,atrim=end=200',
         '-ar','48000','-ac','1','-c:a','aac','-b:a','144k','-metadata:s:a:0','language=eng',
         '-movflags','+faststart',str(tmp)],check=True)
     tmp.replace(OUT)
@@ -88,12 +88,12 @@ def join():
 def cover():
     c=Stage()
     draw(c,round(12.25*24),subs=False,validate=True)
-    c.mid(960,965,'Trading paths, price limits and the distance to crisis',46,TEXT)
+    c.mid(960,965,'The impact exponent, trading limits and the distance to crisis',46,TEXT)
     c.image().save(ROOT/'Cover.png',optimize=True)
 def preview():
     c=Stage()
     frames=[]
-    for a,b in [(47.56,50.96),(51.13,54.0),(110.96,117.6),(117.64,127.0),(127.0,130.6)]:
+    for a,b in [(47.56,50.96),(51.13,54.0),(110.96,117.6),(117.64,127.0),(127.0,130.6),(143.5,149.7),(150.8,154.22),(155.3,159.5)]:
         for t in np.linspace(a,b,19 if a!=117.64 else 37):
             draw(c,round(t*24),subs=False)
             im=c.image().crop((0,0,1920,905)).resize((720,339),Image.Resampling.LANCZOS)
@@ -102,7 +102,7 @@ def preview():
                   optimize=True,loop=0,disposal=1)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--only',type=int,choices=range(7))
+    p.add_argument('--only',type=int,choices=range(len(NAMES)))
     p.add_argument('--pilot',action='store_true')
     p.add_argument('--workers',type=int,default=3)
     p.add_argument('--join',action='store_true')
@@ -115,5 +115,5 @@ if __name__=='__main__':
     else:
         def one(i):
             return subprocess.run([sys.executable,'-B',str(ROOT/'make.py'),'--only',str(i)],check=True)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=a.workers) as pool:list(pool.map(one,range(7)))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=a.workers) as pool:list(pool.map(one,range(len(NAMES))))
         join(); cover(); preview()

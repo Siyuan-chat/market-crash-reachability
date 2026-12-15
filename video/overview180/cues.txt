@@ -48,12 +48,19 @@ Now restore equal weights. Every price has halved.
 Equal dollar balances sum to zero. Each must be zero.
 On a different path, nine prices can approach zero.
 
-140 | Two lower closes
+140 | Why p = 1 matters
+How many shares must be sold?
+The impact exponent p sets this lower bound.
+Below one, the integral stays finite as prices approach zero.
+At one, it grows logarithmically. Above one, even faster.
+Only below one can suitable recovery make this possible with fixed resources.
+
+160 | Two lower closes
 Now set daily price limits of 25%.
 Above the benchmark, price cycles build up a balance for two final sales.
 Five assets can close at their lower limit twice in a row.
 
-154 | Distance to crisis
+174 | Distance to crisis
 How much more trading would reach a target loss?
 Return to three assets. Each must lose at least two basis points.
 Execute one order at a time.

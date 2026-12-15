@@ -102,28 +102,27 @@
   ],
   [
     [
-      "Can all ten prices fall by half?",
-      "In this model, yes. What about a seventy percent decline in every asset?"
+      "Take ten assets with constant impact per share.",
+      "Their squared price ratios sum to at least one.",
+      "A seventy percent fall in all ten would break that bound."
     ],
     [
-      "Divide each price by its starting value.",
-      "Square those ratios and add them up.",
-      "In this example, the direct effects of paired trades cancel in that sum."
+      "All ten can fall by half.",
+      "Rotate the largest weight and adjust the timing to balance every dollar ledger."
     ],
     [
-      "At one, every price ratio is at most one.",
-      "Recovery keeps the sum from falling through that floor.",
-      "Ten prices at thirty percent would give just 0.9."
+      "Now let one asset absorb the proceeds.",
+      "How close to zero can the other nine go with fixed resources?"
     ],
     [
-      "Rotate the largest weight among the ten assets.",
-      "Choose switching times to balance the dollar ledgers.",
-      "All ten prices finish at half."
+      "The exponent p controls the impact of selling one share.",
+      "This integral bounds the shares required from below.",
+      "Below one, the integral stays finite, even as the price approaches zero."
     ],
     [
-      "In a different construction, nine prices can approach zero.",
-      "The tenth carries the remaining weight.",
-      "The bound limits what can happen to every asset together."
+      "At one, every halving adds the same amount to the bound.",
+      "The bound grows logarithmically. Above one, it grows faster.",
+      "Only below one can suitable recovery allow arbitrarily deep losses with fixed resources."
     ]
   ],
   [
@@ -181,28 +180,28 @@
   ],
   [
     [
-      "Here is the target for three assets.",
-      "Each must lose at least two log basis points.",
-      "Every dollar balance must return to zero."
+      "All three assets must lose at least two log basis points.",
+      "After eight trades, two dollar balances remain open."
     ],
     [
-      "Eight transfers have already cleared, one at a time.",
-      "Asset A is balanced. B has two cents of net purchases.",
-      "C has two cents of net sales."
+      "The absolute balances add up to four cents.",
+      "Each cent transferred clears at most two cents of imbalance."
     ],
     [
-      "Transferring one cent can reduce the total absolute imbalance by at most two cents.",
-      "Four cents of imbalance therefore require at least two cents of trading."
+      "Sell two cents of B to buy C.",
+      "All three losses meet the target and every balance closes.",
+      "The distance was exactly two cents."
     ],
     [
-      "Sell two cents of B and buy two cents of C.",
-      "That single transfer closes both balances.",
-      "All three losses now exceed the target."
+      "Can identical prices hide different distances?",
+      "Compare two markets at the same time.",
+      "The first waits. The second trades sixty cents, then reverses just enough to restore every price."
     ],
     [
-      "The necessary amount and the cost of a working solution agree.",
-      "Just before that last trade, the distance was exactly two cents.",
-      "After it, the distance is zero."
+      "In the first market, nine trades of two cents suffice.",
+      "So eighteen cents is an upper bound.",
+      "In the second, settling the balances alone takes over twenty-two cents.",
+      "Same prices. Different distances."
     ]
   ],
   [

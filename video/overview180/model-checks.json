@@ -1,4 +1,197 @@
 {
+  "extensions": {
+    "sale_bounds": [
+      {
+        "p": 0.5,
+        "delta": 0.0,
+        "lower": 0.0,
+        "quadrature": 0.0
+      },
+      {
+        "p": 0.5,
+        "delta": 0.6931471805599453,
+        "lower": 0.585786437626905,
+        "quadrature": 0.5857864376269049
+      },
+      {
+        "p": 0.5,
+        "delta": 1.0,
+        "lower": 0.7869386805747333,
+        "quadrature": 0.7869386805747333
+      },
+      {
+        "p": 0.5,
+        "delta": 2.0,
+        "lower": 1.2642411176571153,
+        "quadrature": 1.2642411176571153
+      },
+      {
+        "p": 0.5,
+        "delta": 4.0,
+        "lower": 1.7293294335267746,
+        "quadrature": 1.7293294335267748
+      },
+      {
+        "p": 0.5,
+        "delta": 6.0,
+        "lower": 1.900425863264272,
+        "quadrature": 1.900425863264272
+      },
+      {
+        "p": 1.0,
+        "delta": 0.0,
+        "lower": 0.0,
+        "quadrature": 0.0
+      },
+      {
+        "p": 1.0,
+        "delta": 0.6931471805599453,
+        "lower": 0.6931471805599453,
+        "quadrature": 0.6931471805599454
+      },
+      {
+        "p": 1.0,
+        "delta": 1.0,
+        "lower": 1.0,
+        "quadrature": 1.0000000000000002
+      },
+      {
+        "p": 1.0,
+        "delta": 2.0,
+        "lower": 2.0,
+        "quadrature": 2.0
+      },
+      {
+        "p": 1.0,
+        "delta": 4.0,
+        "lower": 4.0,
+        "quadrature": 3.9999999999999996
+      },
+      {
+        "p": 1.0,
+        "delta": 6.0,
+        "lower": 6.0,
+        "quadrature": 6.0
+      },
+      {
+        "p": 1.5,
+        "delta": 0.0,
+        "lower": 0.0,
+        "quadrature": 0.0
+      },
+      {
+        "p": 1.5,
+        "delta": 0.6931471805599453,
+        "lower": 0.8284271247461901,
+        "quadrature": 0.8284271247461901
+      },
+      {
+        "p": 1.5,
+        "delta": 1.0,
+        "lower": 1.2974425414002564,
+        "quadrature": 1.2974425414002564
+      },
+      {
+        "p": 1.5,
+        "delta": 2.0,
+        "lower": 3.43656365691809,
+        "quadrature": 3.43656365691809
+      },
+      {
+        "p": 1.5,
+        "delta": 4.0,
+        "lower": 12.7781121978613,
+        "quadrature": 12.7781121978613
+      },
+      {
+        "p": 1.5,
+        "delta": 6.0,
+        "lower": 38.171073846375336,
+        "quadrature": 38.17107384637533
+      }
+    ],
+    "same_price_states": {
+      "provenance": "New film illustration derived from paper.tex, model and distance sections.",
+      "assumptions": "F = D_F = p = K = 1, complete triangle, C1, activity only, optional idling, common time and deadline, ample resources.",
+      "target": "Loss of at least 2 log bp per asset and all dollar ledgers closed.",
+      "units": "D_F = 100 cents for amounts. Distances count future paired turnover only.",
+      "outward": 0.6,
+      "return_amount": 0.37238278208995523,
+      "right_snapshot": {
+        "price": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ledger": [
+          -0.22761721791004474,
+          0.22761721791004474,
+          0.0
+        ],
+        "turnover": 0.9723827820899552,
+        "price_floor": 0.5488116360940265
+      },
+      "price_identity": "B after reversal = exp(log(2-exp(-0.60))-r) = 1, A = 2-B, C = 1.",
+      "left_suffix": {
+        "price": [
+          0.9995931361226001,
+          0.9996226787997748,
+          0.9996534271364768
+        ],
+        "ledger": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "turnover": 0.18,
+        "price_floor": 0.9794450858734608,
+        "loss_log_bp": [
+          4.069466689645806,
+          3.7739240378086287,
+          3.4663293377765534
+        ]
+      },
+      "right_mirror_only": {
+        "price": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ledger": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "turnover": 0.9723827820899552,
+        "price_floor": 0.5488116360940265
+      },
+      "right_suffix": {
+        "price": [
+          0.9995931361226001,
+          0.9996226787997748,
+          0.9996534271364768
+        ],
+        "ledger": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "turnover": 1.1523827820899553,
+        "price_floor": 0.5488116360940265,
+        "loss_log_bp": [
+          4.069466689645806,
+          3.7739240378086287,
+          3.4663293377765534
+        ]
+      },
+      "proof": "Left: nine feasible transfers. Right: |X_A| cannot fall faster than paired turnover. Swapping A and B on the two transfers then doing the same nine transfers gives a finite feasible continuation.",
+      "left_upper": 0.18,
+      "right_lower": 0.22761721791004474,
+      "right_upper": 1.1523827820899553,
+      "plot_samples_checked": 201
+    }
+  },
+  "pdf_sha256": "1c3a4d71dd98afd64fb7f389c91cc6cef69ee859c25b766616e093ae26ec195f",
   "paper_sha256": "6033569ed1bfbce1204ffb3c5df76f23d7f4b7fabc9d1d58fd6f04b9cc22fa17",
   "scene": "87ec34056060c3ef8a3a7d22aa46db2ff96c2446cb443cc4194344cd22d7626a",
   "ledger_B": {

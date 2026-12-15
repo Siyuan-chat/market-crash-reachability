@@ -1,38 +1,38 @@
-# How far can all ten prices fall?
+# Why is p = 1 the dividing line?
 
 EP04 · §4 · Global reachability and structural bounds
 
 [Watch this episode](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) · [Read the paper](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L293)
 
-## 00:00 · From fire sales to paired transfers
+## 00:00 · A floor for ten prices
 
-Can all ten prices fall by half? In this model, yes. What about a seventy percent decline in every asset?
+Take ten assets with constant impact per share. Their squared price ratios sum to at least one. A seventy percent fall in all ten would break that bound.
 
 [Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=0#series) · [Cont & Schaanning (2017)](https://www.norges-bank.no/aktuelt/publikasjoner/Working-Papers/2017/22017/) (Cited in the paper) · [Schneider & Lillo (2019)](https://doi.org/10.1080/14697688.2018.1467033) (Cited in the paper)
 
-## 00:09 · Cancellation in the sum
+## 00:12 · How all ten can fall by half
 
-Divide each price by its starting value. Square those ratios and add them up. In this example, the direct effects of paired trades cancel in that sum.
+All ten can fall by half. Rotate the largest weight and adjust the timing to balance every dollar ledger.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=9.375#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=12.333#series)
 
-## 00:22 · The aggregate floor
+## 00:20 · The tenth asset absorbs the proceeds
 
-At one, every price ratio is at most one. Recovery keeps the sum from falling through that floor. Ten prices at thirty percent would give just 0.9.
+Now let one asset absorb the proceeds. How close to zero can the other nine go with fixed resources?
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=22.292#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=20.958#series)
 
-## 00:35 · A common loss
+## 00:29 · How many shares must be sold?
 
-Rotate the largest weight among the ten assets. Choose switching times to balance the dollar ledgers. All ten prices finish at half.
+The exponent p controls the impact of selling one share. This integral bounds the shares required from below. Below one, the integral stays finite, even as the price approaches zero.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=35.625#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=29.375#series)
 
-## 00:47 · Nine targets
+## 00:43 · What changes at p = 1?
 
-In a different construction, nine prices can approach zero. The tenth carries the remaining weight. The bound limits what can happen to every asset together.
+At one, every halving adds the same amount to the bound. The bound grows logarithmically. Above one, it grows faster. Only below one can suitable recovery allow arbitrarily deep losses with fixed resources.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=47.417#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=04&at=43.917#series)
 
 ### Earlier work
 
@@ -40,6 +40,6 @@ Cont and Schaanning study how forced sales can transmit losses through common ho
 
 ### In this paper
 
-An edge here records which sale funds which purchase. We ask how far all ten prices can fall under that rule.
+Nine of ten assets can suffer arbitrarily deep losses under fixed finite trading limits for some fixed recovery strength exactly when the nonnegative impact exponent is below one. The complete network lets the tenth asset absorb the proceeds.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L762) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L1268) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L1289) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L408)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L359) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L383) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L762) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L1268) · [Source 5](https://github.com/Siyuan-chat/market-crash-reachability/blob/main/paper/paper.tex#L1289)

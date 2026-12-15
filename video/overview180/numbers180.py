@@ -51,6 +51,20 @@ NINE_TIME,N=radial_clock(NINE,107)
 R=np.linalg.norm(H,axis=1)
 W=(H/R[:,None])**2
 DT=np.r_[0.,HALF['cuts'],HALF['T']]
+def extensions():
+    from scipy.integrate import quad
+    from threshold import _bound
+    import contrast
+    result=[]
+    for p in (.5,1.,1.5):
+        for delta in (0.,math.log(2),1.,2.,4.,6.):
+            v=_bound(p,delta)
+            numeric=quad(lambda s:s**(-p),math.exp(-delta),1.,epsabs=1e-12,epsrel=1e-12)[0]
+            assert math.isclose(v,numeric,rel_tol=1e-11,abs_tol=1e-12)
+            result.append(dict(p=p,delta=delta,lower=v,quadrature=numeric))
+    assert abs(_bound(1.,2*math.log(2))-_bound(1.,math.log(2))-math.log(2))<1e-13
+    return dict(sale_bounds=result,same_price_states=contrast.verify())
+
 def report():
     assert np.allclose(FIRST[-1],1-(-math.expm1(-BIG))**2,rtol=0,atol=1e-14)
     assert PAIR['X'][2*PER,1]==0 and BUY<SELL
@@ -68,7 +82,7 @@ def report():
     assert np.allclose(SEQ['X'][8*PER],[0,z,-z]) and not SEQ['X'][-1].any()
     assert DIST[8]['lower_raw']==DIST[8]['upper']==z and DIST[9]['upper']==0
     assert min(SEQ['loss'][-1])>=model.DELTA
-    return dict(paper_sha256=digest(REPO/'paper/paper.tex'),scene=digest(VIDEO/'Ten-assets.blend'),
+    return dict(extensions=extensions(),pdf_sha256=digest(REPO/'paper/paper.pdf'),paper_sha256=digest(REPO/'paper/paper.tex'),scene=digest(VIDEO/'Ten-assets.blend'),
        ledger_B=dict(buy=BIG,sell=BIG,peak=FIRST[PER],end=FIRST[-1],shares_bought=BUY,shares_sold=SELL),
        overlap=[dict(amount=d['z'],returns=(d['price'][-1]-1).tolist(),log_bp=d['bp'][-1].tolist(),
                       signed_area=d['area'][-1].tolist(),net=d['X'][-1].tolist()) for d in CURVES+LOCAL],

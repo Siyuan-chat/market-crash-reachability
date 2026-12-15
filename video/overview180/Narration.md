@@ -20,10 +20,14 @@ How far can prices fall together? Divide each price by its fixed benchmark. Rais
 
 Can we actually reach one half? The square root of the sum is a radius. Each price also has a weight. Concentrate the weights. The sum of their square roots falls. This lets the radius shrink. Rotate the largest weight through all ten assets. Adjust the timing until their cumulative recovery contributions match. Now restore equal weights. Every price has halved. Equal dollar balances sum to zero. Each must be zero. On a different path, nine prices can approach zero.
 
-## 02:20  Two lower closes
+## 02:20  Why p = 1 matters
+
+How many shares must be sold? The impact exponent p sets this lower bound. Below one, the integral stays finite as prices approach zero. At one, it grows logarithmically. Above one, even faster. Only below one can suitable recovery make this possible with fixed resources.
+
+## 02:40  Two lower closes
 
 Now set daily price limits of 25%. Above the benchmark, price cycles build up a balance for two final sales. Five assets can close at their lower limit twice in a row.
 
-## 02:34  Distance to crisis
+## 02:54  Distance to crisis
 
 How much more trading would reach a target loss? Return to three assets. Each must lose at least two basis points. Execute one order at a time. After eight transfers, closing the balances takes at least two cents. Moving two cents from B to C also reaches every loss target. That gives us an exact distance to crisis.

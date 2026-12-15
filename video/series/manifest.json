@@ -269,23 +269,24 @@
     "id": "04",
     "section": "§4",
     "section_title": "Global reachability and structural bounds",
-    "title": "How far can all ten prices fall?",
+    "title": "Why is p = 1 the dividing line?",
     "paper_label": "sec:examples",
     "paper_page": 9,
     "evidence_labels": [
+      "thm:critical",
+      "cor:holdings",
       "thm:aggregate",
       "thm:tenhalf",
-      "thm:nine",
-      "cor:breadth"
+      "thm:nine"
     ],
     "source_refs": [
       "ContSchaanning2017",
       "SchneiderLillo2019"
     ],
     "experiment_anchor": "bound",
-    "derivation_anchor": "t64",
+    "derivation_anchor": "t140",
     "earlier_work": "Cont and Schaanning study how forced sales can transmit losses through common holdings.",
-    "in_this_paper": "An edge here records which sale funds which purchase. We ask how far all ten prices can fall under that rule.",
+    "in_this_paper": "Nine of ten assets can suffer arbitrarily deep losses under fixed finite trading limits for some fixed recovery strength exactly when the nonnegative impact exponent is below one. The complete network lets the tenth asset absorb the proceeds.",
     "mp4": "04/film.mp4",
     "poster": "04/poster.jpg",
     "captions": "04/English.vtt",
@@ -294,42 +295,43 @@
     "timing": "04/timing.json",
     "shots": [
       {
-        "heading": "From fire sales to paired transfers",
+        "heading": "A floor for ten prices",
         "source_refs": [
           "ContSchaanning2017",
           "SchneiderLillo2019"
         ]
       },
       {
-        "heading": "Cancellation in the sum",
+        "heading": "How all ten can fall by half",
         "source_refs": []
       },
       {
-        "heading": "The aggregate floor",
+        "heading": "The tenth asset absorbs the proceeds",
         "source_refs": []
       },
       {
-        "heading": "A common loss",
+        "heading": "How many shares must be sold?",
         "source_refs": []
       },
       {
-        "heading": "Nine targets",
+        "heading": "What changes at p = 1?",
         "source_refs": []
       }
     ],
-    "sha256": "32922f8cd517cca83c7b6f208bee59c6c97dc084a5d320e8a5400bb35118ae58",
+    "sha256": "ed13f83843bfe8e55ee2229f62db671cac8be95cd8ec790d0c49cf69831c5df8",
     "file_hashes": {
-      "mp4": "32922f8cd517cca83c7b6f208bee59c6c97dc084a5d320e8a5400bb35118ae58",
-      "poster": "c15b34bc5cb7d796d96515704640ff35d914678277a31acd3f7fa4f1ce1ed233",
-      "captions": "e97ebd9056de83b6cdc407e986ad4d4b38780accf83363c55467e315a4b61894",
-      "srt": "1e801accb8bb1b02f7077c7731e6952b93d461e62aeb4bdead91fcedf9b9cece",
-      "timing": "d43a3f35c73434cff21b8f6c4d03126a105fff8eb6ccf6c7bc4d82cf21dac1fa",
-      "transcript": "5268b62e0b88fc03e65261a860ab7199ddc0d59b914811adea10b99a4b4e62e6"
+      "mp4": "ed13f83843bfe8e55ee2229f62db671cac8be95cd8ec790d0c49cf69831c5df8",
+      "poster": "d22322c1e5bee500e394cc47293b3e29601b32a8bb54e27a2b6fc1b22236bad2",
+      "captions": "c9ce158e520f427f91cb3b2e6376b65dd52f742b099141bcd2ef7a8e786900f7",
+      "srt": "d8c6425261f6cb3bdf67701cbe44348a4b2ff6d32c590ca079152e24873b57fd",
+      "timing": "3c232efc0cdf0bd043e62fda228b31efc069ecc1459fe098f8165fd6c7611d15",
+      "transcript": "7ca1c8bedd807c5b3982c35cd4956f068db1bc9eac37ffeb19bf9732de2cbf39"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
-    "key_equation": "Q=\\sum_{i=1}^{10}x_i^2\\geq 1",
-    "key_result": "At p = 0, a 70% drop in every price would force Q ≤ 0.90. The ten-asset construction achieves 50%."
+    "key_equation": "H_i^-\\geq\\int_{e^{-\\delta}}^1s^{-p}\\,ds",
+    "key_result": "At p = 1 the lower bound on shares sold rises by log 2 with each halving. Below one, a suitable fixed recovery strength permits arbitrarily deep losses on nine of ten assets with fixed finite resources.",
+    "readme_label": "How far can all ten prices fall?"
   },
   {
     "id": "05",
@@ -468,7 +470,7 @@
     "id": "07",
     "section": "§7",
     "section_title": "Distance from the current state to crisis",
-    "title": "Why are exactly two cents enough?",
+    "title": "Can identical prices hide different distances?",
     "paper_label": "sec:distance",
     "paper_page": 18,
     "evidence_labels": [
@@ -480,9 +482,9 @@
       "AlmgrenChriss2001"
     ],
     "experiment_anchor": "distance",
-    "derivation_anchor": "t160",
+    "derivation_anchor": "t174",
     "earlier_work": "Almgren and Chriss weigh the expected cost and risk of completing a specified trade.",
-    "in_this_paper": "We start from a given market state and ask how much more trading is needed to reach a target while balancing every dollar ledger.",
+    "in_this_paper": "Identical prices can conceal different distances to a loss target. Open dollar balances require future trades. The first example reproduces Table S1. The second illustrates the state dependence in §7.",
     "mp4": "07/film.mp4",
     "poster": "07/poster.jpg",
     "captions": "07/English.vtt",
@@ -491,41 +493,42 @@
     "timing": "07/timing.json",
     "shots": [
       {
-        "heading": "The target set",
+        "heading": "The target after eight trades",
         "source_refs": [
           "AlmgrenChriss2001"
         ]
       },
       {
-        "heading": "After eight transfers",
+        "heading": "A lower bound from open balances",
         "source_refs": []
       },
       {
-        "heading": "A necessary budget",
+        "heading": "One trade closes the gap",
         "source_refs": []
       },
       {
-        "heading": "Completing the path",
+        "heading": "Two histories, one set of prices",
         "source_refs": []
       },
       {
-        "heading": "An exact distance",
+        "heading": "The two distances cannot coincide",
         "source_refs": []
       }
     ],
-    "sha256": "f0720ef15536ac63716b112fe39c3cf4278b2aee40c024c9170b9c588c949cd6",
+    "sha256": "2c31a90f31a8e454ee55c8753229fc4745413a7f4250dae72a333ddd0693b059",
     "file_hashes": {
-      "mp4": "f0720ef15536ac63716b112fe39c3cf4278b2aee40c024c9170b9c588c949cd6",
-      "poster": "5d0e12f30308ad1a91f581bfc6006ac468d6f5ad4a960e25e62fe7fc5a190e51",
-      "captions": "c7148fea142f5b1174d9c18b320fb344cae4b291c34be3735366549bf03ab944",
-      "srt": "e58157f56d6cc2ceabb9de601ac3a565db19a87ad2179a9e5d3fec681256cc63",
-      "timing": "4a7801229b111257b7f6808b0c94922b453e46f1bba7b05d3ec09feafd5ac756",
-      "transcript": "560624d7e33dddd719a9d29b1c0b8eaedac3b64f07169a8edbe81e0a754ca6d4"
+      "mp4": "2c31a90f31a8e454ee55c8753229fc4745413a7f4250dae72a333ddd0693b059",
+      "poster": "8b97a058512bd37ff8b21a595f1392f848283241a43d0888f1bc3e907df1ff33",
+      "captions": "a9221a44d6f3877a2162d2d2e072019d3e948c58d56b0fd9da21957c23579974",
+      "srt": "18bb93697a7675c48f0ed275bc6b0d31a557432f18f4f62c7a8614bc351925be",
+      "timing": "377abc2488567f10d7529c244ce7bda9e32ca2d45c476412999abdf97e75e4e9",
+      "transcript": "72a7372d6eb7ab91d09c00462defb3c1792a65ec164b4b2ce506a98685851a81"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
-    "key_equation": "\\tfrac12\\sum_i |X_i|=2\\text{¢}",
-    "key_result": "After eight sequential transfers the distance is exactly 2¢. The last transfer brings it to zero."
+    "key_equation": "\\mathfrak D_{\\rm L}\\le18\\,\\text{¢}<22\\,\\text{¢}<\\mathfrak D_{\\rm R}",
+    "key_result": "The ninth trade costs exactly 2¢. In the separate same-price comparison, 18¢ suffices on the left. Closing the right ledger alone costs about 22.76¢.",
+    "readme_label": "Why are exactly two cents enough?"
   },
   {
     "id": "08",
@@ -548,7 +551,7 @@
       "ContSchaanning2017"
     ],
     "experiment_anchor": "open",
-    "derivation_anchor": "t129",
+    "derivation_anchor": "t160",
     "earlier_work": "Kim and Rhee examine price limits on the Tokyo Stock Exchange.",
     "in_this_paper": "The same five assets can close at both lower limits under hypothetical rolling ±25% bands. Ten cannot. Six through nine remain open.",
     "mp4": "08/film.mp4",
@@ -583,10 +586,10 @@
         "source_refs": []
       }
     ],
-    "sha256": "5c69102f91d9eabba3519f59a17f09e0bd06ab2fbc13fe8d70e71ebbba9c7cf0",
+    "sha256": "f4c7f9c12035795c3c03128d9aa9886c492bbaea23fd2968b1763cf816700480",
     "file_hashes": {
-      "mp4": "5c69102f91d9eabba3519f59a17f09e0bd06ab2fbc13fe8d70e71ebbba9c7cf0",
-      "poster": "1d827461658093b8d75721931c6ac05e19f2c65e4a4d3ad3713f4e81d6fb17f9",
+      "mp4": "f4c7f9c12035795c3c03128d9aa9886c492bbaea23fd2968b1763cf816700480",
+      "poster": "8e3384ac0f7f33577676abf5a5d32924f287ce297a78db91895d293569a5727e",
       "captions": "b9838271db19178be4004d4b20e224fe331280917a6314ee9380152ea9974aa3",
       "srt": "c5bd0369afbb11c3bd163ac783d3eecb191c7125ddcda54e6671db4af396c778",
       "timing": "e9508f1ca7a5c7a30eb5f870694850b681e30eff5d88611f240877583d9c8fb8",

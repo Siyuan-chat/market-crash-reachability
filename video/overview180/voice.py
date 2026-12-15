@@ -22,13 +22,13 @@ def read_script():
         header,*lines=b.splitlines()
         t,title=header.split(' | ')
         result.append((int(t),title,lines))
-    assert [r[0] for r in result]==[0,16,43,70,102,140,154]
+    assert [r[0] for r in result]==[0,16,43,70,102,140,160,174]
     return result
 
 def ipa(lines):
     EspeakWrapper.set_library(espeakng_loader.get_library_path())
     EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
-    spoken=[s.replace('3.3%', 'three point three percent').replace('25%', 'twenty five percent')
+    spoken=[s.replace('exponent p ', 'exponent pee ').replace('3.3%', 'three point three percent').replace('25%', 'twenty five percent')
               .replace('B to C','Bee to See').replace('of B.', 'of Bee.') for s in lines]
     assert not any(re.search('[0-9%]',x) for x in spoken)
     sounds=phonemize(spoken,language='en-us',preserve_punctuation=True,with_stress=True,strip=True)
@@ -80,10 +80,10 @@ def main():
     assemble(blocks,samples)
 
 def assemble(blocks,samples):
-    track=np.zeros(180*RATE,dtype=np.float32)
+    track=np.zeros(200*RATE,dtype=np.float32)
     cues=[]; n=0; bad=[]
     for j,(sec,title,lines) in enumerate(blocks):
-        end=blocks[j+1][0] if j+1<len(blocks) else 180
+        end=blocks[j+1][0] if j+1<len(blocks) else 200
         audio=samples[n:n+len(lines)]
         n+=len(lines)
         frames=[max(math.ceil(len(y)/1000)+5, math.ceil(len(line)*24/19)+2) for line,y in zip(lines,audio)]
@@ -117,7 +117,7 @@ def assemble(blocks,samples):
         doc.extend(['## '+time(sec*24)[3:8]+'  '+title,' '.join(lines)])
     put(ROOT/'Narration.md','\n\n'.join(doc))
     sf.write(ROOT/'voice.flac',track,RATE,subtype='PCM_24')
-    data=dict(fps=24,frames=4320,rate=RATE,style=STYLES[STYLE],speed=SPEED,voice_sha=sha(ROOT/'voice.flac'),
+    data=dict(fps=24,frames=4800,rate=RATE,style=STYLES[STYLE],speed=SPEED,voice_sha=sha(ROOT/'voice.flac'),
               chapters=[dict(start=t,title=title) for t,title,_ in blocks],cues=cues)
     put(ROOT/'timing.json',json.dumps(data,indent=2,ensure_ascii=False))
 

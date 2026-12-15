@@ -1,8 +1,8 @@
 # The paper in nine short films
 
-[Series directory](https://siyuan-chat.github.io/market-crash-reachability/#series) · [Film manifest](manifest.json) · [Prior work](../../docs/RELATED_WORK.md) · [Media report](verification.json) · [3:08 overview](../README.md)
+[Series directory](https://siyuan-chat.github.io/market-crash-reachability/#series) · [Film manifest](manifest.json) · [Prior work](../../docs/RELATED_WORK.md) · [Media report](verification.json) · [3:20 overview](../overview180/PRODUCTION.md)
 
-The prologue and eight section films accompany the [final manuscript](../../paper/paper.pdf). Each has five scenes, an English voice track, a poster, selectable WebVTT captions, an editing SRT and a timed transcript. Each finished film runs **60 seconds at 24 fps** (1,440 frames). The nine films total 12,960 frames. The [3:08 overview](../README.md) is a separate production.
+The prologue and eight section films accompany the [final manuscript](../../paper/paper.pdf). Each has five scenes, an English voice track, a poster, selectable WebVTT captions, an editing SRT and a timed transcript. Each finished film runs **60 seconds at 24 fps** (1,440 frames). The nine films total 12,960 frames. The [3:20 overview](../overview180/PRODUCTION.md) is a separate production.
 
 ## Verify the supplied films
 
@@ -36,13 +36,15 @@ Quick mode skips frame and audio decoding. Both modes check the ordered IDs, sec
 | [01](01/transcript.md) | §1 · Nine orders, reversed timing, three terminal returns, separate ten-asset result | [Overlapping order model](../flow_curves.py), 20¢ per transfer. The arrows retain their directions. See the [opening question](../../paper/paper.pdf#page=1). |
 | [02](02/transcript.md) | §2 · Buy, pause, sell, compare shares and dollars, restore holdings | The exact price flow at p = K = 1 and the [share round-trip result in Corollary 2.4](../../paper/paper.pdf#page=5). |
 | [03](03/transcript.md) | §3 · Sequential orders, B’s activity clock, signed area, reversal, log loss | [Sequential model](../model.py), 2¢ per transfer. For the order in [equation (3.7)](../../paper/paper.pdf#page=7), B’s leading loss is 4 log bp and the computed loss is about 3.77 log bp. |
-| [04](04/transcript.md) | §4 · Paired trades, cancellation, aggregate floor, halving, nine targets | [Theorem B.4](../../paper/paper.pdf#page=23) and [global path replays](../global_paths.py). The analytical and numerical parameters appear separately. |
+| [04](04/transcript.md) | §4 · Aggregate bound, halving, nine targets and the threshold at p = 1 | [Theorem 4.1](../../paper/paper.pdf#page=11), [integral](../threshold.py) and [radial replays](../global_paths.py). The analytic and numerical parameters appear separately. |
 | [05](05/transcript.md) | §5 · Double the amounts, scale area, test graphs, compare turnover exponents | [Capacity criterion](../../paper/paper.pdf#page=14) and [turnover exponents](../../paper/paper.pdf#page=15). The order-size illustration is conceptual. |
 | [06](06/transcript.md) | §6 · Price gap, pause, timed triangle, common recovery, unequal rates | [Hybrid model](../../paper/paper.pdf#page=16). The two-rate example in [art.py](art.py) uses the exact leg update from [the manuscript checks](../../paper/verify_manuscript.py). |
-| [07](07/transcript.md) | §7 · Target, eighth balance, closure bound, completion, exact distance | [Distance calculation](../model.py#L82-L128). A sequential 2¢ transfer from B to C attains the lower bound in [Table S1](../../paper/paper.pdf#page=61). |
+| [07](07/transcript.md) | §7 · The exact two-cent distance and a pair of same-price states | The first example follows [Table S1](../../paper/paper.pdf#page=61). [The second](../contrast.py) is a new model illustration. With all prices equal to one the left market needs at most 18¢, while the right requires more than 22¢. |
 | [08](08/transcript.md) | [§8](../../paper/paper.pdf#page=20) and [§4.2](../../paper/paper.pdf#page=12) · Hypothetical bands, five pairs, exclusion, open breadth, three questions | [Rolling-band evidence](../global_notes.md). The columns replay the interval-checked example with nine excursions per pair. [Bound (S4.2)](../../paper/paper.pdf#page=66) places the maximum between five and nine. |
 
 ## Rebuild the films
+
+The checked-in PDF of the equations includes the threshold and comparison panels. Regenerate the plates before the previews. For the revised films, use `--episode 4`, `--episode 7` and `--episode 8`, then seal the series after checking its proofs.
 
 Production replaces generated files in the episode directories. Work in a separate checkout when comparing with the supplied edition. Stop on any nonzero command exit. Use three isolated Python 3.11 environments for graphics, narration and Blender. The small verification environment above is optional for production.
 

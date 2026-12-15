@@ -1,5 +1,6 @@
 """Original three-act film. All time arguments are seconds on a 24 fps clock."""
 from numbers180 import *
+import threshold
 from canvas import Canvas, cairo, HEAVY, SANS, BG, rgb
 import latex_layer as layers
 layers.ROOT=ROOT
@@ -46,9 +47,10 @@ class Stage(Canvas):
         self.label(x,y,s,size,col,'center',lim,a,strong)
     def headline(self,t,heading,tag='',color=SOFT):
         act=0 if t<70 else 1 if t<140 else 2
+        if act==2:t=self.clock
         lead=['I      THE TRADING CLOCK','II      THE GEOMETRIC BOUND','III      TRADING CONSTRAINTS'][act]
         self.label(105,71,lead,25,[M,M,G][act],strong=True)
-        for i,(a,b) in enumerate([(0,70),(70,140),(140,180)]):
+        for i,(a,b) in enumerate([(0,70),(70,140),(140,200)]):
             x=1515+i*104
             self.line(x,71,x+85,71,LINE,4)
             if t>a:self.line(x,71,x+85*linear(t,a,b),71,[M,M,G][i],4)
@@ -412,7 +414,7 @@ def construct(c,t):
             c.grad(x-48,545,96,130,M)
             c.mid(x,488,fmt(HALF['terminal'][j]),37,M)
             c.mid(x,728,'0¢',38,WHT,a=on(t,131.4+.20*j,.50),strong=True)
-        c.label(130,833,'Existence proof   /   Complete network',28,SOFT)
+        c.label(130,833,'Exact halving   /   Simultaneous trades',28,SOFT)
         eq(c,1390,833,'proof',35,TEXT)
 def nine(c,t):
     c.headline(t,'What if one asset is left out?','Separate path   /   Numerical replay')
@@ -569,20 +571,27 @@ def question(c,t):
     eq(c,1425,624,'floor',58,M,on(t,71.97))
     c.mid(1440,845,'Two coordinates   /   p = 0',27,SOFT)
 
+def exponent(c,t):
+    c.headline(t,'Why p = 1 is the dividing line','Nine targets   /   Theorem 4.1',G)
+    # The cue boundaries follow the local audio, not a synthetic constant speech rate.
+    u=np.interp(t,[140,145.66667,150.20833,152.62,154.50,160],[0,.28,.58,.706,.84,1])
+    threshold.draw(c,u,eq)
+
 def exclusion(c,t):endpoint(c,t,'exclude')
 def candidate(c,t):endpoint(c,t,'half')
 SHOTS=[(0,endpoint),(16,framing),(21.67,paired),(43,shares),(47.33,orders),(56.58,areas),
        (70,question),(73.13,floor),(94.88,exclusion),(102,candidate),(104.79,construct),
-       (135.96,nine),(140,bands),(154,distance),(176.42,finish)]
+       (135.96,nine),(140,exponent),(160,bands),(174,distance),(196.42,finish)]
 def draw(c,n,subs=True,validate=False):
     c.begin()
     t=n/24
+    c.clock=t
     j=max(i for i,(start,_) in enumerate(SHOTS) if round(start*24)<=n)
     a,fn=SHOTS[j]
-    b=SHOTS[j+1][0] if j+1<len(SHOTS) else 180
-    fn(c,t)
+    b=SHOTS[j+1][0] if j+1<len(SHOTS) else 200
+    fn(c,t-20 if t>=160 else t)
     # A restrained dip at scene boundaries. Keep chapter and subtitle timing independent.
-    f=min(on(t,a,.22) if a else 1,smooth(b-t,0,.20) if b<180 else 1)
+    f=min(on(t,a,.22) if a else 1,smooth(b-t,0,.20) if b<200 else 1)
     if f<1:c.rect(0,0,1920,906,BG,.87*(1-f))
     k=max(i for i,q in enumerate(SCORE['cues']) if q['frame']<=n)
     q=SCORE['cues'][k]

@@ -51,7 +51,7 @@ def player() -> str:
     track = base64.b64encode(vtt.encode()).decode("ascii")
     return (
         '<video controls playsinline preload="none" width="1920" height="1080" '
-        'aria-label="Overview film with English captions" poster="../../video/Cover.png" '
+        'aria-label="Earlier companion film with English captions" poster="../../video/Cover.png" '
         f'src="../../video/{FILM}">'
         f'<track kind="captions" srclang="en" label="English" src="data:text/vtt;base64,{track}">'
         f'<a href="../../video/{FILM}">Open the overview film</a></video>'

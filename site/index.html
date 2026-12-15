@@ -51,7 +51,7 @@
     <h1 id="title">When Can <br>Markets Crash <br><em>Without News?</em></h1>
     <p class="lede">In this model, <strong>all ten prices can fall by half.</strong> Fundamentals stay fixed. For each asset, the group buys and sells equal dollar amounts.</p>
     <div class="actions">
-      <a class="play" id="watch" href="#film"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0 12 7 1 14Z"/></svg>Watch overview <small>3:00</small></a>
+      <a class="play" id="watch" href="#film"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0 12 7 1 14Z"/></svg>Watch overview <small>3:20</small></a>
       <a href="paper.pdf">Read the paper ↗</a>
     </div>
    </div>
@@ -78,7 +78,7 @@
       <a href="#halving"><strong>50%</strong>
         <p>All ten can fall this far together. A 70% fall in all ten is impossible in the same model.</p>
         <span class="tag">Construction &amp; bound ↗</span></a>
-      <a href="derivations.html#t102"><strong>9 of 10</strong>
+      <a href="derivations.html#t140"><strong>9 of 10</strong>
         <p>In a separate construction, nine prices can come arbitrarily close to zero.</p>
         <span class="tag">Analytical construction ↗</span></a>
       <a href="#limits"><strong class="gold">5 of 10</strong>
@@ -138,12 +138,13 @@
         <div class="links">[[04|Watch EP04]]<a href="derivations.html#t102">Derivation</a></div>
       </div>
       <div><h3><b>90%</b> coverage</h3>
-        <p>In a separate construction, nine of ten prices can approach zero while all prices stay positive.</p>
+        <p>For nine prices to approach zero with fixed finite resources, the impact exponent must be below one.</p>
         <details><summary>Analytical family and parameters</summary>
-          <p>Coverage counts assets. The nine targets share a price ratio that tends to zero across paths. The tenth carries the remaining weight. Here p = 0, K = 10⁻¹⁷, T = 200 and M = 10²⁰.</p>
-          <p>[[thm:nine|Nine-target proof]] · [[thm:nine-general|Power-law extension]]</p>
+          <p>For p ≥ 0 in a complete ten-asset market, some fixed recovery strength and finite trading limits suffice exactly when p &lt; 1. At p = 1, the lower bound on shares sold grows by log 2 with each halving.</p>
+          <p>The nine targets share a price ratio that tends to zero across paths. The tenth carries the remaining weight. Here p = 0, K = 10⁻¹⁷, T = 200 and M = 10²⁰.</p>
+          <p>[[thm:critical|Theorem 4.1]] · [[thm:nine|Nine-target proof]] · [[thm:nine-general|Power-law extension]]</p>
         </details>
-        <div class="links">[[04|Watch EP04]]<a href="derivations.html#t102">Derivation</a></div>
+        <div class="links">[[04|Watch EP04]]<a href="derivations.html#t140">Derivation</a></div>
       </div>
       <div id="limits"><h3><b>5–9</b> assets</h3>
         <p>Five can close at the lower limit twice. Ten cannot. The exact maximum remains open.</p>
@@ -151,7 +152,7 @@
           <p>Complete graph, ten assets, p = 0 and K = 2. In each of two sessions of length 20, prices stay within ±25% of the previous close. Class C₁ requires one direction per asset at a time. Turnover, rates and inventories are finite, with no further fixed budget.</p>
           <p>[[thm:paired-limits|Paired construction]] · [[cor:breadth|Breadth]] · [[cor:at-most-n-minus-one|Exclusion]]</p>
         </details>
-        <div class="links">[[08|Watch EP08]]<a href="derivations.html#t140">Derivation</a></div>
+        <div class="links">[[08|Watch EP08]]<a href="derivations.html#t160">Derivation</a></div>
       </div>
     </div>
     <p class="note">A [[thm:two|separate interval-checked path]] with nine excursions per pair and a final cycle of five 4¢ transfers among compensators lowers the equal-weight geometric price index by more than 16%. The 88-cycle illustration uses a different schedule.</p>
@@ -238,7 +239,7 @@
   <section id="film" class="band cinema-band">
    <div id="series" class="wrap">
     <div class="player-bar">
-      <a href="?t=0#film" id="overview">Overview · 3:00</a>
+      <a href="?t=0#film" id="overview">Overview · 3:20</a>
       <a href="#episodes" id="directory">All films</a>
       <button type="button" id="close" autofocus>Close ×</button>
     </div>
@@ -263,8 +264,9 @@
           <button data-time="43"><time>00:43</time>Order and area</button>
           <button data-time="70"><time>01:10</time>The aggregate bound</button>
           <button data-time="102"><time>01:42</time>Constructing the loss</button>
-          <button data-time="140"><time>02:20</time>Two lower closes</button>
-          <button data-time="154"><time>02:34</time>Distance to crisis</button>
+          <button data-time="140"><time>02:20</time>Why p = 1 matters</button>
+          <button data-time="160"><time>02:40</time>Two lower closes</button>
+          <button data-time="174"><time>02:54</time>Distance to crisis</button>
      </div>
      {{notes}}
     </div>

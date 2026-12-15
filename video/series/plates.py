@@ -56,6 +56,13 @@ def source():
     for text in formulae.splitlines():
         k,eq=text.split(' ',1)
         src.append(r'\frameeq{'+k+'}{'+eq+'}')
+    import ast
+    def formula_set(name):
+        tree=ast.parse((HERE.parent/(name+'.py')).read_text('utf8'))
+        return ast.literal_eval(next(n.value for n in tree.body if isinstance(n,ast.Assign) and
+                                getattr(n.targets[0],'id',None)=='FORMULAS'))
+    for k,eq in (formula_set("threshold") | formula_set("contrast")).items():
+        src.append(r'\frameeq{'+k+'}{'+eq+'}')
     return '\n'.join(src+[r'\end{document}',''])
 if __name__=='__main__':
     cli=argparse.ArgumentParser()

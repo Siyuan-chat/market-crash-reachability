@@ -12,24 +12,22 @@ The [path criterion](paper/paper.pdf#page=6) determines whether a given sequence
 
 ## Watch the film
 
-**3:00 · 1080p · English narration and captions** &nbsp; [Open the chapter player](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Download MP4](video/overview180/When-Can-Markets-Crash-Without-News.mp4?raw=1)
+[**Watch the overview · 3:20**](https://siyuan-chat.github.io/market-crash-reachability/#film) · 1080p · English narration and captions · [Download MP4](video/overview180/When-Can-Markets-Crash-Without-News.mp4?raw=1)
 
-**Companion film · 3:08**
+[![Play the eight-chapter overview of When Can Markets Crash Without News?](video/overview180/Cover.png)](https://siyuan-chat.github.io/market-crash-reachability/#film)
 
-https://github.com/user-attachments/assets/a6363537-bde4-400d-98b8-fbb816449eb2
+[00:00 · The boundary](https://siyuan-chat.github.io/market-crash-reachability/?t=0#film) · [00:16 · The trading clock](https://siyuan-chat.github.io/market-crash-reachability/?t=16#film) · [00:43 · Order and area](https://siyuan-chat.github.io/market-crash-reachability/?t=43#film) · [01:10 · The aggregate bound](https://siyuan-chat.github.io/market-crash-reachability/?t=70#film) · [01:42 · Constructing the loss](https://siyuan-chat.github.io/market-crash-reachability/?t=102#film) · [02:20 · Why p = 1 matters](https://siyuan-chat.github.io/market-crash-reachability/?t=140&cut=200#film) · [02:40 · Two lower closes](https://siyuan-chat.github.io/market-crash-reachability/?t=160&cut=200#film) · [02:54 · Distance to crisis](https://siyuan-chat.github.io/market-crash-reachability/?t=174#film)
 
-[00:00 · The boundary](https://siyuan-chat.github.io/market-crash-reachability/?t=0#film) · [00:16 · Trading clock](https://siyuan-chat.github.io/market-crash-reachability/?t=16#film) · [00:43 · Order and area](https://siyuan-chat.github.io/market-crash-reachability/?t=43#film) · [01:10 · Aggregate bound](https://siyuan-chat.github.io/market-crash-reachability/?t=70#film) · [01:42 · Constructing the loss](https://siyuan-chat.github.io/market-crash-reachability/?t=102#film) · [02:20 · Two lower closes](https://siyuan-chat.github.io/market-crash-reachability/?t=140#film) · [02:34 · Distance to crisis](https://siyuan-chat.github.io/market-crash-reachability/?t=154#film)
-
-[Read the transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) · [Follow the derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html) · [English subtitles](video/overview180/English.srt)
+[Transcript](https://siyuan-chat.github.io/market-crash-reachability/transcript.html) · [Derivations](https://siyuan-chat.github.io/market-crash-reachability/derivations.html) · [English subtitles](video/overview180/English.srt) · [Typeset equations](video/overview180/Equations.pdf) · [Production and checks](video/overview180/PRODUCTION.md)
 
 <details>
-<summary>Film cover, animated preview and production files</summary>
+<summary>Animated preview and companion film</summary>
 
-| [Watch the film](https://siyuan-chat.github.io/market-crash-reachability/#film) | Signed area and price paths |
-|---|---|
-| [![Film cover with computed asset paths](video/Cover.png)](https://siyuan-chat.github.io/market-crash-reachability/#film) | ![Reversing trade order reverses the signed area and changes terminal prices](video/Preview.gif) |
+[![Animated preview of the overview](video/overview180/Preview.gif)](https://siyuan-chat.github.io/market-crash-reachability/#film)
 
-[Script](video/Narration.md) · [Subtitles](video/overview180/English.srt) · [Derivations](video/Derivations.md) · [Equations](video/Equations.pdf) · [Animation source and checks](video/README.md)
+**Earlier companion film · 3:08** · [Production files](video/README.md)
+
+https://github.com/user-attachments/assets/a6363537-bde4-400d-98b8-fbb816449eb2
 
 </details>
 
@@ -43,11 +41,11 @@ The [nine short films](https://siyuan-chat.github.io/market-crash-reachability/#
 | 01 · §1 | [Can every price fall without news?](https://siyuan-chat.github.io/market-crash-reachability/?episode=01#series) | [§1](paper/paper.pdf#page=1) | [Nine transfers](https://siyuan-chat.github.io/market-crash-reachability/#trades) |
 | 02 · §2 | [Why can equal purchases and sales leave a loss?](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series) | [§2](paper/paper.pdf#page=3) | [Activity clock](https://siyuan-chat.github.io/market-crash-reachability/#activity) |
 | 03 · §3 | [What changes when trades run in reverse?](https://siyuan-chat.github.io/market-crash-reachability/?episode=03#series) | [§3](paper/paper.pdf#page=6) | [Replay B · 2¢](https://siyuan-chat.github.io/market-crash-reachability/?schedule=sequential&cents=2&asset=B#trades) |
-| 04 · §4 | [How far can all ten prices fall?](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) | [§4](paper/paper.pdf#page=9) | [Common loss](https://siyuan-chat.github.io/market-crash-reachability/#bound) |
+| 04 · §4 | [Why is p = 1 the dividing line?](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) | [§4](paper/paper.pdf#page=9) · [Theorem 4.1](paper/paper.pdf#page=11) | [Common loss](https://siyuan-chat.github.io/market-crash-reachability/#bound) |
 | 05 · §5 | [How much trading does a loss require?](https://siyuan-chat.github.io/market-crash-reachability/?episode=05#series) | [§5](paper/paper.pdf#page=12) | [Graph capacity](https://siyuan-chat.github.io/market-crash-reachability/#network) |
 | 06 · §6 | [What if prices recover while trading stops?](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series) | [§6](paper/paper.pdf#page=16) | [Trading networks](https://siyuan-chat.github.io/market-crash-reachability/#network) |
-| 07 · §7 | [Why are exactly two cents enough?](https://siyuan-chat.github.io/market-crash-reachability/?episode=07#series) | [§7](paper/paper.pdf#page=18) | [Remaining cost](https://siyuan-chat.github.io/market-crash-reachability/#distance) |
-| 08 · §8 | [What can the model tell us about a crash?](https://siyuan-chat.github.io/market-crash-reachability/?episode=08#series) | [§8](paper/paper.pdf#page=20) | [Open problems](https://siyuan-chat.github.io/market-crash-reachability/#open) |
+| 07 · §7 | [Can identical prices hide different distances?](https://siyuan-chat.github.io/market-crash-reachability/?episode=07#series) | [§7](paper/paper.pdf#page=18) · [Table S1](paper/paper.pdf#page=61) | [Remaining cost](https://siyuan-chat.github.io/market-crash-reachability/#distance) |
+| 08 · §8 | [What can the model tell us about a crash?](https://siyuan-chat.github.io/market-crash-reachability/?episode=08#series) | [§8](paper/paper.pdf#page=20) · [Eq. (S4.2)](paper/paper.pdf#page=66) | [Open problems](https://siyuan-chat.github.io/market-crash-reachability/#open) |
 
 ## Where this paper fits
 

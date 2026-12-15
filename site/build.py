@@ -24,7 +24,7 @@ sys.path.insert(0, str(SERIES))
 from verify_series import validate, references, PAPER, SITE, read, sha
 
 OVERVIEW = VIDEO / 'overview180'
-CHAPTERS = [0, 16, 43, 70, 102, 140, 154]
+CHAPTERS = [0, 16, 43, 70, 102, 140, 160, 174]
 
 PAPER_PAGES = read(HERE/'paper-pages.json')
 
@@ -48,7 +48,7 @@ def overview(page):
     for name, evidence in release['files'].items():
         assert sha(OVERVIEW/name) == evidence['sha256'],name
     timing = read(OVERVIEW/'timing.json')
-    assert timing['fps'] == 24 and timing['frames'] == release['video']['frames'] == 4320
+    assert timing['fps'] == 24 and timing['frames'] == release['video']['frames'] == 4800
     assert timing['chapters'] == release['video']['chapters']
     assert [c['start'] for c in timing['chapters']] == CHAPTERS
     assert [int(v) for v in re.findall(r'data-time="(\d+)"',page)] == CHAPTERS
@@ -57,7 +57,7 @@ def overview(page):
         assert f'<time>{m:02}:{s:02}</time>{c["title"]}</button>' in page
     assert '#film' in page and page.count('<video ')==1
     captions = (OVERVIEW/'English.srt').read_text('utf8')
-    assert captions.count(' --> ') == len(timing['cues']) == release['audio']['cues'] == 49
+    assert captions.count(' --> ') == len(timing['cues']) == release['audio']['cues'] == 54
     vtt = (OVERVIEW/'English.vtt').read_text('utf8')
     assert vtt.rstrip() == 'WEBVTT\n\n'+re.sub(r'(\d\d:\d\d:\d\d),(\d{3})',r'\1.\2',captions).rstrip()
     return report,vtt
@@ -100,8 +100,8 @@ def source_page(refs):
 
 FILM_LABELS = (
     "Earlier research", "The central question", "Dollars and shares",
-    "Order and signed area", "Market-wide losses", "Critical turnover",
-    "Two recovery clocks", "Distance to crisis", "Two lower closes",
+    "Order and signed area", "Why p = 1 matters", "Critical turnover",
+    "Two recovery clocks", "Same prices, different distances", "Two lower closes",
 )
 
 
@@ -112,13 +112,16 @@ def episode(el,refs,labels):
     duration=round(el['duration_seconds'])
     display=f'{duration//60}:{duration%60:02d}'
     text=f'EP{e} · {el["section"]} · {display}'
-    media='series/'+el['mp4']
-    poster='series/'+el['poster']
-    track='series/'+el['captions']
+    def asset(key):
+        return 'series/'+el[key]+'?v='+el['file_hashes'][key][:8]
+    media,poster,track,srt=map(asset,('mp4','poster','captions','srt'))
     detail='episode-'+e+'.html'
     pdf=link('paper.pdf#page='+str(el['paper_page']),('Appendix A' if e=='00' else el['section'])+' · PDF')
     if e=='00':pdf+=' · '+link('paper.pdf#page=1','§1 · PDF')
+    if e=='04':pdf+=' · '+link('paper.pdf#page=11','Theorem 4.1 · PDF')
+    if e=='07':pdf+=' · '+link('paper.pdf#page=61','Table S1 · PDF')
     if e=='08':
+        pdf+=' · '+link('paper.pdf#page=66','Eq. (S4.2) · PDF')
         pdf+=' · '+link('paper.pdf#page=12','§4.2 · PDF')+' · '+link('paper.pdf#page=62','Theorem S2.1 · PDF')
     proof=link(PAPER+labels[el['paper_label']],'LaTeX')
     download=f'<a download href="{media}">Download MP4</a>'
@@ -143,7 +146,7 @@ def episode(el,refs,labels):
 <h3>Earlier work</h3><p>{escape(el['earlier_work'])}</p>
 <p class="sources">{sources}</p>
 <h3>In this paper</h3><p>{escape(el['in_this_paper'])} {evidence}</p>
-<div class="links">{transcript}{deriv}{cites}{pdf}{proof}{explore}{extra}{download}<a href="{track}" download>VTT</a><a href="series/{el['srt']}" download>SRT</a></div></aside>"""
+<div class="links">{transcript}{deriv}{cites}{pdf}{proof}{explore}{extra}{download}<a href="{track}" download>VTT</a><a href="{srt}" download>SRT</a></div></aside>"""
     article=[f'<p class="eyebrow">{text}</p><div class="links">{link(url,"Play episode")}{pdf}{proof}{download}{link(track,"Captions")}{link("index.html"+experiment,"Explore")}</div>']
     timing=read(SERIES/el['timing'])
     for j,shot in enumerate(el['shots']):
@@ -176,6 +179,7 @@ def main():
     raw=[OVERVIEW/FILM,OVERVIEW/'Cover.png',ROOT/'paper/paper.pdf',ROOT/'paper/guide.pdf',ROOT/'paper/source.zip',
          *(HERE/p for p in ['app.js','screen.css','mark.svg','experiments.css','experiments.js','share.png'])]
     files={p.name:p for p in raw}
+    files.update({name+'.txt':VIDEO/name for name in ('threshold.py','contrast.py')})
     directory=[]
     notes=[]
     keys=[]
@@ -220,7 +224,7 @@ def main():
     assert expected==actual,(expected-actual,actual-expected)
     for name in ('transcript.html','derivations.html'):
         text=(DIST/name).read_text('utf8')
-        assert [int(t) for t in re.findall(r'href="(?:\./|index.html)\?t=(\d+)#film"',text)]==CHAPTERS,name
+        assert [int(t) for t in re.findall(r'href="(?:\./|index.html)\?t=(\d+)(?:&amp;cut=200)?#film"',text)]==CHAPTERS,name
         if name=='derivations.html':assert '<math ' in text and '<merror' not in text
     for name in sorted(x for x in expected if x.endswith('.html')):
         html=(DIST/name).read_text('utf8')

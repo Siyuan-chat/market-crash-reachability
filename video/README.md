@@ -1,6 +1,10 @@
 # When Can Markets Crash Without News?
 
-[Website overview · 3:00](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Download the film · 3:08](When-Can-Markets-Crash-Without-News.mp4?raw=1) · [English captions](English.srt) · [Narration script](Narration.md) · [Voice master](voice.flac) · [Blender scene](Ten-assets.blend) · [Poster](Cover.png) · [Preview](Preview.gif) · [Checks](verification.json)
+[Watch the overview · 3:20](https://siyuan-chat.github.io/market-crash-reachability/#film) · [Eight chapters and production files](overview180/PRODUCTION.md) · [Nine short films](series/README.md)
+
+## Earlier companion film · 3:08
+
+[Download the film](When-Can-Markets-Crash-Without-News.mp4?raw=1) · [English captions](English.srt) · [Narration script](Narration.md) · [Voice master](voice.flac) · [Blender scene](Ten-assets.blend) · [Poster](Cover.png) · [Preview](Preview.gif) · [Checks](verification.json)
 
 A paired trade moves two prices. Which combination of price changes cancels its direct effect? The film derives a bound for all N assets, then uses the same quantity to construct large losses. It also shows how paired price cycles can produce two consecutive lower closes.
 
