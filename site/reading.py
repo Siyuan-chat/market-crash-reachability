@@ -76,6 +76,12 @@ def article(root: Path, source: str) -> str:
 
 def reading_page(root: Path, filename: str, label: str, companion: str) -> str:
     source = (root / "video" / filename).read_text(encoding="utf-8")
+    # The archived overview notes stay byte-identical. State both hypotheses
+    # of Theorem 5.5 explicitly in the site's companion to the overview.
+    if filename == "Derivations.md":
+        source = source.replace("and no binding session rules, the [optimal small-target law]",
+                                "and no binding intermediate price equalities or session rules, "
+                                "the [optimal small-target law]")
     title = escape(source.splitlines()[0].removeprefix("# "))
     return f"""<!doctype html>
 <html lang="en">

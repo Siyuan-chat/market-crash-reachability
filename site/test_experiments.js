@@ -39,6 +39,61 @@ test("exact decimal percentages do not cross the ceiling during unit conversion"
   assert.equal(classify(25,1.5,99.84/100,"99.839999999999999").excluded,false);
 });
 
+test("the construction stops at exactly half, even when Number rounds the input", () => {
+  for (const percent of ["50.000000000000001", "5.0000000000000001E+1", "050.000000000000001"]) {
+    const result = classify(10, 0, .5, percent);
+    assert.equal(result.verdict, "Unresolved by these bounds");
+    assert.doesNotMatch(comparison(result), /halving endpoint/);
+  }
+  for (const percent of ["50", "49.999999999999999", "5e1"]) {
+    const result = classify(10, 0, .5, percent);
+    assert.equal(result.verdict, "Reached by the construction");
+    assert.match(comparison(result), /halving endpoint/);
+  }
+});
+
+test("near-total declines use the actual residual for the verdict and its explanation", () => {
+  for (const [percent, excluded, q] of [
+    ["99.999999999999999", false, 1.9952623149688796],
+    ["99.999999999999999999", false, 1],
+    ["99.9999999999999999991", true, 0.9 ** 0.1],
+    ["100", true, 0], ["1e2", true, 0]
+  ]) {
+    const result = classify(100, 1.9, Number(percent) / 100, percent);
+    assert.equal(result.excluded, excluded, percent);
+    assert.ok(Math.abs(result.q - q) < 1e-13);
+    assert.equal(comparison(result).includes("A 100% decline"), q === 0);
+  }
+  const result = classify(100, 1.875, 1, "99.999999999999991");
+  assert.ok(result.excluded);
+  assert.match(comparison(result), /0\.9869163/);
+});
+
+test("decimal and scientific notation agree at either side of the bound", () => {
+  for (const [direct, exponent, excluded] of [
+    ["99.84", "9984e-2", false],
+    ["99.839999999999999", "9.9839999999999999e1", false],
+    ["99.840000000000001", "9.9840000000000001e1", true]
+  ]) {
+    const result = classify(25, 1.5, Number(direct) / 100, direct);
+    assert.equal(result.excluded, excluded);
+    assert.deepEqual(classify(25, 1.5, Number(exponent) / 100, exponent), result);
+  }
+});
+
+test("raw input precision is preserved for the elasticity and checked before rounding", () => {
+  // With N = 25 and D = 99.84%, p = 1.5 gives equality.
+  for (const [p, excluded] of [["1.499999999999999999", true], ["1.50", false],
+      ["1.500000000000000001", false], ["0.333333333333333333", true]]) {
+    assert.equal(classify("25", p, undefined, "99.84").excluded, excluded);
+  }
+  for (const args of [["10.00000000000000001", "0", "50"], ["10", "1.9000000000000001", "50"],
+    ["10", "0", "100.000000000000000001"], ["10", "0", ""], ["10", "0", "5e9999999"],
+    ["10", "0", "-1e-99999"], ["10", "0", "0." + "1".repeat(1000)]]) {
+    assert.ok(classify(args[0], args[1], undefined, args[2]).error);
+  }
+});
+
 test("other parameters use only the necessary condition, including near 100%", () => {
   for (const [n, p, ceiling] of [[4, 0, .5], [10, 1, .9]]) {
     const result = classify(n, p, ceiling);

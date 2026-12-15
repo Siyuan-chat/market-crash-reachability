@@ -2,45 +2,99 @@
   "use strict";
 
   const paper = Object.freeze({ n: 10, p: 0, d: 0.5 });
-  // A percentage division can push equality one ULP above the computed ceiling.
-  // Near the boundary use the entered decimal, not a rounded display value.
-  // For 2-p = r/s, Q < 1 is equivalent to N^s (1-d)^r < 1.
-  function exactExclusion(n, p, percent) {
-    const match = /^(\d{1,3})(?:\.(\d{0,36}))?$/.exec(String(percent));
-    if (!match || Number(p.toFixed(6)) !== p) return null;
-    const r = 2000000 - Math.round(1000000 * p), s = 1000000;
-    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-    const common = gcd(r, s);
-    if (s / common > 1000) return null;
-    const scale = 10n ** BigInt(2 + (match[2] || "").length);
-    const price = scale - BigInt(match[1] + (match[2] || ""));
-    return BigInt(n) ** BigInt(s / common) * price ** BigInt(r / common) < scale ** BigInt(r / common);
+  // Keep the decimal from the input, including scientific notation. Bound the
+  // size of both the significand and the power of ten before allocating BigInts.
+  function decimal(value) {
+    const raw = String(value).trim();
+    if (!raw || raw.length > 160) return null;
+    const match = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(raw);
+    if (!match || !(match[2] || match[3])) return null;
+    const fraction = match[3] || "";
+    const places = fraction.length - Number(match[4] || 0);
+    if (Math.abs(places) > 128) return null;
+    const digits = BigInt(match[1] + match[2] + fraction);
+    if (places < 0) return [digits * 10n ** BigInt(-places), 1n];
+    return [digits, 10n ** BigInt(places)];
+  }
+
+  function reduce(a, b) {
+    let x = a, y = b;
+    while (y) [x, y] = [y, x % y];
+    return [a / x, b / x];
+  }
+
+  // Positive integers in [lo, hi] times 2^shift. Products stay exact up to
+  // 1024 bits. Beyond that, round both endpoints outwards. This bounds the
+  // work even when a decimal elasticity gives a very large exponent.
+  function multiply(a, b) {
+    const lo = a.lo * b.lo, hi = a.hi * b.hi;
+    const drop = BigInt(Math.max(0, hi.toString(2).length - 1024));
+    return { lo: lo >> drop, hi: ((hi - 1n) >> drop) + 1n, shift: a.shift + b.shift + drop };
+  }
+
+  function power(base, exponent) {
+    let factor = { lo: base, hi: base, shift: 0n };
+    let result = { lo: 1n, hi: 1n, shift: 0n };
+    while (exponent > 0n) {
+      if (exponent & 1n) result = multiply(result, factor);
+      exponent >>= 1n;
+      if (exponent) factor = multiply(factor, factor);
+    }
+    return result;
+  }
+
+  // For 2-p = r/s and residual price a/b, Qmax < 1 iff N^s a^r < b^r.
+  function exclusion(n, a, b, r, s) {
+    if (a === 0n) return true;
+    const left = multiply(power(n, s), power(a, r));
+    const right = power(b, r);
+    const gap = left.shift - right.shift;
+    if (gap > 1024n) return false;
+    if (gap < -1024n) return true;
+    const l = gap > 0n ? gap : 0n, h = gap < 0n ? -gap : 0n;
+    if ((left.hi << l) < (right.lo << h)) return true;
+    if ((left.lo << l) >= (right.hi << h)) return false;
+    return null;
   }
 
   function classify(n, p, d, percent) {
-    if (!Number.isInteger(n) || n < 2 || n > 100) return { error: "Enter a whole number of assets from 2 to 100." };
-    if (p >= 2) return { error: "This inequality requires p < 2. Choose p from 0 to 1.9 here." };
-    if (!Number.isFinite(p) || p < 0 || p > 1.9) return { error: "Enter an elasticity from 0 to 1.9." };
-    if (!Number.isFinite(d) || d < 0 || d > 1) return { error: "Enter a target from 0 to 100 percent." };
-    const delta = Math.log(n) / (2 - p);
-    const ceiling = -Math.expm1(-delta);
-    // Keep the residual price when the displayed ceiling would round to 100%.
-    const residual = Math.exp(-delta);
-    const preset = n === paper.n && p === paper.p;
-    // A guard band is conservative for elasticities outside the exact branch.
-    const near = Math.abs(d - ceiling) <= 8 * Number.EPSILON;
-    const exact = near && (percent !== undefined || d !== ceiling)
-      ? exactExclusion(n, p, percent ?? d * 100) : null;
-    const excluded = d === 1 || (exact ?? (d > ceiling && !near));
+    // The UI always supplies the raw percent. Numeric callers may supply a ratio.
+    const count = decimal(n), elasticity = decimal(p), target = decimal(percent ?? d * 100);
+    if (!count || count[0] % count[1] || count[0] < 2n * count[1] || count[0] > 100n * count[1]) {
+      return { error: "Enter a whole number of assets from 2 to 100." };
+    }
+    if (!elasticity || elasticity[0] < 0n || 10n * elasticity[0] > 19n * elasticity[1]) {
+      return { error: "Enter an elasticity from 0 to 1.9." };
+    }
+    if (!target) return { error: "Enter a decimal percentage with at most 128 decimal places and 160 characters." };
+    const [amount, scale] = target;
+    const total = 100n * scale;
+    if (amount < 0n || amount > total) return { error: "Enter a target from 0 to 100 percent." };
+
+    const assets = count[0] / count[1];
+    const [a, b] = reduce(total - amount, total);
+    const [r, s] = reduce(2n * elasticity[1] - elasticity[0], elasticity[1]);
+    const excluded = exclusion(assets, a, b, r, s);
+    if (excluded === null) {
+      return { error: "Insufficient numerical precision to compare this target with the bound." };
+    }
+    const preset = assets === BigInt(paper.n) && elasticity[0] === 0n;
+    const reached = preset && 2n * amount <= total;
     let verdict;
     if (preset) {
-      verdict = d <= paper.d ? "Reached by the construction"
+      verdict = reached ? "Reached by the construction"
         : excluded ? "Excluded by the aggregate bound" : "Unresolved by these bounds";
     } else {
       verdict = excluded ? "Excluded by this bound" : "Not excluded by this bound";
     }
-    const q = d === 1 ? 0 : Math.exp(Math.log(n) + (2 - p) * Math.log1p(-d));
-    return { preset, ceiling, residual, excluded, verdict, q };
+    // Only the display uses floating point. Form the residual before conversion
+    // so e.g. a price ratio of 1e-20 can never be replaced by zero.
+    const exponent = Number(r) / Number(s);
+    const residual = Number(assets) ** (-1 / exponent);
+    const ceiling = 1 - residual;
+    const q = Number(assets) * (Number(a) / Number(b)) ** exponent;
+    return { preset, ceiling, residual, excluded, verdict, q, reached,
+      totalLoss: a === 0n, seventy: preset && amount === 70n * scale };
   }
 
   function ceilingLabel({ ceiling, residual }) {
@@ -51,17 +105,17 @@
     return "Upper bound ≈ " + Number(pct.toFixed(7)) + "%";
   }
 
-  function comparison({ q, excluded, preset }, d) {
+  function comparison({ q, excluded, reached, totalLoss, seventy }) {
     const limit = Number(q.toPrecision(7));
-    if (d === 1) return "A 100% decline would require Q = 0. Prices must stay positive.";
+    if (totalLoss) return "A 100% decline would require Q = 0. Prices must stay positive.";
     if (excluded) {
-      if (preset && d === .7) return "The target requires Q ≤ " + limit + " < 1, contradicting the aggregate bound.";
+      if (seventy) return "The target requires Q ≤ " + limit + " < 1, contradicting the aggregate bound.";
       return limit === 1 ? "Using unrounded values, the target forces Q below 1."
         : "The target forces Q below 1. The largest Q it allows is approximately " + limit + ".";
     }
     const info = limit === 1 ? "The target does not force Q below 1."
       : "The target permits Q up to approximately " + limit + ".";
-    if (preset && d <= paper.d) return "The halving endpoint also meets every weaker target. " + info;
+    if (reached) return "The halving endpoint also meets every weaker target. " + info;
     return info + " The inequality alone cannot establish reachability.";
   }
 
@@ -205,8 +259,7 @@
   function bound(root) {
     const [n, p, d, slider] = ["n", "p", "d", "target"].map(byId);
     function update() {
-      const target = d.valueAsNumber / 100;
-      const result = classify(n.valueAsNumber, p.valueAsNumber, target, d.value);
+      const result = classify(n.value, p.value, undefined, d.value);
       const invalid = Boolean(result.error);
       byId("invalid").hidden = !invalid;
       byId("bound-result").hidden = invalid;
@@ -220,7 +273,7 @@
       text("possible-label", preset ? "Unresolved up to the bound" : "Not excluded by this bound");
       text("verdict", verdict);
       text("ceiling", ceilingLabel(result));
-      text("comparison", comparison(result, target));
+      text("comparison", comparison(result));
     }
     slider.oninput = () => { d.value = slider.value; update(); };
     for (const field of [n, p, d]) field.oninput = update;

@@ -339,19 +339,19 @@
     "paper_label": "sec:unified",
     "paper_page": 11,
     "evidence_labels": [
+      "thm:exact-critical",
       "def:capacity",
       "cor:topology-capacity",
-      "thm:exact-critical",
       "cor:degenerate"
     ],
     "source_refs": [
-      "AgrachevGamkrelidze1979",
-      "BucciEtAl2019"
+      "BucciEtAl2019",
+      "AgrachevGamkrelidze1979"
     ],
     "experiment_anchor": "network",
     "derivation_anchor": "t143",
     "earlier_work": "Bucci and coauthors measure how average market impact varies with order size.",
-    "in_this_paper": "The paper fixes a small loss target and minimizes turnover. The square-root law requires positive area capacity and no binding intermediate price equalities or session rules.",
+    "in_this_paper": "In the homogeneous activity-driven model, suppose area capacity is positive and no intermediate price equality or session rule binds. The minimum paired turnover then scales with the square root of a small target log loss.",
     "mp4": "05/film.mp4",
     "poster": "05/poster.jpg",
     "captions": "05/English.vtt",
@@ -390,7 +390,7 @@
       "captions": "b5218e0bf75409c07a2f34b04149bf067e5e4dadb519c641c6babdc7939de442",
       "srt": "6163048a74896dd898c3ccbca965ade13d713465d4ad2f45513ec2af96daaa13",
       "timing": "3d9472e8c30bffbed85fd0ced0b31d09898741f7f6e52e8c5e12594a0984f47d",
-      "transcript": "6044e5749fbba084f21a272a1d013d937515ce219cfe15c0f9a0b6c7d6a9f625"
+      "transcript": "539071f710186cb153b3a23fe49e2f4239dacc0f43341204e4dccfd727dc96fd"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
@@ -417,7 +417,7 @@
     "experiment_anchor": "network",
     "derivation_anchor": "robustness",
     "earlier_work": "Obizhaeva and Wang study how the recovery of liquidity affects execution. Large measures how an electronic order book recovers after a shock.",
-    "in_this_paper": "The baseline clock measures gross trading in each asset. With a common calendar rate, nine transfers per triangle cancel the calendar moment in the quadratic term.",
+    "in_this_paper": "The baseline clock measures gross trading in each asset. With a common calendar rate, the paper’s nine-transfer sequence on each triangle cancels the calendar moment in the quadratic term.",
     "mp4": "06/film.mp4",
     "poster": "06/poster.jpg",
     "captions": "06/English.vtt",
@@ -457,12 +457,12 @@
       "captions": "b122787f4037a39bee637324c2d34970679d222643116e684c7f9648bab34e28",
       "srt": "d17731af32220fe86fc82f027415f4f61ee9a3b5220875a4f2f6123eda790a2e",
       "timing": "bf79d4abc6f9850c41db32f8157a71dc624a5c2aeeeb0c8f6d67f27b42961a1b",
-      "transcript": "398f2a2c2526a035d75c58a5c268022804f228e02dcefe04915d570739539041"
+      "transcript": "442634bd3243b1dd31074b305236b93ccbf2783bcda598929ef4ea9df6db4d9a"
     },
     "duration_seconds": 60.0,
     "frame_count": 1440,
     "key_equation": "q_i=0,\\qquad p_i=1/81",
-    "key_result": "A unit-turnover triangle has zero calendar moment and positive area. The common-rate model keeps square-root order."
+    "key_result": "For this nine-transfer sequence with unit turnover, each vertex has zero calendar moment and signed area 1/81. With a common calendar recovery rate, a triangle cover suffices for square-root scaling."
   },
   {
     "id": "07",
@@ -594,6 +594,6 @@
     "duration_seconds": 60.0,
     "frame_count": 1440,
     "key_equation": "0.75\\times 1.25=0.9375<1",
-    "key_result": "Theorem F.12 uses five disjoint pairs, then five 4¢ transfers among the compensators. If all ten closed at 75% on day one, the sum of squares could not fall on day two."
+    "key_result": "Theorem F.12 uses five pairs, then five 4¢ transfers among the compensators. If all ten close at 75% on day one, the sum of squared prices cannot fall on day two (p = 0). At least one asset must close day two at or above its opening price."
   }
 ]

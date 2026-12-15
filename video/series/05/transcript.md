@@ -40,6 +40,6 @@ Bucci and coauthors measure how average market impact varies with order size.
 
 ### In this paper
 
-The paper fixes a small loss target and minimizes turnover. The square-root law requires positive area capacity and no binding intermediate price equalities or session rules.
+In the homogeneous activity-driven model, suppose area capacity is positive and no intermediate price equality or session rule binds. The minimum paired turnover then scales with the square root of a small target log loss.
 
-[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L751) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L781) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L839)
+[Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L751) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L781) · [Source 4](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L839)

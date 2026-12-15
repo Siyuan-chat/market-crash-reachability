@@ -196,11 +196,31 @@ def experiments(browser,base):
         assert p.inner_text("#rx-verdict").startswith(word),(n,elasticity,target)
         if target==99.84:p.locator("#bound").screenshot(path=REPORT/"threshold.png")
         assert p.is_visible("#rx-preset")== (n==10 and elasticity==0)
+    # Supply strings to exercise the real input path without rounding in Python.
+    for n, elasticity, target, word, explanation in [
+        (10, "0", "50.000000000000001", "Unresolved", "cannot establish"),
+        (10, "0", "5e1", "Reached", "halving endpoint"),
+        (25, "1.5", "9.9840000000000001e1", "Excluded", "below 1"),
+        (25, "1.5", "99.840000000000001", "Excluded", "below 1"),
+        (25, "1.499999999999999999", "99.84", "Excluded", "below 1"),
+        (100, "1.875", "99.999999999999991", "Excluded", "0.9869163"),
+        (100, "1.9", "99.999999999999999", "Not excluded", "1.995262"),
+        (100, "1.9", "99.999999999999999999", "Not excluded", "does not force"),
+        (100, "1.9", "1e2", "Excluded", "Q = 0"),
+    ]:
+        for label,x in zip("npd", (n,elasticity,target)):
+            p.fill("#rx-"+label,str(x))
+        assert p.is_visible("#rx-bound-result")
+        assert p.inner_text("#rx-verdict").startswith(word),(n,elasticity,target)
+        assert explanation in p.inner_text("#rx-comparison"), (target, p.inner_text("#rx-comparison"))
+    p.fill("#rx-d", "100.0000000000000001")
+    assert p.is_visible("#rx-invalid") and not p.is_visible("#rx-bound-result")
+    p.fill("#rx-d", "50")
     p.fill("#rx-p","2")
     assert p.is_visible("#rx-invalid") and not p.is_visible("#rx-bound-result")
     p.click("#rx-reset")
     assert p.inner_text("#rx-verdict").startswith("Reached")
-    results["bounds"]="12 scenarios, invalid exponent and reset"
+    results["bounds"]="21 scenarios, invalid target, invalid exponent and reset"
     p.goto(base+"#network")
     for i in range(5):
         p.select_option("#rx-preset-graph",index=i)
@@ -271,6 +291,9 @@ def playback(browser, host):
         video.evaluate("v=>v.textTracks[0].mode='showing'")
         p.wait_for_selector("#caption-box", state="hidden")
         assert p.locator("#notes-"+e+" .sources a").count()==len(ep["source_refs"])
+        if e=="05":
+            assert p.locator('#notes-05 a:text-is("Source notes")').get_attribute("href")=="sources.html#BucciEtAl2019"
+            assert p.locator('#notes-05 a:text-is("Paper evidence")').get_attribute("href").endswith("paper.tex#L793")
     results["films"]=9
     print("Checked playback and captions for all nine episodes",flush=True)
     p.goto(base+"?episode=00&t=79#series")

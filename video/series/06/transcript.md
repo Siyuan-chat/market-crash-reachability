@@ -40,6 +40,6 @@ Obizhaeva and Wang study how the recovery of liquidity affects execution. Large 
 
 ### In this paper
 
-The baseline clock measures gross trading in each asset. With a common calendar rate, nine transfers per triangle cancel the calendar moment in the quadratic term.
+The baseline clock measures gross trading in each asset. With a common calendar rate, the paper’s nine-transfer sequence on each triangle cancels the calendar moment in the quadratic term.
 
 [Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L860) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L889) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L896)

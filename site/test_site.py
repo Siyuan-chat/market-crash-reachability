@@ -376,6 +376,20 @@ class PublishedSite(unittest.TestCase):
                 self.assertIn(transcript, self.home.urls)
         self.assertEqual(self.files, expected)
 
+    def test_series_clarifications(self):
+        self.assertIn("no binding intermediate price equalities or session rules",
+                      self.pages["derivations.html"].text)
+        notes = [(url, title) for url, title in self.home.links
+                 if title in ("Source notes", "Paper evidence")]
+        self.assertEqual(len(notes), 18)
+        self.assertIn(("sources.html#BucciEtAl2019", "Source notes"), notes[10:12])
+        self.assertIn((TEX + "793", "Paper evidence"), notes[10:12])
+        for page in (self.home, self.pages["episode-05.html"]):
+            self.assertIn("no intermediate price equality or session rule binds", page.text)
+            self.assertNotIn("square-root law requires", page.text)
+        self.assertIn("this nine-transfer sequence", self.entries[6]["key_result"])
+        self.assertIn("close day two at or above its opening price", self.entries[8]["key_result"])
+
     def test_timed_evidence(self):
         refs = {r["id"]: r for r in self.refs}
         labels = {name: i for i, line in enumerate(self.tex.splitlines(), 1)
