@@ -1,10 +1,10 @@
 {
   "starts": [
     0,
-    290,
-    555,
-    897,
-    1223
+    258,
+    503,
+    830,
+    1218
   ],
   "frames": 1440,
   "cues": [
@@ -12,122 +12,122 @@
       "scene": 0,
       "text": "Suppose we want every asset to fall by a small amount.",
       "frame": 0,
-      "end": 101,
-      "begin_sample": 2868,
-      "end_sample": 93980
+      "end": 103,
+      "begin_sample": 3448,
+      "end_sample": 94560
     },
     {
       "scene": 0,
-      "text": "How much money has to move between assets?",
-      "frame": 101,
-      "end": 181,
-      "begin_sample": 103547,
-      "end_sample": 174765
+      "text": "How much trading is needed?",
+      "frame": 103,
+      "end": 162,
+      "begin_sample": 106319,
+      "end_sample": 153874
     },
     {
       "scene": 0,
-      "text": "Start by doubling every transfer in one closed sequence.",
-      "frame": 181,
-      "end": 290,
-      "begin_sample": 185388,
-      "end_sample": 279256
+      "text": "Double every transfer in one closed sequence.",
+      "frame": 162,
+      "end": 258,
+      "begin_sample": 167067,
+      "end_sample": 245596
     },
     {
       "scene": 1,
       "text": "Both axes of the trading path double.",
-      "frame": 290,
-      "end": 365,
-      "begin_sample": 292760,
-      "end_sample": 358243
+      "frame": 258,
+      "end": 334,
+      "begin_sample": 261050,
+      "end_sample": 326533
     },
     {
       "scene": 1,
-      "text": "Its signed area grows by a factor of four.",
-      "frame": 365,
-      "end": 448,
-      "begin_sample": 367459,
-      "end_sample": 441978
+      "text": "Its signed area quadruples.",
+      "frame": 334,
+      "end": 394,
+      "begin_sample": 337347,
+      "end_sample": 385805
     },
     {
       "scene": 1,
       "text": "At low turnover, that gives roughly four times the loss.",
-      "frame": 448,
-      "end": 555,
-      "begin_sample": 452541,
-      "end_sample": 543884
+      "frame": 394,
+      "end": 503,
+      "begin_sample": 399121,
+      "end_sample": 490464
     },
     {
       "scene": 2,
       "text": "Can every asset have positive signed area?",
-      "frame": 555,
-      "end": 638,
-      "begin_sample": 557825,
-      "end_sample": 631084
+      "frame": 503,
+      "end": 588,
+      "begin_sample": 506405,
+      "end_sample": 579664
     },
     {
       "scene": 2,
-      "text": "With two-way trades the answer depends on the network.",
-      "frame": 638,
-      "end": 730,
-      "begin_sample": 640392,
-      "end_sample": 724145
+      "text": "With two-way trades, look at the network.",
+      "frame": 588,
+      "end": 659,
+      "begin_sample": 591199,
+      "end_sample": 651169
     },
     {
       "scene": 2,
       "text": "Each connected component must have at least three assets.",
-      "frame": 730,
-      "end": 824,
-      "begin_sample": 732815,
-      "end_sample": 817109
+      "frame": 659,
+      "end": 755,
+      "begin_sample": 662395,
+      "end_sample": 746689
     },
     {
       "scene": 2,
       "text": "That condition also suffices.",
-      "frame": 824,
-      "end": 897,
-      "begin_sample": 828474,
-      "end_sample": 886046
+      "frame": 755,
+      "end": 830,
+      "begin_sample": 760054,
+      "end_sample": 817626
     },
     {
       "scene": 3,
-      "text": "Take positive capacity and no binding session rules.",
-      "frame": 897,
-      "end": 996,
-      "begin_sample": 899422,
-      "end_sample": 990070
+      "text": "Assume positive capacity. No intermediate price equality or session rule binds.",
+      "frame": 830,
+      "end": 988,
+      "begin_sample": 833228,
+      "end_sample": 980098
     },
     {
       "scene": 3,
       "text": "Minimum turnover scales with the square root of a small loss target.",
-      "frame": 996,
-      "end": 1118,
-      "begin_sample": 998869,
-      "end_sample": 1110976
+      "frame": 988,
+      "end": 1111,
+      "begin_sample": 991159,
+      "end_sample": 1103266
     },
     {
       "scene": 3,
       "text": "Four times the target takes about twice the turnover.",
-      "frame": 1118,
-      "end": 1223,
-      "begin_sample": 1122487,
-      "end_sample": 1212013
+      "frame": 1111,
+      "end": 1218,
+      "begin_sample": 1116067,
+      "end_sample": 1205593
     },
     {
       "scene": 4,
       "text": "For two assets at half coverage, the leading areas cancel in the mean.",
-      "frame": 1223,
-      "end": 1339,
-      "begin_sample": 1225598,
-      "end_sample": 1332638
+      "frame": 1218,
+      "end": 1337,
+      "begin_sample": 1221468,
+      "end_sample": 1328508
     },
     {
       "scene": 4,
       "text": "The exponent can change to one third or one quarter.",
-      "frame": 1339,
+      "frame": 1337,
       "end": 1440,
-      "begin_sample": 1343522,
-      "end_sample": 1428930
+      "begin_sample": 1342102,
+      "end_sample": 1427510
     }
   ],
-  "master_sha256": "c7b643e9d6c37592ff46690d36b1d4be24ec10c3b6e3f8c31519e3cb70c8e5f6"
+  "master_sha256": "84293503374cf068c5802b99b4a15e05606c95425c29189533186254a79edec4"
 }

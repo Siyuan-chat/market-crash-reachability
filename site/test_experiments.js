@@ -23,6 +23,22 @@ test("paper example keeps construction, unresolved interval and exclusion separa
   assert.match(comparison(classify(10, 0, 1), 1), /Q = 0/);
 });
 
+test("exact decimal percentages do not cross the ceiling during unit conversion", () => {
+  for (const [n,p,percent] of [[25,1.5,"99.84"],[4,0,"50"],[10,1,"90"],[2,1.9,"99.90234375"],[8,.5,"75"]]) {
+    assert.equal(classify(n,p,Number(percent)/100,percent).excluded,false);
+    for (const side of [-1,1]) {
+      const x=Number(percent)+side*1e-10;
+      assert.equal(classify(n,p,x/100,String(x)).excluded,side>0);
+    }
+  }
+  for (const [percent, excluded] of [[99.83,false],[99.84,false],[99.85,true],[100,true]]) {
+    assert.equal(classify(25,1.5,percent/100,String(percent)).excluded,excluded);
+  }
+  assert.equal(classify(25,1.5,99.84/100).excluded,false);
+  assert.equal(classify(25,1.5,99.84/100,"99.840000000000001").excluded,true);
+  assert.equal(classify(25,1.5,99.84/100,"99.839999999999999").excluded,false);
+});
+
 test("other parameters use only the necessary condition, including near 100%", () => {
   for (const [n, p, ceiling] of [[4, 0, .5], [10, 1, .9]]) {
     const result = classify(n, p, ceiling);

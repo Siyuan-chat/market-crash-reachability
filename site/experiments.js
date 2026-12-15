@@ -2,7 +2,22 @@
   "use strict";
 
   const paper = Object.freeze({ n: 10, p: 0, d: 0.5 });
-  function classify(n, p, d) {
+  // A percentage division can push equality one ULP above the computed ceiling.
+  // Near the boundary use the entered decimal, not a rounded display value.
+  // For 2-p = r/s, Q < 1 is equivalent to N^s (1-d)^r < 1.
+  function exactExclusion(n, p, percent) {
+    const match = /^(\d{1,3})(?:\.(\d{0,36}))?$/.exec(String(percent));
+    if (!match || Number(p.toFixed(6)) !== p) return null;
+    const r = 2000000 - Math.round(1000000 * p), s = 1000000;
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    const common = gcd(r, s);
+    if (s / common > 1000) return null;
+    const scale = 10n ** BigInt(2 + (match[2] || "").length);
+    const price = scale - BigInt(match[1] + (match[2] || ""));
+    return BigInt(n) ** BigInt(s / common) * price ** BigInt(r / common) < scale ** BigInt(r / common);
+  }
+
+  function classify(n, p, d, percent) {
     if (!Number.isInteger(n) || n < 2 || n > 100) return { error: "Enter a whole number of assets from 2 to 100." };
     if (p >= 2) return { error: "This inequality requires p < 2. Choose p from 0 to 1.9 here." };
     if (!Number.isFinite(p) || p < 0 || p > 1.9) return { error: "Enter an elasticity from 0 to 1.9." };
@@ -12,7 +27,11 @@
     // Keep the residual price when the displayed ceiling would round to 100%.
     const residual = Math.exp(-delta);
     const preset = n === paper.n && p === paper.p;
-    const excluded = d === 1 || d > ceiling;
+    // A guard band is conservative for elasticities outside the exact branch.
+    const near = Math.abs(d - ceiling) <= 8 * Number.EPSILON;
+    const exact = near && (percent !== undefined || d !== ceiling)
+      ? exactExclusion(n, p, percent ?? d * 100) : null;
+    const excluded = d === 1 || (exact ?? (d > ceiling && !near));
     let verdict;
     if (preset) {
       verdict = d <= paper.d ? "Reached by the construction"
@@ -90,7 +109,11 @@
     const line = root.querySelector("line");
     const ticks = root.querySelector(".rx-y").children;
     const assetChoices = root.querySelectorAll("[name=rx-asset]");
-    let cents = 20, method = "overlap", asset = 1;
+    const params = new URLSearchParams(location.search);
+    let cents = params.get("cents") === "2" ? 2 : 20;
+    let method = params.get("schedule") === "sequential" ? "sequential" : "overlap";
+    const queryAsset = ["A","B","C"].indexOf(params.get("asset"));
+    let asset = queryAsset < 0 ? 1 : queryAsset;
     let curves;
 
     function inspect() {
@@ -138,6 +161,9 @@
         (sequential ? "Sequential" : "Overlapping") + " " + cents +
         "¢ orders. Final simple returns in " + unit + " and net purchases in both orders.");
       text("clock", clock);
+      text("mode", "Numerical replay · " + (sequential ? "Sequential" : "Overlapping") + " orders");
+      const loss = -10000 * Math.log(curves[0].at(-1));
+      text("loss", selected + " · Forward log loss  " + loss.toFixed(2) + " log bp  (−log x × 10,000)");
       text("z", money(1));
       text("side", money(3));
       text("total", money(6));
@@ -180,7 +206,7 @@
     const [n, p, d, slider] = ["n", "p", "d", "target"].map(byId);
     function update() {
       const target = d.valueAsNumber / 100;
-      const result = classify(n.valueAsNumber, p.valueAsNumber, target);
+      const result = classify(n.valueAsNumber, p.valueAsNumber, target, d.value);
       const invalid = Boolean(result.error);
       byId("invalid").hidden = !invalid;
       byId("bound-result").hidden = invalid;

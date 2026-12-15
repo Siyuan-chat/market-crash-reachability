@@ -224,7 +224,7 @@
     ],
     "role": "Further reading",
     "claim": "Bucci and coauthors find a transition from a linear to a square-root relationship between order size and market impact in US equity data.",
-    "connection": "With positive area capacity and no binding session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover.",
+    "connection": "With positive area capacity and no binding intermediate price equalities or session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover.",
     "connection_line": 793
   },
   {

@@ -129,6 +129,10 @@ def destination(owner, url):
         if set(query) == {"t"} and fragment == "film":
             if not query["t"].isdigit() or not 0 <= int(query["t"]) < 188:
                 raise ValueError(f"Bad overview time {url}")
+        elif set(query) == {"schedule", "cents", "asset"} and fragment == "trades":
+            if (query["schedule"] not in ("overlap","sequential") or query["cents"] not in ("2","20")
+                    or query["asset"] not in ("A","B","C")):
+                raise ValueError(f"Bad experiment link {url}")
         elif set(query) in ({"episode"}, {"episode", "at"}) and fragment == "series":
             if query["episode"] not in IDS or ("at" in query and
                     not re.fullmatch(r"\d+(?:\.\d+)?", query["at"])):
@@ -221,7 +225,7 @@ class PublishedSite(unittest.TestCase):
             for url in page.urls:
                 with self.subTest(page=name, url=url):
                     self.check_target(name, url)
-        self.assertTrue({"film", "series", "prior-work", "trades", "activity", "bound", "network",
+        self.assertTrue({"film", "series", "episodes", "prior-work", "trades", "activity", "bound", "network",
                          "distance", "framework", "open", "resources", "cite"} <= set(self.home.ids))
 
     def test_metadata_and_citation(self):
@@ -347,7 +351,13 @@ class PublishedSite(unittest.TestCase):
                 self.assertIn(f"[{e['title']}]({BASE}?episode={number}#series)", self.readme)
                 row = next(line for line in self.readme.splitlines() if f"?episode={number}#series" in line)
                 self.assertIn(f"paper/paper.pdf#page={e['paper_page']}", row)
-                self.assertIn(BASE + "#" + e["experiment_anchor"], row)
+                query_string = "?schedule=sequential&cents=2&asset=B" if number == "03" else ""
+                self.assertEqual(query_string.lstrip("?"),e.get("experiment_query",""))
+                self.assertIn(BASE + query_string + "#" + e["experiment_anchor"], row)
+                self.assertIn("key-"+number, self.home.ids)
+                self.assertIn(e["key_result"],self.home.text)
+                if number=="08":
+                    self.assertTrue({"cor:at-most-n-minus-one","thm:two"}<=set(e["evidence_labels"]))
                 self.assertEqual(float(card["data-length"]), round(e["duration_seconds"]))
                 self.assertTrue(50 <= e["duration_seconds"] <= 70)
                 self.assertEqual(e["frame_count"], round(24 * e["duration_seconds"]))
@@ -373,6 +383,7 @@ class PublishedSite(unittest.TestCase):
         for e in self.entries:
             number = e["id"]
             with self.subTest(episode=number):
+                query_string = "?" + e["experiment_query"] if e.get("experiment_query") else ""
                 transcript = self.pages[f"episode-{number}.html"]
                 timing = json.loads(read(SERIES / e["timing"]))
                 self.assertEqual(timing["frames"], e["frame_count"])
@@ -400,7 +411,7 @@ class PublishedSite(unittest.TestCase):
                     self.assertIn(key, labels)
                     self.assertIn(TEX + str(labels[key]), transcript.urls)
                 self.assertIn(f"paper.pdf#page={e['paper_page']}", transcript.urls)
-                self.assertIn("index.html#" + e["experiment_anchor"], transcript.urls)
+                self.assertIn("index.html" + query_string + "#" + e["experiment_anchor"], transcript.urls)
 
 
 if __name__ == "__main__":

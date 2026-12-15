@@ -10,6 +10,8 @@ Can every price fall when fundamentals stay fixed and a trading group buys and s
 
 **Yes.** In one ten-asset construction, every price falls by half. A 70% decline in all ten is impossible under those same assumptions.
 
+Each purchase is funded by an equal sale. Each price recovers toward its fixed benchmark only as the group trades that asset.
+
 The paper asks which losses are reachable, how much turnover they require, and how much additional trading could reach a specified loss from the current state.
 
 ## Watch the film
@@ -35,14 +37,14 @@ https://github.com/user-attachments/assets/a6363537-bde4-400d-98b8-fbb816449eb2
 
 ## Watch by section
 
-The [nine short films](https://siyuan-chat.github.io/market-crash-reachability/#series) can be watched independently. The prologue draws on [§1](paper/paper.pdf#page=1) and Appendix A. Each remaining film follows one section of the paper.
+The [nine short films](https://siyuan-chat.github.io/market-crash-reachability/#episodes) can be watched independently. The prologue draws on [§1](paper/paper.pdf#page=1) and Appendix A. Each remaining film follows one section of the paper.
 
 | Section | Watch | Read | Explore |
 |---|---|---|---|
 | 00 · Prologue | [Why can prices move without news?](https://siyuan-chat.github.io/market-crash-reachability/?episode=00#series) | [Appendix A](paper/paper.pdf#page=20) | [Prior work](https://siyuan-chat.github.io/market-crash-reachability/#prior-work) |
 | 01 · §1 | [Can every price fall without news?](https://siyuan-chat.github.io/market-crash-reachability/?episode=01#series) | [§1](paper/paper.pdf#page=1) | [Nine transfers](https://siyuan-chat.github.io/market-crash-reachability/#trades) |
 | 02 · §2 | [Why can equal purchases and sales leave a loss?](https://siyuan-chat.github.io/market-crash-reachability/?episode=02#series) | [§2](paper/paper.pdf#page=2) | [Activity clock](https://siyuan-chat.github.io/market-crash-reachability/#activity) |
-| 03 · §3 | [What changes when trades run in reverse?](https://siyuan-chat.github.io/market-crash-reachability/?episode=03#series) | [§3](paper/paper.pdf#page=4) | [Reverse order](https://siyuan-chat.github.io/market-crash-reachability/#trades) |
+| 03 · §3 | [What changes when trades run in reverse?](https://siyuan-chat.github.io/market-crash-reachability/?episode=03#series) | [§3](paper/paper.pdf#page=4) | [Replay B · 2¢](https://siyuan-chat.github.io/market-crash-reachability/?schedule=sequential&cents=2&asset=B#trades) |
 | 04 · §4 | [How far can all ten prices fall?](https://siyuan-chat.github.io/market-crash-reachability/?episode=04#series) | [§4](paper/paper.pdf#page=8) | [Common loss](https://siyuan-chat.github.io/market-crash-reachability/#bound) |
 | 05 · §5 | [How much trading does a loss require?](https://siyuan-chat.github.io/market-crash-reachability/?episode=05#series) | [§5](paper/paper.pdf#page=11) | [Graph capacity](https://siyuan-chat.github.io/market-crash-reachability/#network) |
 | 06 · §6 | [What if prices recover while trading stops?](https://siyuan-chat.github.io/market-crash-reachability/?episode=06#series) | [§6](paper/paper.pdf#page=14) | [Trading networks](https://siyuan-chat.github.io/market-crash-reachability/#network) |
@@ -144,7 +146,7 @@ The preprint leaves four questions for further research. Write $K=\kappa D_F$. I
 | Question | What the paper establishes |
 |---|---|
 | What is the sharp common loss in the halving model? | [For ten assets](paper/paper.tex#L2506-L2516) with $p=0$, $F=\eta=1$ and $K_0=4\times10^{-18}$, the largest common log loss in the supremum sense lies between $\log 2$ and $\tfrac12\log 10$ for positive, dollar-closed $\mathsf C_0$ paths with finite turnover and gross sales. |
-| Can the same six or more assets close at the lower limit twice? | [Five to nine](paper/paper.tex#L2518-L2523) of ten under rolling ±25% limits with $p=0$, $K=2$ and finite turnover, inventories and gross share rates in $\mathsf C_1$. |
+| Can the same six or more assets close at the lower limit twice? | [Five are attainable. Ten are impossible. Six through nine remain open.](paper/paper.tex#L2518-L2523) The ten-asset example has rolling ±25% limits, $p=0$, $K=2$ and finite turnover, inventories and gross share rates in $\mathsf C_1$. |
 | Which transfer sequences attain or approach a graph’s area capacity? | [Positivity is classified](paper/paper.tex#L781-L791). The [value and optimal order](paper/paper.tex#L2501-L2505) for individual graphs remain to be worked out in general. |
 | How efficiently can we bound remaining turnover in large markets? | [A budget can exclude a target](paper/paper.tex#L984-L988), and a feasible continuation gives an upper bound. [Computing sharp bounds](paper/paper.tex#L1022-L1025) remains a research direction. |
 

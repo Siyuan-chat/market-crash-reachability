@@ -1,10 +1,10 @@
 {
   "starts": [
     0,
-    276,
-    546,
+    277,
+    547,
     858,
-    1118
+    1117
   ],
   "frames": 1440,
   "cues": [
@@ -28,81 +28,81 @@
       "scene": 0,
       "text": "What happens when trading stops?",
       "frame": 210,
-      "end": 276,
-      "begin_sample": 214338,
-      "end_sample": 265380
+      "end": 277,
+      "begin_sample": 214628,
+      "end_sample": 265670
     },
     {
       "scene": 1,
       "text": "With activity alone, the price stands still.",
-      "frame": 276,
-      "end": 354,
-      "begin_sample": 278580,
-      "end_sample": 347684
+      "frame": 277,
+      "end": 355,
+      "begin_sample": 279580,
+      "end_sample": 348684
     },
     {
       "scene": 1,
       "text": "Add a calendar clock, and the gap shrinks during the pause.",
-      "frame": 354,
-      "end": 447,
-      "begin_sample": 356573,
-      "end_sample": 440699
+      "frame": 355,
+      "end": 448,
+      "begin_sample": 357573,
+      "end_sample": 441699
     },
     {
       "scene": 1,
       "text": "Does the possibility of a market-wide loss survive?",
-      "frame": 447,
-      "end": 546,
-      "begin_sample": 451313,
-      "end_sample": 535441
+      "frame": 448,
+      "end": 547,
+      "begin_sample": 452313,
+      "end_sample": 536441
     },
     {
       "scene": 2,
-      "text": "Give every asset the same calendar recovery rate.",
-      "frame": 546,
-      "end": 636,
-      "begin_sample": 548609,
-      "end_sample": 629613
+      "text": "Use one calendar rate for all assets.",
+      "frame": 547,
+      "end": 619,
+      "begin_sample": 549706,
+      "end_sample": 612374
     },
     {
       "scene": 2,
-      "text": "Suppose every asset belongs to a trading triangle.",
-      "frame": 636,
-      "end": 738,
-      "begin_sample": 638493,
-      "end_sample": 731897
+      "text": "Cover the network with trading triangles.",
+      "frame": 619,
+      "end": 697,
+      "begin_sample": 621432,
+      "end_sample": 691045
     },
     {
       "scene": 2,
-      "text": "Nine timed transfers can cancel a first-order timing effect.",
-      "frame": 738,
+      "text": "On each triangle, nine equal transfers at a constant rate cancel the calendar moment.",
+      "frame": 697,
       "end": 858,
-      "begin_sample": 742306,
-      "end_sample": 847458
+      "begin_sample": 701293,
+      "end_sample": 847489
     },
     {
       "scene": 3,
-      "text": "The signed areas stay positive. Losses on all assets remain possible.",
+      "text": "Join the patterns. Every asset has positive area and can lose value.",
       "frame": 858,
-      "end": 987,
-      "begin_sample": 860349,
-      "end_sample": 981250
+      "end": 986,
+      "begin_sample": 860503,
+      "end_sample": 979872
     },
     {
       "scene": 3,
       "text": "Minimum turnover still has the order of the square root of a small target.",
-      "frame": 987,
-      "end": 1118,
-      "begin_sample": 991096,
-      "end_sample": 1107972
+      "frame": 986,
+      "end": 1117,
+      "begin_sample": 990096,
+      "end_sample": 1106972
     },
     {
       "scene": 4,
       "text": "Different recovery rates can change that conclusion.",
-      "frame": 1118,
+      "frame": 1117,
       "end": 1206,
-      "begin_sample": 1120566,
-      "end_sample": 1199718
+      "begin_sample": 1119856,
+      "end_sample": 1199008
     },
     {
       "scene": 4,
@@ -121,5 +121,5 @@
       "end_sample": 1429860
     }
   ],
-  "master_sha256": "a93965dc5bd37df1f8d46330a47e01b90e2b64fcea93cd62258999e233c31efe"
+  "master_sha256": "4ac492db96dfaae48f0a06d2f036f38397d10304f531c37180b4c3fe3632c9bf"
 }

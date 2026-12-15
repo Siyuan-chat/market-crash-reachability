@@ -6,7 +6,7 @@ Why study crashes without news when earlier work already explains how prices can
 
 These restrictions let us ask which closing prices are possible, how much trading they require and how far a given state lies from a target. A feasible path establishes possibility. Estimating its probability would also require a model of how traders choose paths.
 
-The episode links follow the films’ questions. **Cited in the paper** links to the actual citation in the frozen text or appendices. **Further reading** identifies entries in the bibliography that the text never cites. **Exchange rules** marks institutional background. [Source records](../video/series/references.json) include both the citation locations and the links between films and sources.
+The episode links follow the films’ questions. **Cited in the paper** links to the actual citation in the frozen text or appendices. **Further reading** marks works in the TeX bibliography database that do not appear in the preprint’s printed reference list. **Exchange rules** marks institutional background. [Source records](../video/series/references.json) include both the citation locations and the links between films and sources.
 
 ## What can a trade reveal?
 
@@ -180,7 +180,7 @@ Frédéric Bucci, Michael Benzaquen, Fabrizio Lillo and Jean-Philippe Bouchaud (
 
 Bucci and coauthors find a transition from a linear to a square-root relationship between order size and market impact in US equity data.
 
-**In this paper** · With positive area capacity and no binding session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover. [§5 · Small-target asymptotics](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793-L805) · [§3 · Area expansion](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L547-L564)
+**In this paper** · With positive area capacity and no binding intermediate price equalities or session rules, minimum paired turnover scales with the square root of a small target log loss. The variables here are loss and turnover. [§5 · Small-target asymptotics](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L793-L805) · [§3 · Area expansion](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L547-L564)
 
 **Further reading**
 

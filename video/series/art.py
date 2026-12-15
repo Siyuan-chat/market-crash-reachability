@@ -388,7 +388,8 @@ def ep5(c,j,u):
             factor=1+ease((u-.03)/.48)
             signed(c,False,1,213,511,911,209,z=.02*factor,fill=1,scale=2/factor)
             txt(c,638,228,'Net purchases of B',38,LIGHT)
-            group(c,1476,345,f'{factor:.2f}×  turnover',f'{factor**2:.2f}×  signed area',CYAN,1,670)
+            scale=f'{factor:.2f}' if factor>=2 or factor<1.995 else '<2.00'
+            group(c,1476,345,scale+'×  turnover',f'{factor**2:.2f}×  signed area',CYAN,1,670)
             eq(c,1470,598,'scale',43,WHITE,ease((u-.25)/.23),647)
             txt(c,1470,750,'Loss is quadratic to leading order.',35,MUTE,676,ease((u-.56)/.2))
     elif j==2:
@@ -421,8 +422,9 @@ def ep5(c,j,u):
                 txt(c,x(q),y(math.sqrt(q))-49,f'{math.sqrt(q):g}×',40,CYAN)
             txt(c,572,867,'Relative loss target',33,LIGHT)
             eq(c,1421,441,'capacity',53,CYAN,limit=765)
-            txt(c,1421,596,'Positive capacity   ·   Slack session rules',33,WHITE,780)
-            txt(c,1421,690,'Small targets   ·   Leading scale',33,MUTE)
+            txt(c,1421,572,'Small targets   ·   Positive area capacity',35,CYAN,781)
+            txt(c,1421,661,'No binding intermediate price equalities',34,WHITE,800)
+            txt(c,1421,715,'or session rules',34,WHITE,800)
     else:
         c.line(171,510,897,510,GRID)
         for n,(col,sgn) in enumerate([(CYAN,1),(GOLD,-1)]):
@@ -481,7 +483,9 @@ def ep6(c,j,u):
             eq(c,1460,817,'hybrid',39,WHITE,limit=730)
     elif j==2:
         triangle(c,481,501,ramp(u,.14,.89),z=2,show=False)
-        txt(c,482,808,'Equal transfers   ·   Unit total',34,LIGHT)
+        txt(c,482,787,'Nine equal transfers per triangle',35,LIGHT)
+        txt(c,482,850,'Constant rate   ·   Unit total per block',33,MUTE)
+        txt(c,1363,862,'Calendar term at second order',34,LIGHT,784)
         group(c,1363,324,'One common rate','Every vertex belongs to a triangle.',CYAN,1,792)
         eq(c,1363,562,'clock',45,WHITE,ease((u-.35)/.16),813)
         eq(c,1363,758,'triangle',47,CYAN,ease((u-.61)/.16),827)
@@ -498,7 +502,7 @@ def ep6(c,j,u):
         eq(c,1448,411,'robust',54,CYAN,ease((u-.12)/.24),724)
         txt(c,1448,564,'Small targets   ·   Full coverage',36,WHITE)
         txt(c,1448,656,'Common finite calendar rate',33,MUTE)
-        txt(c,960,813,'Positive horizon, inventory and rate caps    /    Each vertex lies on a triangle',32,LIGHT,1610)
+        txt(c,960,813,'Join the closed triangle patterns   ·   Positive horizon, inventory and rate caps',32,LIGHT,1610)
     else:
         eq(c,960,270,'unequal',43,LIGHT)
         txt(c,960,374,'Loss divided by turnover   ·   Two-asset example',41,WHITE)
@@ -554,6 +558,14 @@ def ep7(c,j,u):
             eq(c,x,498,key,57,CYAN,a,765)
             for l,(field,title) in enumerate([('lower','Lower bound'),('upper','Feasible upper bound')]):
                 txt(c,x,657+92*l,title+f"     {dist[k][field]*100:g}¢",36,[GOLD,BLUE][l],745,a)
+@lru_cache(None)
+def second_session():
+    path=global_paths.rolling()
+    cycle=path['amounts'][-5:]
+    assert np.allclose(cycle,[1/25]*5,atol=0,rtol=0)
+    sale=path['day2_amount']
+    return sale/(sale+sum(cycle)),cycle
+
 def ep8(c,j,u):
     if not j:
         if u<.39:
@@ -569,14 +581,26 @@ def ep8(c,j,u):
             group(c,1446,435,'Ten assets','Complete graph   ·   p = 0   ·   K = 2',CYAN,1,705)
             txt(c,1446,678,'Two sessions of 20 time units',33,LIGHT,696)
     elif j==1:
-        f=ramp(u,.03,.9)
-        frame=299+round(166*ramp(f,0,.46)+144*ramp(f,.61,1))
+        split,cycle=second_session()
+        # Hold the two closing levels long enough to read them, then follow the five actual legs.
+        time2=split*ramp(u,.435,.61)+(1-split)*ramp(u,.63,.963)
+        frame=299+round(166*ramp(u,.013,.333)+144*time2)
         bars(c,frame,115,219,.76)
         txt(c,397,739,'Five targets',37,CYAN)
         txt(c,942,739,'Five compensators',36,GOLD)
-        group(c,1495,331,'Five pairs','Nine excursions per pair',CYAN)
-        eq(c,1495,562,'days',41,WHITE,ease((u-.2)/.18),612)
-        txt(c,1495,710,'75%    →    56.25%',44,CYAN,614,ease((u-.65)/.16))
+        if u<.63:
+            group(c,1495,331,'Five pairs','Nine excursions per pair',CYAN)
+            eq(c,1495,562,'days',41,WHITE,ease((u-.2)/.18),612)
+            txt(c,1495,710,'75%    →    56.25%',44,CYAN,614,ease((u-.45)/.12))
+        else:
+            txt(c,1495,256,'Compensator cycle',40,GOLD,580)
+            pts=[(1495+184*math.sin(2*math.pi*k/5),532-180*math.cos(2*math.pi*k/5)) for k in range(5)]
+            progress=5*ramp(u,.63,.963)
+            for k,(x,y) in enumerate(pts):
+                arrow(c,(x,y),pts[(k+1)%5],GOLD if k<=progress else GRID,progress-k,47)
+                node(c,x,y,'Y'+str(k+1),GOLD,41)
+            txt(c,1495,535,f'{100*cycle[0]:.0f}¢ per leg',33,WHITE,191)
+            txt(c,1495,788,'Five transfers in sequence',34,LIGHT,555)
         txt(c,960,860,'Floating-point replay of the interval-checked example',31,MUTE)
     elif j==2:
         y=lambda v:816-(v-.50)*1040
@@ -617,7 +641,7 @@ TAGS=[
 ['One closed path   ·   §3','Analytical result   ·   §3','Full coverage   ·   Second order','Order size and impact   ·   Bucci et al. (2019)','Half coverage   ·   §5'],
 ['Obizhaeva & Wang (2013)','Two clocks   ·   §6','Constant paired rate   ·   §6','Analytical result   ·   §6','Numerical replay   ·   Two assets'],
 ['Execution cost and risk   ·   Almgren & Chriss (2001)','Sequential orders   ·   p = K = 1','Analytical lower bound   ·   §7','Numerical replay   ·   §7','Distance certificate   ·   §7'],
-['Tokyo evidence   ·   Kim & Rhee (1997)','Interval-checked example   ·   §4','Analytical result   ·   p = 0','Open question   ·   §8','This paper   ·   §8']]
+['Tokyo evidence   ·   Kim & Rhee (1997)','Interval-checked example   ·   Theorem F.12','Analytical result   ·   Corollary B.7','Open question   ·   §8','This paper   ·   §8']]
 FINAL=['§1    /    Start with the question','§1    /    Explore the nine transfers','§2    /    Dollars and shares','§3    /    Try both orders','§4    /    Explore the bound and rolling limits','§5    /    Test a trading network','§6    /    Compare the two clocks','§7    /    Step through the transfers','§8    /    Explore the open questions']
 def tag(i,j,u):
     if j==0 and i in (1,4,6,7,8) and u>=.39:
@@ -629,7 +653,12 @@ def draw(c,i,j,u):
     c.begin()
     entry=META[i]
     txt(c,103,77,'EP'+entry['id']+'     /     '+entry['section']+'     /     '+entry['section_title'],31,CYAN,850,align='left')
-    txt(c,1817,77,tag(i,j,u),32,LIGHT,850,align='right')
+    if (i,j)==(2,3) or ((i,j)==(3,3) and u<=.45):
+        txt(c,1817,48,f'This model   ·   §{i}',34,CYAN,780,align='right')
+        note='Round-trip costs   ·   Gatheral (2010)' if i==2 else 'Method   ·   Agrachev & Gamkrelidze (1979)'
+        txt(c,1817,94,note,31,LIGHT,835,align='right')
+    else:
+        txt(c,1817,77,tag(i,j,u),32,LIGHT,850,align='right')
     title=entry['title'] if not j else entry['shots'][j]['heading']
     txt(c,103,156,title,62,WHITE,1690,align='left')
     for k in range(5):

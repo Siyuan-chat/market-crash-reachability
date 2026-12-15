@@ -66,7 +66,9 @@
       "transcript": "cc0d93b419e4f914b26b067f969012d181876048bf977f23f8976e34f2693338"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "X_i(T)=0",
+    "key_result": "Each sale funds an equal purchase. Every asset’s net dollar balance closes."
   },
   {
     "id": "01",
@@ -128,7 +130,9 @@
       "transcript": "7f966c234b0693fad9e8a16d488ac0be61e4bb87b75a8703a3b7c9d5af3f5d6a"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "M=9z",
+    "key_result": "Overlapping orders of 20¢ each. All three prices fall in forward order and rise in reverse."
   },
   {
     "id": "02",
@@ -183,9 +187,9 @@
         "source_refs": []
       }
     ],
-    "sha256": "32d5fd86eeebdb52011982846d9a6cac5eba5a78836fc06fe63453020435e72a",
+    "sha256": "e78f493bf481baebd014b5afa10780cb012064be2dd0be9612c77605fe1efb07",
     "file_hashes": {
-      "mp4": "32d5fd86eeebdb52011982846d9a6cac5eba5a78836fc06fe63453020435e72a",
+      "mp4": "e78f493bf481baebd014b5afa10780cb012064be2dd0be9612c77605fe1efb07",
       "poster": "54f2277e35a3a274697939df1fc72d9a54546e5617a7ac2b45aaa886937cc800",
       "captions": "02c5e854ddd5f448073ef6322aac3bef5a81ce9bc214a02c4041ec8ccdfc3f9c",
       "srt": "e082d0ed005e0a3ee2cd121cc002750ce9c2b96864a54aa9090ef7079ca37f09",
@@ -193,7 +197,9 @@
       "transcript": "c5671fd49f6c58c50ce076c00f0e4f4caffe8631363c18ccd62559afcdad7aeb"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "x_B(T)=1-(1-e^{-0.2})^2",
+    "key_result": "A 20¢ purchase and a 20¢ sale leave B about 3.3% lower. The number of shares changes."
   },
   {
     "id": "03",
@@ -244,9 +250,9 @@
         "source_refs": []
       }
     ],
-    "sha256": "29736648083a7f7154427e668cea586f8f247e37bf61f8dc8d15d5be063642a2",
+    "sha256": "cf20ca23a095026f5fcff00271471047632125f0a3b5465a8bd6b501b62ad85c",
     "file_hashes": {
-      "mp4": "29736648083a7f7154427e668cea586f8f247e37bf61f8dc8d15d5be063642a2",
+      "mp4": "cf20ca23a095026f5fcff00271471047632125f0a3b5465a8bd6b501b62ad85c",
       "poster": "2ac0d9f54424ccd8644e8fd2689274373a8246355830e63c40a55814af102961",
       "captions": "0d7ef9afe33f670cce7d5c10112bbd9f6c691d4b194c98769a2c70725e9b6324",
       "srt": "41c1b83ad41bd237b92bfaf19b36ddcb2cc5e61f3d1a54953849087596e357f5",
@@ -254,7 +260,10 @@
       "transcript": "3087cf902a726f29a4681660b5f2c53510494fd25adfe5fe6fea743242324b45"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "L_B=\\int X_B\\,dA_B+O(M^3)",
+    "key_result": "Sequential 2¢ transfers give 4.00 log bp at leading order and 3.77 log bp in the model.",
+    "experiment_query": "schedule=sequential&cents=2&asset=B"
   },
   {
     "id": "04",
@@ -318,7 +327,9 @@
       "transcript": "606cffc39ae6ccea87048cd260385acb4bea21c3332ee031a9a4a78e3295d835"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "Q=\\sum_{i=1}^{10}x_i^2\\geq 1",
+    "key_result": "At p = 0, a 70% drop in every price would force Q ≤ 0.90. The ten-asset construction achieves 50%."
   },
   {
     "id": "05",
@@ -340,7 +351,7 @@
     "experiment_anchor": "network",
     "derivation_anchor": "t143",
     "earlier_work": "Bucci and coauthors measure how average market impact varies with order size.",
-    "in_this_paper": "Here we fix a small loss target and solve for the least turnover needed to reach it. The two square roots describe different relationships.",
+    "in_this_paper": "The paper fixes a small loss target and minimizes turnover. The square-root law requires positive area capacity and no binding intermediate price equalities or session rules.",
     "mp4": "05/film.mp4",
     "poster": "05/poster.jpg",
     "captions": "05/English.vtt",
@@ -372,17 +383,19 @@
         "source_refs": []
       }
     ],
-    "sha256": "0e7a9515bd687cdfb328c83409d97ab914db21df936f8cd2d146c77bb7782820",
+    "sha256": "18accaaac1e5ad1a38163af4fc13553feedfda832c894ebaeeaec0336ec205ce",
     "file_hashes": {
-      "mp4": "0e7a9515bd687cdfb328c83409d97ab914db21df936f8cd2d146c77bb7782820",
+      "mp4": "18accaaac1e5ad1a38163af4fc13553feedfda832c894ebaeeaec0336ec205ce",
       "poster": "0bb3deef3a08b44c1fd4de2e1e8686277689d84f11a02d670ebb30f42c02b6f0",
-      "captions": "836f78b6bc16a083c1efdfe1fe686ee72f781a0a8bdef513d043ea58a39f6714",
-      "srt": "5e6cdbb4e1e8071aadad9283fa552ea99c4c6df12fcb13f2c22589d006854015",
-      "timing": "12f44a22e9c967117d08929997b682dadef324ea20b80d16b184e317c064c23a",
-      "transcript": "065eac4312060a781964ec24b88a37baf813b3b9c50c2adbfa22899f46ff1c13"
+      "captions": "b5218e0bf75409c07a2f34b04149bf067e5e4dadb519c641c6babdc7939de442",
+      "srt": "6163048a74896dd898c3ccbca965ade13d713465d4ad2f45513ec2af96daaa13",
+      "timing": "3d9472e8c30bffbed85fd0ced0b31d09898741f7f6e52e8c5e12594a0984f47d",
+      "transcript": "6044e5749fbba084f21a272a1d013d937515ce219cfe15c0f9a0b6c7d6a9f625"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "M_{\\mathrm{crit}}\\propto\\sqrt{\\delta}",
+    "key_result": "For small targets under the stated conditions, four times the loss takes about twice the turnover."
   },
   {
     "id": "06",
@@ -404,7 +417,7 @@
     "experiment_anchor": "network",
     "derivation_anchor": "robustness",
     "earlier_work": "Obizhaeva and Wang study how the recovery of liquidity affects execution. Large measures how an electronic order book recovers after a shock.",
-    "in_this_paper": "Each asset has its own clock, driven by the group’s gross trading in that asset. Adding recovery in calendar time lets us test what changes during a pause.",
+    "in_this_paper": "The baseline clock measures gross trading in each asset. With a common calendar rate, nine transfers per triangle cancel the calendar moment in the quadratic term.",
     "mp4": "06/film.mp4",
     "poster": "06/poster.jpg",
     "captions": "06/English.vtt",
@@ -437,17 +450,19 @@
         "source_refs": []
       }
     ],
-    "sha256": "14483f5b67855406693cc5bf66dcb5e333e80605b21ff42596746f632ffc169f",
+    "sha256": "a690e5ffc672960cd4e77378e3693ab77505b509b371d08913f6dbf96c28e7b4",
     "file_hashes": {
-      "mp4": "14483f5b67855406693cc5bf66dcb5e333e80605b21ff42596746f632ffc169f",
+      "mp4": "a690e5ffc672960cd4e77378e3693ab77505b509b371d08913f6dbf96c28e7b4",
       "poster": "770bb0ea00986cd1cf20e6d92d7c3383bbe5349cfab5de36d3de2828681c84d0",
-      "captions": "268c8fc114c9ce231c2d64882672c075869094754064840fc7324f26ba69efe0",
-      "srt": "c10462f56820b4503899b866027a0eb3a9822fea903159c5c7f136aff206db31",
-      "timing": "84322d3090e1170712988ab2773f3fd22a5997e5c163b6737a94f1a61619b272",
-      "transcript": "0e0d5515eecbb2e19fc40f12ec7c6b39391b8d84283a4c45b4fbaa2c779b6c26"
+      "captions": "b122787f4037a39bee637324c2d34970679d222643116e684c7f9648bab34e28",
+      "srt": "d17731af32220fe86fc82f027415f4f61ee9a3b5220875a4f2f6123eda790a2e",
+      "timing": "bf79d4abc6f9850c41db32f8157a71dc624a5c2aeeeb0c8f6d67f27b42961a1b",
+      "transcript": "398f2a2c2526a035d75c58a5c268022804f228e02dcefe04915d570739539041"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "q_i=0,\\qquad p_i=1/81",
+    "key_result": "A unit-turnover triangle has zero calendar moment and positive area. The common-rate model keeps square-root order."
   },
   {
     "id": "07",
@@ -508,7 +523,9 @@
       "transcript": "080aed62e14263b646f3948aa15e305d4bbbd5ad9f1751a33591d9504fd36271"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "\\tfrac12\\sum_i |X_i|=2\\text{¢}",
+    "key_result": "After eight sequential transfers the distance is exactly 2¢. The last transfer brings it to zero."
   },
   {
     "id": "08",
@@ -520,7 +537,9 @@
     "evidence_labels": [
       "sec:discussion",
       "eq:open-all-bracket",
-      "eq:open-coverage-bracket"
+      "eq:open-coverage-bracket",
+      "thm:two",
+      "cor:at-most-n-minus-one"
     ],
     "source_refs": [
       "KimRhee1997",
@@ -530,7 +549,7 @@
     "experiment_anchor": "open",
     "derivation_anchor": "t129",
     "earlier_work": "Kim and Rhee examine price limits on the Tokyo Stock Exchange.",
-    "in_this_paper": "In a hypothetical market with rolling 25% limits, five assets can close at the lower limit twice. The exact maximum remains open in the paper.",
+    "in_this_paper": "The same five assets can close at both lower limits under hypothetical rolling ±25% bands. Ten cannot. Six through nine remain open.",
     "mp4": "08/film.mp4",
     "poster": "08/poster.jpg",
     "captions": "08/English.vtt",
@@ -547,7 +566,7 @@
         ]
       },
       {
-        "heading": "Five independent pairs",
+        "heading": "Five disjoint pairs, then a cycle",
         "source_refs": []
       },
       {
@@ -563,16 +582,18 @@
         "source_refs": []
       }
     ],
-    "sha256": "15905a34d84bf8a9dc7bdd6140a1da1a2556fe9a3857890a9d451f369f14b4d0",
+    "sha256": "5c69102f91d9eabba3519f59a17f09e0bd06ab2fbc13fe8d70e71ebbba9c7cf0",
     "file_hashes": {
-      "mp4": "15905a34d84bf8a9dc7bdd6140a1da1a2556fe9a3857890a9d451f369f14b4d0",
+      "mp4": "5c69102f91d9eabba3519f59a17f09e0bd06ab2fbc13fe8d70e71ebbba9c7cf0",
       "poster": "1d827461658093b8d75721931c6ac05e19f2c65e4a4d3ad3713f4e81d6fb17f9",
-      "captions": "b2854672b98d1ff001c98ac99ab9aedac91f6827aa1639a9488fc7773f0ea1fb",
-      "srt": "daf5625f3bb33e8707250a2cdf6dddd8dbbad69d44fc8fb3f68517685764a052",
-      "timing": "28b96f76d670b9fa202fd8aa5191c8148076e8b8059d5304f25ef4b7b1cb8cbf",
-      "transcript": "8beb2507b97eeb3815bdc2a28695e894759cb5e94461409cd8458601230ef96e"
+      "captions": "b9838271db19178be4004d4b20e224fe331280917a6314ee9380152ea9974aa3",
+      "srt": "c5bd0369afbb11c3bd163ac783d3eecb191c7125ddcda54e6671db4af396c778",
+      "timing": "e9508f1ca7a5c7a30eb5f870694850b681e30eff5d88611f240877583d9c8fb8",
+      "transcript": "a11bcc507735ecb24aae714feb8018e53e0032e9360bca905a6cdf729c4f6f53"
     },
     "duration_seconds": 60.0,
-    "frame_count": 1440
+    "frame_count": 1440,
+    "key_equation": "0.75\\times 1.25=0.9375<1",
+    "key_result": "Theorem F.12 uses five disjoint pairs, then five 4¢ transfers among the compensators. If all ten closed at 75% on day one, the sum of squares could not fall on day two."
   }
 ]

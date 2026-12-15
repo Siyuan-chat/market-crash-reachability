@@ -55,9 +55,9 @@ def shell(filename,title,content):
 <link rel="stylesheet" href="screen.css"><link rel="stylesheet" href="reading.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><a class="identity" href="index.html"><img src="mark.svg" width="34" height="34" alt="">Market reachability</a>
-<nav><a href="index.html#series">Films</a><a href="sources.html">Sources</a><a href="paper.pdf">Paper PDF</a></nav></header>
+<nav><a href="index.html#episodes">Films</a><a href="sources.html">Sources</a><a href="paper.pdf">Paper PDF</a></nav></header>
 <main id="main" class="wrap"><article><h1>{escape(title)}</h1>{content}</article></main>
-<footer class="wrap band"><a href="index.html#series">← All films</a><a href="#main">Back to top ↑</a></footer></body></html>"""
+<footer class="wrap band"><a href="index.html#episodes">← All films</a><a href="#main">Back to top ↑</a></footer></body></html>"""
 
 def route(e):
     return f'index.html?episode={e}#series'
@@ -95,7 +95,10 @@ def episode(el,refs,labels):
     proof=link(PAPER+'#L'+str(labels[el['paper_label']]),'Frozen TeX')
     download=f'<a download href="{media}">Download MP4</a>'
     transcript=link(detail,'Transcript')
-    explore=link('#'+el['experiment_anchor'],'Prior work' if e=='00' else 'Explore')
+    query='?'+el['experiment_query'] if 'experiment_query' in el else ''
+    experiment=query+'#'+el['experiment_anchor']
+    explore=link(('index.html' if query else '')+experiment,
+                 {'00':'Prior work','03':'Replay B · 2¢ sequential'}.get(e,'Explore'))
     anchor=el['derivation_anchor']
     deriv=link('derivations.html#'+anchor,'Derivation') if anchor.startswith('t') else link('sources.html' if e=='00' else '#robustness','Source guide' if e=='00' else 'Derivation')
     sources=' · '.join(cite(refs[k]) for k in el['source_refs'])
@@ -106,12 +109,14 @@ def episode(el,refs,labels):
 <img loading="lazy" width="960" height="540" src="{poster}" alt="">
 <span><small>{text}</small><b>{title}</b></span></a>
 <noscript><div class="links">{link(media,'Play MP4')}{download}{transcript}{link(track,'Captions')}{pdf}{proof}</div></noscript></div>"""
+    key=convert(el['key_equation'],display='block')
+    assert '<math ' in key and '<merror' not in key
     notes=f"""<aside id="notes-{e}" class="filmnotes" hidden>
 <h3>Earlier work</h3><p>{escape(el['earlier_work'])}</p>
 <p class="sources">{sources}</p>
 <h3>In this paper</h3><p>{escape(el['in_this_paper'])} {evidence}</p>
 <div class="links">{transcript}{deriv}{cites}{pdf}{proof}{explore}{extra}{download}<a href="{track}" download>VTT</a><a href="series/{el['srt']}" download>SRT</a></div></aside>"""
-    article=[f'<p class="eyebrow">{text}</p><div class="links">{link(url,"Play episode")}{pdf}{proof}{download}{link(track,"Captions")}{link("index.html#"+el["experiment_anchor"],"Explore")}</div>']
+    article=[f'<p class="eyebrow">{text}</p><div class="links">{link(url,"Play episode")}{pdf}{proof}{download}{link(track,"Captions")}{link("index.html"+experiment,"Explore")}</div>']
     timing=read(SERIES/el['timing'])
     for j,shot in enumerate(el['shots']):
         sec=timing['starts'][j]/24
@@ -123,7 +128,8 @@ def episode(el,refs,labels):
         if articles:article.append('<p>'+articles+'</p>')
     article.append('<h2>In this paper</h2><p>'+escape(el['in_this_paper'])+'</p><p>'+
                    ' · '.join(link(PAPER+'#L'+str(labels[k]),'TeX line '+str(labels[k])) for k in el['evidence_labels'])+'</p>')
-    return directory,notes,shell(detail,el['title'],''.join(article))
+    keybox=f'<div class="film-key" id="key-{e}" hidden>{key}<p>{escape(el["key_result"])}</p></div>'
+    return directory,notes,keybox,shell(detail,el['title'],''.join(article))
 
 def main():
     if not __debug__:raise RuntimeError('Enable assertions')
@@ -144,11 +150,13 @@ def main():
     files={p.name:p for p in raw}
     directory=[]
     notes=[]
+    keys=[]
     for ep in eps:
         e=ep['id']
-        card,info,pages['episode-'+e+'.html']=episode(ep,refs,labels)
+        card,info,keybox,pages['episode-'+e+'.html']=episode(ep,refs,labels)
         directory.append(card)
         notes.append(info)
+        keys.append(keybox)
         for k in ('mp4','poster','captions','srt'):
             files['series/'+ep[k]]=SERIES/ep[k]
     def expand(m):
@@ -161,7 +169,7 @@ def main():
     page=re.sub(r'\[\[([^|]+)\|(.+?)\]\]',expand,page)
     captions={'english.vtt':vtt,**{k:p.read_text('utf8') for k,p in files.items() if k.endswith('.vtt')}}
     offline=json.dumps(captions,ensure_ascii=False).replace('<',r'\u003c')
-    patches=dict(offline=offline,**blocks(report),repo=REPO,bib=escape(bib),prior=MarkdownIt().render(prior),
+    patches=dict(keys='\n'.join(keys),offline=offline,**blocks(report),repo=REPO,bib=escape(bib),prior=MarkdownIt().render(prior),
                  directory='\n'.join(directory),notes='\n'.join(notes))
     for k,v in patches.items():
         assert '{{'+k+'}}' in page,k

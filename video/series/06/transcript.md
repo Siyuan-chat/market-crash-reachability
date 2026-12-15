@@ -14,17 +14,17 @@ Obizhaeva and Wang studied how liquidity recovers after a trade. Here a price ri
 
 With activity alone, the price stands still. Add a calendar clock, and the gap shrinks during the pause. Does the possibility of a market-wide loss survive?
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=11.5#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=11.542#series)
 
 ## 00:22 · A vanishing calendar moment
 
-Give every asset the same calendar recovery rate. Suppose every asset belongs to a trading triangle. Nine timed transfers can cancel a first-order timing effect.
+Use one calendar rate for all assets. Cover the network with trading triangles. On each triangle, nine equal transfers at a constant rate cancel the calendar moment.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=22.75#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=22.792#series)
 
 ## 00:35 · Common recovery rates
 
-The signed areas stay positive. Losses on all assets remain possible. Minimum turnover still has the order of the square root of a small target.
+Join the patterns. Every asset has positive area and can lose value. Minimum turnover still has the order of the square root of a small target.
 
 [Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=35.75#series)
 
@@ -32,7 +32,7 @@ The signed areas stay positive. Losses on all assets remain possible. Minimum tu
 
 Different recovery rates can change that conclusion. In this two-asset example, unequal clocks give a first-order effect. Both losses are now proportional to turnover at leading order.
 
-[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=46.583#series)
+[Play this scene](https://siyuan-chat.github.io/market-crash-reachability/?episode=06&at=46.542#series)
 
 ### Earlier work
 
@@ -40,6 +40,6 @@ Obizhaeva and Wang study how the recovery of liquidity affects execution. Large 
 
 ### In this paper
 
-Each asset has its own clock, driven by the group’s gross trading in that asset. Adding recovery in calendar time lets us test what changes during a pause.
+The baseline clock measures gross trading in each asset. With a common calendar rate, nine transfers per triangle cancel the calendar moment in the quadratic term.
 
 [Source 1](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L860) · [Source 2](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L889) · [Source 3](https://github.com/Siyuan-chat/market-crash-reachability/blob/frozen-2026-12-14/paper/paper.tex#L896)

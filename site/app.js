@@ -58,10 +58,12 @@
     }
     showCaption();
   }
-  cc.onclick = () => below(box.hidden);
+  let preferBelow = innerWidth <= 620;
+  cc.onclick = () => { preferBelow = box.hidden; below(preferBelow); };
   video.textTracks.onchange = () => {
     const track = video.textTracks[0];
     if (!box.hidden && track && track.mode !== "hidden") {
+      preferBelow = false;
       box.hidden = true;
       cc.setAttribute("aria-pressed","false");
       track.oncuechange = null;
@@ -88,11 +90,12 @@
     cards.forEach(card => {
       const current = id === card.dataset.episode;
       $("#notes-"+card.dataset.episode).hidden = !current;
+      $("#key-"+card.dataset.episode).hidden = !current;
       if (current) card.setAttribute("aria-current","true");
       else card.removeAttribute("aria-current");
     });
     if (changed) {
-      const keepCaptions = !showFilm && !box.hidden;
+      const keepCaptions = !showFilm && preferBelow;
       below(false);
       const sub = document.createElement("track");
       sub.kind = "captions";

@@ -133,10 +133,11 @@ def trades(data):
     </div>
     <div class="rx-x"><span>0%</span><span id="rx-clock">Normalized execution time</span><span>100%</span></div>
   </div>
-  <p class="rx-note">The same nine transfers leave every dollar balance at zero. In this example, reversing their order turns three losses into three gains. Share holdings can change.</p>
+  <p class="rx-note"><strong id="rx-mode">Numerical replay · Overlapping orders</strong><br>All three dollar balances close. In this example, reversing the order turns three losses into three gains. Share holdings can change.</p>
+  <p id="rx-loss" class="rx-note" hidden data-rx></p>
   <div class="rx-row rx-sources">
     <a href="derivations.html#t21">Trade order</a><a href="derivations.html#t41">Dollars and shares</a>
-    <a href="paper.pdf#page=35">Paper · Corollary C.4</a>
+    <a href="paper.pdf#page=35">Corollary C.4 · Sufficiently small sequential transfers</a>
   </div>
   <details><summary>Trades, units and model</summary>
     <p>Each arrow points from the asset sold to the asset bought. Forward follows {directions}. Reverse reads this list backwards and keeps each arrow intact.</p>
@@ -145,7 +146,6 @@ def trades(data):
     Paired turnover totals <span id="rx-turnover">$1.80</span>. Each asset sees
     <span id="rx-side">$0.60</span> in buys and the same in sales, giving <span id="rx-total">$1.20</span> in gross activity.</p>
     <p>Both curves show the simple return x − 1. A decline gives a negative return and a positive log loss L = −log x. Their magnitudes differ. One basis point (bp) is 0.01%.</p>
-    <p>Corollary C.4 proves a local result for sufficiently small sequential transfers. These plots evaluate two specific schedules.</p>
     <div class="rx-row rx-sources"><a href="{TEX}#L1575-L1581">Corollary C.4 · TeX</a>
       <a href="{BLOB}main/video/flow_curves.py#L18-L42">Overlapping model</a>
       <a href="{BLOB}main/video/model.py#L23-L58">Sequential model</a></div>

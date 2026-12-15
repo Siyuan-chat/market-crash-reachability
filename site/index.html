@@ -41,7 +41,7 @@
     <a class="git" href="https://github.com/Siyuan-chat/market-crash-reachability">GitHub ↗</a>
   </nav>
   <details class="mobile"><summary>Menu</summary><nav aria-label="Sections">
-    <a href="#film">Film</a><a href="#series">Watch by section</a><a href="#results">Results</a>
+    <a href="#film">Film</a><a href="#episodes">Watch by section</a><a href="#results">Results</a>
     <a href="#experiments">Experiments</a><a href="#prior-work">Prior work</a><a href="#open">Open problems</a>
     <a href="#resources">Resources</a><a href="https://github.com/Siyuan-chat/market-crash-reachability">GitHub ↗</a>
   </nav></details>
@@ -53,9 +53,10 @@
       <h1 id="title">When Can <br>Markets Crash <br><em>Without News?</em></h1>
       <p class="lede">In a ten-asset model, <strong>all ten prices can fall by half</strong> while fundamentals stay fixed and the trading group ends with zero net purchases in dollars for each asset.</p>
       <a class="evidence" href="#halving">Ten-asset construction · No price bands ↓</a>
+      <p class="mechanism">Each purchase is funded by an equal sale. Each price recovers toward its fixed benchmark only as the group trades that asset.</p>
       <p class="promise">Which losses are possible? How much trading do they require? How much more would it take from the current state?</p>
       <p class="author">Siyuan Ye · Independent Researcher · 14 December 2026 &nbsp; <a href="#cite">Cite</a></p>
-      <div class="actions"><a class="primary" href="paper.pdf">Read the paper ↗</a><a href="#series">Watch by section ↓</a></div>
+      <div class="actions"><a class="primary" href="paper.pdf">Read the paper ↗</a><a href="#episodes">Watch by section ↓</a></div>
       <a id="watch" href="#film">▶ &nbsp; Watch overview · 3:08</a>
     </div>
     <div id="trades">{{trades}}</div>
@@ -89,7 +90,7 @@
         <div class="links">[[08|Watch EP08]]<a href="derivations.html#t129">Derivation</a></div>
       </div>
     </div>
-    <p class="note">A [[thm:two|separate interval-checked path]] with nine excursions per pair lowers the equal-weight geometric price index by more than 16%. The 88-cycle illustration uses a different schedule.</p>
+    <p class="note">A [[thm:two|separate interval-checked path]] with nine excursions per pair and a final cycle of five 4¢ transfers among compensators lowers the equal-weight geometric price index by more than 16%. The 88-cycle illustration uses a different schedule.</p>
   </section>
   <section id="film" class="band cinema-band">
    <div id="series" class="wrap">
@@ -108,6 +109,7 @@
       <div id="original-links" class="links"><a href="When-Can-Markets-Crash-Without-News.mp4" download>Download MP4 ↓</a><a href="transcript.html">Transcript</a><a href="derivations.html">Derivations</a><a href="english.vtt" download>English captions</a></div>
       <div id="switches" hidden><button id="prev" type="button">← Previous</button><button id="below" type="button" aria-pressed="false" aria-controls="caption-box">CC below video</button><a id="permalink" href="#series">Episode link</a><button id="copy-link" type="button">Copy link</button><button id="next" type="button">Next →</button></div>
       <p id="copy-feedback" role="status"></p>
+      {{keys}}
      </div>
      <div class="chapters" aria-label="Overview chapters">
           <button data-time="0"><time>00:00</time>Paired trades and recovery</button>
@@ -122,7 +124,7 @@
      </div>
      {{notes}}
     </div>
-    <h3 class="catalog-title">The paper in nine short films</h3>
+    <h3 class="catalog-title" id="episodes">The paper in nine short films</h3>
     <div class="catalog">{{directory}}</div>
    </div>
   </section>
@@ -154,7 +156,7 @@
       [[math|\Phi(S)=\int_F^S\frac{v}{g(v)}\,dv]]
       [[math|L_i=\frac{\kappa}{D_F}\int X_i\,dA_i+O(M^3)]]
       <p>At 2¢ per sequential transfer the area predicts 4.00 log basis points of loss for B. The exact model gives about 3.77. The corresponding overlapping execution gives about 2.40.</p>
-      <div class="links">[[03|EP03 · Reversal]][[eq:phi|§2 · Coordinate]][[thm:area|§3 · Expansion]][[cor:reversal|Reversal]]<a href="#trades">Try both orders</a></div>
+      <div class="links">[[03|EP03 · Reversal]][[eq:phi|§2 · Coordinate]][[thm:area|§3 · Expansion]][[cor:reversal|Reversal]]<a href="index.html?schedule=sequential&amp;cents=2&amp;asset=B#trades">Replay B · 2¢ sequential</a></div>
     </details>
     <details id="global" class="theory">
       <summary><b>Global reachability</b><span>The price floor for the market as a whole can leave room for deep losses on a subset.</span></summary>
@@ -165,7 +167,7 @@
     </details>
     <details id="capacity" class="theory" open>
       <summary><b>Graph capacity and robustness</b><span>The trading network determines whether signed area can support the required coverage.</span></summary>
-      <p>With positive area capacity and no binding session rules or intermediate equalities, quadrupling a sufficiently small loss target roughly doubles the required turnover.</p>
+      <p>With positive area capacity and no binding intermediate price equalities or session rules, quadrupling a sufficiently small loss target roughly doubles the required turnover.</p>
       [[math|M_{\rm crit}=\sqrt{\frac{D_F}{\kappa\Gamma_\alpha}}\,\sqrt{\delta}+O(\delta)]]
       <p>At half coverage with two assets, the areas cancel in the mean. Required turnover scales as the cube root of the target for 0 ≤ p &lt; 1 and the fourth root for p = 1.</p>
       <div class="links">[[05|EP05 · Turnover]][[thm:exact-critical|§5 · Critical turnover]][[cor:degenerate|Two-asset cases]]</div>
@@ -173,7 +175,7 @@
       <div id="robustness"><h3>What changes during a pause?</h3>
       <p>Add a common calendar recovery rate ρ. During a pause a price gap y now satisfies</p>
       [[math|y(t)=y(0)e^{-\rho t}]]
-      <p>For any common finite nonnegative rate, if each vertex lies on a triangle, a nine-transfer pattern cancels the calendar moment while preserving positive signed area. With a positive horizon and positive inventory and rate caps the full-coverage square-root order survives. Triangle coverage is sufficient here. Unequal rates can produce a first-order loss in a two-asset example.</p>
+      <p>Suppose every vertex lies on a triangle and the common rate is finite and nonnegative. On each selected triangle, nine equal transfers at a constant rate cancel the calendar moment in the second-order term while preserving positive signed area. Concatenate these closed patterns across a triangle cover. With a positive horizon and positive inventory and rate caps the full-coverage square-root order survives. Triangle coverage is sufficient here. Unequal rates can produce a first-order loss in a two-asset example.</p>
       <div class="links">[[06|EP06 · Clocks]][[cor:hybrid-triangles|§6 · Common recovery]][[sec:hetero-calendar|Unequal clocks]]</div></div>
     </details>
     <details class="theory" id="remaining">

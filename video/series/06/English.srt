@@ -8,50 +8,48 @@ liquidity recovers after a trade.
 Here a price rises above its benchmark.
 
 3
-00:00:08,833 --> 00:00:11,417
+00:00:08,833 --> 00:00:11,458
 What happens when trading stops?
 
 4
-00:00:11,583 --> 00:00:14,667
+00:00:11,625 --> 00:00:14,708
 With activity alone, the price stands still.
 
 5
-00:00:14,833 --> 00:00:18,542
+00:00:14,875 --> 00:00:18,583
 Add a calendar clock, and the
 gap shrinks during the pause.
 
 6
-00:00:18,708 --> 00:00:22,667
+00:00:18,750 --> 00:00:22,708
 Does the possibility of a
 market-wide loss survive?
 
 7
-00:00:22,833 --> 00:00:26,417
-Give every asset the same
-calendar recovery rate.
+00:00:22,875 --> 00:00:25,708
+Use one calendar rate for all assets.
 
 8
-00:00:26,583 --> 00:00:30,667
-Suppose every asset belongs
-to a trading triangle.
+00:00:25,875 --> 00:00:28,958
+Cover the network with trading triangles.
 
 9
-00:00:30,833 --> 00:00:35,667
-Nine timed transfers can cancel
-a first-order timing effect.
+00:00:29,125 --> 00:00:35,667
+On each triangle, nine equal transfers at a
+constant rate cancel the calendar moment.
 
 10
-00:00:35,833 --> 00:00:41,042
-The signed areas stay positive.
-Losses on all assets remain possible.
+00:00:35,833 --> 00:00:41,000
+Join the patterns. Every asset has
+positive area and can lose value.
 
 11
-00:00:41,208 --> 00:00:46,500
+00:00:41,167 --> 00:00:46,458
 Minimum turnover still has the order
 of the square root of a small target.
 
 12
-00:00:46,667 --> 00:00:50,167
+00:00:46,625 --> 00:00:50,167
 Different recovery rates
 can change that conclusion.
 

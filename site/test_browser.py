@@ -129,6 +129,8 @@ def layouts(browser, base):
         width_check(p)
         p.goto(base+"?episode=00#series")
         width_check(p)
+        assert p.is_visible("#caption-box") == (w<=390)
+        assert p.locator(".film-key:visible").count()==1
         if w in (1440,390):
             capture(p,"player-"+str(w))
             p.locator("#prior-work").screenshot(path=REPORT/f"prior-{w}.png")
@@ -176,19 +178,29 @@ def experiments(browser,base):
             assert p.inner_text("#rx-forward")==f
             observations.append([method,z,asset,f,r])
     results["trade_results"]=observations
+    p.goto(base+"?episode=03#series")
+    p.locator("#notes-03 a[href*='schedule=sequential']").click()
+    assert p.inner_text("#rx-forward")=="−3.77 bp" and "3.77 log bp" in p.inner_text("#rx-loss")
+    assert p.get_by_role("radio",name="Plot asset B").is_checked()
+    assert p.inner_text("#rx-mode").endswith("Sequential orders")
+    p.locator("#trades").screenshot(path=REPORT/"sequential-B.png")
+    results["replay"]="EP03 to B, sequential 2-cent orders"
+    p.goto(base)
     print("Checked 12 settings, 24 paths, endpoints, keys and axes",flush=True)
     for n,elasticity,target,word in [(10,0,50,"Reached"),(10,0,60,"Unresolved"),(10,0,70,"Excluded"),
                   (4,0,50,"Not excluded"),(4,0,51,"Excluded"),(10,1,90,"Not excluded"),
-                  (10,1,91,"Excluded"),(100,1.9,100,"Excluded")]:
+                  (10,1,91,"Excluded"),(25,1.5,99.83,"Not excluded"),(25,1.5,99.84,"Not excluded"),
+                  (25,1.5,99.85,"Excluded"),(25,1.5,100,"Excluded"), (100,1.9,100,"Excluded")]:
         for label,x in zip("npd",[n,elasticity,target]):
             p.fill("#rx-"+label,str(x))
         assert p.inner_text("#rx-verdict").startswith(word),(n,elasticity,target)
+        if target==99.84:p.locator("#bound").screenshot(path=REPORT/"threshold.png")
         assert p.is_visible("#rx-preset")== (n==10 and elasticity==0)
     p.fill("#rx-p","2")
     assert p.is_visible("#rx-invalid") and not p.is_visible("#rx-bound-result")
     p.click("#rx-reset")
     assert p.inner_text("#rx-verdict").startswith("Reached")
-    results["bounds"]="8 scenarios, invalid exponent and reset"
+    results["bounds"]="12 scenarios, invalid exponent and reset"
     p.goto(base+"#network")
     for i in range(5):
         p.select_option("#rx-preset-graph",index=i)
