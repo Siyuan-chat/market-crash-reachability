@@ -2,12 +2,19 @@
 
 [Research page](https://siyuan-chat.github.io/market-crash-reachability/) · [Overview](../video/STATUS.md) · [Series production](../video/series/README.md) · [Prior work](../docs/RELATED_WORK.md)
 
-The site serves the [final manuscript](../paper/paper.pdf), [notation guide](../paper/guide.pdf) and [source ZIP](../paper/source.zip). Run from the repository root in a fresh Python 3.11 environment with assertions enabled. Keep this environment separate from the film tools. The site and the renderer pin different Markdown libraries.
+Read the [complete manuscript](https://siyuan-chat.github.io/market-crash-reachability/paper.html) or [search the notation guide](https://siyuan-chat.github.io/market-crash-reachability/guide-flow.html) online. The reader offers a separate PDF download. Direct links such as [the path criterion](https://siyuan-chat.github.io/market-crash-reachability/paper.html#thm:path) use the original LaTeX labels.
+
+Run from the repository root with Node.js and a fresh Python 3.11 environment with assertions enabled. Keep this environment separate from the film tools. The site and the renderer pin different Markdown libraries.
 
 ~~~sh
 python -m pip install numpy==2.4.6 scipy==1.17.1 markdown-it-py==3.0.0 mdit-py-plugins==0.4.2 latex2mathml==3.77.0 av==18.1.1
+python -m pip install pymupdf==1.28.2 fonttools==4.67.0
 python checks/release.py
 python checks/links.py
+python site/typesetting.py
+python site/prepare_math.py
+node --check site/reader.js
+node --check site/symbols.js
 node --check site/app.js
 node --check site/experiments.js
 node --check site/test_experiments.js
@@ -19,6 +26,16 @@ python -B site/preview_readme.py --check-pages
 ~~~
 
 Open `build/pages/index.html` and `build/acceptance/README.html`. The preview renders Markdown and MathML locally, substitutes the archived 3:08 film for the matching GitHub attachment and links to the local films. GitHub supplies its own math renderer, player and live workflow badges. For a simple HTTP preview run `python -m http.server 8000 --directory build/pages --bind 127.0.0.1`. Use a server with byte ranges for testing media seeks.
+
+## Building the online edition
+
+The [page view](page_view.py) preserves the original 70 pages and the [10 pages of notation](https://siyuan-chat.github.io/market-crash-reachability/guide.html). The [typesetting step](typesetting.py) reads the released files at build time to recover the Latin Modern glyphs, line breaks and vector drawings. Browsers display selectable text and SVG with native HTML links. The PDF is available as a separate download.
+
+Hover over a variable or tap it to read a definition and follow the link to its section of the guide. The [lookup](symbols.js) uses typeface, page, selected indices and [local definitions](symbols.json). The guide covers symbols with more than one use. Choose **Reflow** for a narrow screen, a larger body font or MathML, and **Pages** to restore the original layout.
+
+[The reader compiler](article.py) converts the TeX body, appendices, bibliography, supplement and companion guide to static HTML. It checks the source digest and uses the numbers and bibliography compiled by LaTeX and BibTeX. The [math preparation script](prepare_math.py) fetches KaTeX 0.16.22 from npm once, verifies the package checksum and caches the renderer under the build directory. The build emits typeset HTML, accessible MathML, local fonts and the KaTeX license. Readers can follow links and read formulas without JavaScript.
+
+For a new edition, run the [manuscript build](../paper/README.md) in a working copy, then run `python site/article_index.py` to refresh the cross-reference index. Run `python site/layout_links.py` to refresh the link positions and destinations before repeating the site build. Review the page ranges and meanings in the symbol lookup. If figures change, run `python site/export_figures.py` with PyMuPDF 1.28.2 and check the eight SVGs against the originals. The figure exporter uses the printed captions to locate the two main plots. Recheck their crop bounds after layout changes. Review the reference and content counts in the tests when the manuscript changes.
 
 ## What the build verifies
 

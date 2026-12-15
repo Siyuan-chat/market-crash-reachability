@@ -52,6 +52,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.urls, self.links, self.times = [], [], [], []
         self.meta, self.scripts, self.tags = {}, {}, Counter()
+        self.downloads = []
         self.catalog, self.sections, self._section = [], {}, None
         self.words, self._link, self._script = [], None, None
         self.feed(html)
@@ -78,6 +79,8 @@ class Page(HTMLParser):
             if key in a:
                 self.urls.append(a[key] or "")
         if tag == "a" and "href" in a:
+            if "download" in a:
+                self.downloads.append(a["href"])
             self._link = (a["href"], [])
         if tag == "img" and self._link:
             self._link[1].append(a.get("alt", ""))
@@ -237,6 +240,49 @@ class PublishedSite(unittest.TestCase):
         self.assertTrue({"film", "series", "episodes", "prior-work", "trades", "activity", "bound", "network",
                          "distance", "framework", "open", "resources", "cite"} <= set(self.home.ids))
 
+    def test_readers(self):
+        self.assertIn("paper.html", self.home.urls)
+        self.assertIn("guide.html", self.home.urls)
+        for name, page in self.pages.items():
+            for url, _ in page.links:
+                if urlsplit(url).path in ("paper.pdf", "guide.pdf"):
+                    self.assertIn(url, page.downloads, name)
+        numbers = json.loads(read(ROOT / "site/article-index.json"))["numbers"]
+        self.assertEqual(len(numbers), 272)
+        for slug, total, links in (("paper", 70, 473), ("guide", 10, 15)):
+            paged = self.pages[slug + ".html"]
+            flow = self.pages[slug + "-flow.html"]
+            self.assertEqual(set(paged.sections), {f"page-{i+1}" for i in range(total)})
+            self.assertEqual(sum(map(len, paged.sections.values())), links)
+            for page in (paged, flow):
+                self.assertFalse({"iframe", "object", "embed"} & page.tags.keys())
+                self.assertIn(slug + ".pdf", page.downloads)
+                self.assertIn("symbols.js", page.urls)
+                if slug == "paper":
+                    self.assertFalse(set(numbers) - set(page.ids))
+            self.assertEqual(paged.scripts["glossary"], flow.scripts["glossary"])
+            self.assertEqual(paged.scripts["pagination"], flow.scripts["pagination"])
+            self.assertLessEqual(set(json.loads(paged.scripts["pagination"])), set(paged.ids))
+            self.assertGreater(flow.tags["math"], 500)
+        self.assertEqual(self.pages["guide-flow.html"].tags["dt"], 182)
+        self.assertEqual(self.pages["paper-flow.html"].tags["table"], 8)
+
+    def test_symbol_definitions(self):
+        rows = json.loads(self.pages["paper.html"].scripts["glossary"])
+        groups = {"sym:" + row[2] for row in rows}
+        self.assertEqual(len(groups), 25)
+        self.assertLessEqual(groups, set(self.pages["guide-flow.html"].ids))
+        self.assertTrue(all(text.strip() and 1 <= start <= end <= 70
+                            for _, text, _, start, end in rows))
+        defaults = {letter for letter, _, _, a, b in rows if (a, b) == (1, 70)}
+        for slug, minimum in (("paper", 9400), ("guide", 2200)):
+            html = read(SITE / (slug + ".html"))
+            letters = re.findall(r'data-var="\w+">([^<]+)</text>', html)
+            letters += re.findall(r'data-letter="([^"]+)"', html)
+            self.assertGreater(len(letters), minimum)
+            self.assertFalse(set(letters) - defaults - {"µ", "∆"})
+            self.assertNotIn('data-var="bf">A</text>', html)
+
     def test_metadata_and_citation(self):
         self.assertEqual(read(SITE / "paper.bib").strip(), BIB)
         self.assertEqual(self.readme.count(BIB), 1)
@@ -246,6 +292,7 @@ class PublishedSite(unittest.TestCase):
         for key, expected in {
             "citation_title": TITLE, "citation_author": "Siyuan Ye",
             "citation_publication_date": "2026/12/16", "citation_pdf_url": BASE + "paper.pdf",
+            "citation_fulltext_html_url": BASE + "paper.html",
             "og:title": TITLE, "og:url": BASE, "og:image": BASE + "share.png",
             "twitter:card": "summary_large_image", "twitter:image": BASE + "share.png",
         }.items():
@@ -260,10 +307,10 @@ class PublishedSite(unittest.TestCase):
             self.assertIn(name, self.home.urls)
             self.assertEqual(digest(SITE / name), digest(ROOT / 'paper' / name))
         self.assertIn('Final manuscript R03', self.home.text)
-        self.assertIn('paper.pdf#page=11', self.pages['episode-04.html'].urls)
-        self.assertIn('paper.pdf#page=61', self.pages['episode-07.html'].urls)
-        self.assertIn('paper.pdf#page=66', self.pages['episode-08.html'].urls)
-        self.assertIn('paper.pdf#page=62', self.pages['episode-08.html'].urls)
+        self.assertIn('paper.html#thm:critical', self.pages['episode-04.html'].urls)
+        self.assertIn('paper.html#tab:distance', self.pages['episode-07.html'].urls)
+        self.assertIn('paper.html#eq:open-coverage-bracket', self.pages['episode-08.html'].urls)
+        self.assertIn('paper.html#thm:two', self.pages['episode-08.html'].urls)
 
     def test_overview_and_experiments(self):
         self.assertEqual(self.home.tags["video"], 1)
@@ -381,7 +428,7 @@ class PublishedSite(unittest.TestCase):
                 self.assertIn(e["in_this_paper"], self.home.text)
                 self.assertIn(f"[{e['title']}]({BASE}?episode={number}#series)", self.readme)
                 row = next(line for line in self.readme.splitlines() if f"?episode={number}#series" in line)
-                self.assertIn(f"paper/paper.pdf#page={e['paper_page']}", row)
+                self.assertIn(f"{BASE}paper.html#{e['paper_label']}", row)
                 query_string = "?schedule=sequential&cents=2&asset=B" if number == "03" else ""
                 self.assertEqual(query_string.lstrip("?"),e.get("experiment_query",""))
                 self.assertIn(BASE + query_string + "#" + e["experiment_anchor"], row)
@@ -405,7 +452,8 @@ class PublishedSite(unittest.TestCase):
                 transcript = f"episode-{number}.html"
                 expected.add(transcript)
                 self.assertIn(transcript, self.home.urls)
-        self.assertEqual(self.files, expected)
+        from article import READER_FILES
+        self.assertEqual(self.files, expected | READER_FILES)
 
     def test_series_clarifications(self):
         self.assertIn("no binding session constraints or intermediate price equalities",
@@ -414,7 +462,7 @@ class PublishedSite(unittest.TestCase):
                  if title in ("Source notes", "Paper evidence")]
         self.assertEqual(len(notes), 18)
         self.assertIn(("sources.html#BucciEtAl2019", "Source notes"), notes[10:12])
-        self.assertIn(("paper.pdf#page=14", "Paper evidence"), notes[10:12])
+        self.assertIn(("paper.html#thm:exact-critical", "Paper evidence"), notes[10:12])
         for page in (self.home, self.pages["episode-05.html"]):
             self.assertIn("no intermediate price equality or session rule binds", page.text)
             self.assertNotIn("square-root law requires", page.text)
@@ -455,7 +503,8 @@ class PublishedSite(unittest.TestCase):
                 for key in [e["paper_label"], *e["evidence_labels"]]:
                     self.assertIn(key, labels)
                     self.assertIn(TEX + str(labels[key]), transcript.urls)
-                self.assertIn(f"paper.pdf#page={e['paper_page']}", transcript.urls)
+                    self.assertIn("paper.html#" + key, transcript.urls)
+                self.assertIn("paper.html#" + e["paper_label"], transcript.urls)
                 self.assertIn("index.html" + query_string + "#" + e["experiment_anchor"], transcript.urls)
 
 

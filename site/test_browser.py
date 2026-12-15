@@ -320,7 +320,7 @@ def playback(browser, host):
         assert p.locator("#notes-"+e+" .sources a").count()==len(ep["source_refs"])
         if e=="05":
             assert p.locator('#notes-05 a:text-is("Source notes")').get_attribute("href")=="sources.html#BucciEtAl2019"
-            assert p.locator('#notes-05 a:text-is("Paper evidence")').get_attribute("href").endswith("paper.pdf#page=14")
+            assert p.locator('#notes-05 a:text-is("Paper evidence")').get_attribute("href")=="paper.html#thm:exact-critical"
     results["films"]=9
     print("Checked playback and captions for all nine episodes",flush=True)
     p.goto(base+"?episode=00&t=79#series")
@@ -424,7 +424,8 @@ def playback(browser, host):
     assert static.locator("video").count()==1 and static.locator(".movies a[download]").count()==9
     assert static.locator(".rx-trades tbody tr").count()==3
     assert static.is_visible("#demo polyline") and static.is_visible("video") and static.is_visible("#trades")
-    assert static.locator("a[href='paper.pdf']").first.is_visible()
+    assert static.locator("a[href='paper.html']").first.is_visible()
+    assert static.locator("a[download][href='paper.pdf']").first.is_visible()
     static.close()
     results["fallbacks"]=["offline captions","missing film","disabled JavaScript"]
 

@@ -40,8 +40,12 @@ def source_url(root: Path, href: str) -> str:
     path = root / unquote(urlsplit(url[len(BLOB):]).path)
     if not path.is_file():
         raise FileNotFoundError(path)
+    if url == BLOB + "paper/paper.tex":
+        return "paper.html"
     if path == root / "paper/paper.pdf":
-        return "paper.pdf#" + urlsplit(href).fragment
+        page = int(urlsplit(href).fragment.removeprefix("page="))
+        anchor = {11:"cor:holdings", 18:"sec:distance"}.get(page, f"page-{page}")
+        return "paper.html#" + anchor
     if path in (root/"video/threshold.py", root/"video/contrast.py"):
         return path.name + ".txt"
     return url
@@ -109,7 +113,7 @@ def reading_page(root: Path, filename: str, label: str, companion: str) -> str:
   <nav aria-label="Related material">
     <a href="index.html#film">Film</a>
     <a href="{companion.lower()}.html">{companion}</a>
-    <a href="paper.pdf">Paper PDF</a>
+    <a href="paper.html">Read paper</a>
   </nav>
 </header>
 <main id="main" class="wrap">
