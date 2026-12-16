@@ -2,9 +2,9 @@
 
 **Siyuan Ye** · Independent Researcher · Final manuscript R03 · 16 December 2026
 
-[Read the paper online](https://siyuan-chat.github.io/market-crash-reachability/paper.html) · [Search the notation guide](https://siyuan-chat.github.io/market-crash-reachability/guide-flow.html) · [Download PDF · 70 pages](paper/paper.pdf?raw=1) · [Download source ZIP](paper/source.zip?raw=true) · [Manuscript files](paper/README.md)
+[Read the paper online](https://siyuan-chat.github.io/market-crash-reachability/paper.html) · [Download PDF · 70 pages](paper/paper.pdf?raw=1) · [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7622079) · [Zenodo](https://zenodo.org/records/25283195) · [Cite](#citation)
 
-[Interactive experiments](https://siyuan-chat.github.io/market-crash-reachability/) · [Reproduce](#quick-reproduction) · [Cite](#citation)
+[Search the notation guide](https://siyuan-chat.github.io/market-crash-reachability/guide-flow.html) · [Interactive experiments](https://siyuan-chat.github.io/market-crash-reachability/) · [Reproduce](#quick-reproduction) · [Download source ZIP](paper/source.zip?raw=true) · [Manuscript files](paper/README.md)
 
 **A market can crash without news even when the trading group buys and sells equal dollar amounts of every asset.** Each sale funds a purchase. As prices recover toward fixed benchmarks, the order of those trades matters. In a ten-asset example, all prices can fall by half. A 70% fall in all ten is impossible under the same assumptions.
 
@@ -149,6 +149,8 @@ These four questions come from [Supplement S4](https://siyuan-chat.github.io/mar
 ## Citation
 
 [Siyuan Ye](https://github.com/Siyuan-chat) (2026). *When Can Markets Crash Without News?* Final manuscript, 16 December 2026. [PDF](paper/paper.pdf) · [Software and preferred citation](CITATION.cff)
+
+SSRN [10.2139/ssrn.7622079](https://doi.org/10.2139/ssrn.7622079) · Zenodo R03 [10.5281/zenodo.25283195](https://doi.org/10.5281/zenodo.25283195)
 
 <details>
 <summary>BibTeX for the final manuscript</summary>

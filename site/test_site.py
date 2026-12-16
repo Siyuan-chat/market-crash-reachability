@@ -284,6 +284,15 @@ class PublishedSite(unittest.TestCase):
             self.assertNotIn('data-var="bf">A</text>', html)
 
     def test_metadata_and_citation(self):
+        for name, record, doi in (
+            ("SSRN", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7622079", "10.2139/ssrn.7622079"),
+            ("Zenodo", "https://zenodo.org/records/25283195", "10.5281/zenodo.25283195"),
+        ):
+            with self.subTest(repository=name):
+                self.assertIn(f"[{name}]({record})", self.readme)
+                self.assertIn((record, f"{name} ↗"), self.home.links)
+                self.assertIn(f"[{doi}](https://doi.org/{doi})", self.readme)
+                self.assertIn(f"https://doi.org/{doi}", self.home.sections["resources"])
         self.assertEqual(read(SITE / "paper.bib").strip(), BIB)
         self.assertEqual(self.readme.count(BIB), 1)
         self.assertEqual("".join(self.home.words).count(BIB), 1)
